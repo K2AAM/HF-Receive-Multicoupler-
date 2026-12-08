@@ -39,6 +39,24 @@ def sink(name, node, I, P, white_from=None):
         s += f"CW{name} {white_from} sw{name} 10n\nRWS{name} sw{name} sb{name} {P.get('RWS', 0.01)}\n"
     return s
 
+def frontend(P):
+    """Input network between the antenna jack (in) and T1 primary (tp): protection, switchable filters, fixed low-pass."""
+    fe = P.get('FE')
+    if not fe:
+        return "RLINK in tp 1m\n"
+    s = ".model D4148 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=100 IBV=100u)\nCGDT in 0 1p\n"
+    a = 'in'
+    for k in range(4):   # two strings of four 1N4148, one each way
+        s += f"DPA{k} {a if k==0 else 'pa%d'%k} {'pa%d'%(k+1) if k<3 else '0'} D4148\nDPB{k} {'0' if k==0 else 'pb%d'%k} {'pb%d'%(k+1) if k<3 else a} D4148\n"
+    n = 'in'
+    if fe.get('bsf'):   # AM broadcast band-stop
+        s += f"LS1 {n} sx1 15u\nRS1x sx1 s1 0.8\nCS1 {n} s1 3.3n\nLS2 s1 sx2 4.7u\nRS2x sx2 sx3 0.4\nCS2 sx3 0 5.6n\nLS3 s1 sx4 10u\nRS3x sx4 s2 0.8\nCS3 s1 s2 1.5n\n"; n = 's2'
+    if fe.get('hpf'):   # 2 MHz high-pass
+        s += f"CH1 {n} h1 1.5n\nLH1 h1 hx1 3.3u\nRH1 hx1 0 0.4\nCH2 h1 h2 910p\nLH2 h2 hx2 3.3u\nRH2 hx2 0 0.4\nCH3 h2 h3 1.5n\n"; n = 'h3'
+    # fixed low-pass (Build A values)
+    s += f"CF1 {n} 0 43p\nLF1 {n} fx1 220n\nRF1 fx1 f2 1.0\nCF2 f2 0 100p\nLF2 f2 fx2 270n\nRF2 fx2 f3 1.3\nCF3 f3 0 100p\nLF3 f3 fx3 220n\nRF3 fx3 tp 1.0\nCF4 tp 0 43p\n"
+    return s
+
 def build(P):
     N = P['N']; half = N//2; par = P['PAR']; Q = P['Q']
     k = np.sqrt(1 - P['LLEAK']/P['TLP']) if par else 0.9999999
@@ -46,8 +64,8 @@ def build(P):
 VCC vcc 0 {P['VCC']}
 VREFS vr0 0 {P['VREF']}
 RVR vr0 vref 10
-CVR vref 0 10u
-LP in 0 {P['TLP']}
+""" + frontend(P) + f"""CVR vref 0 10u
+LP tp 0 {P['TLP']}
 LSEC s 0 {4*P['TLP']}
 KT LP LSEC {k:.9f}
 RT s 0 {P['RT']}
@@ -63,11 +81,13 @@ RVD vcc vcd {P['RV']}
 CVD vcd 0 100n
 C7 e2q bus 2.2u
 RBLD bus 0 1Meg
-RB1 bus ta0 {P['RBUS']}
-RB2 bus tb0 {P['RBUS']}
+RB1 bus ja {P['RBUS']}
+RB2 bus jb {P['RBUS']}
+LCA ja ta0 {P.get('LCARD', 1e-12)}
+LCB jb tb0 {P.get('LCARD', 1e-12)}
 """ + sink('D', 'e2q', P['IDRV'], P)
     if par:
-        s += "CT1 in s 4p\nCT2 s 0 3p\n"
+        s += "CT1 tp s 4p\nCT2 s 0 3p\n"
     for i in range(1, N+1):
         h, j = ('a', i) if i <= half else ('b', i-half)
         prev, tap = f"t{h}{j-1}", f"t{h}{j}"
