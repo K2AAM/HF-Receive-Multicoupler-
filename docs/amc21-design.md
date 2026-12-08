@@ -1,6 +1,6 @@
 # HF receive multicoupler, AMC-21 architecture: design definition
 
-Status 2026-12-08: circuit defined and simulated. Schematic capture and layout not started.
+Status 2026-12-08: circuit simulated, schematics drawn and checked, first-pass board layouts routed (`hardware/amc21/`). Nothing built.
 Simulation scripts and results: `sim/amc21/`.
 
 ## Brief
@@ -80,4 +80,4 @@ The clamp diodes cost nothing at 0 dBm per tone. At +10 dBm per tone IIP3 falls 
   a larger core is the fallback.
 - BFQ19S is on last-time-buy until 2027-05-15: order spares.
 - 2N3866 alternative needs larger driver stoppers (100 and 47 ohm) and a TO-39 footprint.
-- Footprints are provisional; T1 has none yet. Enclosure and layout not started.
+- First-pass layouts exist; footprints still need checking against real parts, and no enclosure is chosen.

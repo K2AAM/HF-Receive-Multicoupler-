@@ -32,8 +32,35 @@ board. They are the electrical source for layout; use the signal-path drawing to
 
 KiCad 7 has no command-line ERC; run Inspect > Electrical Rules Checker once in the GUI.
 
-## Before layout
+## Boards (first-pass layout, for review; not yet ready to order)
 
-- Footprints are provisional. T1's footprint does not exist yet.
-- Candidate capacitor and LED part numbers in the BOM still need a stock check.
-- Run KiCad's own ERC once in the GUI.
+| File | What it is |
+| --- | --- |
+| `amc21_frontend.kicad_pcb` | Front-end board, 125 x 76 mm, 2 layers |
+| `amc21_card.kicad_pcb` | 4-port output card, 112 x 62 mm, 2 layers |
+| `img/*_front.png`, `img/*_back.png` | Copper views |
+| `place_fe.py`, `place_card.py` | Placement (and the pre-routed rails on the card) |
+| `route.sh`, `layout.py`, `stitch.py`, `silk_fix.py`, `ses_import.py` | Build, autoroute (Freerouting 1.9.0, two passes), pours, stitching, silkscreen, DRC |
+| `*.drc.rpt`, `check_pcb.txt` | KiCad DRC reports and the board-against-schematic check |
+
+Run `./route.sh card` or `./route.sh fe` (needs KiCad 7 python, Java, xvfb-run and `FREEROUTING=/path/to/freerouting-1.9.0.jar`).
+Freerouting is not deterministic; re-run the checks after any re-route.
+
+**Card.** Four identical port strips at 25 mm pitch. The bus, VCC and VREF rails are straight, pre-routed and
+locked, so every port has the same trace lengths (bus-to-base 13 mm including the stopper, emitter node 12 mm).
+
+**Front end.** Each switched filter is folded beside its switch; low-pass along the top; T1 on the right;
+followers along the bottom. Longest RF traces: IN 52 mm, low-pass feed (FB) 54 mm, SW1-to-SW2 link (FA) 33 mm,
+part of it on the bottom layer.
+
+**Checks.** Both boards: 0 unrouted connections, 0 DRC violations other than `lib_footprint_issues`
+(the headless run has no footprint library table to compare against), every pad on the net the schematic says,
+no signal vias. All routing is on the top layer except short pad-to-pad links (15 mm on the card, 49 mm on the front end).
+
+## Before ordering boards
+
+- Check every footprint against the real part: film capacitors, T50 toroids (vertical), T1 pads, switches,
+  coax pads, SOT-89 pads. Several were chosen before the parts were.
+- Decide the enclosure, then move mounting holes and connectors to suit; neither board has been fitted to one.
+- Run KiCad's own ERC and DRC once in the GUI. Gerbers have not been generated yet.
+- Front end: consider shortening the SW1-to-SW2 link and the low-pass feed, and whether the filter toroids need more spacing.

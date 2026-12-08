@@ -7,7 +7,7 @@ FP = dict(
     E5="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", E8="Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
     LAX="Inductor_THT:L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC",
     LT="Inductor_THT:L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm",
-    T1="amc21:T_Binocular_BN-73-202_4pad (provisional, to be drawn)",
+    T1="amc21:T_Binocular_BN-73-202_4pad",
     D35="Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal", D41="Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
     LED="LED_THT:LED_D3.0mm",
     QRF="Package_TO_SOT_SMD:SOT-89-3_Handsoldering", Q92="Package_TO_SOT_THT:TO-92_Inline",
