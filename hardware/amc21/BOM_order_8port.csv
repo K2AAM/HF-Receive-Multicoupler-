@@ -1,0 +1,57 @@
+Qty for 1 front end + 2 cards,Value,Part
+1,90V,Bourns 2027-09-BLF
+2,220n,Bourns 78FR22K-RC (VNA-selected)
+1,270n,Bourns 78FR27K-RC (VNA-selected)
+1,DPDT: band-stop in/out,"C&K JS202011CQN (or panel toggle, wired)"
+1,DPDT: high-pass in/out,"C&K JS202011CQN (or panel toggle, wired)"
+1,"1:2 autotransformer, 8T bifilar","Fair-Rite 2873000202 (BN-73-202), 8 bifilar turns of AWG 30"
+10,BFQ19S,Infineon BFQ19SH6327XTSA1
+2,100p C0G 2%,KEMET C315C101G1G5TA
+13,100n X7R,KEMET C320C104K5R5TA
+2,43p C0G 5%,KEMET C325C430JAG5TA
+1,3.3n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
+1,5.6n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
+3,1.5n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
+1,910p C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
+1,2.2u film,KEMET R82CC4220DQ70J
+1,0.75A PTC,Littelfuse RXEF075
+2,3.3u,"Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)"
+1,4.7u,"Micrometals T50-1, 22 turns AWG 26 (trim on the VNA)"
+1,10u,"Micrometals T50-1, 32 turns AWG 26 (trim on the VNA)"
+1,15u,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)"
+3,10u 25V,Panasonic ECA-1EM100
+1,100u 25V,Panasonic ECA-1EM101
+3,47u 25V,Panasonic ECA-1EM470
+1,ANT IN (coax from panel BNC),RG-316 pigtail to panel BNC
+2,OUT 1 (coax to panel BNC),RG-316 pigtail to panel BNC
+2,OUT 2 (coax to panel BNC),RG-316 pigtail to panel BNC
+2,OUT 3 (coax to panel BNC),RG-316 pigtail to panel BNC
+2,OUT 4 (coax to panel BNC),RG-316 pigtail to panel BNC
+1,CARD A bus (coax),"RG-316, under 50 mm"
+1,CARD B bus (coax),"RG-316, under 50 mm"
+2,BUS IN (coax from front end),"RG-316, under 50 mm"
+1,LM2940CT-12,TI LM2940CT-12/NOPB
+8,220n film,"WIMA MKS2 0.22 uF 63 V, 5 mm pitch (candidate; confirm stock)"
+9,1u film,"WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)"
+17,100,Yageo MFR-25FBF52-100R
+1,220,Yageo MFR-25FBF52-220R
+1,22,Yageo MFR-25FBF52-22R
+1,27,Yageo MFR-25FBF52-27R
+3,2k,Yageo MFR-25FBF52-2K
+2,2.2,Yageo MFR-25FBF52-2R2
+9,33,Yageo MFR-25FBF52-33R
+1,390,Yageo MFR-25FBF52-390R
+8,3.3k,Yageo MFR-25FBF52-3K3
+8,47,Yageo MFR-25FBF52-47R
+9,4.7k,Yageo MFR-25FBF52-4K7
+9,4.7,Yageo MFR-25FBF52-4R7
+1,5.6k,Yageo MFR-25FBF52-5K6
+8,1N4148,onsemi 1N4148
+1,1N5819,onsemi 1N5819
+9,2N4401,onsemi 2N4401BU
+1,13.8 V DC IN,"panel DC jack, wired"
+3,red LED (1.8 V),"standard red 3 mm LED, e.g. Kingbright WP710A10ID"
+1,CARD A +12 V,wire
+1,CARD B +12 V,wire
+2,+12 V IN,wire
+8,0R link,wire link / Yageo MFR-25FBF52-33R

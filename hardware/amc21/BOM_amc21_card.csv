@@ -1,0 +1,25 @@
+Qty,References,Value,Part,Footprint,Fit
+1,J1,BUS IN (coax from front end),"RG-316, under 50 mm",Pads_CoaxPigtail_RG316,yes
+1,J2,+12 V IN,wire,Pads_PowerWire_1x02_P5.08mm,yes
+1,C1,47u 25V,Panasonic ECA-1EM470,CP_Radial_D5.0mm_P2.00mm,yes
+5,C2 C11 C21 C31 C41,100n X7R,KEMET C320C104K5R5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,R1,2k,Yageo MFR-25FBF52-2K,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,D1,red LED (1.8 V),"standard red 3 mm LED, e.g. Kingbright WP710A10ID",LED_D3.0mm,yes
+1,C3,10u 25V,Panasonic ECA-1EM100,CP_Radial_D5.0mm_P2.00mm,yes
+4,C10 C20 C30 C40,220n film,"WIMA MKS2 0.22 uF 63 V, 5 mm pitch (candidate; confirm stock)",C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
+8,R10 R16 R20 R26 R30 R36 R40 R46,100,Yageo MFR-25FBF52-100R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+4,R11 R21 R31 R41,3.3k,Yageo MFR-25FBF52-3K3,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+4,R12 R22 R32 R42,4.7k,Yageo MFR-25FBF52-4K7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+4,R13 R23 R33 R43,4.7,Yageo MFR-25FBF52-4R7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+4,R14 R24 R34 R44,0R link,wire link / Yageo MFR-25FBF52-33R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+4,Q10 Q20 Q30 Q40,BFQ19S,Infineon BFQ19SH6327XTSA1,SOT-89-3_Handsoldering,yes
+4,Q11 Q21 Q31 Q41,2N4401,onsemi 2N4401BU,TO-92_Inline,yes
+4,R15 R25 R35 R45,33,Yageo MFR-25FBF52-33R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+4,C12 C22 C32 C42,10n,KEMET Goldmax 10 nF X7R (candidate),C_Disc_D3.8mm_W2.6mm_P2.50mm,no (push-pull option)
+4,R17 R27 R37 R47,68,Yageo MFR-25FBF52-68R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,no (push-pull option)
+4,R18 R28 R38 R48,47,Yageo MFR-25FBF52-47R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+4,C13 C23 C33 C43,1u film,"WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)",C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
+1,J10,OUT 1 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,J20,OUT 2 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,J30,OUT 3 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,J40,OUT 4 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes

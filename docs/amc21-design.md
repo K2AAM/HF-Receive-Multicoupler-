@@ -59,11 +59,25 @@ Footprints for the optional push-pull port stage: 33 ohm in the collector (0 ohm
 
 The clamp diodes cost nothing at 0 dBm per tone. At +10 dBm per tone IIP3 falls to about +29 dBm.
 
+## Parts settled (2026-12-08)
+
+- **BFQ19S pinout:** 1 = B, 2 = C (and tab), 3 = E per the Infineon datasheet; matches the schematic symbol.
+- **Regulator:** TI LM2940CT-12/NOPB, active and in stock at DigiKey. Dropout is 0.8 V maximum at 1 A, so
+  12 V holds with 13.8 V in; below about 13 V in, the rail follows the input down.
+- **T1:** Fair-Rite 2873000202 (BN-73-202), 8 bifilar turns of AWG 30, wired as a 1:2 (1:4 impedance)
+  autotransformer. Fair-Rite does not control inductance on 73-material cores; from the usual
+  8.5 uH/turn^2 figure this is about 0.5 mH per winding. Simulated gain with that value:
+  -1.1 dB at 30 kHz, -1.4 dB at 20 kHz, -2.9 dB at 10 kHz. Measure the wound part.
+- **Filter inductors:** Micrometals T50-1 (10 nH/turn^2): 15 uH = 39 turns AWG 28, 10 uH = 32 turns,
+  4.7 uH = 22 turns, 3.3 uH = 18 turns (AWG 26). Trim each on the VNA.
+- **Capacitors, LED, film parts:** candidate series named in the BOM; stock not yet confirmed line by line.
+- **BOM:** `hardware/amc21/BOM_*.csv`. An 8-port build needs 10 BFQ19S and 9 2N4401 before spares.
+
 ## Open items
 
 - Transistor models are approximations; confirm intercepts and isolation on the bench.
-- Filter inductors: choose low-distortion parts (powdered-iron toroids or air-core); ferrite chokes
-  can spoil the intercepts. T1 core and winding to be designed (aim to reach 10 kHz).
-- Regulator part and stock. BFQ19S is on last-time-buy until 2027-05-15: order spares.
+- T1 core linearity at the low end (ferrite can add distortion below 1 MHz at high level): bench check;
+  a larger core is the fallback.
+- BFQ19S is on last-time-buy until 2027-05-15: order spares.
 - 2N3866 alternative needs larger driver stoppers (100 and 47 ohm) and a TO-39 footprint.
-- Enclosure, connectors, KiCad schematic and layout (generator scripts exist on `prototype-pcb`).
+- Footprints are provisional; T1 has none yet. Enclosure and layout not started.

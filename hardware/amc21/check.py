@@ -75,8 +75,11 @@ def check(modname, merges, sim_filter, fails):
         if not g: continue
         if g == "LP+LSEC":
             used |= {"LP", "LSEC"}
+            # T1 is a 1:2 autotransformer on the board (winding A = pins 1-2 input to ground, winding B = pins 4-3 input to S);
+            # the simulation models the same 1:2 ratio as two windings to ground. Check input, ground and S, and the tap.
             todo.append((p["ref"], [(el["LP"][0][0], p["pins"]["1"]), (el["LP"][0][1], p["pins"]["2"])], None))
-            todo.append((p["ref"], [(el["LSEC"][0][0], p["pins"]["3"]), (el["LSEC"][0][1], p["pins"]["4"])], None))
+            todo.append((p["ref"], [(el["LSEC"][0][0], p["pins"]["3"]), (el["LSEC"][0][1], p["pins"]["2"])], None))
+            if p["pins"]["4"] != p["pins"]["1"]: fails.append(f"{D.name}: T1 pin 4 must join pin 1 (autotransformer tap)")
             continue
         if g not in el: fails.append(f"{D.name}: {p['ref']} names simulation element {g}, which does not exist"); continue
         used.add(g); nodes, val = el[g]

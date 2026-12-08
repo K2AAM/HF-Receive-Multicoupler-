@@ -9,6 +9,7 @@ Design definition: [`docs/amc21-design.md`](../../docs/amc21-design.md). Simulat
 | `amc21_card.kicad_sch`, `.pdf`, `.net` | 4-port output card schematic (KiCad 7), 78 parts |
 | `design_fe.py`, `design_card.py` | Source of truth: parts, values, footprints, pin-to-net maps |
 | `check.txt` | Result of `check.py` |
+| `BOM_amc21_frontend.csv`, `BOM_amc21_card.csv`, `BOM_order_8port.csv` | Bills of materials (`make_bom.py`); the order list is for one front end and two cards |
 
 The KiCad schematics are label-connected blocks generated from the design tables, as on the Build A
 board. They are the electrical source for layout; use the signal-path drawing to read the circuit.
@@ -18,7 +19,7 @@ board. They are the electrical source for layout; use the signal-path drawing to
     python3 make_sch.py design_fe && python3 make_sch.py design_card
     kicad-cli sch export netlist -o amc21_frontend.net amc21_frontend.kicad_sch   # same for amc21_card
     kicad-cli sch export pdf -o amc21_frontend.pdf amc21_frontend.kicad_sch
-    python3 check.py      # needs ngspice-free import of sim/amc21/mc2.py
+    python3 check.py      # imports sim/amc21/mc2.py to build the simulation netlist
     python3 draw.py       # needs schemdraw and cairosvg
 
 ## Checks (`check.py`)
@@ -33,6 +34,6 @@ KiCad 7 has no command-line ERC; run Inspect > Electrical Rules Checker once in 
 
 ## Before layout
 
-- Confirm the BFQ19S pinout (symbol assumes 1 = B, 2 = C and tab, 3 = E) against the Infineon datasheet.
-- Parts marked TBD: T1 core and turns, filter toroids, film capacitors, LED, regulator stock, switches.
 - Footprints are provisional. T1's footprint does not exist yet.
+- Candidate capacitor and LED part numbers in the BOM still need a stock check.
+- Run KiCad's own ERC once in the GUI.

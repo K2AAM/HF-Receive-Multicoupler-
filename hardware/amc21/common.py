@@ -18,7 +18,7 @@ FP = dict(
     TP="TestPoint:TestPoint_Keystone_5000-5004_Miniature", MH="MountingHole:MountingHole_3.2mm_M3_Pad_Via")
 RES = ("Device", "R"); CAP = ("Device", "C"); CPOL = ("Device", "C_Polarized"); IND = ("Device", "L")
 DIO = ("Device", "D"); SCH = ("Device", "D_Schottky"); LED = ("Device", "LED")
-QRF = ("Device", "Q_NPN_BCE")            # BFQ19S SOT-89: 1 = B, 2 = C (and tab), 3 = E. VERIFY against the Infineon datasheet before layout.
+QRF = ("Device", "Q_NPN_BCE")            # BFQ19S SOT-89: 1 = B, 2 = C (and tab), 3 = E, per the Infineon datasheet
 Q92 = ("Transistor_BJT", "2N3904")       # TO-92 EBC, same pinout as the 2N4401
 CONN2 = ("Connector_Generic", "Conn_01x02"); TPS = ("Connector", "TestPoint"); MHS = ("Mechanical", "MountingHole_Pad")
 def mfr25(v): return f"Yageo MFR-25FBF52-{v}"

@@ -1,0 +1,47 @@
+Qty,References,Value,Part,Footprint,Fit
+1,J1,ANT IN (coax from panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,GDT1,90V,Bourns 2027-09-BLF,GDT_Bourns_2027_Axial_D8.0mm_L6.0mm_P12.70mm_Horizontal,yes
+8,D1 D2 D3 D4 D5 D6 D7 D8,1N4148,onsemi 1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,yes
+1,SW1,DPDT: band-stop in/out,"C&K JS202011CQN (or panel toggle, wired)",SW_CK_JS202011CQN_DPDT_Straight,yes
+1,L4,15u,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)",L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm,yes
+1,C8,3.3n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,L5,4.7u,"Micrometals T50-1, 22 turns AWG 26 (trim on the VNA)",L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm,yes
+1,C9,5.6n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,L6,10u,"Micrometals T50-1, 32 turns AWG 26 (trim on the VNA)",L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm,yes
+3,C10 C11 C13,1.5n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,SW2,DPDT: high-pass in/out,"C&K JS202011CQN (or panel toggle, wired)",SW_CK_JS202011CQN_DPDT_Straight,yes
+2,L7 L8,3.3u,"Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)",L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm,yes
+1,C12,910p C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+2,C4 C7,43p C0G 5%,KEMET C325C430JAG5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+2,L1 L3,220n,Bourns 78FR22K-RC (VNA-selected),L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,yes
+2,C5 C6,100p C0G 2%,KEMET C315C101G1G5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,L2,270n,Bourns 78FR27K-RC (VNA-selected),L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,yes
+1,T1,"1:2 autotransformer, 8T bifilar","Fair-Rite 2873000202 (BN-73-202), 8 bifilar turns of AWG 30","T_Binocular_BN-73-202_4pad (provisional, to be drawn)",yes
+1,R1,220,Yageo MFR-25FBF52-220R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,C14,1u film,"WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)",C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
+1,R2,4.7k,Yageo MFR-25FBF52-4K7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,R3,5.6k,Yageo MFR-25FBF52-5K6,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,R4,33,Yageo MFR-25FBF52-33R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+2,Q1 Q2,BFQ19S,Infineon BFQ19SH6327XTSA1,SOT-89-3_Handsoldering,yes
+1,R5,390,Yageo MFR-25FBF52-390R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,R6,22,Yageo MFR-25FBF52-22R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,R7,4.7,Yageo MFR-25FBF52-4R7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+3,C15 C19 C21,100n X7R,KEMET C320C104K5R5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,Q3,2N4401,onsemi 2N4401BU,TO-92_Inline,yes
+1,R8,27,Yageo MFR-25FBF52-27R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,R9,100,Yageo MFR-25FBF52-100R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,C16,2.2u film,KEMET R82CC4220DQ70J,C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
+2,R10 R11,2.2,Yageo MFR-25FBF52-2R2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,J2,CARD A bus (coax),"RG-316, under 50 mm",Pads_CoaxPigtail_RG316,yes
+1,J3,CARD B bus (coax),"RG-316, under 50 mm",Pads_CoaxPigtail_RG316,yes
+1,J4,CARD A +12 V,wire,Pads_PowerWire_1x02_P5.08mm,yes
+1,J5,CARD B +12 V,wire,Pads_PowerWire_1x02_P5.08mm,yes
+1,R12,2k,Yageo MFR-25FBF52-2K,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,D9,red LED (1.8 V),"standard red 3 mm LED, e.g. Kingbright WP710A10ID",LED_D3.0mm,yes
+1,C17,10u 25V,Panasonic ECA-1EM100,CP_Radial_D5.0mm_P2.00mm,yes
+1,J6,13.8 V DC IN,"panel DC jack, wired",Pads_PowerWire_1x02_P5.08mm,yes
+1,F1,0.75A PTC,Littelfuse RXEF075,Fuse_Littelfuse_RXEF_7.4x3.0mm_P5.10mm,yes
+1,D10,1N5819,onsemi 1N5819,D_DO-41_SOD81_P10.16mm_Horizontal,yes
+1,C18,100u 25V,Panasonic ECA-1EM101,CP_Radial_D8.0mm_P3.50mm,yes
+1,U1,LM2940CT-12,TI LM2940CT-12/NOPB,TO-220-3_Vertical,yes
+1,C20,47u 25V,Panasonic ECA-1EM470,CP_Radial_D5.0mm_P2.00mm,yes
