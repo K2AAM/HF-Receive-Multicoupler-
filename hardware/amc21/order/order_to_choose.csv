@@ -1,0 +1,25 @@
+Quantity,References or use,What it is,What the design says
+1,L4,15u,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)"
+1,C8,3.3n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
+1,L5,4.7u,"Micrometals T50-1, 22 turns AWG 26 (trim on the VNA)"
+1,C9,5.6n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
+1,L6,10u,"Micrometals T50-1, 32 turns AWG 26 (trim on the VNA)"
+3,C10 C11 C13,1.5n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
+2,L7 L8,3.3u,"Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)"
+1,C12,910p C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
+9,C14 C113 C123 C133 C143 C153 C163 C173 C183,1u film,"WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)"
+1,R24,0.33,"0.33 ohm 5% 0.5 W metal film, axial, body up to 6.5 x 2.5 mm (candidate: Yageo FMP-50 or Vishay PR01 series; confirm stock)"
+1,J7,PANEL 2x5,"Wurth 61201021621 or any shrouded, keyed 2x5 2.54 mm box header (candidate; confirm stock)"
+2,FN1 FN2,shield fence,"brass or tinplate strip, about 12 mm high"
+8,C110 C120 C130 C140 C150 C160 C170 C180,220n film,"WIMA MKS2 0.22 uF 63 V, 5 mm pitch (candidate; confirm stock)"
+8,R114 R124 R134 R144 R154 R164 R174 R184,0 ohm link,use resistor lead offcuts; nothing to buy
+1,POWER,"LED 3 mm green, diffused",Kingbright WP710A10SGD (candidate; confirm stock)
+3,"ATT, AM REJECT, HPF","LED 3 mm yellow, diffused",Kingbright WP710A10YD (candidate; confirm stock)
+1,Mates with J7,"IDC socket 2x5, 2.54 mm, with strain relief",(off-board) Wurth 61201023021 (candidate; confirm stock)
+1,J7 to the panel,"Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm",(off-board) 3M 3365/10 or equivalent
+1,"Connector plate, inside the side wall over the window","Aluminium sheet 1.5 mm, 102.5 x 35.2 mm",(off-board) cut and drilled to panel/chassis_drilling.pdf
+6,Connector plate to the side wall,"M3 x 8 pan-head screw, nut and star washer",(off-board) any
+6,"Board mounting, bonds board ground to the chassis","M3 x 6 mm threaded standoff, brass or aluminium, with M3 screws",(off-board) any
+1,U1; check it clears C20 and R24,"Clip-on TO-220 heatsink, about 20 C/W or better",(off-board) any clip-on TO-220 type (no part number checked)
+1,Bring-up only: temporary load across the 12 V rail,"Resistor 2.2 k, 0.25 W",(off-board) any
+1,"L4-L8, T1",Magnet wire,"AWG 26 and AWG 28 for the five T50-1 toroids (about 3 m), AWG 30 for T1; Micrometals T50-1 cores are not usually stocked by DigiKey or Mouser"
