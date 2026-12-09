@@ -1,50 +1,84 @@
-"""Placement for the single 8-port board. Board coordinates in mm, origin at the top-left corner, x right, y down.
+"""Placement for the single 8-port board, revision B. Board coordinates in mm, origin top-left, x right, y down.
+(x, y, rot): footprint origin and KiCad rotation (2-pin parts: rot 0 pad 2 to the right, 90 up, 180 left, 270 down).
 
-Top-left: the front-end circuit, placed as on the separate front-end board (input top left, filters folded beside
-their switches, low-pass along the top, T1, then the two followers running down to the board centre).
-Top-right: 13.8 V input and the 12 V regulator. Bottom: eight identical port strips at 25 mm pitch.
+Left edge: ANT A, ANT B and 13.8 V jacks. Bottom (rear) edge: eight output BNCs at 25 mm pitch.
+Signal flow along the top: K1 antenna select -> clamp diodes -> K2 attenuator -> K3 with the band-stop folded below it
+-> K4 with the high-pass folded below it -> low-pass -> T1 -> followers running back to the board centre -> bus feed.
 
-Straight, pre-routed rails serve the ports so that all eight see the same thing:
-  BUS A (ports 1-4) and BUS B (ports 5-8) at y = 79.5, each fed at the board centre through its own 2.2 ohm resistor;
-  VCC at y = 82.0, fed from the regulator down the right-hand edge;
-  VREF at y = 119.7, fed from the reference LED on the left edge; the driver sink's base resistor R9 reaches it
-  by bridging the VCC rail in the gap between ports 4 and 5."""
-import place_fe, place_card
-BOARD_W, BOARD_H = 212.0, 132.0
-OYP = 70.0                                    # port block offset: card coordinates + OYP
-Y_BUS, Y_VCC, Y_VREF = place_card.Y_BUS + OYP, place_card.Y_VCC + OYP, place_card.Y_VREF + OYP
-SX0, SY, PITCH = place_card.SX0, place_card.SY + OYP, place_card.PITCH
-MOVED = {"Q3", "R8", "R9", "C16", "R10", "R11", "R12", "D9", "C17", "J6", "F1", "D10", "C18", "C19", "U1", "C20", "C21", "TP1", "TP2", "TP5",
-         "J2", "J3", "J4", "J5", "MH1", "MH2", "MH3", "MH4"}
-PL = {r: v for r, v in place_fe.PL.items() if r not in MOVED}
-PL.update({
- "MH1": (5, 5, 0), "MH2": (207, 5, 0), "MH3": (5, 126.5, 0), "MH4": (207, 126.5, 0), "MH5": (160, 55, 0), "MH6": (20, 66, 0),
- # bus feed at the board centre, just above the rails
- "C16": (95, 62, 270), "R10": (90, Y_BUS - 7.62, 270), "R11": (100, Y_BUS - 7.62, 270),
- # driver current sink; R9 bridges the VCC rail down to the VREF feed between ports 4 and 5
- "Q3": (109.0, 70.5, 180), "R8": (112.5, 71.5, 0), "R9": (104.9, 76.5, 270),
- # 13.8 V input and regulator, top right
- "J6": (150, 12, 0), "F1": (159.5, 12, 0), "D10": (179.5, 12, 180), "C18": (184.5, 12, 0), "C19": (184.5, 19.5, 0),
- "U1": (193, 22, 0), "C20": (198, 29, 0), "C21": (191, 29, 0), "TP1": (205, 30, 0), "TP5": (205, 22, 0),
+Straight pre-routed rails serve the ports:
+  BUS A (ports 1-4) and BUS B (ports 5-8) at y = 79.5, each fed at the centre through R10 / R11;
+  VCC at y = 82.0, fed from the regulator round the left end of the bus; R7 bridges the bus rail to supply the followers;
+  VREF at y = 119.7, fed from the reference LED on the left edge; R9 bridges the rails between ports 4 and 5."""
+import json, os
+BOARD_W = 212.0
+Y_BUS, Y_VCC, Y_VREF = 79.5, 82.0, 119.7
+SX0, SY, PITCH = 6.0, 84.0, 25.0
+Y_FORK = SY + 52.58                           # fork row of the output BNCs
+BOARD_H = round(Y_FORK + 5.0, 1)              # rear edge 5 mm beyond the fork row (panel face is 7.37 mm beyond it)
+OVERHANG = ("J1", "J8", "J6") + tuple(f"J{100 + 10 * i}" for i in range(1, 9))   # connectors that project past the edge
+PL = {
+ "MH1": (5, 4.2, 0), "MH2": (207, 5, 0), "MH3": (5, BOARD_H - 5.5, 0), "MH4": (207, BOARD_H - 5.5, 0), "MH5": (185, 55, 0), "MH6": (60, 8, 0),
+ # antenna inputs, select relay, protection
+ "J1": (10.08, 17, 90), "J8": (10.08, 39, 90), "GDT1": (16.4, 12, 270), "GDT2": (16.4, 31, 270),
+ "K1": (24, 17, 0), "R14": (33, 26, 0), "D12": (22.7, 11.5, 0),
+ "D1": (33, 4.5, 270), "D2": (36, 4.5, 270), "D3": (39, 4.5, 270), "D4": (42, 4.5, 270),
+ "D5": (33, 15, 270), "D6": (36, 15, 270), "D7": (39, 15, 270), "D8": (42, 15, 270),
+ # attenuator
+ "K2": (46, 20, 0), "D13": (44.7, 14.5, 0), "R16": (44.7, 36.5, 0), "R15": (44.7, 40.5, 270), "R17": (52.3, 40.5, 270),
+ # band-stop, folded below K3
+ "K3": (72, 20, 0), "D14": (70.7, 14.5, 0), "L4": (64, 40, 0), "C8": (62.7, 50, 0), "L6": (85, 45.6, 180), "C10": (83.7, 50, 0),
+ "L5": (74.5, 58, 0), "C9": (73.2, 68, 0),
+ # high-pass, folded below K4
+ "K4": (108, 20, 0), "D15": (106.7, 14.5, 0), "C11": (104, 37, 270), "L7": (104, 45, 0), "C12": (109.5, 41, 0), "L8": (122, 45, 0), "C13": (118, 39, 90),
+ # fixed low-pass (middle inductor at right angles to the other two)
+ "C4": (120, 14, 90), "L1": (123, 14, 0), "C5": (136.5, 14, 90), "L2": (140.5, 14, 270), "C6": (144.5, 19.5, 0), "L3": (145, 24.2, 0), "C7": (158, 24.2, 270),
+ # transformer (pads at the top, core area below) and followers running down to the centre
+ "T1": (153, 45.5, 180), "R1": (135, 30, 270), "C14": (131, 30, 270), "R2": (131, 38.5, 270), "R3": (134.5, 40.5, 270), "R4": (131, 49.5, 270),
+ "Q1": (136, 61, 0), "R5": (129.5, 62.5, 180), "R6": (129.5, 66.5, 180), "Q2": (116, 67, 180), "C15": (136, 66, 270), "C24": (110.9, 63.2, 270),
+ "R7": (124, Y_VCC, 90), "Q3": (109.0, 70.5, 180), "R8": (112.5, 71.5, 0), "R9": (104.9, 76.5, 270),
+ "C16": (112.5, 57, 180), "R10": (90, Y_BUS - 7.62, 270), "R11": (100, Y_BUS - 7.62, 270),
+ # supply input, filter, regulator
+ "J6": (13.8, 61, 0), "F1": (19.5, 60, 0), "D10": (38.5, 60, 180), "D11": (42.5, 56, 270), "L9": (47.5, 58, 0), "L10": (47.5, 69.5, 0),
+ "C18": (59, 58, 0), "C19": (57.5, 65.5, 0), "U1": (58, 71, 0), "C20": (68, 72.5, 0), "C21": (74.5, 73.5, 0),
  "C22": (208.4, 94, 270), "C23": (208.5, 101, 270),
+ # relay header and LED resistor, top edge
+ "J7": (67, 4, 90), "R13": (96, 6, 0),
  # sink reference on the left edge, R12 with one pad on the VCC rail
  "R12": (2.5, Y_VCC, 270), "D9": (3.4, 96.5, 90), "C17": (3.4, 101, 270), "TP2": (3.4, 108.5, 0),
-})
+ "TP1": (25, 76.6, 0), "TP3": (100, 64, 0), "TP4": (140, 68, 0), "TP5": (200, 70, 0),
+ "FN1": (94.5, 36, 0), "FN2": (56.0, 36.5, 0),
+}
+STRIP = {  # local to each port strip
+    "C0": (3.0, Y_BUS - SY, 270),  # Cx0  bus coupling, pad 1 on the bus rail
+    "R0": (3.0, 10.5, 0),          # Rx0  base stopper, ends 3 mm from the base pad
+    "R1": (7.5, 5.62, 90),         # Rx1  B - VCC, pad 2 on the VCC rail
+    "R2": (8.5, 13.6, 270),        # Rx2  B - GND
+    "R3": (10.6, Y_VCC - SY, 270), # Rx3  VCC - VR, pad 1 on the VCC rail
+    "C1": (15.5, 2.5, 0),          # Cx1  VR bypass
+    "R4": (21.0, 7.6, 180),        # Rx4  VR - VC link
+    "Q0": (16.0, 12.0, 0),         # Qx0  BFQ19S
+    "Q1": (14.0, 19.5, 0),         # Qx1  2N4401 sink
+    "R5": (11.6, 23.0, 270),       # Rx5  sink emitter
+    "R6": (15.0, 23.0, 270),       # Rx6  sink base - VREF
+    "C2": (22.0, 10.4, 270),       # Cx2  push-pull option
+    "R7": (22.0, 15.8, 270),       # Rx7  push-pull option
+    "R8": (18.2, 23.0, 270),       # Rx8  47 ohm output
+    "C3": (18.5, 33.2, 270),       # Cx3  output coupling, straddles the VREF rail
+    "R9": (10.0, 41.0, 180),       # Rx9  10k bleed
+    "J0": (12.5, 47.5, 180),       # Jx0  output BNC, pointing off the rear edge
+}
 def X(k, lx): return SX0 + PITCH * k + lx
 for k in range(8):
-    for key, (x, y, r) in place_card.STRIP.items():
-        PL[f"{key[0]}{100 + (k + 1) * 10 + int(key[1])}"] = (X(k, x), place_card.SY + OYP + y, r)
+    for key, (x, y, r) in STRIP.items():
+        PL[f"{key[0]}{100 + (k + 1) * 10 + int(key[1])}"] = (X(k, x), SY + y, r)
 PREROUTE = [("BUSA", 1.2, [(X(0, 3.0), Y_BUS), (90, Y_BUS)]), ("BUSB", 1.2, [(100, Y_BUS), (X(7, 3.0), Y_BUS)]),
-            ("VCC", 0.8, [(2.5, Y_VCC), (208.5, Y_VCC), (208.5, 33.5), (205, 30)]),
+            ("VCC", 0.8, [(63.08, 71), (63.08, 76.6), (5.5, 76.6), (5.5, Y_VCC)]), ("VCC", 0.8, [(2.5, Y_VCC), (208.4, Y_VCC), (208.4, 94.0)]),
             ("VREF", 0.6, [(3.4, 108.5), (3.4, Y_VREF), (X(7, 15.0), Y_VREF)]),
             ("VREF", 0.6, [(104.9, 76.5 + 7.62), (104.9, Y_VREF)])]
 for k in range(8):
     PREROUTE.append(("VREF", 0.6, [(X(k, 15.0), SY + 30.62), (X(k, 15.0), Y_VREF)]))
-
-# Every port's own nets are laid down from one template (port_template.json: the autorouter's result for one port,
-# coordinates relative to the strip origin), so all eight ports are copper-identical. Regenerate the template only
-# if the strip placement changes.
-import json, os
+# Every port's own nets come from one copper template (port_template.json, coordinates relative to the strip origin),
+# so all eight ports are identical. Regenerate it only if the strip placement changes.
 _tpl = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "port_template.json")))
 for k in range(8):
     for net, w, x1, y1, x2, y2 in _tpl:

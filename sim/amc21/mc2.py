@@ -70,7 +70,7 @@ LSEC s 0 {4*P['TLP']}
 KT LP LSEC {k:.9f}
 RT s 0 {P['RT']}
 CC1 s b1c 1u
-RQ1A b1c vcc {P['RQA']}
+RQ1A b1c vcd {P['RQA']}
 RQ1B b1c 0 {P['RQB']}
 RS1 b1c b1q {P['RS1']}
 XQ1 vcd b1q e1q {Q}

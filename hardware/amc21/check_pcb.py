@@ -3,13 +3,14 @@ exported from the schematic, every schematic pin must have a pad, and nothing ma
 Usage: /usr/bin/python3 check_pcb.py"""
 import re, sys, pcbnew
 bad = 0
-for n in ("amc21_frontend", "amc21_card", "amc21_single"):
+for n in ("amc21_single",):
     txt = open(n + ".net").read(); pin_net = {}
     for m in re.finditer(r'\(net \(code "\d+"\) \(name "([^"]+)"\)(.*?)(?=\(net \(code|\Z)', txt, re.S):
         for ref, pin in re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)', m.group(2)): pin_net[(ref, pin)] = m.group(1).lstrip("/")
     b = pcbnew.LoadBoard(n + ".kicad_pcb"); seen = set()
     for fp in b.GetFootprints():
         for pad in fp.Pads():
+            if pad.GetNumber() == "": continue          # unplated mechanical holes
             k = (fp.GetReference(), pad.GetNumber()); seen.add(k)
             if pin_net.get(k) != pad.GetNetname(): print("MISMATCH", n, k, "board:", pad.GetNetname(), "schematic:", pin_net.get(k)); bad += 1
     for k in set(pin_net) - seen: print("NO PAD", n, k); bad += 1

@@ -15,6 +15,11 @@ Priority: strong-signal handling, isolation, ease of build, noise figure. Cooler
 3D-printed PETG case with a metal rear panel that carries the BNCs and bonds their shells. The circuit below is unchanged;
 the coax links and second reference LED of the card version are gone, and each half of the bus is a rail on the board.
 
+**Revision B (same day):** board-mounted BNCs (outputs on the rear edge, two antenna inputs on the left edge), an A/B antenna relay,
+relay-switched 10 dB pad and filters controlled by DC from the front panel, a filtered supply input, a T1 footprint with room for a
+larger core, wider filter spacing with optional shield fences, and 10 k bleed resistors on the outputs. Board 212 x 141.6 mm.
+See `hardware/amc21/README.md`.
+
 Two board types, panel-mount BNCs on short coax, external 13.8 V DC.
 
 **Front-end board (one)**

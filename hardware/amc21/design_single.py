@@ -1,29 +1,108 @@
-"""Single 8-port board: the front-end circuit plus eight output ports on one PCB.
-Built from the front-end table (design_fe.py) with the card links removed, then eight ports added.
-Net names follow sim/amc21/mc2.py; ports 1-4 hang on bus half A, ports 5-8 on half B."""
-import copy
+"""Single 8-port board, revision B: board-mounted BNCs, A/B antenna input, relay-switched 10 dB attenuator and filters,
+filtered supply input, room for a larger T1, shield-fence pads, bleed resistors on the outputs.
+Net names follow sim/amc21/mc2.py where a simulation node exists; `gen` is the simulation element.
+Relay contacts (KEMET EC2): 4 and 9 common, 3 and 10 normally closed, 5 and 8 normally open; coil 1 (+) and 12."""
 from common import *
-import design_fe
-D = Design("amc21_single", "HF receive multicoupler - single 8-port board", "AMC-21 architecture, 12 V, eight outputs on one board")
-DROP = {"J2", "J3", "J4", "J5", "MH1", "MH2", "MH3", "MH4"}
-RENAME = {"JA": "BUSA", "JB": "BUSB"}
-by_ref = {p["ref"]: p for p in design_fe.D.P}
-for title, ncol, refs in design_fe.D.sections:
-    keep = [r for r in refs if r not in DROP]
-    if not keep: continue
-    D.section(title.replace("BUS OUTPUTS TO CARDS", "BUS FEED (2.2 ohm to each half of the bus)"), ncol)
-    for r in keep:
-        p = copy.deepcopy(by_ref[r]); p["pins"] = {k: RENAME.get(v, v) for k, v in p["pins"].items()}
-        D.P.append(p); D.sections[-1][2].append(r)
+D = Design("amc21_single", "HF receive multicoupler - single 8-port board", "AMC-21 architecture, 12 V, eight outputs, rev B")
 a = D.add
-D.section("PORT SUPPLY DECOUPLING AND MOUNTING", 9)
-a("C22", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic ECA-1EM470", "On the port VCC rail")
-a("C23", CAP, "100n X7R", FP["CK"], {"1": "VCC", "2": "GND"}, "KEMET C320C104K5R5TA", "On the port VCC rail")
+def relay(ref, com1, nc1, no1, com2, nc2, no2, ctl, note):
+    a(ref, RLY, "EC2-12NU", FP["RLY"], {"1": "UIN", "12": ctl, "4": com1, "3": nc1, "5": no1, "9": com2, "10": nc2, "8": no2}, RLY_MPN, note)
+D.section("ANTENNA INPUTS, A/B SELECT AND PROTECTION", 9)
+a("J1", COAX, "ANT A", FP["BNC"], {"1": "ANTA", "2": "GND"}, BNC_MPN, "Left edge")
+a("J8", COAX, "ANT B", FP["BNC"], {"1": "ANTB", "2": "GND"}, BNC_MPN, "Left edge")
+a("GDT1", ("Device", "GDT_2Pin"), "90V", FP["GDT"], {"1": "ANTA", "3": "GND"}, "Bourns 2027-09-BLF")
+a("GDT2", ("Device", "GDT_2Pin"), "90V", FP["GDT"], {"1": "ANTB", "3": "GND"}, "Bourns 2027-09-BLF")
+relay("K1", "IN", "ANTA", "ANTB", "TERM", "ANTB", "ANTA", "KC1", "Antenna select: released = A. Second pole terminates the unused antenna in R14")
+a("R14", RES, "51", FP["R"], {"1": "TERM", "2": "GND"}, mfr25("51R"), "Load for the unselected antenna")
+for k in range(4):
+    a(f"D{k+1}", DIO, "1N4148", FP["D35"], {"2": "IN" if k == 0 else f"PA{k}", "1": f"PA{k+1}" if k < 3 else "GND"}, "onsemi 1N4148", gen=f"DPA{k}")
+for k in range(4):
+    a(f"D{k+5}", DIO, "1N4148", FP["D35"], {"2": "GND" if k == 0 else f"PB{k}", "1": f"PB{k+1}" if k < 3 else "IN"}, "onsemi 1N4148", gen=f"DPB{k}")
+D.section("10 dB INPUT ATTENUATOR (K2)", 9)
+relay("K2", "IN", "BYP0", "AT_IN", "FA", "BYP0", "AT_OUT", "KC2", "Released = bypassed")
+a("R15", RES, "95.3", FP["R"], {"1": "AT_IN", "2": "GND"}, mfr25("95R3"), "10 dB pi pad")
+a("R16", RES, "71.5", FP["R"], {"1": "AT_IN", "2": "AT_OUT"}, mfr25("71R5"), "10 dB pi pad")
+a("R17", RES, "95.3", FP["R"], {"1": "AT_OUT", "2": "GND"}, mfr25("95R3"), "10 dB pi pad")
+D.section("AM BROADCAST BAND-STOP (K3)", 9)
+relay("K3", "FA", "BYP1", "BS_IN", "FC", "BYP1", "BS_OUT", "KC3", "Released = bypassed")
+a("L4", IND, "15u", FP["LT"], {"1": "BS_IN", "2": "S1"}, "Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)", gen="LS1")
+a("C8", CAP, "3.3n C0G", FP["CK"], {"1": "BS_IN", "2": "S1"}, "KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)", gen="CS1")
+a("L5", IND, "4.7u", FP["LT"], {"1": "S1", "2": "SX3"}, "Micrometals T50-1, 22 turns AWG 26 (trim on the VNA)", gen="LS2")
+a("C9", CAP, "5.6n C0G", FP["CK"], {"1": "SX3", "2": "GND"}, "KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)", gen="CS2")
+a("L6", IND, "10u", FP["LT"], {"1": "S1", "2": "BS_OUT"}, "Micrometals T50-1, 32 turns AWG 26 (trim on the VNA)", gen="LS3")
+a("C10", CAP, "1.5n C0G", FP["CK"], {"1": "S1", "2": "BS_OUT"}, "KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)", gen="CS3")
+D.section("2 MHz HIGH-PASS (K4)", 9)
+relay("K4", "FC", "BYP2", "HP_IN", "FB", "BYP2", "HP_OUT", "KC4", "Released = bypassed")
+a("C11", CAP, "1.5n C0G", FP["CK"], {"1": "HP_IN", "2": "H1"}, "KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)", gen="CH1")
+a("L7", IND, "3.3u", FP["LT"], {"1": "H1", "2": "GND"}, "Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)", gen="LH1")
+a("C12", CAP, "910p C0G", FP["CK"], {"1": "H1", "2": "H2"}, "KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)", gen="CH2")
+a("L8", IND, "3.3u", FP["LT"], {"1": "H2", "2": "GND"}, "Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)", gen="LH2")
+a("C13", CAP, "1.5n C0G", FP["CK"], {"1": "H2", "2": "HP_OUT"}, "KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)", gen="CH3")
+D.section("FIXED LOW-PASS (Build A values; L1-L3 VNA-selected)", 9)
+a("C4", CAP, "43p C0G 5%", FP["CK"], {"1": "FB", "2": "GND"}, "KEMET C325C430JAG5TA", gen="CF1")
+a("L1", IND, "220n", FP["LAX"], {"1": "FB", "2": "F2"}, "Bourns 78FR22K-RC (VNA-selected)", gen="LF1")
+a("C5", CAP, "100p C0G 2%", FP["CK"], {"1": "F2", "2": "GND"}, "KEMET C315C101G1G5TA", gen="CF2")
+a("L2", IND, "270n", FP["LAX"], {"1": "F2", "2": "F3"}, "Bourns 78FR27K-RC (VNA-selected)", gen="LF2")
+a("C6", CAP, "100p C0G 2%", FP["CK"], {"1": "F3", "2": "GND"}, "KEMET C315C101G1G5TA", gen="CF3")
+a("L3", IND, "220n", FP["LAX"], {"1": "F3", "2": "TP"}, "Bourns 78FR22K-RC (VNA-selected)", gen="LF3")
+a("C7", CAP, "43p C0G 5%", FP["CK"], {"1": "TP", "2": "GND"}, "KEMET C325C430JAG5TA", gen="CF4")
+D.section("STEP-UP TRANSFORMER AND FOLLOWERS", 9)
+a("T1", ("Device", "Transformer_1P_1S"), "1:2 autotransformer, 8T bifilar", FP["T1L"], {"1": "TP", "2": "GND", "3": "S", "4": "TP"},
+  "Fair-Rite 2873000202 (BN-73-202), 8 bifilar turns of AWG 30; footprint takes a larger core",
+  "Ruthroff 1:4: winding A (1-2) from input to ground, winding B (4-3) from input up to S, wound as a twisted pair, series-aiding", gen="LP+LSEC")
+a("R1", RES, "220", FP["R"], {"1": "S", "2": "GND"}, mfr25("220R"), "Sets the input match", gen="RT")
+a("C14", CAP, "1u film", FP["CF"], {"1": "S", "2": "B1C"}, "WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)", gen="CC1")
+a("R2", RES, "4.7k", FP["R"], {"1": "B1C", "2": "VCD"}, mfr25("4K7"), "Bias from the decoupled collector rail", gen="RQ1A")
+a("R3", RES, "5.6k", FP["R"], {"1": "B1C", "2": "GND"}, mfr25("5K6"), gen="RQ1B")
+a("R4", RES, "33", FP["R"], {"1": "B1C", "2": "B1Q"}, mfr25("33R"), "Base stopper: mount at the transistor", gen="RS1")
+a("Q1", QRF, "BFQ19S", FP["QRF"], {"2": "VCD", "1": "B1Q", "3": "E1Q"}, BFQ, gen="XQ1")
+a("R5", RES, "390", FP["R"], {"1": "E1Q", "2": "GND"}, mfr25("390R"), "14 mA", gen="RE1Q")
+a("R6", RES, "22", FP["R"], {"1": "E1Q", "2": "B2Q"}, mfr25("22R"), "Base stopper: mount at the transistor", gen="RS2")
+a("Q2", QRF, "BFQ19S", FP["QRF"], {"2": "VCD", "1": "B2Q", "3": "E2Q"}, BFQ, gen="XQ2")
+a("R7", RES, "4.7", FP["R"], {"1": "VCC", "2": "VCD"}, mfr25("4R7"), "Sits across the bus rail with one pad on the VCC rail", gen="RVD")
+a("C15", CAP, "100n X7R", FP["CK"], {"1": "VCD", "2": "GND"}, "KEMET C320C104K5R5TA", "At Q1", gen="CVD")
+a("C24", CAP, "100n X7R", FP["CK"], {"1": "VCD", "2": "GND"}, "KEMET C320C104K5R5TA", "At Q2")
+a("Q3", Q92, "2N4401", FP["Q92"], {"3": "E2Q", "2": "SBD", "1": "SED"}, N4401, "Current sink, 39 mA", gen="QSD")
+a("R8", RES, "27", FP["R"], {"1": "SED", "2": "GND"}, mfr25("27R"), gen="RSED")
+a("R9", RES, "100", FP["R"], {"1": "SBD", "2": "VREF"}, mfr25("100R"), "Bridges the bus and VCC rails down to the VREF feed", gen="RSBD")
+D.section("BUS FEED (2.2 ohm to each half of the bus)", 9)
+a("C16", CAP, "2.2u film", FP["CF7"], {"1": "E2Q", "2": "BUS"}, "KEMET R82CC4220DQ70J", gen="C7")
+a("R10", RES, "2.2", FP["R"], {"1": "BUS", "2": "BUSA"}, mfr25("2R2"), "Ports 1-4", gen="RB1")
+a("R11", RES, "2.2", FP["R"], {"1": "BUS", "2": "BUSB"}, mfr25("2R2"), "Ports 5-8", gen="RB2")
+D.section("SINK REFERENCE", 9)
+a("R12", RES, "2k", FP["R"], {"1": "VCC", "2": "VREF"}, mfr25("2K"), "About 5 mA through the LED")
+a("D9", LED, "red LED (1.8 V)", FP["LED"], {"2": "VREF", "1": "GND"}, "standard red 3 mm LED, e.g. Kingbright WP710A10ID", "Sink reference; its tempco tracks Vbe")
+a("C17", CPOL, "10u 25V", FP["E5"], {"1": "VREF", "2": "GND"}, "Panasonic ECA-1EM100", gen="CVR")
+D.section("13.8 V INPUT, FILTER AND 12 V REGULATOR", 9)
+a("J6", ("Connector", "Barrel_Jack_Switch"), "13.8 V DC IN (2.1 mm, centre +)", FP["DCJ"], {"1": "J6A", "2": "J6B", "3": "J6B"}, "CUI PJ-102AH or equivalent (confirm footprint)", "Left edge")
+a("F1", ("Device", "Polyfuse"), "0.75A PTC", FP["PTC"], {"1": "J6A", "2": "FIN"}, "Littelfuse RXEF075")
+a("D10", SCH, "1N5819", FP["D41"], {"2": "FIN", "1": "UINA"}, "onsemi 1N5819", "Reverse-polarity protection")
+a("D11", ("Device", "D_TVS"), "P6KE18CA", FP["D15"], {"1": "UINA", "2": "J6B"}, "Littelfuse P6KE18CA (bidirectional)", "Clamps supply spikes below the regulator's 26 V limit")
+a("L9", IND, "100u 1A", FP["LRAD"], {"1": "UINA", "2": "UIN"}, "Bourns RLB0914-101KL (candidate; confirm footprint)", "Positive leg")
+a("L10", IND, "100u 1A", FP["LRAD"], {"1": "J6B", "2": "GND"}, "Bourns RLB0914-101KL (candidate; confirm footprint)", "Negative leg: keeps supply-lead RF off the board ground")
+a("C18", CPOL, "100u 25V", FP["E8"], {"1": "UIN", "2": "GND"}, "Panasonic ECA-1EM101")
+a("C19", CAP, "100n X7R", FP["CK"], {"1": "UIN", "2": "GND"}, "KEMET C320C104K5R5TA")
+a("U1", ("Regulator_Linear", "L7812"), "LM2940CT-12", FP["U1"], {"1": "UIN", "2": "GND", "3": "VCC"}, "TI LM2940CT-12/NOPB", "Low-dropout; needs C20 for stability. 0.5 W: small heatsink")
+a("C20", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic ECA-1EM470", "LM2940 output capacitor: 22 uF minimum, ESR 0.1 to 1 ohm")
+a("C21", CAP, "100n X7R", FP["CK"], {"1": "VCC", "2": "GND"}, "KEMET C320C104K5R5TA")
+a("C22", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic ECA-1EM470", "Far end of the port VCC rail")
+a("C23", CAP, "100n X7R", FP["CK"], {"1": "VCC", "2": "GND"}, "KEMET C320C104K5R5TA", "Far end of the port VCC rail")
+D.section("RELAY COILS AND FRONT-PANEL HEADER", 9)
+a("J7", ("Connector_Generic", "Conn_01x06"), "PANEL: GND ANT ATT BS HP LED", FP["HDR6"], {"1": "GND", "2": "KC1", "3": "KC2", "4": "KC3", "5": "KC4", "6": "LEDA"}, "2.54 mm header",
+  "Each panel toggle connects its relay line to GND (pin 1). Power LED between pin 6 (+) and pin 1")
+for i in range(4):
+    a(f"D{12+i}", DIO, "1N4148", FP["D35"], {"1": "UIN", "2": f"KC{i+1}"}, "onsemi 1N4148", f"Coil flyback diode for K{i+1}")
+a("R13", RES, "2.7k", FP["R"], {"1": "UIN", "2": "LEDA"}, mfr25("2K7"), "Panel power LED, about 4 mA")
+D.section("TEST POINTS, SHIELD FENCES AND MOUNTING", 9)
+for i, n in enumerate(["VCC", "VREF", "E2Q", "E1Q", "GND"]):
+    a(f"TP{i+1}", TPS, n, FP["TP"], {"1": n}, "Keystone 5000")
+a("FN1", MHS, "shield fence", FP["FN8"], {"1": "GND"}, "brass or tinplate strip, about 12 mm high", "Between the band-stop and high-pass filters; optional")
+a("FN2", MHS, "shield fence", FP["FN4"], {"1": "GND"}, "brass or tinplate strip, about 12 mm high", "Between the attenuator and the band-stop filter; optional")
 for i in range(6):
     a(f"MH{i+1}", MHS, "M3", FP["MH"], {"1": "GND"}, "-")
 for i in range(1, 9):
     b = 100 + i * 10; bus = "BUSA" if i <= 4 else "BUSB"
-    D.section(f"PORT {i}", 8)
+    D.section(f"PORT {i}", 9)
     a(f"C{b}", CAP, "220n film", FP["CF"], {"1": bus, "2": f"PI{i}"}, "WIMA MKS2 0.22 uF 63 V, 5 mm pitch (candidate; confirm stock)", gen=f"CI{i}")
     a(f"R{b}", RES, "100", FP["R"], {"1": f"PI{i}", "2": f"B{i}"}, mfr25("100R"), "Base stopper: mount at the transistor", gen=f"RI{i}")
     a(f"R{b+1}", RES, "3.3k", FP["R"], {"1": f"B{i}", "2": "VCC"}, mfr25("3K3"), gen=f"RBA{i}")
@@ -39,9 +118,11 @@ for i in range(1, 9):
     a(f"R{b+7}", RES, "68", FP["R"], {"1": f"SWP{i}", "2": f"SBP{i}"}, mfr25("68R"), "Push-pull option only: do not fit for the plain stage", gen=f"RWSP{i}", dnp=True)
     a(f"R{b+8}", RES, "47", FP["R"], {"1": f"E{i}", "2": f"OC{i}"}, mfr25("47R"), "Sets the 50 ohm output match", gen=f"RO{i}")
     a(f"C{b+3}", CAP, "1u film", FP["CF"], {"1": f"OC{i}", "2": f"P{i}"}, "WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)", gen=f"CO{i}")
-    a(f"J{b}", CONN2, f"OUT {i} (coax to panel BNC)", FP["COAX"], {"1": f"P{i}", "2": "GND"}, "RG-316 pigtail to panel BNC")
-D.flags = ["GND", "VCC", "UIN", "J6A"]
+    a(f"R{b+9}", RES, "10k", FP["R"], {"1": f"P{i}", "2": "GND"}, mfr25("10K"), "Bleeds static off an unconnected output")
+    a(f"J{b}", COAX, f"OUT {i}", FP["BNC"], {"1": f"P{i}", "2": "GND"}, BNC_MPN, "Rear edge")
+D.flags = ["GND", "VCC", "UIN", "J6A", "J6B"]
 D.paper = ("A1", 841.0, 594.0)
-D.notes = ("Single 8-port board. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
+D.notes = ("Single 8-port board, rev B. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
+           "Relays released: antenna A, attenuator out, both switched filters out. Panel toggles ground the KC lines (J7).\\n"
            "Plain port stage: wire link at Rx4, 100 ohm at Rx6, leave Cx2 and Rx7 out. Push-pull option: Rx4 = 33, Rx6 = 1k, Cx2 = 10n, Rx7 = 68.\\n"
-           "Simulated design, hardware unbuilt. BFQ19S pinout confirmed against the Infineon datasheet (1 = B, 2 = C, 3 = E).")
+           "Simulated design, hardware unbuilt. Confirm the EC2 relay's NC/NO pin sense and the barrel-jack and choke footprints before ordering.")

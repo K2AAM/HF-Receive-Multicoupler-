@@ -15,12 +15,16 @@ FP = dict(
     GDT="amc21:GDT_Bourns_2027_Axial_D8.0mm_L6.0mm_P12.70mm_Horizontal",
     PTC="amc21:Fuse_Littelfuse_RXEF_7.4x3.0mm_P5.10mm", COAX="amc21:Pads_CoaxPigtail_RG316",
     PWR="amc21:Pads_PowerWire_1x02_P5.08mm", SW="Button_Switch_THT:SW_CK_JS202011CQN_DPDT_Straight",
+    T1L="amc21:T_Binocular_Large_4pad", BNC="amc21:BNC_Amphenol_031-5431-10RFX_Horizontal", RLY="Relay_THT:Relay_DPDT_Kemet_EC2",
+    DCJ="Connector_BarrelJack:BarrelJack_Horizontal", LRAD="Inductor_THT:L_Radial_D10.0mm_P5.00mm_Fastron_07M", D15="Diode_THT:D_DO-15_P10.16mm_Horizontal",
+    HDR6="Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", FN4="amc21:ShieldFence_4x5mm", FN8="amc21:ShieldFence_8x5mm",
     TP="TestPoint:TestPoint_Keystone_5000-5004_Miniature", MH="MountingHole:MountingHole_3.2mm_M3_Pad_Via")
 RES = ("Device", "R"); CAP = ("Device", "C"); CPOL = ("Device", "C_Polarized"); IND = ("Device", "L")
 DIO = ("Device", "D"); SCH = ("Device", "D_Schottky"); LED = ("Device", "LED")
 QRF = ("Device", "Q_NPN_BCE")            # BFQ19S SOT-89: 1 = B, 2 = C (and tab), 3 = E, per the Infineon datasheet
 Q92 = ("Transistor_BJT", "2N3904")       # TO-92 EBC, same pinout as the 2N4401
-CONN2 = ("Connector_Generic", "Conn_01x02"); TPS = ("Connector", "TestPoint"); MHS = ("Mechanical", "MountingHole_Pad")
+CONN2 = ("Connector_Generic", "Conn_01x02"); COAX = ("Connector", "Conn_Coaxial"); RLY = ("Relay", "EC2-12NU")
+BNC_MPN = "Amphenol RF 031-5431-10RFX"; RLY_MPN = "KEMET EC2-12NU (12 V, non-latching; confirm stock and NC/NO pin sense)"; TPS = ("Connector", "TestPoint"); MHS = ("Mechanical", "MountingHole_Pad")
 def mfr25(v): return f"Yageo MFR-25FBF52-{v}"
 BFQ = "Infineon BFQ19SH6327XTSA1"; N4401 = "onsemi 2N4401BU"
 

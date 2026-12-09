@@ -1,0 +1,9 @@
+RF mm: {'ANTA': 32, 'ANTB': 39, 'IN': 41, 'BYP0': 5, 'FA': 21, 'BYP1': 5, 'FC': 31, 'BYP2': 5, 'FB': 19, 'TP': 12, 'S': 18, 'B1C': 18, 'E1Q': 17, 'E2Q': 36, 'BUS': 31}
+bottom mm: {'FA': 20.9, 'E1Q': 4.0} | signal vias: 0 | GND vias: 897
+ port B [13.24]
+ port E [12.0]
+ port PI [10.0]
+ port VC [13.93, 13.94]
+ port VR [14.34]
+ port OC [2.7]
+ port P [16.16]

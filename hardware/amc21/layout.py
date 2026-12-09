@@ -4,7 +4,7 @@ import sys, importlib, pcbnew
 WHICH = {"fe": ("design_fe", "place_fe"), "card": ("design_card", "place_card"), "single": ("design_single", "place_single")}
 OX, OY = 40.0, 40.0
 LIBROOT = "/usr/share/kicad/footprints"
-POWER = ["VCC", "UIN", "J6A", "FIN", "VCD"] + [f"VR{i}" for i in range(1, 9)] + [f"VC{i}" for i in range(1, 9)]
+POWER = ["VCC", "UIN", "UINA", "J6A", "J6B", "FIN", "VCD"] + [f"VR{i}" for i in range(1, 9)] + [f"VC{i}" for i in range(1, 9)]
 def V(x, y): return pcbnew.VECTOR2I(pcbnew.FromMM(OX + x), pcbnew.FromMM(OY + y))
 def load(fpid):
     lib, name = fpid.split(":")
@@ -40,6 +40,9 @@ def build(which, outfile):
         fp.SetProperty("MPN", p["mpn"]); fp.SetProperty("SimName", p.get("gen") or "")
         if p["dnp"]: fp.SetProperty("Fit", "no (push-pull option)")
         b.Add(fp); tidy_silk(fp)
+        if p["ref"] in getattr(place, "OVERHANG", ()):          # outline of an edge connector would be clipped by the board edge
+            for g in fp.GraphicalItems():
+                if g.GetLayer() == pcbnew.F_SilkS: g.SetLayer(pcbnew.F_Fab)
         for pad in fp.Pads():
             num = pad.GetNumber()
             if num == "": continue
@@ -72,6 +75,7 @@ def check(which):
     for fp in b.GetFootprints():
         bb = polys[fp.GetReference()].BBox()
         x0, x1, y0, y1 = (pcbnew.ToMM(v) for v in (bb.GetLeft(), bb.GetRight(), bb.GetTop(), bb.GetBottom()))
+        if fp.GetReference() in getattr(place, "OVERHANG", ()): continue      # edge connectors project past the board by design
         if x0 < OX + 0.5 or y0 < OY + 0.5 or x1 > OX + place.BOARD_W - 0.5 or y1 > OY + place.BOARD_H - 0.5:
             print("EDGE", fp.GetReference(), round(x0 - OX, 1), round(x1 - OX, 1), round(y0 - OY, 1), round(y1 - OY, 1)); bad += 1
     print(which, "placement issues:", bad); return bad
@@ -118,8 +122,8 @@ def drc(f, rep):
     for line in txt.splitlines():
         if line.startswith("**") or "Found" in line: print(line)
     c = collections.Counter(re.findall(r"^\[(\w+)\]", txt, re.M))
-    # lib_footprint_issues only says the headless run had no footprint library table to compare against
-    print("by type:", dict(c), "| excluding library-compare notices:", sum(v for k, v in c.items() if k != "lib_footprint_issues"))
+    # lib_footprint_* notices compare footprints with the library copies (no global table when headless; edge-connector outlines moved off silk)
+    print("by type:", dict(c), "| excluding library-compare notices:", sum(v for k, v in c.items() if not k.startswith("lib_footprint")))
 if __name__ == "__main__":
     which, cmd = sys.argv[1], sys.argv[2]
     if cmd == "build": build(which, sys.argv[3])

@@ -1,4 +1,2 @@
-amc21_frontend: 149 pads checked against 149 schematic pins, unrouted connections 0
-amc21_card: 157 pads checked against 157 schematic pins, unrouted connections 0
-amc21_single: 419 pads checked against 419 schematic pins, unrouted connections 0
+amc21_single: 494 pads checked against 494 schematic pins, unrouted connections 0
 RESULT: PASS
