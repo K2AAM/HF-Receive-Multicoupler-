@@ -39,8 +39,8 @@ def stabcase(args):
     name, fe, upd = args; P = P_(fe, **upd)
     try: w = stab.screen(P, name); r = dict(case=name, min_re_z_ohm=float(w[0]), f_MHz=float(w[1]/1e6), where=w[2])
     except Exception as e: return dict(case=name, error=str(e)[-200:])
-    try: k = stab.kick(P); r.update(kick_late_over_early=k[0], kick_case=k[1])
-    except Exception as e: r.update(kick="aborted")
+    try: k = stab.kick(P); r.update(kick_late_over_early=k[0], kick_case=k[1], kick_solver_fallbacks=k[2])
+    except Exception as e: r.update(kick="did not converge: " + str(e)[-120:])
     return r
 def nf(args):
     name, fe = args; return dict(case=name, nf=mc2.noise(P_(fe), [1.8e6, 7e6, 28e6]))

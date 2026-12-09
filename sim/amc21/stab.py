@@ -41,23 +41,32 @@ def kick(P):
     """Inject a 20 mA, 0.5 ns pulse on the bus and compare ringing early (5-15 ns) and late (50-60 ns).
     Returns the worst late/early ratio over several source and load cases; < 1 means it dies away."""
     nodes = "v(p1) v(e1) v(e2q) v(ta1) v(b1q) v(e1q)"
-    worst = (0, '')
+    worst = (0, ''); fallbacks = []
     for inp, il in (("LS in ina 1u\nRS ina 0 1e6\n", 'inductive'), ("RS in 0 1e6\n", 'open'), ("RS in 0 50\n", '50')):
         for ld in ('50', 'open', 'cap', 'short'):
             fn = f"/tmp/k_{os.getpid()}.txt"
             net = "* kick\n" + mc2.build(P) + inp + loads(P['N'], ld) + "IK 0 ta1 PULSE(0 20m 1n 0.1n 0.1n 0.5n 1)\n.options reltol=1e-4\n" + \
                   f".control\ntran 5p 61n 0 5p\nlinearize {nodes}\nset wr_singlescale\nwrdata {fn} {nodes}\n.endc\n.end\n"
-            for ts in ('61n', '60n', '62n', '63n', '64n'):   # ngspice sometimes aborts on the final step; retry with a different stop time
-                try:
-                    run(net.replace('tran 5p 61n', f'tran 5p {ts}')); break
-                except RuntimeError:
-                    if ts == '64n': raise
+            # Solver ladder. The first setting is the original one. One case ("front end bypassed, inductive source, open loads") stops with
+            # "timestep too small" at the leading edge of the kick under trapezoidal integration at reltol 1e-4; Gear-2, a 2 ps step, or a
+            # 1 fF / 1 Gohm shunt all get through it and agree to three figures, so this is a numerical stall, not a circuit event.
+            ok = False
+            for opt, step in ((".options reltol=1e-4", "5p"), (".options reltol=1e-4 method=gear maxord=2", "5p"), (".options reltol=1e-4", "2p")):
+                for ts in ('61n', '60n', '62n', '63n', '64n'):   # ngspice sometimes aborts on the final step; retry with a different stop time
+                    try:
+                        run(net.replace('.options reltol=1e-4', opt).replace('tran 5p 61n 0 5p', f'tran {step} {ts} 0 {step}')); ok = True; break
+                    except RuntimeError:
+                        pass
+                if ok:
+                    if (opt, step) != (".options reltol=1e-4", "5p"): fallbacks.append(f"input {il}, loads {ld}: {opt.replace('.options ', '')}, step {step}")
+                    break
+            if not ok: raise RuntimeError(f"kick did not converge: input {il}, loads {ld}")
             d = np.loadtxt(fn); os.remove(fn)
             t = d[:, 0]; e = (t > 5e-9) & (t < 15e-9); l = (t > 50e-9) & (t < 60e-9)
             for k in range(1, d.shape[1]):
                 r = np.ptp(d[l, k])/max(np.ptp(d[e, k]), 1e-12)
                 if r > worst[0]: worst = (float(r), f"input {il}, loads {ld}")
-    return worst
+    return worst + (fallbacks,)
 
 def one(args):
     label, upd = args

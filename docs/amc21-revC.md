@@ -1,5 +1,7 @@
 # AMC-21-architecture multicoupler: revision C
 
+> **Superseded in part by revision C.1.** See [amc21-revC1.md](amc21-revC1.md) for the current supply (section 4 here), enclosure (7), bring-up (9) and open items (10). The connector plate, C18 footprint and regulator output network described below were corrected there.
+
 Single 8-port board, 212 x 141.6 mm (outline unchanged from revision B). Amplifier architecture unchanged: 1:2 transformer,
 two followers, low-impedance bus, one follower with a current-sink load per output.
 

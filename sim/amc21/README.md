@@ -92,3 +92,6 @@ Simulated noise figure is about 10 dB (11.5 dB for C).
 `mc2.py` now models the R12 / D9 reference, the regulator and VCC rail, the 10 dB pad and the relays (assumptions listed at the top of the file).
 `tol.py` gives the bias spread (`results_revc_bias.txt`, `.json`); `revc.py` gives the switch combinations, overload, two-tone and stability results (`results_revc.txt`, `.json`).
 The earlier result files (`results_v1`, `_v2`, `_round2`) were produced with the ideal reference and supply.
+
+Revision C.1: `reg_esr.py` checks the regulator's whole output network against the LM2940's ESR window (`results_reg_esr.txt`); R24 is in the model; `stab.py` has a solver ladder for the kick test.
+The supply in `mc2.py` is a supply-impedance model, not a model of the regulator's feedback loop.

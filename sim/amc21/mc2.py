@@ -42,16 +42,18 @@ def supply(P):
     N = P['N']
     if P.get('RAIL', 'ideal') != 'real':
         return f"VCC vcc 0 {P['VCC']}\n", {k: 'vcc' for k in ['s', 'd', 'e'] + list(range(1, N + 1))}
-    # LM2940: 60 mohm at 120 Hz (datasheet), assumed to rise as 5 uH above a few kHz until C20 takes over
+    # SUPPLY-IMPEDANCE MODEL ONLY: an ideal source behind 60 mohm (the LM2940's 120 Hz output impedance) + 5 uH (assumed), then C20 with its
+    # damping resistor R24, C21-C23 and the rail trace. It says how much the rail couples the stages. It contains no error amplifier or pass
+    # device and therefore says NOTHING about whether the real regulator's feedback loop is stable; that is a bench measurement.
     s = f"VCC vreg 0 {P['VCC']}\nRRLG vreg vrx 0.06\nLRLG vrx vcc 5u\nRZLG vrx vcc 100\n"
-    s += "CZ20 vcc z20a 47u\nRZ20 z20a z20b 0.3\nLZ20 z20b 0 5n\nRZP20 z20b 0 20\nCZ21 vcc z21a 100n\nRZ21 z21a z21b 0.05\nLZ21 z21b 0 3n\nRZP21 z21b 0 20\n"
+    s += f"RD20 vcc c20p {P.get('RD20', 0.33)}\nCZ20 c20p z20a 47u\nRZ20 z20a z20b {P.get('ESR', 0.15)}\nLZ20 z20b 0 5n\nRZP20 z20b 0 20\nCZ21 vcc z21a 100n\nRZ21 z21a z21b 0.05\nLZ21 z21b 0 3n\nRZP21 z21b 0 20\n"
     tap = {}; prev, px = 'vcc', 5.5 - 68.6                    # 68.6 mm of trace from the regulator to the start of the port rail
     for k, x in RAIL_X:
         if isinstance(k, int) and k > N: continue
         n = f"vl{k}"; d = x - px
         s += f"RRL{k} {prev} vm{k} {RAIL_R*d:.5f}\nLRL{k} vm{k} {n} {RAIL_L*d:.4g}\nRZL{k} vm{k} {n} 100\n"
         tap[k] = n; prev, px = n, x
-    s += f"CZ22 {prev} z22a 47u\nRZ22 z22a z22b 0.3\nLZ22 z22b 0 5n\nRZP22 z22b 0 20\nCZ23 {prev} z23a 100n\nRZ23 z23a z23b 0.05\nLZ23 z23b 0 3n\nRZP23 z23b 0 20\n"
+    s += f"CZ22 {prev} z22a 47u\nRZ22 z22a z22b {P.get('ESR', 0.15)}\nLZ22 z22b 0 5n\nRZP22 z22b 0 20\nCZ23 {prev} z23a 100n\nRZ23 z23a z23b 0.05\nLZ23 z23b 0 3n\nRZP23 z23b 0 20\n"
     return s, tap
 
 def reference(P, vnode):

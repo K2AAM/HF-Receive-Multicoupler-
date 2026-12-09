@@ -1,29 +1,16 @@
-"""Front-panel drawing, chassis drilling drawing and panel wiring diagram for revision C.
-Positions of everything that touches the board are computed from place_single.py, so the drawings follow the layout.
-Enclosure: Hammond 1444-12825 chassis (305 x 203 x 64 mm outside, 1.3 mm wall) used open side up, 1434-22 plate as the lid.
+"""Front-panel drawing, chassis drilling drawing, connector-plate drawing, panel wiring diagram and the mechanical dimension list (revision C.1).
+Every dimension comes from mech.py, which takes the connector and mounting-hole positions from place_single.py.
 Orientation: the board is drawn in KiCad with the outputs along the bottom edge and the antenna jacks on the left. In the chassis, seen from the
-front panel, the outputs are at the rear and the antenna jacks and DC jack are therefore on the RIGHT-hand side wall; output 1 is at the rear right.
-Chassis dimensions other than the catalogue outside size (lip width, corner tabs, bend radii) are NOT verified: measure the part before drilling."""
+front panel, the outputs are at the rear and the antenna jacks and DC jack are on the RIGHT-hand side wall; output 1 is at the rear right."""
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Polygon
-import place_single as PS, os
+import place_single as PS, mech as M, os, sys
 os.makedirs("panel", exist_ok=True)
-W, DEPTH, H, T = 304.8, 203.2, 63.5, 1.3           # chassis outside width, depth, height; wall
-STAND, PCB = 6.0, 1.6                               # standoff height, board thickness
-BNC_CL, JACK_CL = 8.6, 6.5                          # connector axis above the board top (Amphenol and Same Sky drawings)
-FACE = 2.37                                         # BNC mounting face beyond the board edge (7.37 from the fork row, edge 5.0 from it)
-PLATE = 1.5                                         # inside connector plate on the left wall
-XL = T + PLATE + FACE                               # board x = 0, measured from the outside face of the connector side wall (right side seen from the front)
-YR = T + FACE                                       # board rear edge, measured from the chassis rear outside face
-ZB = T + STAND + PCB                                # board top above the chassis outside bottom
-Z_BNC, Z_JACK = ZB + BNC_CL, ZB + JACK_CL
-OUT_X = [XL + PS.X(k, 12.5) for k in range(8)]      # output BNC axes from the connector side wall's outside face
-def from_rear(y): return YR + (PS.BOARD_H - y)      # board y -> distance from the rear outside face
-ANT_A, ANT_B, DCJ = from_rear(PS.PL["J1"][1]), from_rear(PS.PL["J8"][1]), from_rear(PS.PL["J6"][1])
-MH = [(XL + PS.PL[f"MH{i}"][0], from_rear(PS.PL[f"MH{i}"][1])) for i in range(1, 7)]
-SLIDE = 20.0                                        # rearward travel needed to enter the rear holes
-SW_X = [85.0, 120.0, 155.0, 190.0]; SW_Z = 28.0; LED_Z = 46.0; PWR_X = 45.0
+bad = [c for c in M.checks() if not c[2]]
+if bad: sys.exit("mechanical self-check failed: " + "; ".join(f"{d} = {v:.2f}" for d, v, _ in bad))
+W, DEPTH, H, T = M.CH_W, M.CH_D, M.CH_H, M.CH_T
+SW_X, SW_Z, LED_Z, PWR_X = M.SW_X, M.SW_Z, M.LED_Z, M.PWR_X
 SW_NAMES = [("ANT", "B", "A"), ("ATT 10 dB", "IN", "BYPASS"), ("AM REJECT", "IN", "BYPASS"), ("HPF 2 MHz", "IN", "BYPASS")]
 def dim(ax, x1, y1, x2, y2, txt, off=0, fs=7):
     ax.annotate("", (x1, y1), (x2, y2), arrowprops=dict(arrowstyle="<->", lw=0.6, color="0.25"))
@@ -34,11 +21,11 @@ def setup(ax, title, xl, yl):
 fig, ax = plt.subplots(figsize=(15, 5.2)); setup(ax, "FRONT PANEL: front wall of Hammond 1444-12825, seen from outside. Dimensions in mm from the left and bottom outside edges.", (-12, W + 12), (-30, H + 22))
 ax.add_patch(Rectangle((0, 0), W, H, fc="#f2f2ee", ec="k", lw=1.2))
 for i, x in enumerate(SW_X):
-    ax.add_patch(Circle((x, SW_Z), 6.35 / 2, fc="white", ec="k")); ax.add_patch(Circle((x, LED_Z), 4.4 / 2, fc="white", ec="k"))
+    ax.add_patch(Circle((x, SW_Z), M.SW_HOLE / 2, fc="white", ec="k")); ax.add_patch(Circle((x, LED_Z), M.LED_HOLE / 2, fc="white", ec="k"))
     n, up, dn = SW_NAMES[i]
     ax.text(x, LED_Z + 6.5, n, ha="center", fontsize=8, weight="bold"); ax.text(x, SW_Z + 8.2, up, ha="center", fontsize=7); ax.text(x, SW_Z - 10.5, dn, ha="center", fontsize=7)
     ax.plot([x, x], [-4, 0], color="0.4", lw=0.5); ax.text(x, -7, f"{x:.0f}", ha="center", fontsize=7)
-ax.add_patch(Circle((PWR_X, LED_Z), 4.4 / 2, fc="white", ec="k")); ax.text(PWR_X, LED_Z + 6.5, "POWER", ha="center", fontsize=8, weight="bold")
+ax.add_patch(Circle((PWR_X, LED_Z), M.LED_HOLE / 2, fc="white", ec="k")); ax.text(PWR_X, LED_Z + 6.5, "POWER", ha="center", fontsize=8, weight="bold")
 ax.plot([PWR_X, PWR_X], [-4, 0], color="0.4", lw=0.5); ax.text(PWR_X, -7, f"{PWR_X:.0f}", ha="center", fontsize=7)
 dim(ax, 0, -14, W, -14, f"{W:.1f} (12 in)"); dim(ax, -6, 0, -6, H, f"{H:.1f}", fs=7)
 for z, lab in ((SW_Z, f"{SW_Z:.0f}  toggle row, 4 holes dia 6.35 (1/4 in)"), (LED_Z, f"{LED_Z:.0f}  LED row, 5 holes dia 4.4")):
@@ -46,47 +33,55 @@ for z, lab in ((SW_Z, f"{SW_Z:.0f}  toggle row, 4 holes dia 6.35 (1/4 in)"), (LE
 dim(ax, SW_X[0], H + 6, SW_X[1], H + 6, "35 pitch"); dim(ax, PWR_X, H + 6, SW_X[0], H + 6, f"{SW_X[0]-PWR_X:.0f}")
 ax.text(0, -22, "Lever up = relay energized = LED lit (ANT B, pad in, filter in). All levers down: antenna A, pad and both switched filters bypassed, no relay current.\n"
                "Toggle: C&K 7101SYZQE, 6.35 mm hole, optional 2 mm keyway-washer hole 4.9 mm above each toggle centre if the anti-rotation washer is used (check the washer supplied).\n"
-               f"LEDs: 3 mm in Kingbright RTC-31 clips (4.4 mm hole, panel up to 3 mm). The board sits at the right-hand end, {DEPTH - T - (YR + PS.BOARD_H):.0f} mm behind this panel, so nothing on it is behind the holes.", fontsize=7, va="top")
+               f"LEDs: 3 mm in Kingbright RTC-31 clips (4.4 mm hole, panel up to 3 mm). The board sits at the right-hand end, {M.FRONT_GAP:.0f} mm behind this panel, so nothing on it is behind the holes.", fontsize=7, va="top")
 fig.savefig("panel/front_panel.png", dpi=170, bbox_inches="tight"); fig.savefig("panel/front_panel.pdf", bbox_inches="tight"); plt.close(fig)
 # ------------------------------------------------------------------ chassis drilling
-fig, axs = plt.subplots(3, 1, figsize=(15, 17), gridspec_kw=dict(height_ratios=[1.0, 1.0, 3.1]))
-ax = axs[0]; setup(ax, "REAR WALL, seen from outside (from behind the unit). Eight holes dia 12.9 for the 1/2-28 BNC bushings. The antenna-jack side wall is at the left of this view.", (-12, W + 12), (-22, H + 16))
+fig, axs = plt.subplots(3, 1, figsize=(15, 17.5), gridspec_kw=dict(height_ratios=[1.0, 1.15, 3.1]))
+ax = axs[0]; setup(ax, f"REAR WALL, seen from behind the unit. Eight holes dia {M.BNC_HOLE} for the 1/2-28 BNC bushings. The antenna-jack side wall is at the left of this view.", (-12, W + 12), (-22, H + 16))
 ax.add_patch(Rectangle((0, 0), W, H, fc="#f2f2ee", ec="k", lw=1.2))
-for k, x in enumerate(OUT_X):
-    xo = x; ax.add_patch(Circle((xo, Z_BNC), 12.9 / 2, fc="white", ec="k")); ax.text(xo, Z_BNC + 10, f"OUT {k+1}", ha="center", fontsize=8, weight="bold")
-    ax.text(xo, -6, f"{xo:.1f}", ha="center", fontsize=7); ax.plot([xo, xo], [-3, 0], color="0.4", lw=0.5)
-dim(ax, -6, 0, -6, Z_BNC, f"{Z_BNC:.1f}"); dim(ax, OUT_X[0], H + 6, OUT_X[1], H + 6, "25.0 pitch")
-ax.text(0, -12, f"Hole positions are from the left edge of this view, which is the outside face of the antenna-jack side wall. Height {Z_BNC:.1f} = wall {T} + standoff {STAND} + board {PCB} + connector axis {BNC_CL}.", fontsize=7, va="top")
-ax = axs[1]; setup(ax, "ANTENNA-JACK SIDE WALL (the right-hand wall seen from the front panel), seen from outside: front panel to the left, rear to the right. Beside it, the inside connector plate (1.5 mm aluminium).", (-12, W + 12), (-26, H + 16))
+for k, x in enumerate(M.OUT_R):
+    ax.add_patch(Circle((x, M.Z_BNC), M.BNC_HOLE / 2, fc="white", ec="k")); ax.text(x, M.Z_BNC + 10, f"OUT {k+1}", ha="center", fontsize=8, weight="bold")
+    ax.text(x, -6, f"{x:.1f}", ha="center", fontsize=7); ax.plot([x, x], [-3, 0], color="0.4", lw=0.5)
+dim(ax, -6, 0, -6, M.Z_BNC, f"{M.Z_BNC:.1f}"); dim(ax, M.OUT_R[0], H + 6, M.OUT_R[1], H + 6, f"{PS.PITCH:.1f} pitch")
+ax.text(0, -12, f"Positions are from the left edge of this view (outside face of the antenna-jack side wall). Height {M.Z_BNC:.1f} = wall {T} + standoff {M.STANDOFF} + board {M.PCB_T} + connector axis {M.BNC_CL}.", fontsize=7, va="top")
+ax = axs[1]; setup(ax, "ANTENNA-JACK SIDE WALL (right-hand wall seen from the front panel), from outside: front panel to the left, rear to the right. All d figures are from the REAR outside face, z from the outside bottom.", (-12, W + 30), (-48, H + 16))
+V = lambda d: DEPTH - d
 ax.add_patch(Rectangle((0, 0), DEPTH, H, fc="#f2f2ee", ec="k", lw=1.2))
-w0, w1 = DCJ - 9, ANT_A + 9 + SLIDE; z0, z1 = Z_JACK - 8, Z_BNC + 11
-V = lambda d: DEPTH - d      # distance from the rear outside face -> position in this view
-ax.add_patch(Rectangle((V(w1), z0), w1 - w0, z1 - z0, fc="white", ec="k")); ax.text(V((w0 + w1) / 2), z1 + 3, "window", ha="center", fontsize=7)
-for x, z, n, dia in ((ANT_A, Z_BNC, "ANT A", 12.9), (ANT_B, Z_BNC, "ANT B", 12.9), (DCJ, Z_JACK, "13.8 V", 10.0)):
-    ax.add_patch(Circle((V(x), z), dia / 2, fc="none", ec="0.5", ls="--")); ax.text(V(x), -6, f"{x:.1f}", ha="center", fontsize=7); ax.plot([V(x), V(x)], [-3, 0], color="0.4", lw=0.5); ax.text(V(x), z, n, ha="center", va="center", fontsize=6)
-dim(ax, V(w1), -14, V(w0), -14, f"window {w0:.1f} to {w1:.1f} from the REAR outside face (figures under the holes are also from the rear)"); dim(ax, DEPTH + 5, z0, DEPTH + 5, z1, f"{z0:.1f} to {z1:.1f}")
-px0, pz0, pw, ph = 222, 8, 70 + SLIDE * 0 + 12, 44
-ax.add_patch(Rectangle((px0, pz0), pw, ph, fc="#e6e6e0", ec="k", lw=1.0)); ax.text(px0 + pw / 2, pz0 + ph + 3, f"connector plate {pw:.0f} x {ph:.0f} x 1.5", ha="center", fontsize=7)
-pc = px0 + pw / 2 + (ANT_B - (ANT_A + DCJ) / 2)   # keep the three holes centred as a group
-for x, z, dia in ((ANT_A, Z_BNC, 12.9), (ANT_B, Z_BNC, 12.9), (DCJ, Z_JACK, 10.0)):
-    ax.add_patch(Circle((px0 + pw / 2 - (x - (ANT_A + DCJ) / 2), pz0 + ph / 2 + (z - (Z_BNC + Z_JACK) / 2), ), dia / 2, fc="white", ec="k"))
-for cx, cz in ((px0 + 5, pz0 + 5), (px0 + pw - 5, pz0 + 5), (px0 + 5, pz0 + ph - 5), (px0 + pw - 5, pz0 + ph - 5)): ax.add_patch(Circle((cx, cz), 1.6, fc="white", ec="k"))
-ax.text(0, -20, f"Plate holes: two dia 12.9 at {ANT_A-ANT_B:.1f} centres (BNC), one dia 10 for the DC plug {ANT_B-DCJ:.1f} from ANT B and {Z_BNC-Z_JACK:.1f} lower; four dia 3.2 for M3 screws through the wall.\n"
-               "The plate is drawn as seen from outside, like the wall. It goes on the two antenna BNCs before the board goes in, slides along the inside of the wall while the board is pushed back into the rear holes, and is then screwed to the wall. Mark the four wall holes through the plate.", fontsize=7, va="top")
-ax = axs[2]; setup(ax, "CHASSIS FLOOR, seen from above (open side up, front panel at the bottom of this view, antenna-jack wall on the right). Six dia 3.2 holes for M3 x 6 standoffs.", (-14, W + 14), (-16, DEPTH + 14))
+p0, p1, pz0, pz1 = M.PLATE; w0, w1, z0, z1 = M.WIN
+ax.add_patch(Rectangle((V(p1), pz0), M.PLATE_L, M.PLATE_H, fc="none", ec="0.35", ls="--", lw=0.9)); ax.text(V(p1) + 1, pz1 + 1.5, "plate, inside the wall (dashed)", fontsize=6.5, color="0.3")
+ax.add_patch(Rectangle((V(w1), z0), w1 - w0, z1 - z0, fc="white", ec="k")); ax.text(V(w1) + 2, z1 - 4, "window", fontsize=7)
+for n, d, z, dia in M.PLATE_HOLES:
+    ax.add_patch(Circle((V(d), z), dia / 2, fc="none", ec="0.5", ls=":")); ax.text(V(d), z, n, ha="center", va="center", fontsize=5.5)
+for d, z in M.PLATE_SCREWS: ax.add_patch(Circle((V(d), z), M.M3_HOLE / 2, fc="white", ec="k"))
+dim(ax, V(w1), -7, V(w0), -7, f"window d {w0:.1f} to {w1:.1f}  ({w1-w0:.1f} long)"); dim(ax, -7, z0, -7, z1, f"z {z0:.1f}\nto {z1:.1f}", fs=6.5)
+ax.text(0, -27, "Wall screw holes dia " + f"{M.M3_HOLE}" + " (d, z): " + ",  ".join(f"({d:.1f}, {z:.1f})" for d, z in M.PLATE_SCREWS) + ".  Best marked through the plate with the board in place.", fontsize=7, va="top")
+# plate detail, own origin at its rear-bottom corner, drawn as seen from outside (rear to the right)
+ox, oz = DEPTH + 12, 12
+ax.add_patch(Rectangle((ox, oz), M.PLATE_L, M.PLATE_H, fc="#e6e6e0", ec="k", lw=1.0))
+PX = lambda d: ox + (p1 - d)
+for n, d, z, dia in M.PLATE_HOLES:
+    ax.add_patch(Circle((PX(d), oz + z - pz0), dia / 2, fc="white", ec="k")); ax.text(PX(d), oz + z - pz0 - dia / 2 - 2.2, f"{n}\ndia {dia:g}\n({d-p0:.1f}, {z-pz0:.1f})", ha="center", va="top", fontsize=5.5)
+for d, z in M.PLATE_SCREWS: ax.add_patch(Circle((PX(d), oz + z - pz0), M.M3_HOLE / 2, fc="white", ec="k"))
+dim(ax, ox, oz + M.PLATE_H + 4, ox + M.PLATE_L, oz + M.PLATE_H + 4, f"{M.PLATE_L:.1f}"); dim(ax, ox + M.PLATE_L + 5, oz, ox + M.PLATE_L + 5, oz + M.PLATE_H, f"{M.PLATE_H:.1f}")
+ax.text(ox, oz + M.PLATE_H + 9, f"CONNECTOR PLATE, {M.PLATE_T} mm aluminium, from outside", fontsize=8, weight="bold")
+ax.text(ox, oz - 14, "Hole positions (a, b) are from the plate\'s REAR-BOTTOM corner\n(bottom right in this view). Six dia " + f"{M.M3_HOLE}" + " screw holes at\n" + ", ".join(f"({d-p0:.1f}, {z-pz0:.1f})" for d, z in M.PLATE_SCREWS[:3]) + ",\n" + ", ".join(f"({d-p0:.1f}, {z-pz0:.1f})" for d, z in M.PLATE_SCREWS[3:]) + ".", fontsize=6.5, va="top")
+ax.text(0, -33, f"Plate d {p0:.1f} to {p1:.1f}, z {pz0:.1f} to {pz1:.1f}: bottom edge {pz0-T:.1f} above the inside floor; laps the window {M.END_LAP:.0f} at each end, {pz1-z1:.0f} above and {z0-pz0:.1f} below.\n"
+               f"Window is sized for a {M.BNC_NUT_AC:.0f} mm circle round each BNC nut, the {M.DC_HOLE:.0f} mm plug hole, and {M.SLIDE:.0f} mm of forward travel of the ANT A nut during insertion.", fontsize=7, va="top")
+ax = axs[2]; setup(ax, f"CHASSIS FLOOR, from above (open side up, front panel at the bottom of this view, antenna-jack wall on the right). Six dia {M.M3_HOLE} holes for M3 x {M.STANDOFF:.0f} standoffs.", (-14, W + 26), (-16, DEPTH + 14))
 ax.add_patch(Rectangle((0, 0), W, DEPTH, fc="#f7f7f3", ec="k", lw=1.2))
-M = lambda x: W - x           # distance from the connector wall -> position in this view
-bx, by = M(XL + PS.BOARD_W), DEPTH - YR - PS.BOARD_H
+Mx = lambda r: W - r
+bx, by = Mx(M.R0 + PS.BOARD_W), DEPTH - M.D0 - PS.BOARD_H
 ax.add_patch(Rectangle((bx, by), PS.BOARD_W, PS.BOARD_H, fc="#dfeadf", ec="g", lw=0.8)); ax.text(bx + PS.BOARD_W / 2, by + PS.BOARD_H / 2, f"board {PS.BOARD_W:.0f} x {PS.BOARD_H:.1f}\n(final position)", ha="center", va="center", fontsize=9, color="g")
-for i, (x, yr) in enumerate(MH):
-    y = DEPTH - yr; ax.add_patch(Circle((M(x), y), 1.6, fc="white", ec="k")); ax.text(M(x) - 3, y + 3, f"MH{i+1}\n{x:.1f} from right\n{yr:.1f} from rear", fontsize=6.5, ha="right")
-for k, x in enumerate(OUT_X): ax.add_patch(Rectangle((M(x) - 7, DEPTH - 2), 14, 14, fc="0.8", ec="0.4")); ax.text(M(x), DEPTH + 6, f"{k+1}", ha="center", fontsize=7)
-for yr, n in ((ANT_A, "ANT A"), (ANT_B, "ANT B"), (DCJ, "DC")): ax.add_patch(Rectangle((W - 2, DEPTH - yr - 6), 14, 12, fc="0.8", ec="0.4")); ax.text(W + 13, DEPTH - yr, n, ha="left", va="center", fontsize=7)
+ax.add_patch(Rectangle((W - T - M.PLATE_T, DEPTH - p1), M.PLATE_T, M.PLATE_L, fc="k", ec="k")); ax.text(W - T - 4, DEPTH - p1 - 3, "plate", ha="right", fontsize=7)
+for i, (r, d) in enumerate(M.MH):
+    ax.add_patch(Circle((Mx(r), DEPTH - d), M.M3_HOLE / 2, fc="white", ec="k")); ax.text(Mx(r) - 3, DEPTH - d + 3, f"MH{i+1}\n{r:.1f} from right\n{d:.1f} from rear", fontsize=6.5, ha="right")
+for k, r in enumerate(M.OUT_R): ax.add_patch(Rectangle((Mx(r) - 7, DEPTH - 2), 14, 14, fc="0.8", ec="0.4")); ax.text(Mx(r), DEPTH + 6, f"{k+1}", ha="center", fontsize=7)
+for n, d, z, dia in M.PLATE_HOLES: ax.add_patch(Rectangle((W - 2, DEPTH - d - 6), 14, 12, fc="0.8", ec="0.4")); ax.text(W + 13, DEPTH - d, n, ha="left", va="center", fontsize=7)
 for x in SW_X: ax.add_patch(Rectangle((x - 3.5, T), 7, 20, fc="0.85", ec="0.4"))
-ax.text(SW_X[0] - 8, 26, "toggle bodies and lugs: about 20 mm behind the panel", fontsize=7)
+ax.text(SW_X[0] - 8, 26, "toggle bodies and lugs: about 20 mm behind the panel (fit check)", fontsize=7)
 dim(ax, 0, -8, W, -8, f"{W:.1f}"); dim(ax, -8, 0, -8, DEPTH, f"{DEPTH:.1f}")
-dim(ax, T, by + 20, bx, by + 20, f"{bx - T:.0f} spare"); dim(ax, bx + 60, T, bx + 60, by, f"{by - T:.0f}")
-ax.text(6, by + 60, "Insertion: lower the board about 25 mm\nforward and 25 mm left of its final\nposition, slide it right until the plate\nmeets the side wall, then back into\nthe rear holes.", fontsize=8)
+dim(ax, T, by + 20, bx, by + 20, f"{M.SPARE_W:.0f} spare"); dim(ax, bx + 60, T, bx + 60, by, f"{M.FRONT_GAP:.0f}")
+ax.text(6, by + 70, f"Insertion: fit the plate to the two antenna\nBNCs (nuts finger tight). Lower the board\nat least {M.SIDE_OFFSET:.0f} mm left and {M.SLIDE:.0f} mm forward of\nits final position. Slide it right until the plate\nmeets the side wall, then back {M.SLIDE:.0f} mm into the\nrear holes. Fit rear nuts, standoff screws,\nthen the six plate screws.", fontsize=8)
 fig.savefig("panel/chassis_drilling.png", dpi=140, bbox_inches="tight"); fig.savefig("panel/chassis_drilling.pdf", bbox_inches="tight"); plt.close(fig)
 # ------------------------------------------------------------------ wiring
 fig, ax = plt.subplots(figsize=(15, 8.6)); setup(ax, "FRONT-PANEL WIRING, revision C. J7 = 2x5 shrouded header on the board; 10-way ribbon, wire n = pin n. Everything right of the dashed line is on the panel.", (0, 150), (0, 86))
@@ -120,5 +115,21 @@ ax.text(64, 5.5, "* Find the right end lug with a meter: on most miniature toggl
                  "Each status LED is across its relay coil (anode through its own 3.3k to the relay supply, cathode to the switched coil return): it shows the commanded state, not contact closure.\n"
                  "Shorting any ribbon wire to the chassis is harmless: it lights an LED or energizes a relay. Not compatible with the revision B six-pin harness.", fontsize=7, va="top")
 fig.savefig("panel/panel_wiring.png", dpi=150, bbox_inches="tight"); fig.savefig("panel/panel_wiring.pdf", bbox_inches="tight"); plt.close(fig)
-print(f"XL {XL:.2f} YR {YR:.2f} Z_BNC {Z_BNC:.1f} Z_JACK {Z_JACK:.1f} OUT_X {[round(x,1) for x in OUT_X]} ANT_A {ANT_A:.1f} ANT_B {ANT_B:.1f} DC {DCJ:.1f}")
-print("window", round(w0, 1), round(w1, 1), round(z0, 1), round(z1, 1), "| MH", [(round(x, 1), round(y, 1)) for x, y in MH], "| front gap", round(DEPTH - T - (YR + PS.BOARD_H), 1))
+# ------------------------------------------------------------------ dimension list
+with open("panel/mechanical_dimensions.md", "w") as f:
+    f.write("# Mechanical dimensions, revision C.1\n\nGenerated by `make_panel.py` from `mech.py`. Do not edit by hand. All in mm.\n"
+            "z = above the chassis outside bottom; d = from the rear outside face; r = from the outside face of the antenna-jack side wall (right-hand wall seen from the front).\n\n")
+    f.write("## Verified against manufacturer data\n\n| Item | Value | Source |\n| --- | --- | --- |\n" + "".join(f"| {a} | {b} | {c} |\n" for a, b, c in M.VERIFIED))
+    f.write("\n## Not verified: check on the real parts before drilling\n\n| Item | What the design assumes |\n| --- | --- |\n" + "".join(f"| {a} | {b} |\n" for a, b in M.FIT_CHECKS))
+    f.write("\n## Derived positions\n\n| Item | Value |\n| --- | --- |\n")
+    f.write(f"| Board in the chassis | x = 0 edge at r = {M.R0:.2f}; rear edge at d = {M.D0:.2f}; top surface at z = {M.Z_BOARD:.1f} |\n| BNC axes | z = {M.Z_BNC:.1f} |\n| DC jack axis | z = {M.Z_JACK:.1f} |\n")
+    f.write("| Output holes OUT 1 to OUT 8, dia %g | r = %s |\n" % (M.BNC_HOLE, ", ".join(f"{r:.1f}" for r in M.OUT_R)))
+    f.write(f"| ANT A, ANT B, DC axes | d = {M.D_ANT_A:.2f}, {M.D_ANT_B:.2f}, {M.D_DC:.2f} |\n| Side-wall window | d {M.WIN[0]:.2f} to {M.WIN[1]:.2f}, z {M.WIN[2]:.1f} to {M.WIN[3]:.1f} |\n")
+    f.write(f"| Connector plate | {M.PLATE_L:.1f} x {M.PLATE_H:.1f} x {M.PLATE_T}; d {M.PLATE[0]:.2f} to {M.PLATE[1]:.2f}, z {M.PLATE[2]:.1f} to {M.PLATE[3]:.1f} |\n")
+    f.write("| Plate holes, from its rear-bottom corner | " + "; ".join(f"{n} dia {dia:g} at ({d-M.PLATE[0]:.1f}, {z-M.PLATE[2]:.1f})" for n, d, z, dia in M.PLATE_HOLES) + " |\n")
+    f.write(f"| Plate screws, dia {M.M3_HOLE}, from its rear-bottom corner | " + ", ".join(f"({d-M.PLATE[0]:.1f}, {z-M.PLATE[2]:.1f})" for d, z in M.PLATE_SCREWS) + " |\n")
+    f.write("| Standoff holes MH1 to MH6 (r, d) | " + ", ".join(f"({r:.1f}, {d:.1f})" for r, d in M.MH) + " |\n")
+    f.write(f"| Front panel | toggles at x = {', '.join(f'{x:.0f}' for x in SW_X)}, z = {SW_Z:.0f}, dia {M.SW_HOLE}; LEDs above them and POWER at x = {PWR_X:.0f}, z = {LED_Z:.0f}, dia {M.LED_HOLE} |\n")
+    f.write(f"| Clear space | {M.FRONT_GAP:.1f} between the board and the front panel; {M.SPARE_W:.1f} beside the board |\n")
+    f.write("\n## Geometry self-checks\n\n| Check | Margin | Result |\n| --- | --- | --- |\n" + "".join(f"| {d} | {v:.1f} | {'ok' if ok else 'FAIL'} |\n" for d, v, ok in M.checks()))
+print("plate", round(M.PLATE_L, 1), "x", round(M.PLATE_H, 1), "| window", [round(v, 2) for v in M.WIN], "| self-checks", len(M.checks()), "all ok")

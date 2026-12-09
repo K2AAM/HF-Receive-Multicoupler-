@@ -4,7 +4,7 @@ FP = dict(
     CK="Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm",
     CF="Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
     CF7="Capacitor_THT:C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
-    E5="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", E8="Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+    E5="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", E63="Capacitor_THT:CP_Radial_D6.3mm_P2.50mm", E8="Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
     LAX="Inductor_THT:L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC",
     LT="Inductor_THT:L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm",
     T1="amc21:T_Binocular_BN-73-202_4pad",

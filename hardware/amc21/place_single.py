@@ -1,4 +1,4 @@
-"""Placement for the single 8-port board, revision C. Board coordinates in mm, origin top-left, x right, y down.
+"""Placement for the single 8-port board, revision C.1. Board coordinates in mm, origin top-left, x right, y down.
 (x, y, rot): footprint origin and KiCad rotation (2-pin parts: rot 0 pad 2 to the right, 90 up, 180 left, 270 down).
 
 Left edge: ANT A, ANT B and 13.8 V jacks. Bottom (rear) edge: eight output BNCs at 25 mm pitch.
@@ -40,7 +40,7 @@ PL = {
  "C16": (112.5, 57, 180), "R10": (90, Y_BUS - 7.62, 270), "R11": (100, Y_BUS - 7.62, 270),
  # supply input, filter, regulator. Jack face 2.3 mm beyond the board edge, level with the BNC panel plane
  "J6": (11.4, 61, 0), "F1": (19.5, 60, 0), "D11": (42.5, 56, 270), "L9": (47.5, 58, 0), "L10": (47.5, 69.5, 0),
- "C18": (59, 58, 0), "C19": (57.5, 65.5, 0), "U1": (58, 71, 0), "C20": (68, 72.5, 0), "C21": (74.5, 73.5, 0),
+ "C18": (59.5, 58, 0), "C19": (57.5, 65.5, 0), "U1": (58, 71, 0), "R24": (67.7, 66.4, 270), "C20": (71.3, 74.5, 0), "C21": (76.8, 73.5, 0),
  "C22": (208.4, 94, 270), "C23": (208.5, 101, 270),
  # panel header (2x5 shrouded) and the five LED feed resistors, top edge
  "J7": (95.2, 6.5, 270), "R13": (102.5, 1.9, 270), "R19": (105.6, 1.9, 270), "R20": (108.7, 1.9, 270), "R21": (111.8, 1.9, 270), "R22": (114.9, 1.9, 270),

@@ -6,7 +6,10 @@ Qty,Item,Part,Use
 5,"LED panel clip for 3 mm LED, 4.4 mm hole, panel up to 3 mm",Kingbright RTC-31,Sized for Kingbright LEDs
 1,"IDC socket 2x5, 2.54 mm, with strain relief",Wurth 61201023021 (candidate; confirm stock),Mates with J7
 1,"Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm",3M 3365/10 or equivalent,J7 to the panel
-1,"Aluminium chassis 12 x 8 x 2.5 in (305 x 203 x 64 mm), 0.05 in wall",Hammond 1444-12825,"Enclosure, used open side up"
+1,"Aluminium chassis 12 x 8 x 2.5 in (304.8 x 203.2 x 63.5 mm), 0.05 in wall",Hammond 1444-12825,"Enclosure, used open side up"
 1,Aluminium plate for the above,Hammond 1434-22,Lid
-1,"Aluminium sheet 1.5 mm, 70 x 40 mm",cut to the drawing,Connector plate over the left-wall window
+1,"Aluminium sheet 1.5 mm, 102.5 x 35.2 mm",cut and drilled to panel/chassis_drilling.pdf,"Connector plate, inside the side wall over the window"
+6,"M3 x 8 pan-head screw, nut and star washer",any,Connector plate to the side wall
 6,"M3 x 6 mm threaded standoff, brass or aluminium, with M3 screws",any,"Board mounting, bonds board ground to the chassis"
+1,"Clip-on TO-220 heatsink, about 20 C/W or better",any clip-on TO-220 type (no part number checked),U1; check it clears C20 and R24
+1,"Resistor 2.2 k, 0.25 W",any,Bring-up only: temporary load across the 12 V rail

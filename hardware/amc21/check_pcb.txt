@@ -1,2 +1,2 @@
-amc21_single: 508 pads checked against 508 schematic pins, unrouted connections 0
+amc21_single: 510 pads checked against 510 schematic pins, unrouted connections 0
 RESULT: PASS

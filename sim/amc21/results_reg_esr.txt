@@ -1,0 +1,22 @@
+Series-equivalent of the whole output network: Re(Z) in ohm and C = -1/(w Im Z) in uF
+case                                                            1k      3k     10k     30k    100k    300k   C at 1 kHz
+rev C: no R24, capacitor ESR 0.03 (hot / best unit)          0.058   0.058   0.056   0.045   0.031   0.029     95.1
+rev C: no R24, ESR 0.15 (typical 20 C)                       0.117   0.116   0.112   0.106   0.104   0.112     95.0
+rev C: no R24, ESR 0.30 (20 C maximum)                       0.190   0.189   0.185   0.182   0.179   0.180     95.0
+rev C.1: R24 0.33, ESR 0.03                                  0.139   0.138   0.134   0.129   0.135   0.185     95.1
+rev C.1: R24 0.33, ESR 0.15                                  0.197   0.197   0.193   0.190   0.193   0.219     95.1
+rev C.1: R24 0.33, ESR 0.30                                  0.271   0.270   0.267   0.265   0.260   0.260     95.0
+rev C.1: R24 0.33, ESR 1.0 (-10 C maximum)                   0.613   0.611   0.609   0.599   0.517   0.373     94.9
+rev C.1 with C22 left out: R24 0.33, ESR 0.03                0.344   0.344   0.344   0.340   0.311   0.232     48.1
+rev C.1 with C22 left out: R24 0.33, ESR 1.0                 1.270   1.269   1.257   1.164   0.711   0.380     47.9
+
+Re(Z) range, 1 kHz to 100 kHz:
+  rev C: no R24, capacitor ESR 0.03 (hot / best unit)        0.031 to 0.058 ohm   OUTSIDE the 0.1 to 1 ohm window
+  rev C: no R24, ESR 0.15 (typical 20 C)                     0.104 to 0.117 ohm   inside the 0.1 to 1 ohm window
+  rev C: no R24, ESR 0.30 (20 C maximum)                     0.179 to 0.190 ohm   inside the 0.1 to 1 ohm window
+  rev C.1: R24 0.33, ESR 0.03                                0.129 to 0.139 ohm   inside the 0.1 to 1 ohm window
+  rev C.1: R24 0.33, ESR 0.15                                0.190 to 0.197 ohm   inside the 0.1 to 1 ohm window
+  rev C.1: R24 0.33, ESR 0.30                                0.260 to 0.271 ohm   inside the 0.1 to 1 ohm window
+  rev C.1: R24 0.33, ESR 1.0 (-10 C maximum)                 0.517 to 0.613 ohm   inside the 0.1 to 1 ohm window
+  rev C.1 with C22 left out: R24 0.33, ESR 0.03              0.311 to 0.344 ohm   inside the 0.1 to 1 ohm window
+  rev C.1 with C22 left out: R24 0.33, ESR 1.0               0.711 to 1.270 ohm   OUTSIDE the 0.1 to 1 ohm window

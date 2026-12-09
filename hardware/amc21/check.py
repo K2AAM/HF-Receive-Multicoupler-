@@ -55,6 +55,14 @@ def check(modname, merges, sim_filter, fails):
         if types.count("power_out") > 1: fails.append(f"{D.name}: net {n} has multiple drivers")
         if "power_in" in types and "power_out" not in types and n not in D.flags: fails.append(f"{D.name}: net {n} power input not driven")
         if "power_out" in types and n in D.flags: fails.append(f"{D.name}: net {n} has a PWR_FLAG and a power-output pin (ERC pin conflict)")
+    # ERC-equivalent pin rules on the exported netlist (KiCad 7 has no command-line ERC): KiCad's default error pairs are
+    # output-output, output-power output and power output-power output; a pin left on a net of its own is reported as unconnected.
+    for n, nodes in nets.items():
+        drivers = [f"{r}.{p}" for r, p, t in nodes if t in ("output", "power_out")]
+        if len(drivers) > 1: fails.append(f"{D.name}: net {n} has conflicting drivers {drivers}")
+        if n.startswith("unconnected-"): fails.append(f"{D.name}: unconnected pin {nodes}")
+    ptypes = collections.Counter(t for nodes in nets.values() for _, _, t in nodes)
+    print("   pin types:", dict(ptypes), "| nets with a power input:", sorted(n for n, nodes in nets.items() if any(t == "power_in" for _, _, t in nodes)))
     pin_net = {(r, p): n for n, nodes in nets.items() for r, p, _ in nodes}
     for p in D.P:      # schematic file agrees with the design table, pin by pin
         for pn, net in p["pins"].items():
@@ -154,7 +162,7 @@ def switching(modname, fails):
 fails = []
 # The earlier front-end and card variants are frozen and no longer checked: the simulation netlist has moved on (R2 now biases from VCD).
 check("design_single", [("ANTA", "IN"), ("IN", "AT_IN"), ("AT_OUT", "FA"), ("FA", "BS_IN"), ("BS_OUT", "FC"), ("FC", "HP_IN"), ("HP_OUT", "FB")],   # antenna A, attenuator and both filters in
-      r"^(D|RP[ISO]|RREF|LS|CS|CH|LH|CF|LF|LP|LSEC|RT|CC1|RQ1|RS[12]$|XQ[12]$|RE1Q|RVD|CVD|QSD|RSED|RSBD|C7|RB[12]$|CVR|((CI|RI|RBA|RBB|RV|CV|RCW|XQP|QSP|RSEP|RSBP|CWP|RWSP|RO|CO)[1-8]$))", fails)
+      r"^(D|RP[ISO]|RREF|RD20|LS|CS|CH|LH|CF|LF|LP|LSEC|RT|CC1|RQ1|RS[12]$|XQ[12]$|RE1Q|RVD|CVD|QSD|RSED|RSBD|C7|RB[12]$|CVR|((CI|RI|RBA|RBB|RV|CV|RCW|XQP|QSP|RSEP|RSBP|CWP|RWSP|RO|CO)[1-8]$))", fails)
 switching("design_single", fails)
 for f in fails: print("FAIL", f)
 print("RESULT:", "PASS" if not fails else f"FAIL ({len(fails)})")

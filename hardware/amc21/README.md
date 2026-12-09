@@ -32,19 +32,20 @@ board. They are the electrical source for layout; use the signal-path drawing to
 
 KiCad 7 has no command-line ERC; run Inspect > Electrical Rules Checker once in the GUI.
 
-## Single 8-port board, revision C (current; not yet ready to order)
+## Single 8-port board, revision C.1 (current)
 
-Full description, check results, bring-up and open items: [`docs/amc21-revC.md`](../../docs/amc21-revC.md).
+Current state, check results, bring-up and open items: [`docs/amc21-revC1.md`](../../docs/amc21-revC1.md). Background on revision C: [`docs/amc21-revC.md`](../../docs/amc21-revC.md).
 
 | File | What it is |
 | --- | --- |
 | `design_single.py` | Parts and nets (source of truth), plus the off-board panel and enclosure parts |
-| `amc21_single.kicad_sch`, `.pdf`, `.net` | Schematic, 233 parts: 206 to fit, 16 push-pull option parts |
+| `amc21_single.kicad_sch`, `.pdf`, `.net` | Schematic, 234 parts: 207 to fit, 16 push-pull option parts |
 | `amc21_single.kicad_pcb` | Board, 212 x 141.6 mm, 2 layers |
 | `place_single.py`, `port_template.json` | Placement, pre-routed rails and links, and the copper template every port is laid from |
 | `img/amc21_single_front.png`, `_back.png` | Copper views |
 | `amc21_signal_path.png` | Readable signal-path schematic |
-| `panel/panel_wiring.png`, `front_panel.png`, `chassis_drilling.png` (and `.pdf`) | Panel wiring, dimensioned front panel, chassis drilling (`make_panel.py`) |
+| `mech.py` | The one set of mechanical dimensions, with its own margin checks |
+| `panel/panel_wiring.png`, `front_panel.png`, `chassis_drilling.png` (and `.pdf`), `mechanical_dimensions.md` | Panel wiring, front panel, chassis and connector-plate drilling, dimension list (`make_panel.py`, from `mech.py`) |
 | `BOM_amc21_single.csv`, `BOM_amc21_panel_enclosure.csv` | Bills of materials |
 | `routing_summary.txt`, `check.txt`, `check_pcb.txt`, `amc21_single.drc.rpt` | Check results |
 

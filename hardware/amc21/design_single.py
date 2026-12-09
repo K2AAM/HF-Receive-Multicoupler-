@@ -1,11 +1,11 @@
-"""Single 8-port board, revision C. Source of truth for the schematic, netlist, board and BOM.
+"""Single 8-port board, revision C.1. Source of truth for the schematic, netlist, board and BOM.
 Input chain: ANT A / ANT B (gas tube each) -> K1 select -> K2 10 dB pad -> diode clamp -> K3 AM band-stop -> K4 2 MHz high-pass
 -> fixed low-pass -> T1. The clamp now follows the pad, so the pad lowers the level at the diodes as well as at the amplifier.
 Net names follow sim/amc21/mc2.py where a simulation node exists; `gen` is the simulation element.
 Relay contacts (KEMET EC2, non-latching): 4 and 9 common, 3 and 10 normally closed, 5 and 8 normally open; coil 1 (+) and 12.
 That pin sense is the one drawn in KiCad's Relay:EC2-xNU library symbol, which cites the KEMET datasheet."""
 from common import *
-D = Design("amc21_single", "HF receive multicoupler - single 8-port board", "AMC-21 architecture, 12 V, eight outputs, rev C")
+D = Design("amc21_single", "HF receive multicoupler - single 8-port board", "AMC-21 architecture, 12 V, eight outputs, rev C.1")
 a = D.add
 def relay(ref, com1, nc1, no1, com2, nc2, no2, ctl, note):
     a(ref, RLY, "EC2-12NU", FP["RLY"], {"1": "UIN", "12": ctl, "4": com1, "3": nc1, "5": no1, "9": com2, "10": nc2, "8": no2}, RLY_MPN, note)
@@ -85,12 +85,14 @@ a("D11", ("Device", "D_Zener"), "P6KE18A", FP["D15"], {"1": "UINA", "2": "J6B"},
   "Surge clamp (25.2 V max at 24 A) and reverse-polarity shunt: a reversed supply forward-biases it and trips F1")
 a("L9", IND, "100u 1A", FP["LRAD"], {"1": "UINA", "2": "UIN"}, "Bourns RLB0914-101KL", "Positive leg. 8.7 mm dia, 5.0 mm leads, 0.28 ohm max")
 a("L10", IND, "100u 1A", FP["LRAD"], {"1": "J6B", "2": "GND"}, "Bourns RLB0914-101KL", "Negative leg: keeps supply-lead RF off the board ground")
-a("C18", CPOL, "100u 35V", FP["E8"], {"1": "UIN", "2": "GND"}, "Panasonic ECA-1VM101 (confirm 8 x 11.5 can, 3.5 mm leads)", "35 V: above the 25.2 V the TVS can let through")
+a("C18", CPOL, "100u 35V", FP["E63"], {"1": "UIN", "2": "GND"}, "Panasonic ECA-1VM101 (6.3 x 11.2 mm, 2.5 mm leads)", "35 V: above the 25.2 V the TVS can let through")
 a("C19", CAP, "100n X7R", FP["CK"], {"1": "UIN", "2": "GND"}, "KEMET C320C104K5R5TA")
-a("U1", ("Regulator_Linear", "L7812"), "LM2940CT-12", FP["U1"], {"1": "UIN", "2": "GND", "3": "VCC"}, "TI LM2940CT-12/NOPB", "Low-dropout; needs C20 for stability. 0.5 to 0.8 W at 13.8 V in, about 1.2 W at 15 V: fit a small clip-on TO-220 heatsink")
-a("C20", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic EEU-FR1E470 (0.30 ohm at 100 kHz, 5 x 11, 2.0 mm leads)", "LM2940 output capacitor: 22 uF minimum, ESR 0.1 to 1 ohm. Do not substitute a general-purpose part")
+a("U1", ("Regulator_Linear", "L7812"), "LM2940CT-12", FP["U1"], {"1": "UIN", "2": "GND", "3": "VCC"}, "TI LM2940CT-12/NOPB", "Low-dropout. Output network R24 + C20, C22: see docs. 0.5 to 0.8 W at 13.8 V in, about 1.2 W at 15 V: fit a small clip-on TO-220 heatsink")
+a("R24", RES, "0.33", FP["R"], {"1": "VCC", "2": "C20P"}, "0.33 ohm 5% 0.5 W metal film, axial, body up to 6.5 x 2.5 mm (candidate: Yageo FMP-50 or Vishay PR01 series; confirm stock)",
+  "Sets a known minimum ESR for the LM2940 output network; the capacitor maker gives only a maximum. Not wirewound", gen="RD20")
+a("C20", CPOL, "47u 25V", FP["E5"], {"1": "C20P", "2": "GND"}, "Panasonic EEU-FR1E470 (impedance 0.30 ohm MAXIMUM at 100 kHz, 20 C; 5 x 11, 2.0 mm leads)", "LM2940 output capacitor, in series with R24. Needs 22 uF minimum and 0.1 to 1 ohm ESR for the whole network")
 a("C21", CAP, "100n X7R", FP["CK"], {"1": "VCC", "2": "GND"}, "KEMET C320C104K5R5TA")
-a("C22", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic EEU-FR1E470 (0.30 ohm at 100 kHz, 5 x 11, 2.0 mm leads)", "Far end of the port VCC rail")
+a("C22", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic EEU-FR1E470 (impedance 0.30 ohm MAXIMUM at 100 kHz, 20 C; 5 x 11, 2.0 mm leads)", "Far end of the port VCC rail, behind about 0.17 ohm of trace")
 a("C23", CAP, "100n X7R", FP["CK"], {"1": "VCC", "2": "GND"}, "KEMET C320C104K5R5TA", "Far end of the port VCC rail")
 D.section("RELAY COILS, FRONT-PANEL HEADER AND INDICATOR FEEDS", 9)
 a("J7", ("Connector_Generic", "Conn_02x05_Odd_Even"), "PANEL 2x5", FP["HDR10"],
@@ -131,12 +133,13 @@ for i in range(1, 9):
     a(f"J{b}", COAX, f"OUT {i}", FP["BNC"], {"1": f"P{i}", "2": "GND"}, BNC_MPN, "Rear edge")
 D.flags = ["GND", "UIN"]      # VCC is driven by U1's power-output pin and must not carry a PWR_FLAG as well
 D.paper = ("A1", 841.0, 594.0)
-D.notes = ("Single 8-port board, rev C. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
+D.notes = ("Single 8-port board, rev C.1. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
            "Relays released: antenna A, attenuator out, both switched filters out. Panel toggles ground the KC lines (J7 pins 3, 5, 7, 9).\\n"
            "Panel LEDs: anode to LAn, cathode to KCn (commanded state, not contact closure). POWER LED: anode J7-2, cathode J7-1.\\n"
            "Plain port stage: wire link at Rx4, 100 ohm at Rx6, leave Cx2 and Rx7 out. Push-pull option: Rx4 = 33, Rx6 = 1k, Cx2 = 10n, Rx7 = 68.\\n"
            "Simulated design, hardware unbuilt.")
 # Parts that are not on the board: front panel, harness, enclosure. (qty, item, part, note)
+import mech as _M
 D.offboard = [
  (4, "Toggle switch, SPDT on-none-on, maintained, solder lug, 1/4-40 bushing (6.35 mm hole)", "C&K 7101SYZQE", "ANT, ATT, AM REJECT, HPF. Centre lug to GND, one end lug to KCn"),
  (1, "LED 3 mm green, diffused", "Kingbright WP710A10SGD (candidate; confirm stock)", "POWER"),
@@ -145,8 +148,11 @@ D.offboard = [
  (5, "LED panel clip for 3 mm LED, 4.4 mm hole, panel up to 3 mm", "Kingbright RTC-31", "Sized for Kingbright LEDs"),
  (1, "IDC socket 2x5, 2.54 mm, with strain relief", "Wurth 61201023021 (candidate; confirm stock)", "Mates with J7"),
  (1, "Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm", "3M 3365/10 or equivalent", "J7 to the panel"),
- (1, "Aluminium chassis 12 x 8 x 2.5 in (305 x 203 x 64 mm), 0.05 in wall", "Hammond 1444-12825", "Enclosure, used open side up"),
+ (1, f"Aluminium chassis 12 x 8 x 2.5 in ({_M.CH_W} x {_M.CH_D} x {_M.CH_H} mm), 0.05 in wall", "Hammond 1444-12825", "Enclosure, used open side up"),
  (1, "Aluminium plate for the above", "Hammond 1434-22", "Lid"),
- (1, "Aluminium sheet 1.5 mm, 70 x 40 mm", "cut to the drawing", "Connector plate over the left-wall window"),
- (6, "M3 x 6 mm threaded standoff, brass or aluminium, with M3 screws", "any", "Board mounting, bonds board ground to the chassis"),
+ (1, f"Aluminium sheet {_M.PLATE_T} mm, {_M.PLATE_L:.1f} x {_M.PLATE_H:.1f} mm", "cut and drilled to panel/chassis_drilling.pdf", "Connector plate, inside the side wall over the window"),
+ (len(_M.PLATE_SCREWS), "M3 x 8 pan-head screw, nut and star washer", "any", "Connector plate to the side wall"),
+ (6, f"M3 x {_M.STANDOFF:.0f} mm threaded standoff, brass or aluminium, with M3 screws", "any", "Board mounting, bonds board ground to the chassis"),
+ (1, "Clip-on TO-220 heatsink, about 20 C/W or better", "any clip-on TO-220 type (no part number checked)", "U1; check it clears C20 and R24"),
+ (1, "Resistor 2.2 k, 0.25 W", "any", "Bring-up only: temporary load across the 12 V rail"),
 ]
