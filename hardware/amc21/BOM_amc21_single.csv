@@ -1,0 +1,57 @@
+Qty,References,Value,Part,Footprint,Fit
+1,J1,ANT IN (coax from panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,GDT1,90V,Bourns 2027-09-BLF,GDT_Bourns_2027_Axial_D8.0mm_L6.0mm_P12.70mm_Horizontal,yes
+8,D1 D2 D3 D4 D5 D6 D7 D8,1N4148,onsemi 1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,yes
+1,SW1,DPDT: band-stop in/out,"C&K JS202011CQN (or panel toggle, wired)",SW_CK_JS202011CQN_DPDT_Straight,yes
+1,L4,15u,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)",L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm,yes
+1,C8,3.3n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,L5,4.7u,"Micrometals T50-1, 22 turns AWG 26 (trim on the VNA)",L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm,yes
+1,C9,5.6n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,L6,10u,"Micrometals T50-1, 32 turns AWG 26 (trim on the VNA)",L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm,yes
+3,C10 C11 C13,1.5n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,SW2,DPDT: high-pass in/out,"C&K JS202011CQN (or panel toggle, wired)",SW_CK_JS202011CQN_DPDT_Straight,yes
+2,L7 L8,3.3u,"Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)",L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm,yes
+1,C12,910p C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+2,C4 C7,43p C0G 5%,KEMET C325C430JAG5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+2,L1 L3,220n,Bourns 78FR22K-RC (VNA-selected),L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,yes
+2,C5 C6,100p C0G 2%,KEMET C315C101G1G5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,L2,270n,Bourns 78FR27K-RC (VNA-selected),L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,yes
+1,T1,"1:2 autotransformer, 8T bifilar","Fair-Rite 2873000202 (BN-73-202), 8 bifilar turns of AWG 30",T_Binocular_BN-73-202_4pad,yes
+1,R1,220,Yageo MFR-25FBF52-220R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+9,C14 C113 C123 C133 C143 C153 C163 C173 C183,1u film,"WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)",C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
+9,R2 R112 R122 R132 R142 R152 R162 R172 R182,4.7k,Yageo MFR-25FBF52-4K7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,R3,5.6k,Yageo MFR-25FBF52-5K6,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+9,R4 R115 R125 R135 R145 R155 R165 R175 R185,33,Yageo MFR-25FBF52-33R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+10,Q1 Q2 Q110 Q120 Q130 Q140 Q150 Q160 Q170 Q180,BFQ19S,Infineon BFQ19SH6327XTSA1,SOT-89-3_Handsoldering,yes
+1,R5,390,Yageo MFR-25FBF52-390R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,R6,22,Yageo MFR-25FBF52-22R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+9,R7 R113 R123 R133 R143 R153 R163 R173 R183,4.7,Yageo MFR-25FBF52-4R7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+12,C15 C19 C21 C23 C111 C121 C131 C141 C151 C161 C171 C181,100n X7R,KEMET C320C104K5R5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+9,Q3 Q111 Q121 Q131 Q141 Q151 Q161 Q171 Q181,2N4401,onsemi 2N4401BU,TO-92_Inline,yes
+1,R8,27,Yageo MFR-25FBF52-27R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+17,R9 R110 R116 R120 R126 R130 R136 R140 R146 R150 R156 R160 R166 R170 R176 R180 R186,100,Yageo MFR-25FBF52-100R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,C16,2.2u film,KEMET R82CC4220DQ70J,C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
+2,R10 R11,2.2,Yageo MFR-25FBF52-2R2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,R12,2k,Yageo MFR-25FBF52-2K,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,D9,red LED (1.8 V),"standard red 3 mm LED, e.g. Kingbright WP710A10ID",LED_D3.0mm,yes
+1,C17,10u 25V,Panasonic ECA-1EM100,CP_Radial_D5.0mm_P2.00mm,yes
+1,J6,13.8 V DC IN,"panel DC jack, wired",Pads_PowerWire_1x02_P5.08mm,yes
+1,F1,0.75A PTC,Littelfuse RXEF075,Fuse_Littelfuse_RXEF_7.4x3.0mm_P5.10mm,yes
+1,D10,1N5819,onsemi 1N5819,D_DO-41_SOD81_P10.16mm_Horizontal,yes
+1,C18,100u 25V,Panasonic ECA-1EM101,CP_Radial_D8.0mm_P3.50mm,yes
+1,U1,LM2940CT-12,TI LM2940CT-12/NOPB,TO-220-3_Vertical,yes
+2,C20 C22,47u 25V,Panasonic ECA-1EM470,CP_Radial_D5.0mm_P2.00mm,yes
+8,C110 C120 C130 C140 C150 C160 C170 C180,220n film,"WIMA MKS2 0.22 uF 63 V, 5 mm pitch (candidate; confirm stock)",C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
+8,R111 R121 R131 R141 R151 R161 R171 R181,3.3k,Yageo MFR-25FBF52-3K3,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+8,R114 R124 R134 R144 R154 R164 R174 R184,0R link,wire link / Yageo MFR-25FBF52-33R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+8,C112 C122 C132 C142 C152 C162 C172 C182,10n,KEMET Goldmax 10 nF X7R (candidate),C_Disc_D3.8mm_W2.6mm_P2.50mm,no (push-pull option)
+8,R117 R127 R137 R147 R157 R167 R177 R187,68,Yageo MFR-25FBF52-68R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,no (push-pull option)
+8,R118 R128 R138 R148 R158 R168 R178 R188,47,Yageo MFR-25FBF52-47R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,J110,OUT 1 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,J120,OUT 2 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,J130,OUT 3 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,J140,OUT 4 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,J150,OUT 5 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,J160,OUT 6 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,J170,OUT 7 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes
+1,J180,OUT 8 (coax to panel BNC),RG-316 pigtail to panel BNC,Pads_CoaxPigtail_RG316,yes

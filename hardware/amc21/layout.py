@@ -1,10 +1,10 @@
 """Board build, placement check and rendering for the AMC-21-architecture boards (run with /usr/bin/python3).
 Usage: /usr/bin/python3 layout.py fe|card build|check"""
 import sys, importlib, pcbnew
-WHICH = {"fe": ("design_fe", "place_fe"), "card": ("design_card", "place_card")}
+WHICH = {"fe": ("design_fe", "place_fe"), "card": ("design_card", "place_card"), "single": ("design_single", "place_single")}
 OX, OY = 40.0, 40.0
 LIBROOT = "/usr/share/kicad/footprints"
-POWER = ["VCC", "UIN", "J6A", "FIN", "VCD"] + [f"VR{i}" for i in range(1, 5)] + [f"VC{i}" for i in range(1, 5)]
+POWER = ["VCC", "UIN", "J6A", "FIN", "VCD"] + [f"VR{i}" for i in range(1, 9)] + [f"VC{i}" for i in range(1, 9)]
 def V(x, y): return pcbnew.VECTOR2I(pcbnew.FromMM(OX + x), pcbnew.FromMM(OY + y))
 def load(fpid):
     lib, name = fpid.split(":")

@@ -2,4 +2,6 @@
    matched 46 simulation elements to parts; 27 parts are board-only (connectors, supply, test points)
 == amc21_card: 78 components, 44 nets, 157 pin connections
    matched 61 simulation elements to parts; 17 parts are board-only (connectors, supply, test points)
+== amc21_single: 200 components, 120 nets, 419 pin connections
+   matched 166 simulation elements to parts; 35 parts are board-only (connectors, supply, test points)
 RESULT: PASS

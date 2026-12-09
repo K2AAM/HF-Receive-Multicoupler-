@@ -16,7 +16,7 @@ Qty,References,Value,Part,Footprint,Fit
 2,L1 L3,220n,Bourns 78FR22K-RC (VNA-selected),L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,yes
 2,C5 C6,100p C0G 2%,KEMET C315C101G1G5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
 1,L2,270n,Bourns 78FR27K-RC (VNA-selected),L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,yes
-1,T1,"1:2 autotransformer, 8T bifilar","Fair-Rite 2873000202 (BN-73-202), 8 bifilar turns of AWG 30","T_Binocular_BN-73-202_4pad (provisional, to be drawn)",yes
+1,T1,"1:2 autotransformer, 8T bifilar","Fair-Rite 2873000202 (BN-73-202), 8 bifilar turns of AWG 30",T_Binocular_BN-73-202_4pad,yes
 1,R1,220,Yageo MFR-25FBF52-220R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 1,C14,1u film,"WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)",C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
 1,R2,4.7k,Yageo MFR-25FBF52-4K7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes

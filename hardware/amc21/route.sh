@@ -1,8 +1,8 @@
 #!/bin/bash
-# Full pipeline for one board: placement -> DSN -> Freerouting (two passes) -> pours -> DRC.   Usage: ./route.sh fe|card
+# Full pipeline for one board: placement -> DSN -> Freerouting (two passes) -> pours -> DRC.   Usage: ./route.sh fe|card|single
 # Needs KiCad 7 python (/usr/bin/python3 with pcbnew), Java, xvfb-run and FREEROUTING=/path/to/freerouting-1.9.0.jar
 set -e
-cd "$(dirname "$0")"; W=$1; N=amc21_$([ "$W" = fe ] && echo frontend || echo card); T=/tmp/route_$W; mkdir -p $T
+cd "$(dirname "$0")"; W=$1; case $W in fe) N=amc21_frontend;; card) N=amc21_card;; single) N=amc21_single;; esac; T=/tmp/route_$W; mkdir -p $T
 export KICAD7_FOOTPRINT_DIR=/usr/share/kicad/footprints
 PY=/usr/bin/python3; FR=${FREEROUTING:-/home/claude/tools/freerouting.jar}
 $PY layout.py $W check

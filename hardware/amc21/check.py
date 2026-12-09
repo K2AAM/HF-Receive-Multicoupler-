@@ -117,6 +117,8 @@ fails = []
 check("design_fe", [("IN", "BS_IN"), ("BS_OUT", "FA"), ("FA", "HP_IN"), ("HP_OUT", "FB")],
       r"^(D|LS|CS|CH|LH|CF|LF|LP|LSEC|RT|CC1|RQ1|RS[12]$|XQ[12]$|RE1Q|RVD|CVD|QSD|RSED|RSBD|C7|RB[12]$|CVR)", fails)
 check("design_card", [], r"^(CI|RI|RBA|RBB|RV|CV|RCW|XQP|QSP|RSEP|RSBP|CWP|RWSP|RO|CO)[1-4]$", fails)
+check("design_single", [("IN", "BS_IN"), ("BS_OUT", "FA"), ("FA", "HP_IN"), ("HP_OUT", "FB")],
+      r"^(D|LS|CS|CH|LH|CF|LF|LP|LSEC|RT|CC1|RQ1|RS[12]$|XQ[12]$|RE1Q|RVD|CVD|QSD|RSED|RSBD|C7|RB[12]$|CVR|((CI|RI|RBA|RBB|RV|CV|RCW|XQP|QSP|RSEP|RSBP|CWP|RWSP|RO|CO)[1-8]$))", fails)
 for f in fails: print("FAIL", f)
 print("RESULT:", "PASS" if not fails else f"FAIL ({len(fails)})")
 sys.exit(1 if fails else 0)

@@ -78,7 +78,7 @@ def place(p, unit, nunits, X, Y):
         else: label(net, sx, sy, {(-1, 0): 180, (1, 0): 0, (0, 1): 270, (0, -1): 90}[d])
     assert set(p["pins"]) == {q[0] for v in up.values() for q in v}, (p["ref"], p["pins"], up)
 # layout: sections flow down the page, then into a second column
-PW, PH = 594.0, 420.0
+PAPER, PW, PH = getattr(D, "paper", ("A2", 594.0, 420.0))
 col_w, row_h = 27.94, 33.02
 texts = []; sx, sy, colmaxw = 20.32, 25.4, 0
 for title, ncol, refs in D.sections:
@@ -103,7 +103,7 @@ for i, net in enumerate(D.flags):
     else: label(net, x, fy + G, 270)
 texts.append(f'(text "PWR_FLAG markers (ERC)" (at {fx:.2f} {fy-8:.2f} 0) {eff(just="left")} (uuid {U()}))')
 texts.append(f'(text "{D.notes}" (at 20.32 {PH-40:.2f} 0) {eff(just="left")} (uuid {U()}))')
-hdr = f'(kicad_sch (version 20230121) (generator eeschema)\n  (uuid {ROOT})\n  (paper "A2")\n'
+hdr = f'(kicad_sch (version 20230121) (generator eeschema)\n  (uuid {ROOT})\n  (paper "{PAPER}")\n'
 hdr += f'  (title_block (title "{D.title}") (date "2026-12-08") (rev "A-draft1") (company "K2AAM") (comment 1 "{D.comment}") (comment 2 "Simulated design; hardware unbuilt"))\n'
 hdr += "  (lib_symbols\n" + "\n".join("    " + ser(v) for v in libs.values()) + "\n  )\n"
 open(f"{D.name}.kicad_sch", "w").write(hdr + "\n".join("  " + t for t in items + texts) + '\n  (sheet_instances (path "/" (page "1")))\n)\n')

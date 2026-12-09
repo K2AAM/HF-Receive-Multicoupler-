@@ -11,6 +11,10 @@ Priority: strong-signal handling, isolation, ease of build, noise figure. Cooler
 
 ## Partition
 
+**Update 2026-12-08:** the build is now a single 8-port board (`hardware/amc21/amc21_single.*`), 212 x 132 mm, in a
+3D-printed PETG case with a metal rear panel that carries the BNCs and bonds their shells. The circuit below is unchanged;
+the coax links and second reference LED of the card version are gone, and each half of the bus is a rail on the board.
+
 Two board types, panel-mount BNCs on short coax, external 13.8 V DC.
 
 **Front-end board (one)**
