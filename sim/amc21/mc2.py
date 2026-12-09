@@ -26,33 +26,84 @@ Q1 ci bi ei Q3866
 """
 BASE = dict(N=8, VCC=12, Q='QBFQ19', RT=220, RQA=4.7e3, RQB=5.6e3, RS1=33, REQ1=390, RS2=22,
             IDRV=0.040, IPORT=0.032, SINK='real', VREF=1.8, RBUS=2.2, RI=100, RBA=3.3e3, RBB=4.7e3,
-            RO=47, PAR=True, RCW=0, LBUS=8e-9, CADJ=0.03e-12, RV=4.7, TLP=1e-3, LLEAK=30e-9)
+            RO=47, PAR=True, RCW=0, LBUS=8e-9, CADJ=0.03e-12, RV=4.7, TLP=1e-3, LLEAK=30e-9,
+            RSEP=33, RSED=27,            # sink emitter resistors as fitted (R115.., R8)
+            REF='real', RREF=1.5e3,        # R12 + red LED D9 reference, loaded by all nine sink bases
+            RAIL='real')                 # regulator output impedance, C20-C23 and the VCC rail trace
+
+# ---- revision C hardware-correspondence models. Every number in this block is an ASSUMPTION, not a measurement.
+RELAY = dict(RC=0.05, LC=4e-9, COPEN=1e-12, CNODE=2e-12)   # closed contact 50 mohm + 4 nH; open contact 1 pF; 2 pF of pad/trace per switched node
+LED_IS, LED_N, LED_RS = 1.08e-18, 1.9, 8.0                  # red 3 mm LED: 2.0 V at 20 mA, about 1.81 V at 5 mA (typical datasheet curve); EG set for about -2 mV/K
+RAIL_R, RAIL_L = 0.614e-3, 0.55e-9                          # per mm of 0.8 mm, 35 um trace over the ground plane
+RAIL_X = [('s', 5.5), (1, 16.6), (2, 41.6), (3, 66.6), (4, 91.6), (5, 116.6), ('d', 124.0), (6, 141.6), (7, 166.6), (8, 191.6), ('e', 220.4)]
+
+def supply(P):
+    """Returns (netlist, tap) where tap[k] is the VCC node for port k (1..N), 'd' (followers), 's' (rail start: reference)."""
+    N = P['N']
+    if P.get('RAIL', 'ideal') != 'real':
+        return f"VCC vcc 0 {P['VCC']}\n", {k: 'vcc' for k in ['s', 'd', 'e'] + list(range(1, N + 1))}
+    # LM2940: 60 mohm at 120 Hz (datasheet), assumed to rise as 5 uH above a few kHz until C20 takes over
+    s = f"VCC vreg 0 {P['VCC']}\nRRLG vreg vrx 0.06\nLRLG vrx vcc 5u\nRZLG vrx vcc 100\n"
+    s += "CZ20 vcc z20a 47u\nRZ20 z20a z20b 0.3\nLZ20 z20b 0 5n\nRZP20 z20b 0 20\nCZ21 vcc z21a 100n\nRZ21 z21a z21b 0.05\nLZ21 z21b 0 3n\nRZP21 z21b 0 20\n"
+    tap = {}; prev, px = 'vcc', 5.5 - 68.6                    # 68.6 mm of trace from the regulator to the start of the port rail
+    for k, x in RAIL_X:
+        if isinstance(k, int) and k > N: continue
+        n = f"vl{k}"; d = x - px
+        s += f"RRL{k} {prev} vm{k} {RAIL_R*d:.5f}\nLRL{k} vm{k} {n} {RAIL_L*d:.4g}\nRZL{k} vm{k} {n} 100\n"
+        tap[k] = n; prev, px = n, x
+    s += f"CZ22 {prev} z22a 47u\nRZ22 z22a z22b 0.3\nLZ22 z22b 0 5n\nRZP22 z22b 0 20\nCZ23 {prev} z23a 100n\nRZ23 z23a z23b 0.05\nLZ23 z23b 0 3n\nRZP23 z23b 0 20\n"
+    return s, tap
+
+def reference(P, vnode):
+    if P.get('REF', 'ideal') != 'real':
+        return f"VREFS vr0 0 {P['VREF']}\nRVR vr0 vref 10\n"
+    isat = LED_IS*np.exp(-P.get('DVLED', 0.0)/(LED_N*0.025852))
+    return f".model DLED D(IS={isat:.4g} N={LED_N} RS={LED_RS} CJO=20p EG=2.2 XTI=3)\nRREF {vnode} vref {P['RREF']}\nDREF vref 0 DLED\n"
+
+def _closed(name, a, b): return f"RK{name} {a} k{name} {RELAY['RC']}\nLK{name} k{name} {b} {RELAY['LC']}\n"
+def _open(name, a, b): return f"CK{name} {a} {b} {RELAY['COPEN']}\n"
+def switched(tag, a, b, body, engaged):
+    """A network between {tag}i and {tag}o, switched in or bypassed by the two poles of one relay."""
+    i, o, y = tag + 'i', tag + 'o', tag + 'y'
+    s = body(i, o) + f"RZ{tag}i {i} 0 100Meg\nRZ{tag}o {o} 0 100Meg\nRZ{tag}y {y} 0 100Meg\nCKN{tag} {b} 0 {RELAY['CNODE']}\n"
+    if engaged: return s + _closed(tag + '1', a, i) + _closed(tag + '2', o, b) + _open(tag + '3', a, y) + _open(tag + '4', y, b)
+    return s + _closed(tag + '1', a, y) + _closed(tag + '2', y, b) + _open(tag + '3', a, i) + _open(tag + '4', o, b)
 
 def sink(name, node, I, P, white_from=None):
     """current sink from `node` to ground"""
     if P['SINK'] == 'ideal':
         return f"I{name} {node} 0 DC {I}\nRZ{name} {node} 0 1Meg\n"
-    rse = (P['VREF'] - 0.74)/I
+    rse = P['RSED'] if name == 'D' else P['RSEP']
     rb = 1000 if white_from else 100
-    s = f"QS{name} {node} sb{name} se{name} Q4401\nRSE{name} se{name} 0 {rse:.2f}\nRSB{name} sb{name} vref {rb}\n"
+    qm = 'Q4401V' if P.get('BF4401') else 'Q4401'
+    s = f"QS{name} {node} sb{name} se{name} {qm}\nRSE{name} se{name} 0 {rse:.2f}\nRSB{name} sb{name} vref {rb}\n"
     if white_from:
         s += f"CW{name} {white_from} sw{name} 10n\nRWS{name} sw{name} sb{name} {P.get('RWS', 0.01)}\n"
     return s
 
 def frontend(P):
-    """Input network between the antenna jack (in) and T1 primary (tp): protection, switchable filters, fixed low-pass."""
+    """Input network between the selected antenna jack (in) and T1 primary (tp), revision C order:
+    GDT -> K1 antenna select -> K2 10 dB pad -> diode clamp -> K3 band-stop -> K4 high-pass -> fixed low-pass.
+    FE keys: att, bsf, hpf (1 = relay energized, network in circuit); clamp = 'after' (rev C) or 'before' (rev B) the pad."""
     fe = P.get('FE')
-    if not fe:
+    if fe is None:
         return "RLINK in tp 1m\n"
     s = ".model D4148 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=100 IBV=100u)\nCGDT in 0 1p\n"
-    a = 'in'
+    s += _closed('A', 'in', 'n0') + "CKAB n0 antb 1p\nRZB antb 0 25\n"          # K1: selected jack; the other jack (terminated) through the open contact
+    def pad(i, o):      # 10 dB pi pad: 191 || 191, 143 || 143, 95.3
+        return f"RPI1 {i} 0 191\nRPI2 {i} 0 191\nRPS1 {i} {o} 143\nRPS2 {i} {o} 143\nRPO {o} 0 95.3\n"
+    def bsf(i, o):      # AM broadcast band-stop
+        return f"LS1 {i} sx1 15u\nRS1x sx1 s1 0.8\nCS1 {i} s1 3.3n\nLS2 s1 sx2 4.7u\nRS2x sx2 sx3 0.4\nCS2 sx3 0 5.6n\nLS3 s1 sx4 10u\nRS3x sx4 {o} 0.8\nCS3 s1 {o} 1.5n\n"
+    def hpf(i, o):      # 2 MHz high-pass
+        return f"CH1 {i} h1 1.5n\nLH1 h1 hx1 3.3u\nRH1 hx1 0 0.4\nCH2 h1 h2 910p\nLH2 h2 hx2 3.3u\nRH2 hx2 0 0.4\nCH3 h2 {o} 1.5n\n"
+    s += switched('at', 'n0', 'n1', pad, fe.get('att'))
+    cn = 'n1' if fe.get('clamp', 'after') == 'after' else 'n0'
+    s += f"RKD {cn} dcl 1m\n"                                                  # current-sense link for the clamp
     for k in range(4):   # two strings of four 1N4148, one each way
-        s += f"DPA{k} {a if k==0 else 'pa%d'%k} {'pa%d'%(k+1) if k<3 else '0'} D4148\nDPB{k} {'0' if k==0 else 'pb%d'%k} {'pb%d'%(k+1) if k<3 else a} D4148\n"
-    n = 'in'
-    if fe.get('bsf'):   # AM broadcast band-stop
-        s += f"LS1 {n} sx1 15u\nRS1x sx1 s1 0.8\nCS1 {n} s1 3.3n\nLS2 s1 sx2 4.7u\nRS2x sx2 sx3 0.4\nCS2 sx3 0 5.6n\nLS3 s1 sx4 10u\nRS3x sx4 s2 0.8\nCS3 s1 s2 1.5n\n"; n = 's2'
-    if fe.get('hpf'):   # 2 MHz high-pass
-        s += f"CH1 {n} h1 1.5n\nLH1 h1 hx1 3.3u\nRH1 hx1 0 0.4\nCH2 h1 h2 910p\nLH2 h2 hx2 3.3u\nRH2 hx2 0 0.4\nCH3 h2 h3 1.5n\n"; n = 'h3'
+        s += f"DPA{k} {'dcl' if k==0 else 'pa%d'%k} {'pa%d'%(k+1) if k<3 else '0'} D4148\nDPB{k} {'0' if k==0 else 'pb%d'%k} {'pb%d'%(k+1) if k<3 else 'dcl'} D4148\n"
+    s += switched('bs', 'n1', 'n2', bsf, fe.get('bsf'))
+    s += switched('hp', 'n2', 'n3', hpf, fe.get('hpf'))
+    n = 'n3'
     # fixed low-pass (Build A values)
     s += f"CF1 {n} 0 43p\nLF1 {n} fx1 220n\nRF1 fx1 f2 1.0\nCF2 f2 0 100p\nLF2 f2 fx2 270n\nRF2 fx2 f3 1.3\nCF3 f3 0 100p\nLF3 f3 fx3 220n\nRF3 fx3 tp 1.0\nCF4 tp 0 43p\n"
     return s
@@ -60,11 +111,11 @@ def frontend(P):
 def build(P):
     N = P['N']; half = N//2; par = P['PAR']; Q = P['Q']
     k = np.sqrt(1 - P['LLEAK']/P['TLP']) if par else 0.9999999
-    s = MODELS + f"""
-VCC vcc 0 {P['VCC']}
-VREFS vr0 0 {P['VREF']}
-RVR vr0 vref 10
-""" + frontend(P) + f"""CVR vref 0 10u
+    sup, vtap = supply(P)
+    s = MODELS + (f".options temp={P['TEMP']}\n" if 'TEMP' in P else "")
+    if P.get('BF4401'):   # plain Gummel-Poon 2N4401 with an explicit current gain, for the tolerance runs
+        s += f".model Q4401V NPN(IS=26.03f BF={P['BF4401']} VAF=90.7 IKF=0.3 BR=1.01 RB=10 RC=0.5 CJC=11.01p MJC=.3763 VJC=.75 CJE=24.07p MJE=.3641 VJE=.75 TR=233.7n TF=466.5p XTB=1.5)\n"
+    s += "\n" + sup + reference(P, vtap['s']) + frontend(P) + f"""CVR vref 0 10u
 LP tp 0 {P['TLP']}
 LSEC s 0 {4*P['TLP']}
 KT LP LSEC {k:.9f}
@@ -77,7 +128,7 @@ XQ1 vcd b1q e1q {Q}
 RE1Q e1q 0 {P['REQ1']}
 RS2 e1q b2q {P['RS2']}
 XQ2 vcd b2q e2q {Q}
-RVD vcc vcd {P['RV']}
+RVD {vtap['d']} vcd {P['RV']}
 CVD vcd 0 100n
 C7 e2q bus 2.2u
 RBLD bus 0 1Meg
@@ -99,9 +150,9 @@ LCB jb tb0 {P.get('LCARD', 1e-12)}
         s += f"""
 CI{i} {tap} pi{i} 220n
 RI{i} pi{i} b{i} {P['RI']}
-RBA{i} b{i} vcc {P['RBA']}
+RBA{i} b{i} {vtap[i]} {P['RBA']}
 RBB{i} b{i} 0 {P['RBB']}
-RV{i} vcc vr{i} {P['RV']}
+RV{i} {vtap[i]} vr{i} {P['RV']}
 CV{i} vr{i} 0 100n
 """
         if P['RCW']:
@@ -171,7 +222,7 @@ def twotone(P, f1, f2, pdbm, grid=200e3, node='p1'):
                 iip2=pdbm+(fund-im2), iip2_diff=pdbm+(fund-im2d), oip3=fund+(fund-im3)/2)
 
 def power(P):
-    o = op(P); return P['VCC']*abs(o['vcc#branch']) + P['VREF']*abs(o.get('vrefs#branch', 0)), o
+    o = op(P); return P['VCC']*abs(o['vcc#branch']) + (P['VREF']*abs(o.get('vrefs#branch', 0)) if P.get('REF') != 'real' else 0), o
 
 def quick(name, upd):
     try:

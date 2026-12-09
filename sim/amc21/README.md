@@ -86,3 +86,9 @@ Simulated noise figure is about 10 dB (11.5 dB for C).
 - Parasitics are estimates (8 nH bus segments, 0.03 pF between adjacent jacks, lead inductances).
   Real isolation will be set by layout and grounding; treat 50 dB at 30 MHz as the working target.
 - The stability screen does not prove stability. Option B in particular needs bench confirmation.
+
+## Revision C
+
+`mc2.py` now models the R12 / D9 reference, the regulator and VCC rail, the 10 dB pad and the relays (assumptions listed at the top of the file).
+`tol.py` gives the bias spread (`results_revc_bias.txt`, `.json`); `revc.py` gives the switch combinations, overload, two-tone and stability results (`results_revc.txt`, `.json`).
+The earlier result files (`results_v1`, `_v2`, `_round2`) were produced with the ideal reference and supply.

@@ -104,7 +104,7 @@ for i, net in enumerate(D.flags):
 texts.append(f'(text "PWR_FLAG markers (ERC)" (at {fx:.2f} {fy-8:.2f} 0) {eff(just="left")} (uuid {U()}))')
 texts.append(f'(text "{D.notes}" (at 20.32 {PH-40:.2f} 0) {eff(just="left")} (uuid {U()}))')
 hdr = f'(kicad_sch (version 20230121) (generator eeschema)\n  (uuid {ROOT})\n  (paper "{PAPER}")\n'
-hdr += f'  (title_block (title "{D.title}") (date "2026-12-08") (rev "A-draft1") (company "K2AAM") (comment 1 "{D.comment}") (comment 2 "Simulated design; hardware unbuilt"))\n'
+hdr += f'  (title_block (title "{D.title}") (date "2026-12-09") (rev "C") (company "K2AAM") (comment 1 "{D.comment}") (comment 2 "Simulated design; hardware unbuilt"))\n'
 hdr += "  (lib_symbols\n" + "\n".join("    " + ser(v) for v in libs.values()) + "\n  )\n"
 open(f"{D.name}.kicad_sch", "w").write(hdr + "\n".join("  " + t for t in items + texts) + '\n  (sheet_instances (path "/" (page "1")))\n)\n')
 print(D.name, "parts", len(D.P), "items", len(items))

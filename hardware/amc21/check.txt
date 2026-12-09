@@ -1,3 +1,4 @@
-== amc21_single: 228 components, 134 nets, 494 pin connections
-   matched 166 simulation elements to parts; 63 parts are board-only (connectors, supply, test points)
+== amc21_single: 233 components, 137 nets, 508 pin connections
+   matched 173 simulation elements to parts; 61 parts are board-only (connectors, supply, test points)
+   switching: 368 contact assertions over 16 relay states; coil, flyback, indicator-feed and J7 pinout checks done
 RESULT: PASS

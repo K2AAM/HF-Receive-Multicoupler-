@@ -32,44 +32,34 @@ board. They are the electrical source for layout; use the signal-path drawing to
 
 KiCad 7 has no command-line ERC; run Inspect > Electrical Rules Checker once in the GUI.
 
-## Single 8-port board, revision B (current; first-pass layout, not yet ready to order)
+## Single 8-port board, revision C (current; not yet ready to order)
 
-One board for eight receivers, for a 3D-printed case with metal panels at the connector edges.
+Full description, check results, bring-up and open items: [`docs/amc21-revC.md`](../../docs/amc21-revC.md).
 
 | File | What it is |
 | --- | --- |
-| `design_single.py` | Parts and nets (source of truth) |
-| `amc21_single.kicad_sch`, `.pdf`, `.net` | Schematic, 228 parts: 201 to fit, 16 push-pull option parts, the rest test points, fence pads and mounting holes |
+| `design_single.py` | Parts and nets (source of truth), plus the off-board panel and enclosure parts |
+| `amc21_single.kicad_sch`, `.pdf`, `.net` | Schematic, 233 parts: 206 to fit, 16 push-pull option parts |
 | `amc21_single.kicad_pcb` | Board, 212 x 141.6 mm, 2 layers |
-| `place_single.py`, `port_template.json` | Placement, pre-routed rails, and the copper template every port is laid from |
+| `place_single.py`, `port_template.json` | Placement, pre-routed rails and links, and the copper template every port is laid from |
 | `img/amc21_single_front.png`, `_back.png` | Copper views |
 | `amc21_signal_path.png` | Readable signal-path schematic |
-| `BOM_amc21_single.csv` | Bill of materials |
+| `panel/panel_wiring.png`, `front_panel.png`, `chassis_drilling.png` (and `.pdf`) | Panel wiring, dimensioned front panel, chassis drilling (`make_panel.py`) |
+| `BOM_amc21_single.csv`, `BOM_amc21_panel_enclosure.csv` | Bills of materials |
 | `routing_summary.txt`, `check.txt`, `check_pcb.txt`, `amc21_single.drc.rpt` | Check results |
 
-**What revision B added (2026-12-08)**
+Regenerate everything for this board:
 
-- Board-mounted BNCs (Amphenol 031-5431-10RFX): eight outputs along the rear edge at 25 mm pitch, ANT A and ANT B on the left edge.
-- A/B antenna select relay K1; its second pole loads the unused antenna with 51 ohm. A gas tube at each jack.
-- Relay-switched 10 dB input pad (K2), AM band-stop (K3) and 2 MHz high-pass (K4). Relays released = antenna A, pad out, filters out.
-  Panel toggles only ground the coil lines on header J7 (GND, ANT, ATT, BS, HP, LED); no RF goes to the panel.
-- Supply input: board-mounted 2.1 mm jack, polyfuse, Schottky, TVS, 100 uH in each leg, then the LM2940. Relay coils run from the unregulated side.
-- T1 footprint with a 24 x 28 mm clear area for a larger or stacked core, all four wire pads in one row outside the core area.
-- Filter toroids spaced about 20 mm apart, each filter folded below its relay; pads for two optional solder-in shield fences (FN1, FN2).
-- 10 k bleed resistor on every output. Second collector bypass (C24) at Q2. R2 now biases Q1 from the decoupled collector rail.
+    python3 make_sch.py design_single
+    kicad-cli sch export netlist -o amc21_single.net amc21_single.kicad_sch
+    kicad-cli sch export pdf -o amc21_single.pdf amc21_single.kicad_sch
+    python3 check.py > check.txt
+    ./best_of.sh 3                      # route three times, keep the best (needs Freerouting, Java, xvfb-run)
+    /usr/bin/python3 check_pcb.py > check_pcb.txt
+    /usr/bin/python3 score.py > routing_summary.txt
+    python3 make_bom.py && python3 draw.py && python3 make_panel.py
 
-**Layout.** Signal runs along the top from the left-edge inputs to T1, then the two followers run back down to the board centre,
-where R10 and R11 feed bus A (ports 1-4) and bus B (ports 5-8). All eight ports are laid from one copper template and are identical.
-RF trace lengths are in `routing_summary.txt`; the K2-to-K3 link (21 mm) is on the bottom layer.
-
-**Checks.** 0 unrouted connections; 0 DRC violations other than library-compare notices (`lib_footprint_*`); every pad on the net the
-schematic says; schematic matches the simulation (166 elements, attenuator out and both filters in); no signal vias.
-The simulation was re-run after the R2 change: gain, isolation and intercepts are unchanged.
-
-**Known loose ends.** The area right of T1 is still empty. The ground pour beside port 4 is broken up by the VREF feed between ports 4 and 5.
-The autorouter is not deterministic: `route.sh single` was run three times and the best result kept (`score.py`).
-The relay's normally-closed / normally-open pin sense, and the barrel-jack, choke and relay footprints, are unverified against datasheets.
-The attenuator, relays and supply filter are not in the simulation.
+J7 is a keyed 2x5 header in revision C and is not compatible with the revision B six-pin harness.
 
 ## Front end plus cards (earlier variant, frozen)
 

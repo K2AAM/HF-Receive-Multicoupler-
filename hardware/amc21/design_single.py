@@ -1,28 +1,33 @@
-"""Single 8-port board, revision B: board-mounted BNCs, A/B antenna input, relay-switched 10 dB attenuator and filters,
-filtered supply input, room for a larger T1, shield-fence pads, bleed resistors on the outputs.
+"""Single 8-port board, revision C. Source of truth for the schematic, netlist, board and BOM.
+Input chain: ANT A / ANT B (gas tube each) -> K1 select -> K2 10 dB pad -> diode clamp -> K3 AM band-stop -> K4 2 MHz high-pass
+-> fixed low-pass -> T1. The clamp now follows the pad, so the pad lowers the level at the diodes as well as at the amplifier.
 Net names follow sim/amc21/mc2.py where a simulation node exists; `gen` is the simulation element.
-Relay contacts (KEMET EC2): 4 and 9 common, 3 and 10 normally closed, 5 and 8 normally open; coil 1 (+) and 12."""
+Relay contacts (KEMET EC2, non-latching): 4 and 9 common, 3 and 10 normally closed, 5 and 8 normally open; coil 1 (+) and 12.
+That pin sense is the one drawn in KiCad's Relay:EC2-xNU library symbol, which cites the KEMET datasheet."""
 from common import *
-D = Design("amc21_single", "HF receive multicoupler - single 8-port board", "AMC-21 architecture, 12 V, eight outputs, rev B")
+D = Design("amc21_single", "HF receive multicoupler - single 8-port board", "AMC-21 architecture, 12 V, eight outputs, rev C")
 a = D.add
 def relay(ref, com1, nc1, no1, com2, nc2, no2, ctl, note):
     a(ref, RLY, "EC2-12NU", FP["RLY"], {"1": "UIN", "12": ctl, "4": com1, "3": nc1, "5": no1, "9": com2, "10": nc2, "8": no2}, RLY_MPN, note)
-D.section("ANTENNA INPUTS, A/B SELECT AND PROTECTION", 9)
+D.section("ANTENNA INPUTS AND A/B SELECT (K1)", 9)
 a("J1", COAX, "ANT A", FP["BNC"], {"1": "ANTA", "2": "GND"}, BNC_MPN, "Left edge")
 a("J8", COAX, "ANT B", FP["BNC"], {"1": "ANTB", "2": "GND"}, BNC_MPN, "Left edge")
 a("GDT1", ("Device", "GDT_2Pin"), "90V", FP["GDT"], {"1": "ANTA", "3": "GND"}, "Bourns 2027-09-BLF")
 a("GDT2", ("Device", "GDT_2Pin"), "90V", FP["GDT"], {"1": "ANTB", "3": "GND"}, "Bourns 2027-09-BLF")
 relay("K1", "IN", "ANTA", "ANTB", "TERM", "ANTB", "ANTA", "KC1", "Antenna select: released = A. Second pole terminates the unused antenna in R14")
 a("R14", RES, "51", FP["R"], {"1": "TERM", "2": "GND"}, mfr25("51R"), "Load for the unselected antenna")
-for k in range(4):
-    a(f"D{k+1}", DIO, "1N4148", FP["D35"], {"2": "IN" if k == 0 else f"PA{k}", "1": f"PA{k+1}" if k < 3 else "GND"}, "onsemi 1N4148", gen=f"DPA{k}")
-for k in range(4):
-    a(f"D{k+5}", DIO, "1N4148", FP["D35"], {"2": "GND" if k == 0 else f"PB{k}", "1": f"PB{k+1}" if k < 3 else "IN"}, "onsemi 1N4148", gen=f"DPB{k}")
 D.section("10 dB INPUT ATTENUATOR (K2)", 9)
-relay("K2", "IN", "BYP0", "AT_IN", "FA", "BYP0", "AT_OUT", "KC2", "Released = bypassed")
-a("R15", RES, "95.3", FP["R"], {"1": "AT_IN", "2": "GND"}, mfr25("95R3"), "10 dB pi pad")
-a("R16", RES, "71.5", FP["R"], {"1": "AT_IN", "2": "AT_OUT"}, mfr25("71R5"), "10 dB pi pad")
-a("R17", RES, "95.3", FP["R"], {"1": "AT_OUT", "2": "GND"}, mfr25("95R3"), "10 dB pi pad")
+relay("K2", "IN", "BYP0", "AT_IN", "FA", "BYP0", "AT_OUT", "KC2", "Released = bypassed. Pad sits ahead of the clamp")
+a("R15", RES, "191", FP["R"], {"1": "AT_IN", "2": "GND"}, mfr25("191R"), "Pad input shunt, half (191 || 191 = 95.5)", gen="RPI1")
+a("R18", RES, "191", FP["R"], {"1": "AT_IN", "2": "GND"}, mfr25("191R"), "Pad input shunt, half", gen="RPI2")
+a("R16", RES, "143", FP["R"], {"1": "AT_IN", "2": "AT_OUT"}, mfr25("143R"), "Pad series arm, half (143 || 143 = 71.5)", gen="RPS1")
+a("R23", RES, "143", FP["R"], {"1": "AT_IN", "2": "AT_OUT"}, mfr25("143R"), "Pad series arm, half", gen="RPS2")
+a("R17", RES, "95.3", FP["R"], {"1": "AT_OUT", "2": "GND"}, mfr25("95R3"), "Pad output shunt", gen="RPO")
+D.section("DIODE CLAMP (after the pad)", 9)
+for k in range(4):
+    a(f"D{k+1}", DIO, "1N4148", FP["D35"], {"2": "FA" if k == 0 else f"PA{k}", "1": f"PA{k+1}" if k < 3 else "GND"}, "onsemi 1N4148", gen=f"DPA{k}")
+for k in range(4):
+    a(f"D{k+5}", DIO, "1N4148", FP["D35"], {"2": "GND" if k == 0 else f"PB{k}", "1": f"PB{k+1}" if k < 3 else "FA"}, "onsemi 1N4148", gen=f"DPB{k}")
 D.section("AM BROADCAST BAND-STOP (K3)", 9)
 relay("K3", "FA", "BYP1", "BS_IN", "FC", "BYP1", "BS_OUT", "KC3", "Released = bypassed")
 a("L4", IND, "15u", FP["LT"], {"1": "BS_IN", "2": "S1"}, "Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)", gen="LS1")
@@ -70,29 +75,33 @@ a("C16", CAP, "2.2u film", FP["CF7"], {"1": "E2Q", "2": "BUS"}, "KEMET R82CC4220
 a("R10", RES, "2.2", FP["R"], {"1": "BUS", "2": "BUSA"}, mfr25("2R2"), "Ports 1-4", gen="RB1")
 a("R11", RES, "2.2", FP["R"], {"1": "BUS", "2": "BUSB"}, mfr25("2R2"), "Ports 5-8", gen="RB2")
 D.section("SINK REFERENCE", 9)
-a("R12", RES, "2k", FP["R"], {"1": "VCC", "2": "VREF"}, mfr25("2K"), "About 5 mA through the LED")
-a("D9", LED, "red LED (1.8 V)", FP["LED"], {"2": "VREF", "1": "GND"}, "standard red 3 mm LED, e.g. Kingbright WP710A10ID", "Sink reference; its tempco tracks Vbe")
+a("R12", RES, "1.5k", FP["R"], {"1": "VCC", "2": "VREF"}, mfr25("1K5"), "6.8 mA: about 5 mA in the LED after the nine sink bases take theirs", gen="RREF")
+a("D9", LED, "red LED (1.8 V)", FP["LED"], {"2": "VREF", "1": "GND"}, "standard red 3 mm LED, e.g. Kingbright WP710A10ID", "Sink reference, not an indicator; its tempco tracks Vbe", gen="DREF")
 a("C17", CPOL, "10u 25V", FP["E5"], {"1": "VREF", "2": "GND"}, "Panasonic ECA-1EM100", gen="CVR")
 D.section("13.8 V INPUT, FILTER AND 12 V REGULATOR", 9)
-a("J6", ("Connector", "Barrel_Jack_Switch"), "13.8 V DC IN (2.1 mm, centre +)", FP["DCJ"], {"1": "J6A", "2": "J6B", "3": "J6B"}, "CUI PJ-102AH or equivalent (confirm footprint)", "Left edge")
-a("F1", ("Device", "Polyfuse"), "0.75A PTC", FP["PTC"], {"1": "J6A", "2": "FIN"}, "Littelfuse RXEF075")
-a("D10", SCH, "1N5819", FP["D41"], {"2": "FIN", "1": "UINA"}, "onsemi 1N5819", "Reverse-polarity protection")
-a("D11", ("Device", "D_TVS"), "P6KE18CA", FP["D15"], {"1": "UINA", "2": "J6B"}, "Littelfuse P6KE18CA (bidirectional)", "Clamps supply spikes below the regulator's 26 V limit")
-a("L9", IND, "100u 1A", FP["LRAD"], {"1": "UINA", "2": "UIN"}, "Bourns RLB0914-101KL (candidate; confirm footprint)", "Positive leg")
-a("L10", IND, "100u 1A", FP["LRAD"], {"1": "J6B", "2": "GND"}, "Bourns RLB0914-101KL (candidate; confirm footprint)", "Negative leg: keeps supply-lead RF off the board ground")
-a("C18", CPOL, "100u 25V", FP["E8"], {"1": "UIN", "2": "GND"}, "Panasonic ECA-1EM101")
+a("J6", ("Connector", "Barrel_Jack_Switch"), "13.8 V DC IN (2.0 mm pin, centre +)", FP["DCJ"], {"1": "J6A", "2": "J6B", "3": "J6B"}, "Same Sky (CUI) PJ-102AH", "Left edge. 1 = centre pin, 2 = sleeve, 3 = sleeve switch")
+a("F1", ("Device", "Polyfuse"), "0.9A PTC 30V", FP["PTC"], {"1": "J6A", "2": "UINA"}, "Littelfuse RUEF090", "0.07 to 0.12 ohm (0.22 after a trip); body 7.4 x 3.0, 5.1 mm leads")
+a("D11", ("Device", "D_Zener"), "P6KE18A", FP["D15"], {"1": "UINA", "2": "J6B"}, "Littelfuse P6KE18A (unidirectional)",
+  "Surge clamp (25.2 V max at 24 A) and reverse-polarity shunt: a reversed supply forward-biases it and trips F1")
+a("L9", IND, "100u 1A", FP["LRAD"], {"1": "UINA", "2": "UIN"}, "Bourns RLB0914-101KL", "Positive leg. 8.7 mm dia, 5.0 mm leads, 0.28 ohm max")
+a("L10", IND, "100u 1A", FP["LRAD"], {"1": "J6B", "2": "GND"}, "Bourns RLB0914-101KL", "Negative leg: keeps supply-lead RF off the board ground")
+a("C18", CPOL, "100u 35V", FP["E8"], {"1": "UIN", "2": "GND"}, "Panasonic ECA-1VM101 (confirm 8 x 11.5 can, 3.5 mm leads)", "35 V: above the 25.2 V the TVS can let through")
 a("C19", CAP, "100n X7R", FP["CK"], {"1": "UIN", "2": "GND"}, "KEMET C320C104K5R5TA")
-a("U1", ("Regulator_Linear", "L7812"), "LM2940CT-12", FP["U1"], {"1": "UIN", "2": "GND", "3": "VCC"}, "TI LM2940CT-12/NOPB", "Low-dropout; needs C20 for stability. 0.5 W: small heatsink")
-a("C20", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic ECA-1EM470", "LM2940 output capacitor: 22 uF minimum, ESR 0.1 to 1 ohm")
+a("U1", ("Regulator_Linear", "L7812"), "LM2940CT-12", FP["U1"], {"1": "UIN", "2": "GND", "3": "VCC"}, "TI LM2940CT-12/NOPB", "Low-dropout; needs C20 for stability. 0.5 to 0.8 W at 13.8 V in, about 1.2 W at 15 V: fit a small clip-on TO-220 heatsink")
+a("C20", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic EEU-FR1E470 (0.30 ohm at 100 kHz, 5 x 11, 2.0 mm leads)", "LM2940 output capacitor: 22 uF minimum, ESR 0.1 to 1 ohm. Do not substitute a general-purpose part")
 a("C21", CAP, "100n X7R", FP["CK"], {"1": "VCC", "2": "GND"}, "KEMET C320C104K5R5TA")
-a("C22", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic ECA-1EM470", "Far end of the port VCC rail")
+a("C22", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic EEU-FR1E470 (0.30 ohm at 100 kHz, 5 x 11, 2.0 mm leads)", "Far end of the port VCC rail")
 a("C23", CAP, "100n X7R", FP["CK"], {"1": "VCC", "2": "GND"}, "KEMET C320C104K5R5TA", "Far end of the port VCC rail")
-D.section("RELAY COILS AND FRONT-PANEL HEADER", 9)
-a("J7", ("Connector_Generic", "Conn_01x06"), "PANEL: GND ANT ATT BS HP LED", FP["HDR6"], {"1": "GND", "2": "KC1", "3": "KC2", "4": "KC3", "5": "KC4", "6": "LEDA"}, "2.54 mm header",
-  "Each panel toggle connects its relay line to GND (pin 1). Power LED between pin 6 (+) and pin 1")
+D.section("RELAY COILS, FRONT-PANEL HEADER AND INDICATOR FEEDS", 9)
+a("J7", ("Connector_Generic", "Conn_02x05_Odd_Even"), "PANEL 2x5", FP["HDR10"],
+  {"1": "GND", "2": "LEDA", "3": "KC1", "4": "LA1", "5": "KC2", "6": "LA2", "7": "KC3", "8": "LA3", "9": "KC4", "10": "LA4"},
+  "Wurth 61201021621 or any shrouded, keyed 2x5 2.54 mm box header (candidate; confirm stock)",
+  "1 GND, 2 POWER LED +, then pairs: 3/4 ANT (KC1 / LED +), 5/6 ATT, 7/8 AM REJECT, 9/10 HPF. NOT compatible with the rev B six-pin harness")
 for i in range(4):
-    a(f"D{12+i}", DIO, "1N4148", FP["D35"], {"1": "UIN", "2": f"KC{i+1}"}, "onsemi 1N4148", f"Coil flyback diode for K{i+1}")
-a("R13", RES, "2.7k", FP["R"], {"1": "UIN", "2": "LEDA"}, mfr25("2K7"), "Panel power LED, about 4 mA")
+    a(f"D{12+i}", DIO, "1N4148", FP["D35"], {"1": "UIN", "2": f"KC{i+1}"}, "onsemi 1N4148", f"Coil flyback diode for K{i+1}; also limits the reverse voltage on that LED to one diode drop")
+a("R13", RES, "3.3k", FP["R"], {"1": "UIN", "2": "LEDA"}, mfr25("3K3"), "POWER LED feed, 3.3 mA")
+for i, n in enumerate(["ANT B", "ATT", "AM REJECT", "HPF"]):
+    a(f"R{19+i}", RES, "3.3k", FP["R"], {"1": "UIN", "2": f"LA{i+1}"}, mfr25("3K3"), f"{n} LED feed, 3.3 mA: the panel LED goes from LA{i+1} (anode) to KC{i+1} (cathode), across the coil of K{i+1}")
 D.section("TEST POINTS, SHIELD FENCES AND MOUNTING", 9)
 for i, n in enumerate(["VCC", "VREF", "E2Q", "E1Q", "GND"]):
     a(f"TP{i+1}", TPS, n, FP["TP"], {"1": n}, "Keystone 5000")
@@ -120,9 +129,24 @@ for i in range(1, 9):
     a(f"C{b+3}", CAP, "1u film", FP["CF"], {"1": f"OC{i}", "2": f"P{i}"}, "WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)", gen=f"CO{i}")
     a(f"R{b+9}", RES, "10k", FP["R"], {"1": f"P{i}", "2": "GND"}, mfr25("10K"), "Bleeds static off an unconnected output")
     a(f"J{b}", COAX, f"OUT {i}", FP["BNC"], {"1": f"P{i}", "2": "GND"}, BNC_MPN, "Rear edge")
-D.flags = ["GND", "VCC", "UIN", "J6A", "J6B"]
+D.flags = ["GND", "UIN"]      # VCC is driven by U1's power-output pin and must not carry a PWR_FLAG as well
 D.paper = ("A1", 841.0, 594.0)
-D.notes = ("Single 8-port board, rev B. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
-           "Relays released: antenna A, attenuator out, both switched filters out. Panel toggles ground the KC lines (J7).\\n"
+D.notes = ("Single 8-port board, rev C. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
+           "Relays released: antenna A, attenuator out, both switched filters out. Panel toggles ground the KC lines (J7 pins 3, 5, 7, 9).\\n"
+           "Panel LEDs: anode to LAn, cathode to KCn (commanded state, not contact closure). POWER LED: anode J7-2, cathode J7-1.\\n"
            "Plain port stage: wire link at Rx4, 100 ohm at Rx6, leave Cx2 and Rx7 out. Push-pull option: Rx4 = 33, Rx6 = 1k, Cx2 = 10n, Rx7 = 68.\\n"
-           "Simulated design, hardware unbuilt. Confirm the EC2 relay's NC/NO pin sense and the barrel-jack and choke footprints before ordering.")
+           "Simulated design, hardware unbuilt.")
+# Parts that are not on the board: front panel, harness, enclosure. (qty, item, part, note)
+D.offboard = [
+ (4, "Toggle switch, SPDT on-none-on, maintained, solder lug, 1/4-40 bushing (6.35 mm hole)", "C&K 7101SYZQE", "ANT, ATT, AM REJECT, HPF. Centre lug to GND, one end lug to KCn"),
+ (1, "LED 3 mm green, diffused", "Kingbright WP710A10SGD (candidate; confirm stock)", "POWER"),
+ (1, "LED 3 mm red, diffused", "Kingbright WP710A10ID", "ANT B"),
+ (3, "LED 3 mm yellow, diffused", "Kingbright WP710A10YD (candidate; confirm stock)", "ATT, AM REJECT, HPF"),
+ (5, "LED panel clip for 3 mm LED, 4.4 mm hole, panel up to 3 mm", "Kingbright RTC-31", "Sized for Kingbright LEDs"),
+ (1, "IDC socket 2x5, 2.54 mm, with strain relief", "Wurth 61201023021 (candidate; confirm stock)", "Mates with J7"),
+ (1, "Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm", "3M 3365/10 or equivalent", "J7 to the panel"),
+ (1, "Aluminium chassis 12 x 8 x 2.5 in (305 x 203 x 64 mm), 0.05 in wall", "Hammond 1444-12825", "Enclosure, used open side up"),
+ (1, "Aluminium plate for the above", "Hammond 1434-22", "Lid"),
+ (1, "Aluminium sheet 1.5 mm, 70 x 40 mm", "cut to the drawing", "Connector plate over the left-wall window"),
+ (6, "M3 x 6 mm threaded standoff, brass or aluminium, with M3 screws", "any", "Board mounting, bonds board ground to the chassis"),
+]

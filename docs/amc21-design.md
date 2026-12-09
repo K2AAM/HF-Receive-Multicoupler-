@@ -90,3 +90,7 @@ The clamp diodes cost nothing at 0 dBm per tone. At +10 dBm per tone IIP3 falls 
 - BFQ19S is on last-time-buy until 2027-05-15: order spares.
 - 2N3866 alternative needs larger driver stoppers (100 and 47 ohm) and a TO-39 footprint.
 - First-pass layouts exist; footprints still need checking against real parts, and no enclosure is chosen.
+
+## Revision C
+
+The current board is revision C: pad ahead of the clamp, panel indicators on a 2x5 header, corrected supply input, and a simulation that models the real reference and supply rail. See [amc21-revC.md](amc21-revC.md).

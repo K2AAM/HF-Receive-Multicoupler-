@@ -24,3 +24,7 @@ with open(f"BOM_{D.name}.csv", "w", newline="") as f:
     for (val, mpn, fp, dnp), refs in g.items(): w.writerow([len(refs), " ".join(refs), val, mpn, fp, "no (push-pull option)" if dnp else "yes"])
 print("single board:", sum(len(r) for (v, m, f, d), r in g.items() if not d), "parts to fit,", sum(len(r) for (v, m, f, d), r in g.items() if d), "optional")
 print("lines:", len(order), "| BFQ19S:", sum(n for (v, m), n in order.items() if "BFQ19S" in v), "| 2N4401:", sum(n for (v, m), n in order.items() if v == "2N4401"))
+if getattr(D, "offboard", None):
+    with open("BOM_amc21_panel_enclosure.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["Qty", "Item", "Part", "Use"]); w.writerows(D.offboard)
+    print("panel and enclosure lines:", len(D.offboard))

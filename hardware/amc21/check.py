@@ -1,6 +1,7 @@
-"""Checks on the KiCad-exported netlists:
- 1. rule check (duplicate refs, missing footprints, single-pin nets, undriven power pins);
- 2. connectivity and values against the simulation netlist (sim/amc21/mc2.py).
+"""Checks on the KiCad-exported netlist of the single board:
+ 1. rule check (duplicate refs, missing footprints, single-pin nets, undriven power pins, PWR_FLAG on a net that a power output already drives);
+ 2. connectivity and values against the simulation netlist (sim/amc21/mc2.py);
+ 3. relay contacts and defaults for all 16 switch combinations, coil / flyback / indicator wiring and the J7 pinout.
 Usage: python3 check.py   (after make_sch.py and kicad-cli netlist export for both boards)"""
 import re, sys, os, collections, importlib
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../sim/amc21"))
@@ -25,9 +26,9 @@ class UF:
         return x
     def u(s, a, b): s.p[s.f(a)] = s.f(b)
 def sim_elements(pushpull=True):
-    P = copy.deepcopy(mc2.BASE); P.update(FE=dict(bsf=1, hpf=1))
+    P = copy.deepcopy(mc2.BASE); P.update(FE=dict(att=1, bsf=1, hpf=1))
     if pushpull: P.update(RCW=33, RWS=68)
-    net = mc2.build(P); net = net[net.index("VCC vcc"):]      # skip model/subckt definitions
+    net = mc2.build(P); net = net[net.index("\nVCC "):]      # skip model/subckt definitions
     el = {}
     for ln in net.splitlines():
         t = ln.split()
@@ -37,8 +38,8 @@ def sim_elements(pushpull=True):
         elif n[0] in "QX": el[n] = (t[1:4], t[4])
     return el
 # simulation-only elements: series-loss resistors and parasitic inductors are shorts; the rest are ignored
-SIM_SHORT = r"^(RS[123]x|RH[12]|RF[123]|LBS\d+|LCA|LCB|LO\d+|RLINK)$"
-SIM_IGNORE = r"^(CGDT|CT[12]|CBS\d+|CPC\d+|CADJ\d+|CES\d+|RBLD|RZ.*|VCC|VREFS|RVR|KT)$"
+SIM_SHORT = r"^(RS[123]x|RH[12]|RF[123]|LBS\d+|LCA|LCB|LO\d+|RLINK|RK\w+|LK\w+|RRL\w+|LRL\w+)$"      # relay contacts and rail trace included
+SIM_IGNORE = r"^(CGDT|CT[12]|CBS\d+|CPC\d+|CADJ\d+|CES\d+|RBLD|RZ.*|CZ\d+|LZ\d+|CK\w+|VCC|VREFS|RVR|KT)$"
 def check(modname, merges, sim_filter, fails):
     D = importlib.import_module(modname).D
     comps, nets = kicad_nets(D.name)
@@ -53,6 +54,7 @@ def check(modname, merges, sim_filter, fails):
         if len(nodes) < 2: fails.append(f"{D.name}: net {n} has a single pin {nodes}")
         if types.count("power_out") > 1: fails.append(f"{D.name}: net {n} has multiple drivers")
         if "power_in" in types and "power_out" not in types and n not in D.flags: fails.append(f"{D.name}: net {n} power input not driven")
+        if "power_out" in types and n in D.flags: fails.append(f"{D.name}: net {n} has a PWR_FLAG and a power-output pin (ERC pin conflict)")
     pin_net = {(r, p): n for n, nodes in nets.items() for r, p, _ in nodes}
     for p in D.P:      # schematic file agrees with the design table, pin by pin
         for pn, net in p["pins"].items():
@@ -112,10 +114,48 @@ def check(modname, merges, sim_filter, fails):
     missing = [n for n in el if re.match(sim_filter, n) and n not in used and not re.match(SIM_SHORT, n) and not re.match(SIM_IGNORE, n)]
     if missing: fails.append(f"{D.name}: simulation elements with no part on the board: {missing}")
     print(f"   matched {len(used)} simulation elements to parts; {len([p for p in D.P if not p.get('gen')])} parts are board-only (connectors, supply, test points)")
+def switching(modname, fails):
+    """Section 3: every relay state, from the design table (which section 1 has just proved equal to the exported netlist)."""
+    import itertools
+    D = importlib.import_module(modname).D; P = {p["ref"]: p for p in D.P}
+    def nets(state):
+        u = UF()
+        for k in range(4):
+            pins = P[f"K{k+1}"]["pins"]
+            for com, nc, no in (("4", "3", "5"), ("9", "10", "8")): u.u(pins[com], pins[no] if state[k] else pins[nc])
+        return u
+    n = 0
+    for st in itertools.product((0, 1), repeat=4):
+        u = nets(st); j = lambda a, b: u.f(a) == u.f(b); ant, att, bs, hp = st; want = []
+        sel, oth = ("ANTB", "ANTA") if ant else ("ANTA", "ANTB")
+        want += [(sel, "IN", True), (oth, "TERM", True), (oth, "IN", False), (sel, "TERM", False)]
+        for on, a, b, i, o in ((att, "IN", "FA", "AT_IN", "AT_OUT"), (bs, "FA", "FC", "BS_IN", "BS_OUT"), (hp, "FC", "FB", "HP_IN", "HP_OUT")):
+            want += [(a, i, bool(on)), (o, b, bool(on)), (a, b, not on)]         # network in the path, or both of its ends lifted and the bypass closed
+            if not on: want += [(i, a, False), (i, b, False), (o, a, False), (o, b, False)]
+        want += [("IN", "GND", False), ("FA", "GND", False), ("FB", "GND", False), ("ANTA", "ANTB", False)]
+        for a, b, exp in want:
+            n += 1
+            if j(a, b) != exp: fails.append(f"{D.name}: relays {st} (ANT B, ATT, AM REJECT, HPF): {a} and {b} {'should' if exp else 'should not'} be joined")
+    j7 = P["J7"]["pins"]
+    exp = {"1": "GND", "2": "LEDA", "3": "KC1", "4": "LA1", "5": "KC2", "6": "LA2", "7": "KC3", "8": "LA3", "9": "KC4", "10": "LA4"}
+    if j7 != exp: fails.append(f"{D.name}: J7 pinout {j7} differs from the documented one")
+    def two(net):   # parts with a pin on this net
+        return sorted((p["ref"], pn) for p in D.P for pn, nn in p["pins"].items() if nn == net)
+    for k in range(1, 5):
+        c = P[f"K{k}"]["pins"]
+        if (c["1"], c["12"]) != ("UIN", f"KC{k}"): fails.append(f"{D.name}: K{k} coil is on {c['1']}, {c['12']}")
+        if two(f"KC{k}") != sorted([(f"K{k}", "12"), (f"D{11+k}", "2"), ("J7", str(1 + 2 * k))]): fails.append(f"{D.name}: KC{k} carries {two(f'KC{k}')}")
+        if P[f"D{11+k}"]["pins"] != {"1": "UIN", "2": f"KC{k}"}: fails.append(f"{D.name}: flyback diode D{11+k} must have its cathode on UIN and anode on KC{k}")
+        if two(f"LA{k}") != sorted([(f"R{18+k}", "2"), ("J7", str(2 + 2 * k))]): fails.append(f"{D.name}: LA{k} carries {two(f'LA{k}')} (each LED needs its own resistor and nothing else)")
+        if P[f"R{18+k}"]["pins"]["1"] != "UIN": fails.append(f"{D.name}: R{18+k} must feed from UIN")
+    if two("LEDA") != sorted([("R13", "2"), ("J7", "2")]): fails.append(f"{D.name}: LEDA carries {two('LEDA')}")
+    if any(nn == "VREF" for nn in j7.values()) or [r for r, _ in two("VREF") if r.startswith("J")]: fails.append(f"{D.name}: VREF must not reach a connector")
+    print(f"   switching: {n} contact assertions over 16 relay states; coil, flyback, indicator-feed and J7 pinout checks done")
 fails = []
 # The earlier front-end and card variants are frozen and no longer checked: the simulation netlist has moved on (R2 now biases from VCD).
-check("design_single", [("IN", "BYP0"), ("BYP0", "FA"), ("FA", "BS_IN"), ("BS_OUT", "FC"), ("FC", "HP_IN"), ("HP_OUT", "FB")],   # attenuator out, both filters in
-      r"^(D|LS|CS|CH|LH|CF|LF|LP|LSEC|RT|CC1|RQ1|RS[12]$|XQ[12]$|RE1Q|RVD|CVD|QSD|RSED|RSBD|C7|RB[12]$|CVR|((CI|RI|RBA|RBB|RV|CV|RCW|XQP|QSP|RSEP|RSBP|CWP|RWSP|RO|CO)[1-8]$))", fails)
+check("design_single", [("ANTA", "IN"), ("IN", "AT_IN"), ("AT_OUT", "FA"), ("FA", "BS_IN"), ("BS_OUT", "FC"), ("FC", "HP_IN"), ("HP_OUT", "FB")],   # antenna A, attenuator and both filters in
+      r"^(D|RP[ISO]|RREF|LS|CS|CH|LH|CF|LF|LP|LSEC|RT|CC1|RQ1|RS[12]$|XQ[12]$|RE1Q|RVD|CVD|QSD|RSED|RSBD|C7|RB[12]$|CVR|((CI|RI|RBA|RBB|RV|CV|RCW|XQP|QSP|RSEP|RSBP|CWP|RWSP|RO|CO)[1-8]$))", fails)
+switching("design_single", fails)
 for f in fails: print("FAIL", f)
 print("RESULT:", "PASS" if not fails else f"FAIL ({len(fails)})")
 sys.exit(1 if fails else 0)

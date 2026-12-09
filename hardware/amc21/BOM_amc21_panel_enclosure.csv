@@ -1,0 +1,12 @@
+Qty,Item,Part,Use
+4,"Toggle switch, SPDT on-none-on, maintained, solder lug, 1/4-40 bushing (6.35 mm hole)",C&K 7101SYZQE,"ANT, ATT, AM REJECT, HPF. Centre lug to GND, one end lug to KCn"
+1,"LED 3 mm green, diffused",Kingbright WP710A10SGD (candidate; confirm stock),POWER
+1,"LED 3 mm red, diffused",Kingbright WP710A10ID,ANT B
+3,"LED 3 mm yellow, diffused",Kingbright WP710A10YD (candidate; confirm stock),"ATT, AM REJECT, HPF"
+5,"LED panel clip for 3 mm LED, 4.4 mm hole, panel up to 3 mm",Kingbright RTC-31,Sized for Kingbright LEDs
+1,"IDC socket 2x5, 2.54 mm, with strain relief",Wurth 61201023021 (candidate; confirm stock),Mates with J7
+1,"Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm",3M 3365/10 or equivalent,J7 to the panel
+1,"Aluminium chassis 12 x 8 x 2.5 in (305 x 203 x 64 mm), 0.05 in wall",Hammond 1444-12825,"Enclosure, used open side up"
+1,Aluminium plate for the above,Hammond 1434-22,Lid
+1,"Aluminium sheet 1.5 mm, 70 x 40 mm",cut to the drawing,Connector plate over the left-wall window
+6,"M3 x 6 mm threaded standoff, brass or aluminium, with M3 screws",any,"Board mounting, bonds board ground to the chassis"

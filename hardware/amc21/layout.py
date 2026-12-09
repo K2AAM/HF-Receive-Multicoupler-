@@ -4,7 +4,7 @@ import sys, importlib, pcbnew
 WHICH = {"fe": ("design_fe", "place_fe"), "card": ("design_card", "place_card"), "single": ("design_single", "place_single")}
 OX, OY = 40.0, 40.0
 LIBROOT = "/usr/share/kicad/footprints"
-POWER = ["VCC", "UIN", "UINA", "J6A", "J6B", "FIN", "VCD"] + [f"VR{i}" for i in range(1, 9)] + [f"VC{i}" for i in range(1, 9)]
+POWER = ["VCC", "UIN", "UINA", "J6A", "J6B", "VCD"] + [f"VR{i}" for i in range(1, 9)] + [f"VC{i}" for i in range(1, 9)]
 def V(x, y): return pcbnew.VECTOR2I(pcbnew.FromMM(OX + x), pcbnew.FromMM(OY + y))
 def load(fpid):
     lib, name = fpid.split(":")
@@ -48,6 +48,7 @@ def build(which, outfile):
             if num == "": continue
             if num not in p["pins"]: raise RuntimeError(f"{p['ref']} pad {num} has no net")
             pad.SetNet(nets[p["pins"][num]])
+            if p["ref"] in getattr(place, "SOLID_GND", ()) and p["pins"][num] == "GND": pad.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
         assert {pad.GetNumber() for pad in fp.Pads()} >= set(p["pins"]), (p["ref"], "symbol pin with no pad")
     for net, width, pts in getattr(place, "PREROUTE", []):      # straight, locked rails so the autorouter cannot unbalance them
         for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
