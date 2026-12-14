@@ -1,4 +1,4 @@
-"""Single source of mechanical dimensions for the enclosure, connector plate and front panel (revision C.1).
+"""Single source of mechanical dimensions for the enclosure, connector plate and front panel (revision E).
 make_panel.py draws from this file, design_single.py takes the BOM lines from it, and panel/mechanical_dimensions.md is generated from it.
 All positions are in mm. z = height above the chassis OUTSIDE bottom; d = distance from the chassis REAR OUTSIDE face;
 r = distance from the OUTSIDE face of the connector side wall (the right-hand wall seen from the front panel)."""
@@ -36,12 +36,12 @@ WIN = (D_DC - DC_HOLE / 2 - 2.0, D_ANT_A + BNC_NUT_AC / 2 + SLIDE + 1.0, min(Z_B
 END_LAP, TOP_LAP = 10.0, 12.0
 PLATE = (WIN[0] - END_LAP, WIN[1] + END_LAP, CH_T + FLOOR_KEEPOUT, WIN[3] + TOP_LAP)       # d0, d1, z0, z1
 PLATE_L, PLATE_H = PLATE[1] - PLATE[0], PLATE[3] - PLATE[2]
-PLATE_HOLES = [("ANT A", D_ANT_A, Z_BNC, BNC_HOLE), ("ANT B", D_ANT_B, Z_BNC, BNC_HOLE), ("13.8 V", D_DC, Z_JACK, DC_HOLE)]
+PLATE_HOLES = [("ANT A", D_ANT_A, Z_BNC, BNC_HOLE), ("ANT B", D_ANT_B, Z_BNC, BNC_HOLE), ("DC", D_DC, Z_JACK, DC_HOLE)]
 _zs = (WIN[2] + 6.0, WIN[3] + TOP_LAP / 2)
 PLATE_SCREWS = [(PLATE[0] + END_LAP / 2, _zs[0]), (PLATE[0] + END_LAP / 2, _zs[1]), (PLATE[1] - END_LAP / 2, _zs[0]), (PLATE[1] - END_LAP / 2, _zs[1]),
                 (WIN[0] + (WIN[1] - WIN[0]) / 3, _zs[1]), (WIN[0] + 2 * (WIN[1] - WIN[0]) / 3, _zs[1])]
 # ---- front panel (x from the left outside edge seen from the front, z as above)
-SW_X, SW_Z, LED_Z, PWR_X = [85.0, 120.0, 155.0, 190.0], 28.0, 46.0, 45.0
+SW_X, SW_Z, LED_Z, PWR_X, OVL_X = [85.0, 120.0, 155.0, 190.0], 28.0, 46.0, 45.0, 230.0
 def checks():
     """Self-consistency of the geometry above. Returns (description, value, ok)."""
     c = []

@@ -32,7 +32,9 @@ board. They are the electrical source for layout; use the signal-path drawing to
 
 KiCad 7 has no command-line ERC; run Inspect > Electrical Rules Checker once in the GUI.
 
-## Single 8-port board, revision D (current)
+## Single 8-port board, revision E (current)
+
+**Start with the build document: [`docs/amc21-build.md`](../../docs/amc21-build.md).** Revision E adds the overload trip and LED, the mute input and the power-off bypass to OUT 1: [`docs/amc21-revE.md`](../../docs/amc21-revE.md). Gerbers: `fab/amc21_single_revE_gerbers.zip`.
 
 Supply, test points and what changed: [`docs/amc21-revD.md`](../../docs/amc21-revD.md). Enclosure, panel and bring-up order: [`docs/amc21-revC1.md`](../../docs/amc21-revC1.md). Input chain and simulation: [`docs/amc21-revC.md`](../../docs/amc21-revC.md).
 

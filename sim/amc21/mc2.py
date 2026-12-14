@@ -102,7 +102,8 @@ def frontend(P):
     cn = 'n1' if fe.get('clamp', 'after') == 'after' else 'n0'
     s += f"RKD {cn} dcl 1m\n"                                                  # current-sense link for the clamp
     for k in range(4):   # two strings of four 1N4148, one each way
-        s += f"DPA{k} {'dcl' if k==0 else 'pa%d'%k} {'pa%d'%(k+1) if k<3 else '0'} D4148\nDPB{k} {'0' if k==0 else 'pb%d'%k} {'pb%d'%(k+1) if k<3 else 'dcl'} D4148\n"
+        s += f"DPA{k} {'dcl' if k==0 else 'pa%d'%k} {'pa%d'%(k+1) if k<3 else 'cls'} D4148\nDPB{k} {'0' if k==0 else 'pb%d'%k} {'pb%d'%(k+1) if k<3 else 'dcl'} D4148\n"
+    s += "RCS cls 0 27\nDCS cls 0 D4148\n"                                                     # overload sense resistor in string A's ground leg
     s += switched('bs', 'n1', 'n2', bsf, fe.get('bsf'))
     s += switched('hp', 'n2', 'n3', hpf, fe.get('hpf'))
     n = 'n3'

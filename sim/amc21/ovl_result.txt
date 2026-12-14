@@ -1,0 +1,14 @@
+pad out
+  +18 dBm at the jack: sense peak     86 mV, average    5.9 mV  
+  +20 dBm at the jack: sense peak    298 mV, average   30.4 mV  
+  +21 dBm at the jack: sense peak    436 mV, average   53.6 mV  
+  +22 dBm at the jack: sense peak    571 mV, average   84.2 mV  marginal
+  +23 dBm at the jack: sense peak    663 mV, average  116.1 mV  TRIP (peak above 600 mV)
+  +24 dBm at the jack: sense peak    711 mV, average  144.0 mV  TRIP (peak above 600 mV)
+  +27 dBm at the jack: sense peak    813 mV, average  214.9 mV  TRIP (peak above 600 mV)
+pad in
+  +30 dBm at the jack: sense peak    290 mV, average   29.2 mV  
+  +31 dBm at the jack: sense peak    428 mV, average   52.0 mV  
+  +32 dBm at the jack: sense peak    563 mV, average   82.3 mV  marginal
+  +33 dBm at the jack: sense peak    659 mV, average  114.2 mV  TRIP (peak above 600 mV)
+  +34 dBm at the jack: sense peak    709 mV, average  142.5 mV  TRIP (peak above 600 mV)

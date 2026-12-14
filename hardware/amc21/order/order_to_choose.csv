@@ -1,4 +1,7 @@
 Quantity,References or use,What it is,What the design says
+1,C31,1u X7R,KEMET C320C105K5R5TA (candidate; confirm stock)
+1,J9,OVERLOAD LED,2-pin 2.54 mm header
+1,J10,MUTE (ground to disconnect),2-pin 2.54 mm header
 1,L4,15u,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)"
 1,C8,3.3n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
 1,L5,4.7u,"Micrometals T50-1, 22 turns AWG 26 (trim on the VNA)"
@@ -17,10 +20,11 @@ Quantity,References or use,What it is,What the design says
 1,POWER,"LED 3 mm green, diffused",Kingbright WP710A10SGD (candidate; confirm stock)
 3,"ATT, AM REJECT, HPF","LED 3 mm yellow, diffused",Kingbright WP710A10YD (candidate; confirm stock)
 1,Mates with J7,"IDC socket 2x5, 2.54 mm, with strain relief",(off-board) Wurth 61201023021 (candidate; confirm stock)
+1,J9 to the OVERLOAD LED,"2-way 2.54 mm socket housing with two wires, about 250 mm",(off-board) any
+1,Optional: J10 MUTE to a rear-panel jack (no hole is drawn for it),"2-way 2.54 mm socket housing with two wires, and a phono or 3.5 mm panel jack",(off-board) any
 1,J7 to the panel,"Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm",(off-board) 3M 3365/10 or equivalent
 1,"Connector plate, inside the side wall over the window","Aluminium sheet 1.5 mm, 102.5 x 35.2 mm",(off-board) cut and drilled to panel/chassis_drilling.pdf
 6,Connector plate to the side wall,"M3 x 8 pan-head screw, nut and star washer",(off-board) any
 6,"Board mounting, bonds board ground to the chassis","M3 x 6 mm threaded standoff, brass or aluminium, with M3 screws",(off-board) any
-1,U1; check it clears C20 and R24,"Clip-on TO-220 heatsink, about 20 C/W or better",(off-board) any clip-on TO-220 type (no part number checked)
 1,Bring-up only: temporary load across the 12 V rail,"Resistor 2.2 k, 0.25 W",(off-board) any
 1,"L4-L8, T1",Magnet wire,"AWG 26 and AWG 28 for the five T50-1 toroids (about 3 m), AWG 30 for T1; Micrometals T50-1 cores are not usually stocked by DigiKey or Mouser"

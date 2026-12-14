@@ -54,9 +54,9 @@ def build(which, outfile):
             pad.SetNet(nets[p["pins"][num]])
             if p["ref"] in getattr(place, "SOLID_GND", ()) and p["pins"][num] == "GND": pad.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
         assert {pad.GetNumber() for pad in fp.Pads()} >= set(p["pins"]), (p["ref"], "symbol pin with no pad")
-    for net, width, pts in getattr(place, "PREROUTE", []):      # straight, locked rails so the autorouter cannot unbalance them
+    for net, width, pts, *lay in getattr(place, "PREROUTE", []):      # straight, locked rails so the autorouter cannot unbalance them (optional 4th item "B" = bottom layer)
         for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-            t = pcbnew.PCB_TRACK(b); t.SetStart(V(x1, y1)); t.SetEnd(V(x2, y2)); t.SetLayer(pcbnew.F_Cu)
+            t = pcbnew.PCB_TRACK(b); t.SetStart(V(x1, y1)); t.SetEnd(V(x2, y2)); t.SetLayer(pcbnew.B_Cu if lay else pcbnew.F_Cu)
             t.SetWidth(pcbnew.FromMM(width)); t.SetNet(nets[net]); t.SetLocked(True); b.Add(t)
     pts = outline(place)
     for i in range(len(pts)):

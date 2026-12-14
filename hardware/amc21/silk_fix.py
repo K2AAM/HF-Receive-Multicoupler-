@@ -35,10 +35,13 @@ for fp in fps.values():                       # stray library texts (diode 'K') 
     for it in fp.GraphicalItems():
         if isinstance(it, pcbnew.FP_TEXT) and it.GetLayer() == pcbnew.F_SilkS: it.SetVisible(False)
 state = {r: 0 for r in fps if not r.startswith("MH")}
+_e = b.GetBoardEdgesBoundingBox(); _e.Inflate(-MM(0.5))
+def off_board():                              # references whose text is not wholly on the board
+    return {r for r in state if fps[r].Reference().IsVisible() and not _e.Contains(fps[r].Reference().GetBoundingBox())}
 for r in state: apply(fps[r], 0)
 for it in range(40):
     b.Save(f); pcbnew.WriteDRCReport(b, "/tmp/silk.rpt", pcbnew.EDA_UNITS_MILLIMETRES, True)
-    bad = offenders("/tmp/silk.rpt") & set(state)
+    bad = (offenders("/tmp/silk.rpt") & set(state)) | off_board()
     print("iter", it, "offenders", len(bad), sorted(bad))
     if not bad: break
     for r in sorted(bad):
