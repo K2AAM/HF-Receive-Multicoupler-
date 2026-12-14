@@ -34,7 +34,7 @@ BASE = dict(N=8, VCC=12, Q='QBFQ19', RT=220, RQA=4.7e3, RQB=5.6e3, RS1=33, REQ1=
 # ---- revision C hardware-correspondence models. Every number in this block is an ASSUMPTION, not a measurement.
 RELAY = dict(RC=0.05, LC=4e-9, COPEN=1e-12, CNODE=2e-12)   # closed contact 50 mohm + 4 nH; open contact 1 pF; 2 pF of pad/trace per switched node
 LED_IS, LED_N, LED_RS = 1.08e-18, 1.9, 8.0                  # red 3 mm LED: 2.0 V at 20 mA, about 1.81 V at 5 mA (typical datasheet curve); EG set for about -2 mV/K
-RAIL_R, RAIL_L = 0.614e-3, 0.55e-9                          # per mm of 0.8 mm, 35 um trace over the ground plane
+RAIL_R, RAIL_L = 0.164e-3, 0.45e-9                          # per mm of 1.5 mm, 70 um (2 oz) trace over the ground plane; L is an estimate
 RAIL_X = [('s', 5.5), (1, 16.6), (2, 41.6), (3, 66.6), (4, 91.6), (5, 116.6), ('d', 124.0), (6, 141.6), (7, 166.6), (8, 191.6), ('e', 220.4)]
 
 def supply(P):
@@ -53,7 +53,7 @@ def supply(P):
         n = f"vl{k}"; d = x - px
         s += f"RRL{k} {prev} vm{k} {RAIL_R*d:.5f}\nLRL{k} vm{k} {n} {RAIL_L*d:.4g}\nRZL{k} vm{k} {n} 100\n"
         tap[k] = n; prev, px = n, x
-    s += f"CZ22 {prev} z22a 47u\nRZ22 z22a z22b {P.get('ESR', 0.15)}\nLZ22 z22b 0 5n\nRZP22 z22b 0 20\nCZ23 {prev} z23a 100n\nRZ23 z23a z23b 0.05\nLZ23 z23b 0 3n\nRZP23 z23b 0 20\n"
+    s += f"RD22 {prev} c22p {P.get('RD22', 0.33)}\nCZ22 c22p z22a 47u\nRZ22 z22a z22b {P.get('ESR', 0.15)}\nLZ22 z22b 0 5n\nRZP22 z22b 0 20\nCZ23 {prev} z23a 100n\nRZ23 z23a z23b 0.05\nLZ23 z23b 0 3n\nRZP23 z23b 0 20\n"
     return s, tap
 
 def reference(P, vnode):

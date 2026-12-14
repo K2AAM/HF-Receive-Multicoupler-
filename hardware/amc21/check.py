@@ -151,18 +151,22 @@ def switching(modname, fails):
         return sorted((p["ref"], pn) for p in D.P for pn, nn in p["pins"].items() if nn == net)
     for k in range(1, 5):
         c = P[f"K{k}"]["pins"]
-        if (c["1"], c["12"]) != ("UIN", f"KC{k}"): fails.append(f"{D.name}: K{k} coil is on {c['1']}, {c['12']}")
+        if (c["1"], c["12"]) != ("URLY", f"KC{k}"): fails.append(f"{D.name}: K{k} coil is on {c['1']}, {c['12']}")
         if two(f"KC{k}") != sorted([(f"K{k}", "12"), (f"D{11+k}", "2"), ("J7", str(1 + 2 * k))]): fails.append(f"{D.name}: KC{k} carries {two(f'KC{k}')}")
-        if P[f"D{11+k}"]["pins"] != {"1": "UIN", "2": f"KC{k}"}: fails.append(f"{D.name}: flyback diode D{11+k} must have its cathode on UIN and anode on KC{k}")
+        if P[f"D{11+k}"]["pins"] != {"1": "URLY", "2": f"KC{k}"}: fails.append(f"{D.name}: flyback diode D{11+k} must have its cathode on URLY and anode on KC{k}")
         if two(f"LA{k}") != sorted([(f"R{18+k}", "2"), ("J7", str(2 + 2 * k))]): fails.append(f"{D.name}: LA{k} carries {two(f'LA{k}')} (each LED needs its own resistor and nothing else)")
-        if P[f"R{18+k}"]["pins"]["1"] != "UIN": fails.append(f"{D.name}: R{18+k} must feed from UIN")
+        if P[f"R{18+k}"]["pins"]["1"] != "URLY": fails.append(f"{D.name}: R{18+k} must feed from URLY")
+    if P["R25"]["pins"] != {"1": "VCC", "2": "URLY"} or P["C25"]["pins"]["1"] != "URLY": fails.append(f"{D.name}: the relay rail URLY must come from VCC through R25, with C25 on it")
+    if [r for r, _ in two("URLY") if r[0] == "J"]: fails.append(f"{D.name}: URLY must not reach a connector unlimited")
+    if not {"C28", "C29"} <= {r for r, _ in two("URLY")}: fails.append(f"{D.name}: the relay rail needs its RF bypasses C28 and C29")
+    if [r for r, _ in two("UIN") if r not in ("L10", "C26", "C19", "U1", "TP7")]: fails.append(f"{D.name}: unexpected parts on the raw regulator input: {two('UIN')}")
     if two("LEDA") != sorted([("R13", "2"), ("J7", "2")]): fails.append(f"{D.name}: LEDA carries {two('LEDA')}")
     if any(nn == "VREF" for nn in j7.values()) or [r for r, _ in two("VREF") if r.startswith("J")]: fails.append(f"{D.name}: VREF must not reach a connector")
     print(f"   switching: {n} contact assertions over 16 relay states; coil, flyback, indicator-feed and J7 pinout checks done")
 fails = []
 # The earlier front-end and card variants are frozen and no longer checked: the simulation netlist has moved on (R2 now biases from VCD).
 check("design_single", [("ANTA", "IN"), ("IN", "AT_IN"), ("AT_OUT", "FA"), ("FA", "BS_IN"), ("BS_OUT", "FC"), ("FC", "HP_IN"), ("HP_OUT", "FB")],   # antenna A, attenuator and both filters in
-      r"^(D|RP[ISO]|RREF|RD20|LS|CS|CH|LH|CF|LF|LP|LSEC|RT|CC1|RQ1|RS[12]$|XQ[12]$|RE1Q|RVD|CVD|QSD|RSED|RSBD|C7|RB[12]$|CVR|((CI|RI|RBA|RBB|RV|CV|RCW|XQP|QSP|RSEP|RSBP|CWP|RWSP|RO|CO)[1-8]$))", fails)
+      r"^(D|RP[ISO]|RREF|RD20|RD22|LS|CS|CH|LH|CF|LF|LP|LSEC|RT|CC1|RQ1|RS[12]$|XQ[12]$|RE1Q|RVD|CVD|QSD|RSED|RSBD|C7|RB[12]$|CVR|((CI|RI|RBA|RBB|RV|CV|RCW|XQP|QSP|RSEP|RSBP|CWP|RWSP|RO|CO)[1-8]$))", fails)
 switching("design_single", fails)
 for f in fails: print("FAIL", f)
 print("RESULT:", "PASS" if not fails else f"FAIL ({len(fails)})")

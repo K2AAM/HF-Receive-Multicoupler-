@@ -67,3 +67,24 @@ for r in sorted(left):
         if done: break
     print("placed" if done else "could not place", r)
 b.Save(f)
+
+# Test-point value labels (the expected reading): same idea, judged by the same DRC.
+def val_offenders(rep):
+    bad = set()
+    for blk in open(rep).read().split("\n["):
+        if blk.startswith("silk"): bad |= set(re.findall(r"Value '[^']*' of (\S+)", blk))
+    return bad
+pcbnew.WriteDRCReport(b, "/tmp/silk.rpt", pcbnew.EDA_UNITS_MILLIMETRES, True)
+for r in sorted(val_offenders("/tmp/silk.rpt")):
+    fp = fps[r]; c = fp.GetCourtyard(pcbnew.F_CrtYd).BBox().Centre(); v = fp.Value(); done = False
+    for rr in [x * 0.5 for x in range(4, 20)]:
+        for k in range(16):
+            for ang in (0, 90):
+                a = 2 * math.pi * k / 16
+                v.SetPosition(pcbnew.VECTOR2I(int(c.x + MM(rr) * math.cos(a)), int(c.y + MM(rr) * math.sin(a)))); v.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
+                pcbnew.WriteDRCReport(b, "/tmp/silk.rpt", pcbnew.EDA_UNITS_MILLIMETRES, True)
+                if r not in val_offenders("/tmp/silk.rpt") and r not in offenders("/tmp/silk.rpt"): done = True; break
+            if done: break
+        if done: break
+    print("value label placed" if done else "value label could not be placed", r)
+b.Save(f)

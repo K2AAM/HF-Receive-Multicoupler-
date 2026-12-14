@@ -32,14 +32,16 @@ board. They are the electrical source for layout; use the signal-path drawing to
 
 KiCad 7 has no command-line ERC; run Inspect > Electrical Rules Checker once in the GUI.
 
-## Single 8-port board, revision C.1 (current)
+## Single 8-port board, revision D (current)
 
-Current state, check results, bring-up and open items: [`docs/amc21-revC1.md`](../../docs/amc21-revC1.md). Background on revision C: [`docs/amc21-revC.md`](../../docs/amc21-revC.md).
+Supply, test points and what changed: [`docs/amc21-revD.md`](../../docs/amc21-revD.md). Enclosure, panel and bring-up order: [`docs/amc21-revC1.md`](../../docs/amc21-revC1.md). Input chain and simulation: [`docs/amc21-revC.md`](../../docs/amc21-revC.md).
+
+Input is now 15 V DC (14.5 to 18 V under load) from a linear wall supply. Order the board in 2 oz copper.
 
 | File | What it is |
 | --- | --- |
 | `design_single.py` | Parts and nets (source of truth), plus the off-board panel and enclosure parts |
-| `amc21_single.kicad_sch`, `.pdf`, `.net` | Schematic, 234 parts: 207 to fit, 16 push-pull option parts |
+| `amc21_single.kicad_sch`, `.pdf`, `.net` | Schematic, 256 parts: 214 to fit, 16 push-pull option parts |
 | `amc21_single.kicad_pcb` | Board, 212 x 141.6 mm, 2 layers |
 | `place_single.py`, `port_template.json` | Placement, pre-routed rails and links, and the copper template every port is laid from |
 | `img/amc21_single_front.png`, `_back.png` | Copper views |

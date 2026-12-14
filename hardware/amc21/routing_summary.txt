@@ -1,6 +1,6 @@
-393
-RF mm: {'ANTA': 38, 'ANTB': 27, 'IN': 26, 'BYP0': 5, 'FA': 31, 'BYP1': 5, 'FC': 31, 'BYP2': 5, 'FB': 19, 'TP': 12, 'S': 18, 'B1C': 18, 'E1Q': 17, 'E2Q': 35, 'BUS': 31}
-bottom mm: {'ANTB': 9.2, 'UIN': 6.0, 'BYP0': 5.1, 'E1Q': 4.0} | signal vias: 0 | GND vias: 887
+392
+RF mm: {'ANTA': 35, 'ANTB': 39, 'IN': 26, 'BYP0': 5, 'FA': 31, 'BYP1': 5, 'FC': 31, 'BYP2': 5, 'FB': 19, 'TP': 12, 'S': 18, 'B1C': 18, 'E1Q': 19, 'E2Q': 42, 'BUS': 28}
+bottom mm: {'KC4': 6.0, 'BYP2': 5.1, 'HP_IN': 8.5} | signal vias: 0 | GND vias: 810
  port B [13.24]
  port E [12.0]
  port PI [10.0]

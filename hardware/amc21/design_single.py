@@ -1,14 +1,14 @@
-"""Single 8-port board, revision C.1. Source of truth for the schematic, netlist, board and BOM.
+"""Single 8-port board, revision D. Source of truth for the schematic, netlist, board and BOM.
 Input chain: ANT A / ANT B (gas tube each) -> K1 select -> K2 10 dB pad -> diode clamp -> K3 AM band-stop -> K4 2 MHz high-pass
 -> fixed low-pass -> T1. The clamp now follows the pad, so the pad lowers the level at the diodes as well as at the amplifier.
 Net names follow sim/amc21/mc2.py where a simulation node exists; `gen` is the simulation element.
 Relay contacts (KEMET EC2, non-latching): 4 and 9 common, 3 and 10 normally closed, 5 and 8 normally open; coil 1 (+) and 12.
 That pin sense is the one drawn in KiCad's Relay:EC2-xNU library symbol, which cites the KEMET datasheet."""
 from common import *
-D = Design("amc21_single", "HF receive multicoupler - single 8-port board", "AMC-21 architecture, 12 V, eight outputs, rev C.1")
+D = Design("amc21_single", "HF receive multicoupler - single 8-port board", "AMC-21 architecture, 12 V, eight outputs, rev D")
 a = D.add
 def relay(ref, com1, nc1, no1, com2, nc2, no2, ctl, note):
-    a(ref, RLY, "EC2-12NU", FP["RLY"], {"1": "UIN", "12": ctl, "4": com1, "3": nc1, "5": no1, "9": com2, "10": nc2, "8": no2}, RLY_MPN, note)
+    a(ref, RLY, "EC2-12NU", FP["RLY"], {"1": "URLY", "12": ctl, "4": com1, "3": nc1, "5": no1, "9": com2, "10": nc2, "8": no2}, RLY_MPN, note)
 D.section("ANTENNA INPUTS AND A/B SELECT (K1)", 9)
 a("J1", COAX, "ANT A", FP["BNC"], {"1": "ANTA", "2": "GND"}, BNC_MPN, "Left edge")
 a("J8", COAX, "ANT B", FP["BNC"], {"1": "ANTB", "2": "GND"}, BNC_MPN, "Left edge")
@@ -78,35 +78,46 @@ D.section("SINK REFERENCE", 9)
 a("R12", RES, "1.5k", FP["R"], {"1": "VCC", "2": "VREF"}, mfr25("1K5"), "6.8 mA: about 5 mA in the LED after the nine sink bases take theirs", gen="RREF")
 a("D9", LED, "red LED (1.8 V)", FP["LED"], {"2": "VREF", "1": "GND"}, "standard red 3 mm LED, e.g. Kingbright WP710A10ID", "Sink reference, not an indicator; its tempco tracks Vbe", gen="DREF")
 a("C17", CPOL, "10u 25V", FP["E5"], {"1": "VREF", "2": "GND"}, "Panasonic ECA-1EM100", gen="CVR")
-D.section("13.8 V INPUT, FILTER AND 12 V REGULATOR", 9)
-a("J6", ("Connector", "Barrel_Jack_Switch"), "13.8 V DC IN (2.0 mm pin, centre +)", FP["DCJ"], {"1": "J6A", "2": "J6B", "3": "J6B"}, "Same Sky (CUI) PJ-102AH", "Left edge. 1 = centre pin, 2 = sleeve, 3 = sleeve switch")
+D.section("15 V DC INPUT, FILTER AND 12 V REGULATOR", 9)
+a("J6", ("Connector", "Barrel_Jack_Switch"), "15 V DC IN (14.5-18 V, 2.0 mm pin, centre +)", FP["DCJ"], {"1": "J6A", "2": "J6B", "3": "J6B"}, "Same Sky (CUI) PJ-102AH", "Left edge. 1 = centre pin, 2 = sleeve, 3 = sleeve switch. Jack is rated 24 V")
 a("F1", ("Device", "Polyfuse"), "0.9A PTC 30V", FP["PTC"], {"1": "J6A", "2": "UINA"}, "Littelfuse RUEF090", "0.07 to 0.12 ohm (0.22 after a trip); body 7.4 x 3.0, 5.1 mm leads")
-a("D11", ("Device", "D_Zener"), "P6KE18A", FP["D15"], {"1": "UINA", "2": "J6B"}, "Littelfuse P6KE18A (unidirectional)",
-  "Surge clamp (25.2 V max at 24 A) and reverse-polarity shunt: a reversed supply forward-biases it and trips F1")
-a("L9", IND, "100u 1A", FP["LRAD"], {"1": "UINA", "2": "UIN"}, "Bourns RLB0914-101KL", "Positive leg. 8.7 mm dia, 5.0 mm leads, 0.28 ohm max")
-a("L10", IND, "100u 1A", FP["LRAD"], {"1": "J6B", "2": "GND"}, "Bourns RLB0914-101KL", "Negative leg: keeps supply-lead RF off the board ground")
-a("C18", CPOL, "100u 35V", FP["E63"], {"1": "UIN", "2": "GND"}, "Panasonic ECA-1VM101 (6.3 x 11.2 mm, 2.5 mm leads)", "35 V: above the 25.2 V the TVS can let through")
-a("C19", CAP, "100n X7R", FP["CK"], {"1": "UIN", "2": "GND"}, "KEMET C320C104K5R5TA")
-a("U1", ("Regulator_Linear", "L7812"), "LM2940CT-12", FP["U1"], {"1": "UIN", "2": "GND", "3": "VCC"}, "TI LM2940CT-12/NOPB", "Low-dropout. Output network R24 + C20, C22: see docs. 0.5 to 0.8 W at 13.8 V in, about 1.2 W at 15 V: fit a small clip-on TO-220 heatsink")
+a("D11", ("Device", "D_Zener"), "P6KE27A", FP["D15"], {"1": "UINA", "2": "J6B"}, "Littelfuse P6KE27A (unidirectional)",
+  "Surge clamp (stand-off 23.1 V, 37.5 V max at 16 A) and reverse-polarity shunt: a reversed supply forward-biases it and trips F1")
+a("C27", CAP, "100n X7R", FP["CK"], {"1": "UINA", "2": "J6B"}, "KEMET C320C104K5R5TA", "RF bypass across the supply leads at the jack, ahead of the chokes")
+a("L9", IND, "100u 1A", FP["LRAD"], {"1": "UINA", "2": "UINB"}, "Bourns RLB0914-101KL", "Differential-mode choke, positive leg. 8.7 mm dia, 5.0 mm leads, 0.28 ohm max")
+a("L10", ("Device", "L_Coupled_1243"), "2.5mH CM 2.4A", FP["CMC"], {"1": "UINB", "4": "UIN", "2": "J6B", "3": "GND"}, "Bourns 8102-RC",
+  "Common-mode choke, both supply legs: 0.09 ohm per winding. Windings assumed 1-4 and 2-3: CHECK WITH A METER before fitting; if they are 1-2 and 3-4 it would short the supply")
+a("C26", CPOL, "470u 50V", FP["E10"], {"1": "UIN", "2": "GND"}, "Panasonic ECA-1HM471 (10 x 20 mm, 5.0 mm leads)", "Reservoir after the chokes; 50 V: above the 37.5 V the TVS can let through")
+a("C19", CAP, "100n X7R", FP["CK"], {"1": "UIN", "2": "GND"}, "KEMET C320C104K5R5TA", "At the regulator input pin")
+a("U1", ("Regulator_Linear", "L7812"), "LM2940CT-12", FP["U1"], {"1": "UIN", "2": "GND", "3": "VCC"}, "TI LM2940CT-12/NOPB", "Low-dropout. Sits in the channel of HS1. About 1.7 W at 15 V in, 3.2 W at 18 V")
+a("HS1", ("Mechanical", "Heatsink_Pad"), "SK104 25.4", FP["HS"], {"1": "GND"}, "Fischer Elektronik SK 104 25,4 STC (14 K/W, 34.9 x 12.7 x 25.4 mm, solder pins)", "U1 heatsink, grounded. Screw or clip U1 to the web with thermal compound")
 a("R24", RES, "0.33", FP["R"], {"1": "VCC", "2": "C20P"}, "0.33 ohm 5% 0.5 W metal film, axial, body up to 6.5 x 2.5 mm (candidate: Yageo FMP-50 or Vishay PR01 series; confirm stock)",
   "Sets a known minimum ESR for the LM2940 output network; the capacitor maker gives only a maximum. Not wirewound", gen="RD20")
 a("C20", CPOL, "47u 25V", FP["E5"], {"1": "C20P", "2": "GND"}, "Panasonic EEU-FR1E470 (impedance 0.30 ohm MAXIMUM at 100 kHz, 20 C; 5 x 11, 2.0 mm leads)", "LM2940 output capacitor, in series with R24. Needs 22 uF minimum and 0.1 to 1 ohm ESR for the whole network")
 a("C21", CAP, "100n X7R", FP["CK"], {"1": "VCC", "2": "GND"}, "KEMET C320C104K5R5TA")
-a("C22", CPOL, "47u 25V", FP["E5"], {"1": "VCC", "2": "GND"}, "Panasonic EEU-FR1E470 (impedance 0.30 ohm MAXIMUM at 100 kHz, 20 C; 5 x 11, 2.0 mm leads)", "Far end of the port VCC rail, behind about 0.17 ohm of trace")
+a("R26", RES, "0.33", FP["R"], {"1": "VCC", "2": "C22P"}, "0.33 ohm 5% 0.5 W metal film, axial, body up to 6.5 x 2.5 mm (candidate: Yageo FMP-50 or Vishay PR01 series; confirm stock)", "Damps C22: in 2 oz copper the rail trace is too low in resistance to do it", gen="RD22")
+a("C22", CPOL, "47u 25V", FP["E5"], {"1": "C22P", "2": "GND"}, "Panasonic EEU-FR1E470 (impedance 0.30 ohm MAXIMUM at 100 kHz, 20 C; 5 x 11, 2.0 mm leads)", "Far end of the port VCC rail, in series with R26")
 a("C23", CAP, "100n X7R", FP["CK"], {"1": "VCC", "2": "GND"}, "KEMET C320C104K5R5TA", "Far end of the port VCC rail")
+a("R25", RES, "10", FP["R"], {"1": "VCC", "2": "URLY"}, mfr25("10R"), "Feeds the relay coils and panel LEDs from the regulated rail; with C25 keeps relay switching off the amplifier rail")
+a("C28", CAP, "100n X7R", FP["CK"], {"1": "URLY", "2": "GND"}, "KEMET C320C104K5R5TA", "RF bypass on the relay rail at the K4 end: the rail runs past both switched filters and must not carry RF round them")
+a("C29", CAP, "100n X7R", FP["CK"], {"1": "URLY", "2": "GND"}, "KEMET C320C104K5R5TA", "RF bypass on the relay rail at the K1 end")
+a("C25", CPOL, "100u 25V", FP["E63"], {"1": "URLY", "2": "GND"}, "Panasonic ECA-1EM101 (6.3 x 11.2 mm, 2.5 mm leads)", "Relay and indicator rail, about 11.4 V with everything on")
 D.section("RELAY COILS, FRONT-PANEL HEADER AND INDICATOR FEEDS", 9)
 a("J7", ("Connector_Generic", "Conn_02x05_Odd_Even"), "PANEL 2x5", FP["HDR10"],
   {"1": "GND", "2": "LEDA", "3": "KC1", "4": "LA1", "5": "KC2", "6": "LA2", "7": "KC3", "8": "LA3", "9": "KC4", "10": "LA4"},
   "Wurth 61201021621 or any shrouded, keyed 2x5 2.54 mm box header (candidate; confirm stock)",
   "1 GND, 2 POWER LED +, then pairs: 3/4 ANT (KC1 / LED +), 5/6 ATT, 7/8 AM REJECT, 9/10 HPF. NOT compatible with the rev B six-pin harness")
 for i in range(4):
-    a(f"D{12+i}", DIO, "1N4148", FP["D35"], {"1": "UIN", "2": f"KC{i+1}"}, "onsemi 1N4148", f"Coil flyback diode for K{i+1}; also limits the reverse voltage on that LED to one diode drop")
-a("R13", RES, "3.3k", FP["R"], {"1": "UIN", "2": "LEDA"}, mfr25("3K3"), "POWER LED feed, 3.3 mA")
+    a(f"D{12+i}", DIO, "1N4148", FP["D35"], {"1": "URLY", "2": f"KC{i+1}"}, "onsemi 1N4148", f"Coil flyback diode for K{i+1}; also limits the reverse voltage on that LED to one diode drop")
+a("R13", RES, "3.3k", FP["R"], {"1": "URLY", "2": "LEDA"}, mfr25("3K3"), "POWER LED feed, 2.9 mA; lit means the 12 V rail is up")
 for i, n in enumerate(["ANT B", "ATT", "AM REJECT", "HPF"]):
-    a(f"R{19+i}", RES, "3.3k", FP["R"], {"1": "UIN", "2": f"LA{i+1}"}, mfr25("3K3"), f"{n} LED feed, 3.3 mA: the panel LED goes from LA{i+1} (anode) to KC{i+1} (cathode), across the coil of K{i+1}")
+    a(f"R{19+i}", RES, "3.3k", FP["R"], {"1": "URLY", "2": f"LA{i+1}"}, mfr25("3K3"), f"{n} LED feed, 2.9 mA: the panel LED goes from LA{i+1} (anode) to KC{i+1} (cathode), across the coil of K{i+1}")
 D.section("TEST POINTS, SHIELD FENCES AND MOUNTING", 9)
-for i, n in enumerate(["VCC", "VREF", "E2Q", "E1Q", "GND"]):
-    a(f"TP{i+1}", TPS, n, FP["TP"], {"1": n}, "Keystone 5000")
+# (net, silkscreen label). The label is the expected reading, so the bring-up sheet is on the board.
+TESTPOINTS = [("VCC", "12V"), ("VREF", "1.8V"), ("E2Q", "4.4V"), ("E1Q", "5.2V"), ("GND", "GND"), ("UINA", "RAW IN"), ("UIN", "REG IN"),
+              ("VCC", "12V FAR"), ("URLY", "RLY 11.5V"), ("GND", "GND"), ("GND", "GND"), ("GND", "GND")]
+for i, (n, lab) in enumerate(TESTPOINTS):
+    a(f"TP{i+1}", TPS, lab, FP["TP"], {"1": n}, "Keystone 5000 (red) or 5001 (black, for GND)", f"Loop test point on {n}")
 a("FN1", MHS, "shield fence", FP["FN8"], {"1": "GND"}, "brass or tinplate strip, about 12 mm high", "Between the band-stop and high-pass filters; optional")
 a("FN2", MHS, "shield fence", FP["FN4"], {"1": "GND"}, "brass or tinplate strip, about 12 mm high", "Between the attenuator and the band-stop filter; optional")
 for i in range(6):
@@ -124,6 +135,7 @@ for i in range(1, 9):
     a(f"Q{b}", QRF, "BFQ19S", FP["QRF"], {"2": f"VC{i}", "1": f"B{i}", "3": f"E{i}"}, BFQ, "31 mA", gen=f"XQP{i}")
     a(f"Q{b+1}", Q92, "2N4401", FP["Q92"], {"3": f"E{i}", "2": f"SBP{i}", "1": f"SEP{i}"}, N4401, "Current sink", gen=f"QSP{i}")
     a(f"R{b+5}", RES, "33", FP["R"], {"1": f"SEP{i}", "2": "GND"}, mfr25("33R"), gen=f"RSEP{i}")
+    a(f"TP{b}", TPS, "1.07V", FP["TP"], {"1": f"SEP{i}"}, "Keystone 5000 (red) or 5001 (black, for GND)", f"Port {i} bias: volts across R{b+5} (33 ohm); 1.07 V = 32 mA, 0.92 to 1.28 V is inside the predicted spread")
     a(f"R{b+6}", RES, "100", FP["R"], {"1": f"SBP{i}", "2": "VREF"}, mfr25("100R"), "1k for push-pull", gen=f"RSBP{i}")
     a(f"C{b+2}", CAP, "10n", FP["CK"], {"1": f"VC{i}", "2": f"SWP{i}"}, "KEMET Goldmax 10 nF X7R (candidate)", "Push-pull option only: do not fit for the plain stage", gen=f"CWP{i}", dnp=True)
     a(f"R{b+7}", RES, "68", FP["R"], {"1": f"SWP{i}", "2": f"SBP{i}"}, mfr25("68R"), "Push-pull option only: do not fit for the plain stage", gen=f"RWSP{i}", dnp=True)
@@ -133,8 +145,9 @@ for i in range(1, 9):
     a(f"J{b}", COAX, f"OUT {i}", FP["BNC"], {"1": f"P{i}", "2": "GND"}, BNC_MPN, "Rear edge")
 D.flags = ["GND", "UIN"]      # VCC is driven by U1's power-output pin and must not carry a PWR_FLAG as well
 D.paper = ("A1", 841.0, 594.0)
-D.notes = ("Single 8-port board, rev C.1. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
+D.notes = ("Single 8-port board, rev D. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
            "Relays released: antenna A, attenuator out, both switched filters out. Panel toggles ground the KC lines (J7 pins 3, 5, 7, 9).\\n"
+           "Supply: 15 V DC linear wall supply (14.5 to 18 V under load). Relays and LEDs run from the regulated rail through R25. 2 oz copper.\\n"
            "Panel LEDs: anode to LAn, cathode to KCn (commanded state, not contact closure). POWER LED: anode J7-2, cathode J7-1.\\n"
            "Plain port stage: wire link at Rx4, 100 ohm at Rx6, leave Cx2 and Rx7 out. Push-pull option: Rx4 = 33, Rx6 = 1k, Cx2 = 10n, Rx7 = 68.\\n"
            "Simulated design, hardware unbuilt.")

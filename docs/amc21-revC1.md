@@ -1,5 +1,7 @@
 # AMC-21-architecture multicoupler: revision C.1
 
+> **Supply superseded by revision D** ([amc21-revD.md](amc21-revD.md)): 15 V input, common-mode choke, heatsink, relays on the 12 V rail, more test points. Section 3's headroom table and the 13.8 V figures below describe revision C.1 only.
+
 A cleanup of revision C before a prototype board is ordered. The amplifier, eight outputs, pad-before-clamp order, four
 toggles, five LEDs, the 2x5 panel header and the 212 x 141.6 mm outline are unchanged. Revision C's description
 ([amc21-revC.md](amc21-revC.md)) still applies except where this document replaces it: **supply (its section 4),

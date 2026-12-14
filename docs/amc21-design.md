@@ -96,3 +96,5 @@ The clamp diodes cost nothing at 0 dBm per tone. At +10 dBm per tone IIP3 falls 
 The current board is revision C: pad ahead of the clamp, panel indicators on a 2x5 header, corrected supply input, and a simulation that models the real reference and supply rail. See [amc21-revC.md](amc21-revC.md).
 
 Revision C.1 corrects the connector plate, C18's footprint and the regulator's output network, and is the version to build: [amc21-revC1.md](amc21-revC1.md).
+
+Revision D (current) adds the 15 V supply front end, heavier supply traces and labelled test points: [amc21-revD.md](amc21-revD.md).

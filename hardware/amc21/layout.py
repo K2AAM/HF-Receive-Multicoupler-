@@ -4,7 +4,8 @@ import sys, importlib, pcbnew
 WHICH = {"fe": ("design_fe", "place_fe"), "card": ("design_card", "place_card"), "single": ("design_single", "place_single")}
 OX, OY = 40.0, 40.0
 LIBROOT = "/usr/share/kicad/footprints"
-POWER = ["VCC", "UIN", "UINA", "J6A", "J6B", "VCD"] + [f"VR{i}" for i in range(1, 9)] + [f"VC{i}" for i in range(1, 9)]
+SUPPLY = ["VCC", "UIN", "UINA", "UINB", "J6A", "J6B"]      # 1.5 mm
+POWER = ["VCD", "URLY"] + [f"VR{i}" for i in range(1, 9)] + [f"VC{i}" for i in range(1, 9)]
 def V(x, y): return pcbnew.VECTOR2I(pcbnew.FromMM(OX + x), pcbnew.FromMM(OY + y))
 def load(fpid):
     lib, name = fpid.split(":")
@@ -18,6 +19,9 @@ def tidy_silk(fp):
     ref.SetPosition(bb.Centre()); ref.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.8), pcbnew.FromMM(0.8))); ref.SetTextThickness(pcbnew.FromMM(0.12))
     ref.SetTextAngle(pcbnew.EDA_ANGLE(90 if bb.GetHeight() > bb.GetWidth() * 1.3 else 0, pcbnew.DEGREES_T))
     fp.Value().SetLayer(pcbnew.F_Fab); fp.Value().SetVisible(True)
+    if fp.GetReference().startswith("TP"):      # expected reading printed beside each test point
+        v = fp.Value(); v.SetLayer(pcbnew.F_SilkS); v.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.8), pcbnew.FromMM(0.8))); v.SetTextThickness(pcbnew.FromMM(0.12))
+        c = bb.Centre(); v.SetPosition(pcbnew.VECTOR2I(c.x, c.y + pcbnew.FromMM(2.5))); ref.SetPosition(pcbnew.VECTOR2I(c.x, c.y - pcbnew.FromMM(2.5)))
 def get(which):
     d, p = WHICH[which]; return importlib.import_module(d).D, importlib.import_module(p)
 def outline(place):
@@ -81,16 +85,16 @@ def check(which):
             print("EDGE", fp.GetReference(), round(x0 - OX, 1), round(x1 - OX, 1), round(y0 - OY, 1), round(y1 - OY, 1)); bad += 1
     print(which, "placement issues:", bad); return bad
 def fix_dsn(src, dst):
-    """Net classes for the autorouter: signal 0.4 mm, power 0.8 mm, GND left to the pours."""
+    """Net classes for the autorouter: signal 0.4 mm, power 0.8 mm, supply input and 12 V feed 1.5 mm, GND left to the pours."""
     import re
     s = open(src).read()
     m = re.search(r'\(class kicad_default "" (.*?)\n      \(circuit', s, re.S)
-    nets = m.group(1).split(); pw = [n for n in nets if n in POWER]; sig = [n for n in nets if n not in POWER and n != "GND"]
+    nets = m.group(1).split(); pw = [n for n in nets if n in POWER]; sup = [n for n in nets if n in SUPPLY]; sig = [n for n in nets if n not in POWER + SUPPLY and n != "GND"]
     def cls(name, ns, w):
         return (f'    (class {name} {" ".join(ns)}\n      (circuit\n        (use_via Via[0-1]_800:400_um)\n      )\n'
                 f'      (rule\n        (width {w})\n        (clearance 250.1)\n      )\n    )\n')
     start = s.rfind("    (class kicad_default", 0, m.end()); end = s.find("\n    )\n", m.end()) + 7
-    s = s[:start] + cls("kicad_default", sig, 400) + cls("power", pw, 800) + cls("gnd", ["GND"], 800) + s[end:]
+    s = s[:start] + cls("kicad_default", sig, 400) + cls("power", pw, 800) + cls("supply", sup, 1500) + cls("gnd", ["GND"], 800) + s[end:]
     open(dst, "w").write(s); print("signal nets", len(sig), "power nets", len(pw))
 def finish(which, placed_routed, ses, out):
     """Import the final session, add GND pours on both layers, make starved GND pads solid, fill."""

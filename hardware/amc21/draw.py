@@ -107,8 +107,8 @@ with schemdraw.Drawing(file='amc21_signal_path.svg', show=False) as d:
     d += elm.Capacitor().right(2.0).label('C113 1u', fontsize=8)
     d += elm.Dot(open=True).label('OUT 1 (J110)\nboard-mounted BNC\nR119 10k bleed to ground', loc='right', fontsize=9)
     d += elm.Label().at((0, y - 6.6)).label('Push-pull option (not fitted at first): R114 = 33, R116 = 1k, C112 10n + R117 68 from Q110 collector to Q111 base.\n'
-                                           'Supply: 13.8 V jack, F1 polyfuse, D11 P6KE18A (surge clamp and reverse-polarity shunt), L9 / L10 100 uH in each leg, U1 LM2940CT-12. Relays K1-K4 released = antenna A, pad and filters out.\n'
-                                           'Panel (J7, 2x5): toggles ground the coil returns; each status LED sits across its relay coil through its own 3.3k (R19-R22); POWER LED through R13. Revision C. Simulated design; hardware unbuilt.',
+                                           'Supply: 15 V DC jack (14.5 to 18 V), F1 polyfuse, D11 P6KE27A, L9 100 uH, L10 common-mode choke, C26 470 uF, U1 LM2940CT-12 on heatsink HS1; relays and LEDs from the 12 V rail through R25. Relays K1-K4 released = antenna A, pad and filters out.\n'
+                                           'Panel (J7, 2x5): toggles ground the coil returns; each status LED sits across its relay coil through its own 3.3k (R19-R22); POWER LED through R13. Revision D. Simulated design; hardware unbuilt.',
                                            loc='right', fontsize=9)
 import cairosvg
 cairosvg.svg2png(url='amc21_signal_path.svg', write_to='amc21_signal_path.png', background_color='white', scale=1.6)

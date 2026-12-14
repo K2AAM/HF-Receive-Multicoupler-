@@ -95,3 +95,5 @@ The earlier result files (`results_v1`, `_v2`, `_round2`) were produced with the
 
 Revision C.1: `reg_esr.py` checks the regulator's whole output network against the LM2940's ESR window (`results_reg_esr.txt`); R24 is in the model; `stab.py` has a solver ladder for the kick test.
 The supply in `mc2.py` is a supply-impedance model, not a model of the regulator's feedback loop.
+
+Revision D: rail model changed to 1.5 mm, 2 oz copper; R26 added in series with C22. Bias and `reg_esr.py` results regenerated; `results_revc.txt` (two-tone, stability) is from revision C.1 and was not re-run.
