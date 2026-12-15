@@ -1,0 +1,20 @@
+[
+ {
+  "case": "diodes at the pads (as simulated elsewhere)",
+  "min_re_z_ohm": 0.00999168919,
+  "f_MHz": 10000.0,
+  "where": "p1, others cap, input 50"
+ },
+ {
+  "case": "40 nH of track to each protection diode",
+  "min_re_z_ohm": 0.00999171632,
+  "f_MHz": 10000.0,
+  "where": "p1, others cap, input 50"
+ },
+ {
+  "case": "100 nH of track to each protection diode",
+  "min_re_z_ohm": 0.00999171625,
+  "f_MHz": 10000.0,
+  "where": "p1, others cap, input 50"
+ }
+]

@@ -91,9 +91,12 @@ def frontend(P):
     if fe is None:
         return "RLINK in tp 1m\n"
     s = ".model D4148 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=100 IBV=100u)\nCGDT in 0 1p\n"
-    s += _closed('A', 'in', 'n0') + "CKAB n0 antb 1p\nRZB antb 0 25\n"          # K1: selected jack; the other jack (terminated) through the open contact
-    def pad(i, o):      # 10 dB pi pad: 191 || 191, 143 || 143, 95.3
-        return f"RPI1 {i} 0 191\nRPI2 {i} 0 191\nRPS1 {i} {o} 143\nRPS2 {i} {o} 143\nRPO {o} 0 95.3\n"
+    s += _closed('A', 'in', 'na') + "CKAB na antb 1p\nRZB antb 0 25\n"          # K1: selected jack; the other jack (terminated) through the open contact
+    # rev E.1: K5 (power-off bypass, energized) and K7 (antenna disconnect, energized) in series; their open contacts look into the grounded bypass line and ground
+    s += _closed('B5', 'na', 'nb') + "CKB5 na 0 1p\nCKNB5 nb 0 2p\n" + _closed('B7', 'nb', 'n0') + "CKB7 n0 0 1p\nCKNB7 n0 0 2p\n"
+    PAD = dict(RPI1=200, RPI2=180, RPS1=160, RPS2=130, RPO1=200, RPO2=180); PAD.update(P.get("PADV", {}))
+    def pad(i, o):      # 10 dB pi pad, rev E.1: 200 || 180, 160 || 130, 200 || 180 (1 W parts)
+        return f"RPI1 {i} 0 {PAD['RPI1']}\nRPI2 {i} 0 {PAD['RPI2']}\nRPS1 {i} {o} {PAD['RPS1']}\nRPS2 {i} {o} {PAD['RPS2']}\nRPO1 {o} 0 {PAD['RPO1']}\nRPO2 {o} 0 {PAD['RPO2']}\n"
     def bsf(i, o):      # AM broadcast band-stop
         return f"LS1 {i} sx1 15u\nRS1x sx1 s1 0.8\nCS1 {i} s1 3.3n\nLS2 s1 sx2 4.7u\nRS2x sx2 sx3 0.4\nCS2 sx3 0 5.6n\nLS3 s1 sx4 10u\nRS3x sx4 {o} 0.8\nCS3 s1 {o} 1.5n\n"
     def hpf(i, o):      # 2 MHz high-pass
@@ -103,13 +106,20 @@ def frontend(P):
     s += f"RKD {cn} dcl 1m\n"                                                  # current-sense link for the clamp
     for k in range(4):   # two strings of four 1N4148, one each way
         s += f"DPA{k} {'dcl' if k==0 else 'pa%d'%k} {'pa%d'%(k+1) if k<3 else 'cls'} D4148\nDPB{k} {'0' if k==0 else 'pb%d'%k} {'pb%d'%(k+1) if k<3 else 'dcl'} D4148\n"
-    s += "RCS cls 0 27\nDCS cls 0 D4148\n"                                                     # overload sense resistor in string A's ground leg
+    s += "RCS cls 0 27\nDCS cls 0 D4148\nROV cls ovs 10k\nCOV ovs 0 47n\n"                                                     # overload sense resistor in string A's ground leg
     s += switched('bs', 'n1', 'n2', bsf, fe.get('bsf'))
     s += switched('hp', 'n2', 'n3', hpf, fe.get('hpf'))
     n = 'n3'
     # fixed low-pass (Build A values)
     s += f"CF1 {n} 0 43p\nLF1 {n} fx1 220n\nRF1 fx1 f2 1.0\nCF2 f2 0 100p\nLF2 f2 fx2 270n\nRF2 fx2 f3 1.3\nCF3 f3 0 100p\nLF3 f3 fx3 220n\nRF3 fx3 tp 1.0\nCF4 tp 0 43p\n"
     return s
+
+def dbe(P):
+    """Base-emitter protection diodes D26 (Q1) and D27 (Q2). LDB adds the inductance of the tracks that reach them, for the stability screen only."""
+    if P.get('NODBE'): return ''
+    l = P.get('LDB')
+    if not l: return "DBE1 e1q b1c D4148P\nDBE2 e2q e1q D4148P\n"
+    return f"DBE1 e1q xd1 D4148P\nLDB1 xd1 b1c {l}\nRDB1 xd1 b1c 3k\nDBE2 e2q xd2 D4148P\nLDB2 xd2 e1q {l}\nRDB2 xd2 e1q 3k\n"
 
 def build(P):
     N = P['N']; half = N//2; par = P['PAR']; Q = P['Q']
@@ -118,6 +128,7 @@ def build(P):
     s = MODELS + (f".options temp={P['TEMP']}\n" if 'TEMP' in P else "")
     if P.get('BF4401'):   # plain Gummel-Poon 2N4401 with an explicit current gain, for the tolerance runs
         s += f".model Q4401V NPN(IS=26.03f BF={P['BF4401']} VAF=90.7 IKF=0.3 BR=1.01 RB=10 RC=0.5 CJC=11.01p MJC=.3763 VJC=.75 CJE=24.07p MJE=.3641 VJE=.75 TR=233.7n TF=466.5p XTB=1.5)\n"
+    s += ".model D4148P D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=6n BV=100 IBV=100u)\n"      # rev E.1: base-emitter protection diodes on Q1 and Q2
     s += "\n" + sup + reference(P, vtap['s']) + frontend(P) + f"""CVR vref 0 10u
 LP tp 0 {P['TLP']}
 LSEC s 0 {4*P['TLP']}
@@ -131,7 +142,7 @@ XQ1 vcd b1q e1q {Q}
 RE1Q e1q 0 {P['REQ1']}
 RS2 e1q b2q {P['RS2']}
 XQ2 vcd b2q e2q {Q}
-RVD {vtap['d']} vcd {P['RV']}
+""" + dbe(P) + f"""RVD {vtap['d']} vcd {P['RV']}
 CVD vcd 0 100n
 C7 e2q bus 2.2u
 RBLD bus 0 1Meg
@@ -164,7 +175,10 @@ CV{i} vr{i} 0 100n
             s += f"RCW{i} vr{i} {col} 1m\n"
         s += f"CES{i} e{i} 0 0.5p\nXQP{i} {col} b{i} e{i} {Q}\n" + sink(f"P{i}", f"e{i}", P['IPORT'], P, white_from=(col if P['RCW'] else None))
         if par:
-            s += f"RO{i} e{i} ol{i} {P['RO']}\nLO{i} ol{i} oc{i} 3n\nCO{i} oc{i} p{i} 1u\nCPC{i} p{i} 0 2p\n"
+            if i == 1:    # rev E.1: OUT 1 reaches its jack through K6 (energized); the open contact looks into the grounded bypass line
+                s += f"RO1 e1 ol1 {P['RO']}\nLO1 ol1 oc1 3n\nCO1 oc1 p1a 1u\n" + _closed('K6', 'p1a', 'p1') + "CKK6 p1 0 1p\nCPC1 p1 0 2p\n"
+            else:
+                s += f"RO{i} e{i} ol{i} {P['RO']}\nLO{i} ol{i} oc{i} 3n\nCO{i} oc{i} p{i} 1u\nCPC{i} p{i} 0 2p\n"
             if i > 1:
                 s += f"CADJ{i} p{i-1} p{i} {P['CADJ']}\n"
         else:
@@ -210,12 +224,16 @@ def noise(P, freqs):
         nf.append(10*np.log10(float(m.group(1))**2/(4*1.380649e-23*290*50)))
     return nf
 
+# Transient solver settings. With the rail model of revision D the transient stops at its first step ("timestep too small" in a BFQ19S instance)
+# unless every node has a little capacitance to ground. cshunt adds 1 fF per node: a numerical aid, far below any real stray.
+# Results with 1 fF and 0.1 fF agree (see results_e1_lin.json, "cshunt_check").
+TRAN_OPT = ".options reltol=1e-6 abstol=1e-13 vntol=1e-9 method=gear maxord=2 cshunt=1e-15"
 def twotone(P, f1, f2, pdbm, grid=200e3, node='p1'):
     vpk = np.sqrt(2*50*1e-3*10**(pdbm/10))*2
     T = 1/grid; ts = 30e-6; nper = 4; dt = 0.25e-9 if f1 < 20e6 else 0.1e-9
     fn = f"/tmp/tt2_{os.getpid()}.txt"
     run("* tt\n" + build(P) + f"VS1 src m 0 SIN(0 {vpk} {f1})\nVS2 m 0 0 SIN(0 {vpk} {f2})\nRS src in 50\n" + terms(P['N']) +
-        f".options reltol=1e-6 abstol=1e-13 vntol=1e-9 method=gear maxord=2\n.control\ntran {dt} {ts+nper*T} {ts} {dt}\nlinearize v({node})\nset wr_singlescale\nset wr_vecnames\nwrdata {fn} v({node})\n.endc\n.end\n")
+        f"{TRAN_OPT}\n.control\ntran {dt} {ts+nper*T} {ts} {dt}\nlinearize v({node})\nset wr_singlescale\nset wr_vecnames\nwrdata {fn} v({node})\n.endc\n.end\n")
     d = np.loadtxt(fn, skiprows=1); os.remove(fn)
     n = int(round(nper*T/dt)); t = d[:n, 0]; v = d[:n, 1] - np.mean(d[:n, 1])
     amp = lambda f: 2*abs(np.mean(v*np.exp(-2j*np.pi*f*(t - t[0]))))

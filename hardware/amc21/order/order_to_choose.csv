@@ -1,7 +1,13 @@
 Quantity,References or use,What it is,What the design says
-1,C31,1u X7R,KEMET C320C105K5R5TA (candidate; confirm stock)
+1,JP2,BYPASS ENABLE,2-pin 2.54 mm header with shunt
+2,C35 C32,1n C0G,KEMET C315C102J1G5TA (candidate; confirm stock)
+1,C30,47n X7R,KEMET C320C473K5R5TA (candidate; confirm stock)
+1,C31,0.47u film,"WIMA MKS2 0.47 uF 63 V, 5 mm pitch (candidate; confirm stock)"
+1,JP1,AUTO / LATCH,3-pin 2.54 mm header with shunt
 1,J9,OVERLOAD LED,2-pin 2.54 mm header
+1,J11,RESET,2-pin 2.54 mm header
 1,J10,MUTE (ground to disconnect),2-pin 2.54 mm header
+1,C34,10n X7R,KEMET C320C103K5R5TA (candidate; confirm stock)
 1,L4,15u,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)"
 1,C8,3.3n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
 1,L5,4.7u,"Micrometals T50-1, 22 turns AWG 26 (trim on the VNA)"
@@ -21,7 +27,10 @@ Quantity,References or use,What it is,What the design says
 3,"ATT, AM REJECT, HPF","LED 3 mm yellow, diffused",Kingbright WP710A10YD (candidate; confirm stock)
 1,Mates with J7,"IDC socket 2x5, 2.54 mm, with strain relief",(off-board) Wurth 61201023021 (candidate; confirm stock)
 1,J9 to the OVERLOAD LED,"2-way 2.54 mm socket housing with two wires, about 250 mm",(off-board) any
-1,Optional: J10 MUTE to a rear-panel jack (no hole is drawn for it),"2-way 2.54 mm socket housing with two wires, and a phono or 3.5 mm panel jack",(off-board) any
+1,"MUTE, rear panel. Twisted pair to J10","Phono (RCA) jack, panel mount, 1/4 in (6.35 mm) hole, with ground lug",(off-board) Switchcraft 3501FP or equivalent (candidate; confirm stock)
+1,J10 to the MUTE jack,"2-way 2.54 mm socket housing with two wires, about 300 mm",(off-board) any
+1,"Optional RESET, front panel, to J11. Only needed if JP1 is set to LATCH","Push-button, momentary, normally open, panel mount, 1/4 in (6.35 mm) hole",(off-board) any
+2,JP1 (AUTO / LATCH) and JP2 (bypass enable),"Jumper shunt, 2.54 mm",(off-board) any
 1,J7 to the panel,"Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm",(off-board) 3M 3365/10 or equivalent
 1,"Connector plate, inside the side wall over the window","Aluminium sheet 1.5 mm, 102.5 x 35.2 mm",(off-board) cut and drilled to panel/chassis_drilling.pdf
 6,Connector plate to the side wall,"M3 x 8 pan-head screw, nut and star washer",(off-board) any

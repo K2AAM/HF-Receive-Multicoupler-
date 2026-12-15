@@ -12,7 +12,7 @@ z = above the chassis outside bottom; d = from the rear outside face; r = from t
 | BNC bushing thread | 1/2-28 UNEF | Amphenol drawing |
 | DC jack axis above the board; face ahead of pin 1; body | 6.5; 13.7; 9.0 x 14.4 x 11.0 | Same Sky PJ-102AH drawing, 09/12/2024 |
 | DC plug the jack accepts | 5.5 mm barrel, 2.0 mm pin, 9.5 mm insertion | Same Sky drawing |
-| Toggle bushing hole | 6.35 | C&K 7101 distributor data (1/4-40) |
+| Toggle bushing hole | 6.35 | 1/4-40 bushing: C&K 7101 and E-Switch 100SP1T1B1M1QEH distributor data |
 | LED clip hole | 4.4, panel up to 3 | Kingbright RTC-31 distributor data |
 
 ## Not verified: check on the real parts before drilling
@@ -27,6 +27,8 @@ z = above the chassis outside bottom; d = from the rear outside face; r = from t
 | BNC bushing thread length | must take 1.3 (rear wall) or 1.5 (plate) plus washer and nut |
 | DC plug body diameter | 12 hole lets the plug shoulder reach the jack face |
 | Toggle depth behind the panel and lug orientation | about 20 assumed |
+| MUTE phono jack: thread length, nut size, and whether its shell is isolated from the panel | 6.35 hole, 12 circle reserved; a grounded shell is assumed |
+| RESET push-button bushing | 6.35 hole assumed |
 | Standoff height against solder-side lead length | 6 |
 
 ## Derived positions
@@ -84,3 +86,11 @@ z = above the chassis outside bottom; d = from the rear outside face; r = from t
 | chassis width left over while the board is lowered | 36.3 | ok |
 | BNC noses clear the top lip while lowering (offset minus lip) | 20.0 | ok |
 | room behind the front panel for the toggles | 36.6 | ok |
+| MUTE jack nut to the OUT 8 nut circle | 28.3 | ok |
+| MUTE jack beyond the board edge (no board behind it) | 16.8 | ok |
+| MUTE jack to the far side wall | 57.5 | ok |
+| MUTE jack nut below the chassis top lip | 25.5 | ok |
+| MUTE jack nut above the inside floor | 24.7 | ok |
+| RESET button to the OVERLOAD LED | 31.3 | ok |
+| RESET button to the panel end | 39.6 | ok |
+| RESET button clear of the board edge behind the panel (board is FRONT_GAP back) | 56.6 | ok |

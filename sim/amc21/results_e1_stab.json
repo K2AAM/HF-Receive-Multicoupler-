@@ -1,0 +1,80 @@
+[
+ {
+  "case": "everything bypassed",
+  "min_re_z_ohm": 0.00999168919,
+  "f_MHz": 10000.0,
+  "where": "p1, others cap, input 50",
+  "kick_late_over_early": 0.0037327928382592424,
+  "kick_case": "input 50, loads short",
+  "kick_solver_fallbacks": [
+   "input inductive, loads 50: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input inductive, loads open: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input open, loads open: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input open, loads cap: reltol=1e-4 method=gear maxord=2, step 5p"
+  ]
+ },
+ {
+  "case": "pad and both filters in",
+  "min_re_z_ohm": 0.0099916892,
+  "f_MHz": 10000.0,
+  "where": "p1, others cap, input open",
+  "kick": "did not converge: kick did not converge: input inductive, loads cap"
+ },
+ {
+  "case": "AM reject in",
+  "min_re_z_ohm": 0.00999168919,
+  "f_MHz": 10000.0,
+  "where": "p1, others cap, input open",
+  "kick_late_over_early": 0.006344187366199105,
+  "kick_case": "input open, loads short",
+  "kick_solver_fallbacks": [
+   "input 50, loads open: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input 50, loads cap: reltol=1e-4 method=gear maxord=2, step 5p"
+  ]
+ },
+ {
+  "case": "HPF in",
+  "min_re_z_ohm": 0.00999168921,
+  "f_MHz": 10000.0,
+  "where": "p1, others cap, input 50",
+  "kick_late_over_early": 0.004472000216106371,
+  "kick_case": "input inductive, loads short",
+  "kick_solver_fallbacks": [
+   "input inductive, loads cap: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input inductive, loads short: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input open, loads 50: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input open, loads short: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input 50, loads cap: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input 50, loads short: reltol=1e-4 method=gear maxord=2, step 5p"
+  ]
+ },
+ {
+  "case": "everything bypassed, 60 C",
+  "min_re_z_ohm": 0.00999342827,
+  "f_MHz": 10000.0,
+  "where": "p1, others cap, input 50",
+  "kick_late_over_early": 0.0034562109091249437,
+  "kick_case": "input 50, loads short",
+  "kick_solver_fallbacks": [
+   "input inductive, loads open: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input inductive, loads cap: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input inductive, loads short: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input open, loads open: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input open, loads short: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input 50, loads 50: reltol=1e-4 method=gear maxord=2, step 5p"
+  ]
+ },
+ {
+  "case": "everything bypassed, rail 12.6 V",
+  "min_re_z_ohm": 0.00998939182,
+  "f_MHz": 10000.0,
+  "where": "p1, others cap, input 50",
+  "kick_late_over_early": 0.00358679816018422,
+  "kick_case": "input 50, loads short",
+  "kick_solver_fallbacks": [
+   "input inductive, loads open: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input inductive, loads cap: reltol=1e-4 method=gear maxord=2, step 5p",
+   "input open, loads cap: reltol=1e-4 method=gear maxord=2, step 5p"
+  ]
+ }
+]

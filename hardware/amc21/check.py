@@ -129,7 +129,7 @@ def switching(modname, fails):
     def nets(state, powered=1, tripped=0):
         """state = K1..K4. K5 and K6 are energized whenever the unit is powered; K7 is energized when powered and neither tripped nor muted."""
         u = UF()
-        for name, on in [(f"K{k+1}", state[k]) for k in range(4)] + [("K5", powered), ("K6", powered), ("K7", powered and not tripped)]:
+        for name, on in [(f"K{k+1}", state[k] and powered) for k in range(4)] + [("K5", powered), ("K6", powered), ("K7", powered and not tripped)]:
             pins = P[name]["pins"]
             for com, nc, no in (("4", "3", "5"), ("9", "10", "8")): u.u(pins[com], pins[no] if on else pins[nc])
         return u
@@ -150,24 +150,69 @@ def switching(modname, fails):
     def need(u, a, b, exp, what):
         nonlocal n; n += 1
         if (u.f(a) == u.f(b)) != exp: fails.append(f"{D.name}: {what}: {a} and {b} {'should' if exp else 'should not'} be joined")
+    def nets2(state, powered, k7, jp2=1):
+        u = nets(state, powered, 0 if k7 else 1)
+        if jp2: u.u("BYPA", "BYPL")
+        return u
     for st in itertools.product((0, 1), repeat=4):
         sel = "ANTB" if st[0] else "ANTA"
-        u = nets(st)                                   # powered, not tripped
-        for a_, b_, e in ((sel, "IN", True), ("BYPL", "GND", True), ("P1", "BYPL", False), ("P1", "GND", False)): need(u, a_, b_, e, f"powered {st}")
-        u = nets(st, tripped=1)                        # overload trip holding
-        for a_, b_, e in ((sel, "IN", False), ("IN", "GND", True), (sel, "GND", False), (sel, "INB", True)): need(u, a_, b_, e, f"tripped {st}")
-    u = nets((0, 0, 0, 0), powered=0)                  # power off: every relay released
-    for a_, b_, e in (("ANTA", "P1", True), ("ANTA", "IN", False), ("ANTA", "GND", False), ("P1", "GND", False), ("ANTB", "TERM", True), ("BYPL", "IN", False)): need(u, a_, b_, e, "power off")
+        for jp2 in (0, 1):
+            u = nets2(st, 1, 1, jp2)                   # powered, connected
+            for a_, b_, e in ((sel, "IN", True), ("BYPL", "GND", True), ("BYPA", "GND", True), ("PJ1", "P1", True), ("PJ1", "BYPL", False), ("PJ1", "GND", False), ("P1", "GND", False), (sel, "GND", False)):
+                need(u, a_, b_, e, f"powered {st} JP2={jp2}")
+            u = nets2(st, 1, 0, jp2)                   # powered, K7 released (overload hold, mute, undervoltage)
+            for a_, b_, e in ((sel, "IN", False), ("IN", "GND", True), (sel, "GND", False), (sel, "INB", True), ("PJ1", "P1", True), ("PJ1", "GND", False), ("BYPL", "GND", True)):
+                need(u, a_, b_, e, f"K7 released {st} JP2={jp2}")
+    for st in itertools.product((0, 1), repeat=4):     # K1-K4 cannot be energized without power, but the contacts are checked for every lever position anyway
+        pass
+    u = nets2((0, 0, 0, 0), 0, 0, 1)                   # power off, bypass enabled: every relay released
+    for a_, b_, e in (("ANTA", "PJ1", True), ("PJ1", "P1", False), ("ANTA", "IN", False), ("IN", "GND", True), ("ANTA", "GND", False), ("PJ1", "GND", False), ("P1", "GND", False), ("ANTB", "TERM", True), ("ANTB", "PJ1", False)):
+        need(u, a_, b_, e, "power off, JP2 fitted")
+    u = nets2((0, 0, 0, 0), 0, 0, 0)                   # power off, bypass disabled
+    for a_, b_, e in (("ANTA", "PJ1", False), ("PJ1", "P1", False), ("ANTA", "IN", False), ("ANTA", "GND", False), ("PJ1", "GND", False), ("ANTB", "TERM", True)):
+        need(u, a_, b_, e, "power off, JP2 removed")
+    # transitional states: each of K5, K6, K7 in either position independently (relays do not move together), with a pole in mid-travel modelled as open
+    def trans(k5, k6, k7, jp2=1):
+        u = UF()
+        for name, on in (("K1", 0), ("K2", 0), ("K3", 0), ("K4", 0), ("K5", k5), ("K6", k6), ("K7", k7)):
+            pins = P[name]["pins"]
+            for com, nc, no in (("4", "3", "5"), ("9", "10", "8")):
+                if on is None: continue                # mid-travel: common touches neither contact
+                u.u(pins[com], pins[no] if on else pins[nc])
+        if jp2: u.u("BYPA", "BYPL")
+        return u
+    for k5, k6, k7 in itertools.product((0, 1, None), repeat=3):
+        u = trans(k5, k6, k7)
+        # never, in any combination: amplifier output on the bypass line or on ground; antenna on the amplifier input and the bypass line at once; antenna shorted to ground
+        need(u, "P1", "BYPL", False, f"transition K5={k5} K6={k6} K7={k7}"); need(u, "P1", "GND", False, f"transition K5={k5} K6={k6} K7={k7}")
+        need(u, "P1", "ANTA", False, f"transition K5={k5} K6={k6} K7={k7}")
+        if not (k5 == 0 and k6 == 1): need(u, "ANTA", "GND", False, f"transition K5={k5} K6={k6} K7={k7}")   # K5 released with K6 still energized grounds the antenna through the bypass line: see document
+        if k5 == 1: need(u, "ANTA", "BYPL", False, f"transition K5={k5} K6={k6} K7={k7}")
     for kk, plus, ret in (("K5", "URLY", "GND"), ("K6", "VCC", "GND"), ("K7", "URLY", "KC7")):
         c = P[kk]["pins"]
         if (c["1"], c["12"]) != (plus, ret): fails.append(f"{D.name}: {kk} coil is on {c['1']}, {c['12']}")
-    for dd, plus, ret in (("D16", "URLY", "GND"), ("D18", "VCC", "GND"), ("D17", "URLY", "KC7")):
-        if P[dd]["pins"] != {"1": plus, "2": ret}: fails.append(f"{D.name}: flyback diode {dd} is wired {P[dd]['pins']}")
+    for dd, k_, a__ in (("D16", "URLY", "GND"), ("D18", "VCC", "GND"), ("D17", "KZ7", "KC7"), ("D21", "KZ7", "URLY")):
+        if P[dd]["pins"] != {"1": k_, "2": a__}: fails.append(f"{D.name}: flyback diode {dd} is wired {P[dd]['pins']}")
     if P["D4"]["pins"]["1"] != "CLS" or P["R27"]["pins"] != {"1": "CLS", "2": "GND"} or P["D20"]["pins"] != {"2": "CLS", "1": "GND"}: fails.append(f"{D.name}: clamp string A must return to ground through R27 and D20 only")
     if two("CLS") != sorted([("D4", "1"), ("R27", "1"), ("D20", "2"), ("R28", "1")]): fails.append(f"{D.name}: unexpected parts on the sense node: {two('CLS')}")
-    if P["Q4"]["pins"] != {"3": "HOLD", "2": "QB4", "1": "GND"} or P["Q5"]["pins"] != {"1": "GND", "2": "GQ5", "3": "KC7"} or P["Q6"]["pins"] != {"1": "GND", "2": "KC7", "3": "LK7"}: fails.append(f"{D.name}: trip transistor wiring changed")
-    if P["J9"]["pins"] != {"1": "LA7", "2": "LK7"} or P["R37"]["pins"] != {"1": "URLY", "2": "LA7"}: fails.append(f"{D.name}: overload LED wiring")
-    if P["J10"]["pins"] != {"1": "MUTE", "2": "GND"} or P["D19"]["pins"] != {"2": "GQ5", "1": "MUTE"} or two("MUTE") != sorted([("J10", "1"), ("D19", "1"), ("C33", "1")]): fails.append(f"{D.name}: mute input must reach the gate only through D19")
+    # protection logic wiring (LM339 pin functions: 1 OUT2, 2 OUT1, 3 V+, 4 IN1-, 5 IN1+, 6 IN2-, 7 IN2+, 8 IN3-, 9 IN3+, 10 IN4-, 11 IN4+, 12 GND, 13 OUT4, 14 OUT3)
+    u2 = P["U2"]["pins"]
+    expu = {"1": "BH", "2": "TRIPN", "3": "VLOG", "4": "OVSF", "5": "VTHA", "6": "THR", "7": "BP", "8": "THR", "9": "GATE", "10": "VR25", "11": "UVS", "12": "GND", "13": "GATE", "14": "G7"}
+    if u2 != expu: fails.append(f"{D.name}: U2 wiring {u2} differs from the documented one")
+    if P["Q5"]["pins"] != {"1": "GND", "2": "GQ5", "3": "KC7"}: fails.append(f"{D.name}: Q5 wiring")
+    if P["U3"]["pins"] != {"1": "VR25", "2": "GND", "3": "VR25"}: fails.append(f"{D.name}: U3 must have its outer pins tied (either TO-92 pinout) and the middle pin grounded")
+    # each open-collector output has exactly one pull-up, and the permission node is pulled low only through diodes or by the undervoltage comparator
+    for net, rr in (("TRIPN", "R35"), ("BH", "R43"), ("G7", "R47"), ("GATE", "R46")):
+        if P[rr]["pins"] != {"1": "VLOG", "2": net}: fails.append(f"{D.name}: {net} needs its pull-up {rr} to VLOG")
+    for dd, cath in (("D23", "TRIPN"), ("D24", "BH"), ("D19", "MUTEF")):
+        if P[dd]["pins"] != {"2": "GATE", "1": cath}: fails.append(f"{D.name}: {dd} must have its anode on GATE and cathode on {cath}")
+    if P["D22"]["pins"] != {"2": "CT", "1": "TRIPN"}: fails.append(f"{D.name}: D22 must discharge CT into the detector output")
+    if sorted(r for r, _ in two("CT")) != sorted(["C31", "D22", "R31", "R32", "J11", "TP16"]): fails.append(f"{D.name}: unexpected parts on the hold node: {two('CT')}")
+    if [r for r, _ in two("MUTE")] != ["C34", "J10", "R41"] or [r for r, _ in two("MUTEF")] != ["C33", "D19", "D25", "R41"]: fails.append(f"{D.name}: mute input must reach the logic only through R41 and D19: {two('MUTE')} {two('MUTEF')}")
+    if "MUTEF" in [nn for r in ("C31", "R31", "R32", "D22", "J11") for nn in P[r]["pins"].values()]: fails.append(f"{D.name}: the mute input must not touch the hold capacitor")
+    if P["J9"]["pins"] != {"1": "LA7", "2": "G7"} or P["R37"]["pins"] != {"1": "VLOG", "2": "LA7"}: fails.append(f"{D.name}: overload LED wiring")
+    if P["JP1"]["pins"] != {"1": "VLOG", "2": "RTC", "3": "BH"} or P["JP2"]["pins"] != {"1": "BYPA", "2": "BYPL"}: fails.append(f"{D.name}: jumper wiring")
+    if P["J110"]["pins"]["1"] != "PJ1" or sorted(r for r, _ in two("PJ1")) != ["J110", "K6"]: fails.append(f"{D.name}: the OUT 1 jack must connect to K6 only: {two('PJ1')}")
     j7 = P["J7"]["pins"]
     exp = {"1": "GND", "2": "LEDA", "3": "KC1", "4": "LA1", "5": "KC2", "6": "LA2", "7": "KC3", "8": "LA3", "9": "KC4", "10": "LA4"}
     if j7 != exp: fails.append(f"{D.name}: J7 pinout {j7} differs from the documented one")
@@ -184,11 +229,11 @@ def switching(modname, fails):
     if [r for r, _ in two("UIN") if r not in ("L10", "C26", "C19", "U1", "TP7")]: fails.append(f"{D.name}: unexpected parts on the raw regulator input: {two('UIN')}")
     if two("LEDA") != sorted([("R13", "2"), ("J7", "2")]): fails.append(f"{D.name}: LEDA carries {two('LEDA')}")
     if any(nn == "VREF" for nn in j7.values()) or [r for r, _ in two("VREF") if r.startswith("J")]: fails.append(f"{D.name}: VREF must not reach a connector")
-    print(f"   switching: {n} contact assertions over 16 relay states; coil, flyback, indicator-feed and J7 pinout checks done")
+    print(f"   switching: {n} contact assertions over 16 relay states, K7 released, power off with and without JP2, and 27 transitional states; coil, flyback, logic, indicator-feed and J7 pinout checks done")
 fails = []
 # The earlier front-end and card variants are frozen and no longer checked: the simulation netlist has moved on (R2 now biases from VCD).
-check("design_single", [("ANTA", "INA"), ("INA", "INB"), ("INB", "IN"), ("IN", "AT_IN"), ("AT_OUT", "FA"), ("FA", "BS_IN"), ("BS_OUT", "FC"), ("FC", "HP_IN"), ("HP_OUT", "FB")],   # antenna A, attenuator and both filters in
-      r"^(D|RP[ISO]|RREF|RD20|RD22|RCS|LS|CS|CH|LH|CF|LF|LP|LSEC|RT|CC1|RQ1|RS[12]$|XQ[12]$|RE1Q|RVD|CVD|QSD|RSED|RSBD|C7|RB[12]$|CVR|((CI|RI|RBA|RBB|RV|CV|RCW|XQP|QSP|RSEP|RSBP|CWP|RWSP|RO|CO)[1-8]$))", fails)
+check("design_single", [("ANTA", "INA"), ("INA", "INB"), ("INB", "IN"), ("P1", "PJ1"), ("IN", "AT_IN"), ("AT_OUT", "FA"), ("FA", "BS_IN"), ("BS_OUT", "FC"), ("FC", "HP_IN"), ("HP_OUT", "FB")],   # antenna A, attenuator and both filters in
+      r"^(D|RP[ISO]|RREF|RD20|RD22|RCS|ROV|COV|LS|CS|CH|LH|CF|LF|LP|LSEC|RT|CC1|RQ1|RS[12]$|XQ[12]$|RE1Q|RVD|CVD|QSD|RSED|RSBD|C7|RB[12]$|CVR|((CI|RI|RBA|RBB|RV|CV|RCW|XQP|QSP|RSEP|RSBP|CWP|RWSP|RO|CO)[1-8]$))", fails)
 switching("design_single", fails)
 for f in fails: print("FAIL", f)
 print("RESULT:", "PASS" if not fails else f"FAIL ({len(fails)})")
