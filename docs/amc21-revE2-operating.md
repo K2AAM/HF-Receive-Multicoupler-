@@ -1,5 +1,7 @@
 # Revision E.2: operating instructions
 
+> **Superseded by [amc21-revE3-operating.md](amc21-revE3-operating.md).** Kept unchanged below as the record of E.2.
+
 For the design and its analysis see [amc21-revE2.md](amc21-revE2.md); for building and testing,
 [amc21-revE2-commissioning.md](amc21-revE2-commissioning.md). **The unit has not been built. Every figure here is
 simulated or calculated and has to be confirmed on the bench** (the commissioning manual says where).

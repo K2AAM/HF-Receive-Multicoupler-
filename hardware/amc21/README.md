@@ -32,7 +32,13 @@ board. They are the electrical source for layout; use the signal-path drawing to
 
 KiCad 7 has no command-line ERC, so **KiCad's ERC has not been run on any revision here**; run Inspect > Electrical Rules Checker once in the GUI (or `kicad-cli sch erc` in KiCad 8 or later) before ordering.
 
-## Single 8-port board, revision E.2 (current)
+## Single 8-port board, revision E.3 (current)
+
+**Start here: [`docs/amc21-revE3.md`](../../docs/amc21-revE3.md)** (transistor selection, the stability analysis, what changed from E.2, overload limits, verification status, risks, readiness), [`docs/amc21-revE3-commissioning.md`](../../docs/amc21-revE3-commissioning.md) (staged build and tests, with the RF stability procedure in stage 4) and [`docs/amc21-revE3-operating.md`](../../docs/amc21-revE3-operating.md) (use, jumpers, mute sequencing, limits). Gerbers: `fab/amc21_single_revE3_gerbers.zip`. Costed BOMs: `order/`.
+
+All ten followers are Nexperia PXT2222A (schematic symbol `Q_NPN_ECB`: **pin 1 emitter, 2 collector, 3 base**, the reverse of the BFQ19S that E.2 used). R4 is 68 ohm, R4, R5 and R6 stand on end, C7 is 27 pF in series with the new R56 (22 ohm), and the driver area and the port template were laid out again; `port_template_revE2.json` is the E.2 template, kept. `./release.sh E3` regenerates the schematic PDF, netlist, `check.txt`, `mutation_report_revE3.txt`, `relay_report_revE3.md`, `check_pcb.txt`, the DRC report, `tracelen_revE3.json` (`tracelen_e3.py`), the BOMs, order files, drawings, fabrication files and images. Simulation and stability analysis: `sim/amc21/reve3.py` and `sim/amc21/make_doc_e3.py`.
+
+### Revision E.2 (superseded by E.3, kept for reference)
 
 **Start here: [`docs/amc21-revE2.md`](../../docs/amc21-revE2.md)** (what changed from E.1, stress analysis, limits, relay verification, risks, readiness), [`docs/amc21-revE2-commissioning.md`](../../docs/amc21-revE2-commissioning.md) (staged build and tests) and [`docs/amc21-revE2-operating.md`](../../docs/amc21-revE2-operating.md) (use, jumpers, mute sequencing, limits). Gerbers: `fab/amc21_single_revE2_gerbers.zip`. Costed BOMs: `order/`.
 
@@ -51,7 +57,7 @@ Input is now 15 V DC (14.5 to 18 V under load) from a linear wall supply. Order 
 | File | What it is |
 | --- | --- |
 | `design_single.py` | Parts and nets (source of truth), plus the off-board panel and enclosure parts |
-| `amc21_single.kicad_sch`, `.pdf`, `.net` | Schematic, 321 parts in revision E.2 (16 push-pull option parts and the mounting holes are not fitted) |
+| `amc21_single.kicad_sch`, `.pdf`, `.net` | Schematic, 322 parts in revision E.3 (16 push-pull option parts and the mounting holes are not fitted) |
 | `amc21_single.kicad_pcb` | Board, 212 x 141.6 mm, 2 layers |
 | `place_single.py`, `port_template.json` | Placement, pre-routed rails and links, and the copper template every port is laid from |
 | `img/amc21_single_front.png`, `_back.png` | Copper views |

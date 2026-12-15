@@ -1,5 +1,7 @@
 # AMC-21-architecture multicoupler: revision E.2 (final pre-fabrication correction)
 
+> **Superseded by revision E.3 ([amc21-revE3.md](amc21-revE3.md)). Do not build from this document.** E.3 replaces the discontinued BFQ19S with the Nexperia PXT2222A (the pin order is different, so the boards are not interchangeable), confirms the oscillation reported in section 2.3 by a second method and finds that with a fuller parasitic model the BFQ19S driver is unstable with D26 and D27 left out as well. This document is kept unchanged below as the record of E.2.
+
 **Status: design and simulation only. Nothing has been built or measured.** Every performance and stress figure here is
 an ngspice result obtained with approximate transistor models and assumed parasitics, or arithmetic from datasheet
 ratings. Figures that rest on an assumption or an estimate say so. **KiCad's electrical rules check (ERC) was not

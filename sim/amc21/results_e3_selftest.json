@@ -1,0 +1,330 @@
+{
+ "known": [
+  {
+   "case": "parallel RLC, +2 kohm: 503 MHz, zeta 0.0158",
+   "poles": {
+    "n": [
+     [
+      503.2,
+      -0.0158
+     ]
+    ]
+   },
+   "rhp": [],
+   "unconfirmed": 0
+  },
+  {
+   "case": "parallel RLC, -2 kohm: 503 MHz, growing, sigma/w 0.0158",
+   "poles": {
+    "n": [
+     [
+      503.2,
+      0.0158
+     ]
+    ]
+   },
+   "rhp": [
+    [
+     503.2,
+     0.0158
+    ]
+   ],
+   "unconfirmed": 0
+  },
+  {
+   "case": "parallel RLC, zeta 0.005",
+   "poles": {
+    "n": [
+     [
+      503.3,
+      -0.005
+     ]
+    ]
+   },
+   "rhp": [],
+   "unconfirmed": 0
+  },
+  {
+   "case": "two coupled tanks, the second with negative resistance (951 MHz, sigma/w 0.008), probed at the first only",
+   "poles": {
+    "n": [
+     [
+      478.0,
+      -0.0599
+     ]
+    ]
+   },
+   "rhp": [],
+   "unconfirmed": 0
+  },
+  {
+   "case": "the same, probed at both",
+   "poles": {
+    "n": [
+     [
+      478.0,
+      -0.0599
+     ]
+    ],
+    "m": [
+     [
+      959.4,
+      0.0073
+     ]
+    ]
+   },
+   "rhp": [
+    [
+     959.4,
+     0.0073
+    ]
+   ],
+   "unconfirmed": 0
+  },
+  {
+   "case": "passive 7-element low-pass between 50 ohm terminations",
+   "poles": {
+    "n": [
+     [
+      39.4,
+      -0.1764
+     ]
+    ]
+   },
+   "rhp": [],
+   "unconfirmed": 0
+  },
+  {
+   "case": "passive: 200 ohm, 5 pF and 10 m of shorted lossless coax",
+   "poles": {
+    "n": [
+     [
+      14.9,
+      -0.0542
+     ],
+     [
+      24.9,
+      -0.0325
+     ],
+     [
+      34.8,
+      -0.0232
+     ],
+     [
+      44.8,
+      -0.018
+     ],
+     [
+      54.7,
+      -0.0147
+     ],
+     [
+      64.7,
+      -0.0124
+     ]
+    ]
+   },
+   "rhp": [],
+   "unconfirmed": 0
+  }
+ ],
+ "e2": [
+  {
+   "case": "E.2 circuit, no track model, D26 and D27 fitted. E.2 transient: decays",
+   "modes": [
+    [
+     51,
+     0.301
+    ],
+    [
+     58,
+     0.113
+    ],
+    [
+     186,
+     0.118
+    ],
+    [
+     187,
+     0.119
+    ],
+    [
+     359,
+     0.153
+    ],
+    [
+     366,
+     0.155
+    ],
+    [
+     366,
+     0.157
+    ],
+    [
+     367,
+     0.152
+    ],
+    [
+     369,
+     0.16
+    ],
+    [
+     397,
+     0.142
+    ],
+    [
+     1275,
+     0.234
+    ],
+    [
+     1278,
+     0.233
+    ],
+    [
+     1279,
+     0.234
+    ],
+    [
+     1279,
+     0.236
+    ],
+    [
+     1283,
+     0.234
+    ]
+   ],
+   "rhp": [],
+   "unconfirmed": [],
+   "errors": []
+  },
+  {
+   "case": "E.2 circuit, E.2 track model, D26 and D27 fitted. E.2 transient: oscillates near 600 MHz, and near 733 MHz from rest",
+   "modes": [
+    [
+     51,
+     0.297
+    ],
+    [
+     58,
+     0.106
+    ],
+    [
+     58,
+     0.107
+    ],
+    [
+     181,
+     0.083
+    ],
+    [
+     208,
+     0.233
+    ],
+    [
+     209,
+     0.229
+    ],
+    [
+     397,
+     0.141
+    ],
+    [
+     613,
+     0.216
+    ],
+    [
+     795,
+     0.3
+    ],
+    [
+     802,
+     0.307
+    ],
+    [
+     921,
+     0.088
+    ],
+    [
+     1488,
+     0.358
+    ]
+   ],
+   "rhp": [
+    [
+     636.6766185521531,
+     0.1846660469118015,
+     4
+    ],
+    [
+     811.8603899167884,
+     0.019222597777728587,
+     4
+    ]
+   ],
+   "unconfirmed": [
+    [
+     "ta1",
+     343.18591252245596,
+     0.944143559309898
+    ]
+   ],
+   "errors": []
+  },
+  {
+   "case": "E.2 circuit, E.2 track model, D26 and D27 out. E.2 transient: decays, ringing near 750 MHz with a time constant of about 15 ns (zeta about 0.014)",
+   "modes": [
+    [
+     51,
+     0.295
+    ],
+    [
+     58,
+     0.107
+    ],
+    [
+     180,
+     0.086
+    ],
+    [
+     208,
+     0.235
+    ],
+    [
+     208,
+     0.236
+    ],
+    [
+     397,
+     0.142
+    ],
+    [
+     757,
+     0.014
+    ],
+    [
+     922,
+     0.081
+    ],
+    [
+     1325,
+     0.212
+    ],
+    [
+     1327,
+     0.212
+    ],
+    [
+     1327,
+     0.213
+    ],
+    [
+     1328,
+     0.211
+    ]
+   ],
+   "rhp": [],
+   "unconfirmed": [],
+   "errors": []
+  }
+ ]
+}

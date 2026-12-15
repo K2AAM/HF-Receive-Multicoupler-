@@ -1,5 +1,7 @@
 # Revision E.2: assembly, commissioning and troubleshooting
 
+> **Superseded by [amc21-revE3-commissioning.md](amc21-revE3-commissioning.md). Do not build from this manual:** the E.3 board takes a different transistor with the opposite pin order. Kept unchanged below as the record of E.2.
+
 For the design itself see [amc21-revE2.md](amc21-revE2.md); for day-to-day use see [amc21-revE2-operating.md](amc21-revE2-operating.md).
 This manual builds the board in seven stages, each with a test that must pass before the next stage is soldered. It replaces the
 revision E.1 manual. What is different from E.1: the jumper defaults (JP1 LATCH, JP2 OFF), the RESET button is part of the standard
