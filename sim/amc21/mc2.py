@@ -22,6 +22,7 @@ LE e ei 3n
 LC c ci 2n
 Q1 ci bi ei Q3866
 .ends
+.model D5711 D(IS=315n RS=2.8 N=2.03 CJO=2.2p M=0.333 VJ=0.7 EG=0.69 XTI=2 BV=70 IBV=10u TT=1.44n)
 .model Q4401 NPN(Is=26.03f Xti=3 Eg=1.11 Vaf=90.7 Bf=4.292K Ne=1.244 Ise=26.03f Ikf=.2061 Xtb=1.5 Br=1.01 Nc=2 Isc=0 Ikr=0 Rc=.5 Cjc=11.01p Mjc=.3763 Vjc=.75 Fc=.5 Cje=24.07p Mje=.3641 Vje=.75 Tr=233.7n Tf=466.5p Itf=0 Vtf=0 Xtf=0 Rb=10)
 """
 BASE = dict(N=8, VCC=12, Q='QBFQ19', RT=220, RQA=4.7e3, RQB=5.6e3, RS1=33, REQ1=390, RS2=22,
@@ -78,7 +79,7 @@ def sink(name, node, I, P, white_from=None):
     rse = P['RSED'] if name == 'D' else P['RSEP']
     rb = 1000 if white_from else 100
     qm = 'Q4401V' if P.get('BF4401') else 'Q4401'
-    s = f"QS{name} {node} sb{name} se{name} {qm}\nRSE{name} se{name} 0 {rse:.2f}\nRSB{name} sb{name} vref {rb}\n"
+    s = ("" if name != 'D' or P.get('NOBAKER') else f"DBK sb{name} dbk D5711\nLD28 dbk {node} {P['LD28']}\n" if P.get('LD28') else f"DBK sb{name} {node} D5711\n") + f"QS{name} {node} sb{name} se{name} {qm}\nRSE{name} se{name} 0 {rse:.2f}\nRSB{name} sb{name} vref {rb}\n"      # rev E.2: D28, Schottky from the driver sink's base to its collector
     if white_from:
         s += f"CW{name} {white_from} sw{name} 10n\nRWS{name} sw{name} sb{name} {P.get('RWS', 0.01)}\n"
     return s
@@ -92,8 +93,8 @@ def frontend(P):
         return "RLINK in tp 1m\n"
     s = ".model D4148 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=100 IBV=100u)\nCGDT in 0 1p\n"
     s += _closed('A', 'in', 'na') + "CKAB na antb 1p\nRZB antb 0 25\n"          # K1: selected jack; the other jack (terminated) through the open contact
-    # rev E.1: K5 (power-off bypass, energized) and K7 (antenna disconnect, energized) in series; their open contacts look into the grounded bypass line and ground
-    s += _closed('B5', 'na', 'nb') + "CKB5 na 0 1p\nCKNB5 nb 0 2p\n" + _closed('B7', 'nb', 'n0') + "CKB7 n0 0 1p\nCKNB7 n0 0 2p\n"
+    # K5 (power-off bypass, energized) and K7 (antenna disconnect, energized, two poles in series); K5's open contact looks into the bypass line
+    s += _closed('B5', 'na', 'nb') + "CKB5 na 0 1p\nCKNB5 nb 0 2p\n" + _closed('B7', 'nb', 'nm') + "CKNB7 nm 0 2p\n" + _closed('B8', 'nm', 'n0') + "CKNB8 n0 0 2p\n"      # rev E.2: K7's two poles in series
     PAD = dict(RPI1=200, RPI2=180, RPS1=160, RPS2=130, RPO1=200, RPO2=180); PAD.update(P.get("PADV", {}))
     def pad(i, o):      # 10 dB pi pad, rev E.1: 200 || 180, 160 || 130, 200 || 180 (1 W parts)
         return f"RPI1 {i} 0 {PAD['RPI1']}\nRPI2 {i} 0 {PAD['RPI2']}\nRPS1 {i} {o} {PAD['RPS1']}\nRPS2 {i} {o} {PAD['RPS2']}\nRPO1 {o} 0 {PAD['RPO1']}\nRPO2 {o} 0 {PAD['RPO2']}\n"
@@ -121,7 +122,43 @@ def dbe(P):
     if not l: return "DBE1 e1q b1c D4148P\nDBE2 e2q e1q D4148P\n"
     return f"DBE1 e1q xd1 D4148P\nLDB1 xd1 b1c {l}\nRDB1 xd1 b1c 3k\nDBE2 e2q xd2 D4148P\nLDB2 xd2 e1q {l}\nRDB2 xd2 e1q 3k\n"
 
+# Rev E.2: track and lead parasitics round Q1 and Q2 (stability and stress runs). 0.4 mm track on 1.6 mm FR-4 over the ground plane is roughly a
+# 118 ohm microstrip: 0.68 nH and 0.049 pF per mm (CALCULATED from the geometry, not measured). An axial part on 7.62 mm centres is taken as 6 nH (ASSUMED).
+TRK_L, TRK_C, LEAD_L = 0.68e-9, 0.049e-12, 6e-9
+TRK_E2 = dict(e1_d26=2.8, d26_r4=3.0, r4_b1=2.8, b1c_rest=20.0, e1_r5=3.4, e1_d27=3.9, d27_r6=3.0, r6_b2=2.7, e2_d27=2.7, e2_rest=30.0, e1_tp=0.0, e2_tp=0.0)   # mm, as placed; reve2.py replaces them with the routed lengths
+# Rev E.1 as routed (hardware/amc21/tracelen_revE1.json): each diode sat at the end of a long branch
+TRK_E1 = dict(e1_d26=15.4, d26_r4=8.3, r4_b1=4.2, b1c_rest=17.2, e1_r5=4.0, e1_d27=91.3, e1_r6=8.1, d27_r6=0, r6_b2=3.8, e2_d27=27.5, e2_rest=35.8, e1_tp=23.1, e1_tp_at='e1b', e2_tp=0.0)      # TP4 hung 23 mm beyond D27's pad
+def driver_tracks(P, drv):
+    """Rewrite the Q1 / Q2 driver block with the series inductance and shunt capacitance of each track segment and the lead inductance of R4, R6, D26, D27.
+    TRK = lengths in mm (see TRK_E2, TRK_E1). e1_tp / e2_tp are open stubs to test points (e1_tp hangs on node e1_tp_at, default R6's pad). LD28 is the loop inductance in series with the sink clamp D28. Each segment is one L and one C: good to a few hundred MHz, a coarse guide above."""
+    T = P['TRK']; out = []
+    def trk(n, a, b, mm):
+        mm = max(mm, 0.05); return f"LTR{n} {a} {b} {mm*TRK_L:.4g}\nCTR{n} {b} 0 {mm*TRK_C:.4g}\n"
+    def stub(n, a, mm): return "" if mm <= 0 else trk(n, a, f"st{n}", mm) + f"RTRST{n} st{n} 0 100Meg\n"
+    for ln in drv.splitlines():
+        w = ln.split()
+        if not w: continue
+        if w[0] == 'RS1': out.append(trk('BC', 'b1c', 'b1x', T['b1c_rest']) + f"RS1 b1x r4m {w[3]}\nLTRR4 r4m r4b {LEAD_L}\n" + trk('B1', 'r4b', 'b1q', T['r4_b1']))
+        elif w[0] == 'RE1Q':      # e1_r6 given: R6 has its own track from the emitter (rev E.1 routing); otherwise R6 is reached through D27's cathode pad (rev E.2)
+            out.append(trk('E1A', 'e1q', 'e1a', T['e1_d26']) + trk('E1R', 'e1q', 'e1r', T['e1_r5']) + f"RE1Q e1r 0 {w[3]}\n" + trk('E1B', 'e1q' if T.get('e1_r6') else 'e1a', 'e1b', T['e1_d27']) +
+                       (trk('E1C', 'e1q', 'e1c', T['e1_r6']) if T.get('e1_r6') else trk('E1C', 'e1b', 'e1c', T['d27_r6'])) + stub('E1T', T.get('e1_tp_at', 'e1c'), T.get('e1_tp', 0)))
+        elif w[0] == 'RS2': out.append(f"RS2 e1c r6m {w[3]}\nLTRR6 r6m r6b {LEAD_L}\n" + trk('B2', 'r6b', 'b2q', T['r6_b2']))
+        elif w[0] == 'XQ2': out.append(ln + "\n" + trk('E2A', 'e2q', 'e2a', T['e2_d27']) + trk('E2X', 'e2q', 'e2x', T['e2_rest']) + stub('E2T', 'e2x', T.get('e2_tp', 0)))
+        elif w[0] == 'DBE1': out.append(f"DBE1 e1a d1k D4148P\nLTRD1 d1k d1p {LEAD_L}\n" + trk('D1B', 'd1p', 'b1x', T['d26_r4']))
+        elif w[0] == 'DBE2': out.append(f"DBE2 e2a d2k D4148P\nLTRD2 d2k e1b {LEAD_L}\n")
+        elif w[0] == 'C7': out.append("C7 e2x bus 2.2u\n")
+        elif w[0] == 'QSD': out.append(ln.replace('QSD e2q', 'QSD e2x') + "\n")
+        elif w[0] in ('DBK', 'LD28'): out.append((ln + " ").replace(' e2q ', ' e2x ').strip() + "\n")
+        else: out.append(ln + "\n")
+    return "".join(out)
+
 def build(P):
+    s = _build(P)
+    if not P.get('TRK'): return s
+    i = s.index("RS1 b1c b1q"); j = s.index("\n", s.index("\nQSD ")+1) + 1 if "\nQSD " in s else s.index("\nID ")      # DBK (D28) is written just before QSD, inside this slice
+    return s[:i] + driver_tracks(P, s[i:j]) + s[j:]
+
+def _build(P):
     N = P['N']; half = N//2; par = P['PAR']; Q = P['Q']
     k = np.sqrt(1 - P['LLEAK']/P['TLP']) if par else 0.9999999
     sup, vtap = supply(P)

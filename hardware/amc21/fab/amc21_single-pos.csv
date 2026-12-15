@@ -89,8 +89,9 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "D23","1N4148","D_DO-35_SOD27_P7.62mm_Horizontal",224.000000,-42.900000,0.000000,top
 "D24","1N4148","D_DO-35_SOD27_P7.62mm_Horizontal",224.000000,-45.500000,0.000000,top
 "D25","1N4148","D_DO-35_SOD27_P7.62mm_Horizontal",237.000000,-84.500000,0.000000,top
-"D26","1N4148","D_DO-35_SOD27_P7.62mm_Horizontal",168.200000,-96.600000,180.000000,top
-"D27","1N4148","D_DO-35_SOD27_P7.62mm_Horizontal",159.600000,-115.300000,180.000000,top
+"D26","1N4148","D_DO-35_SOD27_P7.62mm_Horizontal",163.180000,-102.500000,0.000000,top
+"D27","1N4148","D_DO-35_SOD27_P7.62mm_Horizontal",168.720000,-105.500000,180.000000,top
+"D28","1N5711","D_DO-35_SOD27_P7.62mm_Horizontal",143.900000,-99.500000,-90.000000,top
 "F1","0.9A PTC 30V","Fuse_Littelfuse_RXEF_7.4x3.0mm_P5.10mm",55.500000,-109.900000,0.000000,top
 "FN1","shield fence","ShieldFence_8x5mm",134.500000,-76.000000,0.000000,top
 "FN2","shield fence","ShieldFence_4x5mm",96.000000,-76.500000,0.000000,top
@@ -112,8 +113,8 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "J160","OUT 6","BNC_Amphenol_031-5431-10RFX_Horizontal",183.500000,-171.500000,180.000000,top
 "J170","OUT 7","BNC_Amphenol_031-5431-10RFX_Horizontal",208.500000,-171.500000,180.000000,top
 "J180","OUT 8","BNC_Amphenol_031-5431-10RFX_Horizontal",233.500000,-171.500000,180.000000,top
-"JP1","AUTO / LATCH","PinHeader_1x03_P2.54mm_Vertical",218.000000,-71.000000,0.000000,top
-"JP2","BYPASS ENABLE","PinHeader_1x02_P2.54mm_Vertical",53.500000,-89.200000,0.000000,top
+"JP1","TRIP 1-2 AUTO / 2-3 LATCH","PinHeader_1x03_P2.54mm_Vertical",218.000000,-71.000000,0.000000,top
+"JP2","BYPASS 1-2 ON / 2-3 OFF","PinHeader_1x03_P2.54mm_Vertical",53.500000,-87.400000,0.000000,top
 "K1","EC2-12NU","Relay_DPDT_Kemet_EC2",64.000000,-57.000000,0.000000,top
 "K2","EC2-12NU","Relay_DPDT_Kemet_EC2",86.000000,-60.000000,0.000000,top
 "K3","EC2-12NU","Relay_DPDT_Kemet_EC2",112.000000,-60.000000,0.000000,top
@@ -154,9 +155,9 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "R1","220","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",175.000000,-70.000000,-90.000000,top
 "R2","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",171.000000,-78.500000,-90.000000,top
 "R3","5.6k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",174.500000,-80.500000,-90.000000,top
-"R4","33","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",171.000000,-89.500000,-90.000000,top
-"R5","390","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",169.500000,-102.500000,180.000000,top
-"R6","22","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",169.500000,-106.500000,180.000000,top
+"R4","33","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",163.180000,-99.500000,0.000000,top
+"R5","390","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",171.600000,-105.600000,-90.000000,top
+"R6","22","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",168.720000,-108.500000,180.000000,top
 "R7","4.7","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",164.000000,-122.000000,90.000000,top
 "R8","27","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",152.500000,-111.500000,0.000000,top
 "R9","100","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",144.900000,-116.500000,-90.000000,top
@@ -204,6 +205,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "R51","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",208.000000,-79.500000,0.000000,top
 "R52","100k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",234.700000,-50.920000,90.000000,top
 "R53","220k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",88.300000,-43.100000,-90.000000,top
+"R55","51","R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",42.200000,-160.600000,-90.000000,top
 "R110","100","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",49.000000,-134.500000,0.000000,top
 "R111","3.3k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",53.500000,-129.620000,90.000000,top
 "R112","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",54.500000,-137.600000,-90.000000,top
@@ -287,8 +289,8 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "T1","1:2 autotransformer, 8T bifilar","T_Binocular_Large_4pad",193.000000,-85.500000,180.000000,top
 "TP1","12V","TestPoint_Keystone_5000-5004_Miniature",44.600000,-116.600000,0.000000,top
 "TP2","1.8V","TestPoint_Keystone_5000-5004_Miniature",44.400000,-146.100000,0.000000,top
-"TP3","4.4V","TestPoint_Keystone_5000-5004_Miniature",140.000000,-104.000000,0.000000,top
-"TP4","5.2V","TestPoint_Keystone_5000-5004_Miniature",180.000000,-108.000000,0.000000,top
+"TP3","4.4V","TestPoint_Keystone_5000-5004_Miniature",147.400000,-106.000000,0.000000,top
+"TP4","5.2V","TestPoint_Keystone_5000-5004_Miniature",168.400000,-111.800000,0.000000,top
 "TP5","GND","TestPoint_Keystone_5000-5004_Miniature",240.000000,-110.000000,0.000000,top
 "TP6","RAW IN","TestPoint_Keystone_5000-5004_Miniature",66.000000,-110.200000,0.000000,top
 "TP7","REG IN","TestPoint_Keystone_5000-5004_Miniature",102.600000,-110.000000,0.000000,top

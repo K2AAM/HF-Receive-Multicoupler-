@@ -1,11 +1,11 @@
-"""Single 8-port board, revision E.1. Source of truth for the schematic, netlist, board and BOM.
+"""Single 8-port board, revision E.2. Source of truth for the schematic, netlist, board and BOM.
 Input chain: ANT A / ANT B (gas tube each) -> K1 select -> K5 power-off bypass -> K7 antenna disconnect -> K2 10 dB pad -> diode clamp -> K3 AM band-stop -> K4 2 MHz high-pass
 -> fixed low-pass -> T1. The clamp now follows the pad, so the pad lowers the level at the diodes as well as at the amplifier.
 Net names follow sim/amc21/mc2.py where a simulation node exists; `gen` is the simulation element.
 Relay contacts (KEMET EC2, non-latching): 4 and 9 common, 3 and 10 normally closed, 5 and 8 normally open; coil 1 (+) and 12.
 That pin sense is the one drawn in KiCad's Relay:EC2-xNU library symbol, which cites the KEMET datasheet."""
 from common import *
-D = Design("amc21_single", "HF receive multicoupler - single 8-port board", "AMC-21 architecture, 12 V, eight outputs, rev E.1")
+D = Design("amc21_single", "HF receive multicoupler - single 8-port board", "AMC-21 architecture, 12 V, eight outputs, rev E.2")
 a = D.add
 PR01 = lambda code, what: f"Vishay PR0100010{code}JR500 (PR01 metal film, 1 W, 5 %, 2.5 x 6.5 mm body, 10.16 mm lead pitch; {what})"
 def relay(ref, com1, nc1, no1, com2, nc2, no2, ctl, note, plus="URLY"):
@@ -19,12 +19,13 @@ relay("K1", "INA", "ANTA", "ANTB", "TERM", "ANTB", "ANTA", "KC1", "Antenna selec
 a("R14", RES, "100", FP["R10"], {"1": "TERM", "2": "GND"}, PR01("1000", "100 ohm"), "Load for the unselected antenna, half (100 || 100 = 50 ohm, 2 W)")
 a("R38", RES, "100", FP["R10"], {"1": "TERM", "2": "GND"}, PR01("1000", "100 ohm"), "Load for the unselected antenna, half")
 D.section("POWER-OFF BYPASS (K5, K6, JP2) AND ANTENNA DISCONNECT (K7)", 9)
-relay("K5", "INA", "BYPA", "INB", "BYPA", "BYPA", "GND", "GND", "Energized whenever the unit is powered. Released (power off): antenna goes to the bypass line. Second pole grounds the line when powered")
-a("JP2", ("Connector_Generic", "Conn_01x02"), "BYPASS ENABLE", FP["HDR2"], {"1": "BYPA", "2": "BYPL"}, "2-pin 2.54 mm header with shunt",
-  "Shunt fitted: with no power ANT A is connected to OUT 1. Shunt removed: no bypass; with no power the antenna is open and OUT 1 is dead")
-relay("K6", "BYPL", "BYPL", "GND", "PJ1", "BYPL", "P1", "GND",
-      "OUT 1 changeover, coil straight from the 12 V rail. Energized: jack on the port 1 amplifier, bypass line grounded. Released: jack on the bypass line, amplifier output disconnected", plus="VCC")
-relay("K7", "INB", "INB", "IN", "IN", "GND", "IN", "KC7", "Antenna disconnect. Energized = connected (normal). Released on overload, mute and undervoltage: antenna lifted, amplifier input grounded")
+relay("K5", "INA", "BYPA", "INB", "BYPA", "BYPA", "BYPA", "GND", "Energized whenever the unit is powered. Released (power off): antenna goes to JP2. Second pole unused, all three contacts tied to the first pole's normally-closed contact. Nothing at this relay grounds the antenna in any position")
+a("JP2", ("Connector_Generic", "Conn_01x03"), "BYPASS 1-2 ON / 2-3 OFF", FP["HDR3"], {"1": "BYPA", "2": "BYPL", "3": "GND"}, "3-pin 2.54 mm header with shunt",
+  "Power-off bypass. Shunt 2-3 (OFF, the recommended default): with no power the antenna is open and the bypass line and OUT 1 jack are grounded. Shunt 1-2 (ON): with no power ANT A is connected to OUT 1, with NO protection")
+relay("K6", "BYPL", "BYPL", "BT6", "PJ1", "BYPL", "P1", "GND",
+      "OUT 1 changeover, coil straight from the 12 V rail. Energized: jack on the port 1 amplifier, bypass line terminated in R55. Released: jack on the bypass line, amplifier output disconnected", plus="VCC")
+a("R55", RES, "51", FP["RV"], {"1": "BT6", "2": "GND"}, mfr25("51R"), "Terminates the bypass line while the unit is powered. A resistor, not a short, so that no order of K5 and K6 operation can short the antenna. Mounted on end")
+relay("K7", "INB", "INB", "INM", "INM", "INM", "IN", "KC7", "Antenna disconnect, both poles in series (double break). Energized = connected (normal). Released on overload, mute and undervoltage: two open contacts between the antenna and the amplifier. No contact goes to ground")
 a("D16", DIO, "1N4148", FP["D35"], {"1": "URLY", "2": "GND"}, "onsemi 1N4148", "Coil flyback diode for K5")
 a("D18", DIO, "1N4148", FP["D35"], {"1": "VCC", "2": "GND"}, "onsemi 1N4148", "Coil flyback diode for K6")
 a("D17", DIO, "1N4148", FP["D35"], {"1": "KZ7", "2": "KC7"}, "onsemi 1N4148", "K7 flyback, in series with zener D21 so the coil current collapses quickly")
@@ -58,8 +59,8 @@ a("C31", CAP, "0.47u film", FP["CF"], {"1": "VLOG", "2": "CT"}, "WIMA MKS2 0.47 
   "Hold capacitor, from the logic supply so that the timer starts in the connected state at switch-on")
 a("D22", DIO, "1N4148", FP["D35"], {"2": "CT", "1": "TRIPN"}, "onsemi 1N4148", "Detector output discharges the hold capacitor")
 a("R31", RES, "3.3M", FP["R"], {"1": "CT", "2": "RTC"}, mfr25("3M3"), "Hold timing: about 1.4 s with C31 (AUTO)")
-a("JP1", ("Connector_Generic", "Conn_01x03"), "AUTO / LATCH", FP["HDR3"], {"1": "VLOG", "2": "RTC", "3": "BH"}, "3-pin 2.54 mm header with shunt",
-  "Shunt 1-2 (AUTO): reconnects about 1.4 s after a trip. Shunt 2-3 (LATCH): stays disconnected until RESET or power is cycled")
+a("JP1", ("Connector_Generic", "Conn_01x03"), "TRIP 1-2 AUTO / 2-3 LATCH", FP["HDR3"], {"1": "VLOG", "2": "RTC", "3": "BH"}, "3-pin 2.54 mm header with shunt",
+  "Shunt 2-3 (LATCH, the recommended default): stays disconnected until RESET or power is cycled. Shunt 1-2 (AUTO): reconnects about 1.4 s after a trip")
 a("R32", RES, "1M", FP["R"], {"1": "CT", "2": "BP"}, mfr25("1M"), "Timer comparator input; with R36 gives about 1 V of hysteresis")
 a("R36", RES, "10M", FP["R"], {"1": "BH", "2": "BP"}, mfr25("10M"), "Timer comparator hysteresis")
 a("R43", RES, "22k", FP["R"], {"1": "VLOG", "2": "BH"}, mfr25("22K"), "Timer output pull-up: low while holding")
@@ -75,7 +76,7 @@ a("J9", ("Connector_Generic", "Conn_01x02"), "OVERLOAD LED", FP["HDR2"], {"1": "
 a("R48", RES, "75k", FP["R"], {"1": "VLOG", "2": "UVS"}, mfr25("75K"), "Undervoltage divider: K7 is released below about 9.1 V and allowed again above about 9.5 V")
 a("R49", RES, "27k", FP["R"], {"1": "UVS", "2": "GND"}, mfr25("27K"))
 a("R50", RES, "2.2M", FP["R"], {"1": "GATE", "2": "UVS"}, mfr25("2M2"), "Undervoltage hysteresis")
-a("J11", ("Connector_Generic", "Conn_01x02"), "RESET", FP["HDR2"], {"1": "CT", "2": "RSTR"}, "2-pin 2.54 mm header", "Optional panel push-button: closes to clear a latched trip. Only needed in LATCH mode")
+a("J11", ("Connector_Generic", "Conn_01x02"), "RESET", FP["HDR2"], {"1": "CT", "2": "RSTR"}, "2-pin 2.54 mm header", "Panel push-button, normally open: closes to clear a latched trip. It cannot reconnect the antenna while MUTE is asserted")
 a("R51", RES, "10k", FP["R"], {"1": "RSTR", "2": "VLOG"}, mfr25("10K"), "Reset recharges C31 in about 5 ms")
 D.section("MUTE INPUT (rear-panel jack to J10)", 9)
 a("J10", ("Connector_Generic", "Conn_01x02"), "MUTE (ground to disconnect)", FP["HDR2"], {"1": "MUTE", "2": "GND"}, "2-pin 2.54 mm header",
@@ -134,12 +135,14 @@ a("Q1", QRF, "BFQ19S", FP["QRF"], {"2": "VCD", "1": "B1Q", "3": "E1Q"}, BFQ, gen
 a("R5", RES, "390", FP["R"], {"1": "E1Q", "2": "GND"}, mfr25("390R"), "14 mA", gen="RE1Q")
 a("R6", RES, "22", FP["R"], {"1": "E1Q", "2": "B2Q"}, mfr25("22R"), "Base stopper: mount at the transistor", gen="RS2")
 a("Q2", QRF, "BFQ19S", FP["QRF"], {"2": "VCD", "1": "B2Q", "3": "E2Q"}, BFQ, gen="XQ2")
-a("D26", DIO, "1N4148", FP["D35"], {"2": "E1Q", "1": "B1C"}, "onsemi 1N4148", "Limits Q1's reverse base-emitter voltage during an overload (the model shows -2.6 V at +30 dBm without it). On the far side of base stopper R4, so it adds nothing at the base", gen="DBE1")
-a("D27", DIO, "1N4148", FP["D35"], {"2": "E2Q", "1": "E1Q"}, "onsemi 1N4148", "Limits Q2's reverse base-emitter voltage during an overload (-4.3 V at +30 dBm without it). On the far side of base stopper R6", gen="DBE2")
+a("D26", DIO, "1N4148", FP["D35"], {"2": "E1Q", "1": "B1C"}, "onsemi 1N4148", "Limits Q1's reverse base-emitter voltage during an overload (-2.6 V at +30 dBm without it). Lies beside R4, anode 2.75 mm from Q1's emitter pad; on the far side of the base stopper", gen="DBE1")
+a("D27", DIO, "1N4148", FP["D35"], {"2": "E2Q", "1": "E1Q"}, "onsemi 1N4148", "Limits Q2's reverse base-emitter voltage during an overload (-4.3 V at +30 dBm without it). Lies beside R6, anode 2.65 mm from Q2's emitter pad; on the far side of the base stopper", gen="DBE2")
 a("R7", RES, "4.7", FP["R"], {"1": "VCC", "2": "VCD"}, mfr25("4R7"), "Sits across the bus rail with one pad on the VCC rail", gen="RVD")
 a("C15", CAP, "100n X7R", FP["CK"], {"1": "VCD", "2": "GND"}, "KEMET C320C104K5R5TA", "At Q1", gen="CVD")
 a("C24", CAP, "100n X7R", FP["CK"], {"1": "VCD", "2": "GND"}, "KEMET C320C104K5R5TA", "At Q2")
 a("Q3", Q92, "2N4401", FP["Q92"], {"3": "E2Q", "2": "SBD", "1": "SED"}, N4401, "Current sink, 39 mA", gen="QSD")
+a("D28", SCH, "1N5711", FP["D35"], {"1": "E2Q", "2": "SBD"}, "STMicroelectronics 1N5711 (DO-35 Schottky; BAT42 or BAT43 also fit)",
+  "Rev E.2: keeps the current sink Q3 out of saturation (anode on its base, cathode on its collector). Without it the overload simulation shows Q3 leaving saturation with a 200 to 360 mA pulse through Q2 on every cycle above about +16 dBm", gen="DBK")
 a("R8", RES, "27", FP["R"], {"1": "SED", "2": "GND"}, mfr25("27R"), gen="RSED")
 a("R9", RES, "100", FP["R"], {"1": "SBD", "2": "VREF"}, mfr25("100R"), "Bridges the bus and VCC rails down to the VREF feed", gen="RSBD")
 D.section("BUS FEED (2.2 ohm to each half of the bus)", 9)
@@ -218,11 +221,12 @@ for i in range(1, 9):
     a(f"J{b}", COAX, f"OUT {i}", FP["BNC"], {"1": "PJ1" if i == 1 else f"P{i}", "2": "GND"}, BNC_MPN, "Rear edge" + ("; reaches the amplifier or the bypass line through K6" if i == 1 else ""))
 D.flags = ["GND", "UIN", "VLOG"]      # VLOG is fed through R40 and powers U2: the flag states that the net is driven      # VCC is driven by U1's power-output pin and must not carry a PWR_FLAG as well
 D.paper = ("A1", 841.0, 594.0)
-D.notes = ("Single 8-port board, rev E.1. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
+D.notes = ("Single 8-port board, rev E.2. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
            "Relays released: antenna A, attenuator out, both switched filters out. Panel toggles ground the KC lines (J7 pins 3, 5, 7, 9).\\n"
            "Supply: 15 V DC linear wall supply (14.5 to 18 V under load). Relays and LEDs run from the regulated rail through R25. 2 oz copper.\\n"
            "Panel LEDs: anode to LAn, cathode to KCn (commanded state, not contact closure). POWER LED: anode J7-2, cathode J7-1.\\n"
            "Plain port stage: wire link at Rx4, 100 ohm at Rx6, leave Cx2 and Rx7 out. Push-pull option: Rx4 = 33, Rx6 = 1k, Cx2 = 10n, Rx7 = 68.\\n"
+           "Defaults: JP1 on 2-3 (LATCH), JP2 on 2-3 (power-off bypass OFF).\\n"
            "Simulated design, hardware unbuilt.")
 # Parts that are not on the board: front panel, harness, enclosure. (qty, item, part, note)
 import mech as _M
@@ -236,8 +240,9 @@ D.offboard = [
  (1, "2-way 2.54 mm socket housing with two wires, about 250 mm", "any", "J9 to the OVERLOAD LED"),
  (1, "Phono (RCA) jack, panel mount, 1/4 in (6.35 mm) hole, with ground lug", "Switchcraft 3501FP or equivalent (candidate; confirm stock)", "MUTE, rear panel. Twisted pair to J10"),
  (1, "2-way 2.54 mm socket housing with two wires, about 300 mm", "any", "J10 to the MUTE jack"),
- (1, "Push-button, momentary, normally open, panel mount, 1/4 in (6.35 mm) hole", "any", "Optional RESET, front panel, to J11. Only needed if JP1 is set to LATCH"),
- (2, "Jumper shunt, 2.54 mm", "any", "JP1 (AUTO / LATCH) and JP2 (bypass enable)"),
+ (1, "Push-button, momentary, normally open, panel mount, 1/4 in (6.35 mm) hole", "any", "RESET, front panel, to J11"),
+ (1, "2-way 2.54 mm socket housing with two wires, about 300 mm", "any", "J11 to the RESET button"),
+ (2, "Jumper shunt, 2.54 mm", "any", "JP1 (set to 2-3, LATCH) and JP2 (set to 2-3, bypass OFF)"),
  (1, "Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm", "3M 3365/10 or equivalent", "J7 to the panel"),
  (1, f"Aluminium chassis 12 x 8 x 2.5 in ({_M.CH_W} x {_M.CH_D} x {_M.CH_H} mm), 0.05 in wall", "Hammond 1444-12825", "Enclosure, used open side up"),
  (1, "Aluminium plate for the above", "Hammond 1434-22", "Lid"),

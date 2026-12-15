@@ -8,8 +8,9 @@ Qty,Item,Part,Use
 1,"2-way 2.54 mm socket housing with two wires, about 250 mm",any,J9 to the OVERLOAD LED
 1,"Phono (RCA) jack, panel mount, 1/4 in (6.35 mm) hole, with ground lug",Switchcraft 3501FP or equivalent (candidate; confirm stock),"MUTE, rear panel. Twisted pair to J10"
 1,"2-way 2.54 mm socket housing with two wires, about 300 mm",any,J10 to the MUTE jack
-1,"Push-button, momentary, normally open, panel mount, 1/4 in (6.35 mm) hole",any,"Optional RESET, front panel, to J11. Only needed if JP1 is set to LATCH"
-2,"Jumper shunt, 2.54 mm",any,JP1 (AUTO / LATCH) and JP2 (bypass enable)
+1,"Push-button, momentary, normally open, panel mount, 1/4 in (6.35 mm) hole",any,"RESET, front panel, to J11"
+1,"2-way 2.54 mm socket housing with two wires, about 300 mm",any,J11 to the RESET button
+2,"Jumper shunt, 2.54 mm",any,"JP1 (set to 2-3, LATCH) and JP2 (set to 2-3, bypass OFF)"
 1,"Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm",3M 3365/10 or equivalent,J7 to the panel
 1,"Aluminium chassis 12 x 8 x 2.5 in (304.8 x 203.2 x 63.5 mm), 0.05 in wall",Hammond 1444-12825,"Enclosure, used open side up"
 1,Aluminium plate for the above,Hammond 1434-22,Lid

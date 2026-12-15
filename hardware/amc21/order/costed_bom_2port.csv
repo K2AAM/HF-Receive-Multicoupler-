@@ -3,7 +3,8 @@ Amphenol RF,031-5431-10RFX,ANT A; ANT B; OUT 1; OUT 5,J1 J8 J110 J150,4,1,5,3.01
 Bourns,2027-09-BLF,90V,GDT1 GDT2,2,0,2,1.2,2.4,,,,,estimate,
 KEMET,EC2-12NU,EC2-12NU,K1 K5 K6 K7 K2 K3 K4,7,1,8,2.8,22.4,DigiKey,"24,277 in stock",Active,,confirmed,2026-12-15
 Vishay,PR01000101000JR500,100,R14 R38,2,0,2,0.27,0.54,DigiKey,"25,767 in stock",Active,"any 1 W metal film, 100 ohm, 2.5 x 6.5 mm",confirmed,2026-12-15
-any,2.54 mm pin header,BYPASS ENABLE,JP2,1,0,1,0.15,0.15,,,,,estimate,
+any,2.54 mm pin header,BYPASS 1-2 ON / 2-3 OFF,JP2,1,0,1,0.15,0.15,,,,,estimate,
+Yageo,MFR-25FBF52-51R,51,R55,1,0,1,0.08,0.08,,,,"any 1 % 0.25 W metal film, 0207 size",estimate,
 onsemi,1N4148,1N4148,D16 D18 D17 D20 D22 D23 D24 D25 D19 D1 D2 D3 D4 D5 D6 D7 D8 D26 D27 D12 D13 D14 D15,23,5,28,0.1,2.8,,,,any 1N4148 / 1N914,estimate,
 onsemi,1N5245B,15V zener,D21,1,0,1,0.15,0.15,,,,"any 15 V 0.5 W zener, DO-35",estimate,
 onsemi,2N7000,2N7000,Q5,1,1,2,0.4,0.8,,,,any 2N7000 (check the pinout),estimate,
@@ -26,7 +27,7 @@ Yageo,MFR-25FBF52-2M2,2.2M,R34 R50,2,0,2,0.08,0.16,,,,"any 1 % 0.25 W metal film
 Yageo,MFR-25FBF52-22K,22k,R35 R43 R47,3,0,3,0.08,0.24,,,,"any 1 % 0.25 W metal film, 0207 size",estimate,
 WIMA,"MKS2 0.47 uF 63 V, 5 mm (candidate)",0.47u film,C31,1,0,1,0.75,0.75,,,,,estimate,
 Yageo,MFR-25FBF52-3M3,3.3M,R31,1,0,1,0.08,0.08,,,,"any 1 % 0.25 W metal film, 0207 size",estimate,
-any,2.54 mm pin header,AUTO / LATCH,JP1,1,0,1,0.15,0.15,,,,,estimate,
+any,2.54 mm pin header,TRIP 1-2 AUTO / 2-3 LATCH,JP1,1,0,1,0.15,0.15,,,,,estimate,
 Yageo,MFR-25FBF52-1M,1M,R32,1,0,1,0.08,0.08,,,,"any 1 % 0.25 W metal film, 0207 size",estimate,
 Yageo,MFR-25FBF52-10M,10M,R36,1,0,1,0.08,0.08,,,,"any 1 % 0.25 W metal film, 0207 size",estimate,
 Yageo,MFR-25FBF52-3K3,3.3k,R37 R13 R19 R20 R21 R22 R111 R151,8,0,8,0.08,0.64,,,,"any 1 % 0.25 W metal film, 0207 size",estimate,
@@ -57,6 +58,7 @@ Yageo,MFR-25FBF52-390R,390,R5,1,0,1,0.08,0.08,,,,"any 1 % 0.25 W metal film, 020
 Yageo,MFR-25FBF52-22R,22,R6,1,0,1,0.08,0.08,,,,"any 1 % 0.25 W metal film, 0207 size",estimate,
 Yageo,MFR-25FBF52-4R7,4.7,R7 R25 R113 R153,4,0,4,0.08,0.32,,,,"any 1 % 0.25 W metal film, 0207 size",estimate,
 onsemi,2N4401BU,2N4401,Q3 Q111 Q151,3,2,5,0.3,1.5,,,,any 2N4401 in TO-92 (EBC),estimate,
+STMicroelectronics,1N5711,1N5711,D28,1,0,1,0.5,0.5,,,,"any small-signal Schottky in DO-35: 1N5711, BAT42, BAT43",estimate,
 Yageo,MFR-25FBF52-100R,100,R9 R110 R116 R150 R156,5,0,5,0.08,0.4,,,,"any 1 % 0.25 W metal film, 0207 size",estimate,
 KEMET,R82CC4220DQ70J,2.2u film,C16,1,0,1,1.0,1.0,,,,,estimate,
 Yageo,MFR-25FBF52-2R2,2.2,R10 R11,2,0,2,0.08,0.16,,,,"any 1 % 0.25 W metal film, 0207 size",estimate,
@@ -84,9 +86,9 @@ Kingbright,RTC-31,"LED panel clip for 3 mm LED, 4.4 mm hole, panel up to 3 mm",S
 Wurth,61201023021 (candidate),"IDC socket 2x5, 2.54 mm, with strain relief",Mates with J7,1,0,1,0.7,0.7,,,,,estimate,
 any,2-way 2.54 mm housing with leads,"2-way 2.54 mm socket housing with two wires, about 250 mm",J9 to the OVERLOAD LED,1,0,1,0.8,0.8,,,,,estimate,
 Switchcraft,3501FP (candidate),"Phono (RCA) jack, panel mount, 1/4 in (6.35 mm) hole, with ground lug","MUTE, rear panel. Twisted pair to J10",1,0,1,2.5,2.5,,,,any panel-mount phono jack for a 1/4 in hole,estimate,
-any,2-way 2.54 mm housing with leads,"2-way 2.54 mm socket housing with two wires, about 300 mm",J10 to the MUTE jack,1,0,1,0.8,0.8,,,,,estimate,
-any,"momentary push-button, 1/4 in bushing","Push-button, momentary, normally open, panel mount, 1/4 in (6.35 mm) hole","Optional RESET, front panel, to J11. Only needed if JP1 is set to LATCH",1,0,1,2.0,2.0,,,,optional: only for LATCH mode,estimate,
-any,2.54 mm shunt,"Jumper shunt, 2.54 mm",JP1 (AUTO / LATCH) and JP2 (bypass enable),2,0,2,0.1,0.2,,,,,estimate,
+any,2-way 2.54 mm housing with leads,"2-way 2.54 mm socket housing with two wires, about 300 mm",J10 to the MUTE jack J11 to the RESET button,2,0,2,0.8,1.6,,,,,estimate,
+any,"momentary push-button, 1/4 in bushing","Push-button, momentary, normally open, panel mount, 1/4 in (6.35 mm) hole","RESET, front panel, to J11",1,0,1,2.0,2.0,,,,standard in rev E.2: the default trip mode is LATCH,estimate,
+any,2.54 mm shunt,"Jumper shunt, 2.54 mm","JP1 (set to 2-3, LATCH) and JP2 (set to 2-3, bypass OFF)",2,0,2,0.1,0.2,,,,,estimate,
 3M,"3365/10, 200 mm","Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm",J7 to the panel,1,0,1,2.0,2.0,,,,any 10-way 1.27 mm ribbon,estimate,
 Hammond,1444-12825,"Aluminium chassis 12 x 8 x 2.5 in (304.8 x 203.2 x 63.5 mm), 0.05 in wall","Enclosure, used open side up",1,0,1,37.77,37.77,DigiKey,"1 in stock, 7 at the factory",Active,,confirmed,2026-12-15
 Hammond,1434-22,Aluminium plate for the above,Lid,1,0,1,17.42,17.42,DigiKey,listed; quantity not read,not read,,confirmed,2026-12-15
@@ -94,6 +96,6 @@ any,1.5 mm aluminium offcut,"Aluminium sheet 1.5 mm, 102.5 x 35.2 mm","Connector
 any,"M3 x 8 screw, nut, star washer","M3 x 8 pan-head screw, nut and star washer",Connector plate to the side wall,6,0,6,0.2,1.2,,,,,estimate,
 any,M3 x 6 standoff with screws,"M3 x 6 mm threaded standoff, brass or aluminium, with M3 screws","Board mounting, bonds board ground to the chassis",6,0,6,0.6,3.6,,,,,estimate,
 any,2.2 k 0.25 W,"Resistor 2.2 k, 0.25 W",Bring-up only: temporary load across the 12 V rail,1,0,1,0.08,0.08,,,,bring-up only,estimate,
-offshore prototype fab,amc21_single_revE1_gerbers.zip,"PCB, 212 x 141.6 mm, 2 layers, 1.6 mm, 2 oz copper (minimum order of 5; price is for the 5)",,1,0,1,70.0,70.0,,,,1 oz copper is cheaper and electrically adequate; 2 oz was the builder's choice,estimate,
+offshore prototype fab,amc21_single_revE2_gerbers.zip,"PCB, 212 x 141.6 mm, 2 layers, 1.6 mm, 2 oz copper (minimum order of 5; price is for the 5)",,1,0,1,70.0,70.0,,,,1 oz copper is cheaper and electrically adequate; 2 oz was the builder's choice,estimate,
 any,enamelled copper wire,"Magnet wire: AWG 26, 28 and 30, a few metres of each",,1,0,1,8.0,8.0,,,,,estimate,
 any,DIP-14 socket,DIP-14 socket for U2 (optional),,1,0,1,0.4,0.4,,,,,estimate,

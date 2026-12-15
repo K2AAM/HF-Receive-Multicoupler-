@@ -18,7 +18,7 @@ def dim(ax, x1, y1, x2, y2, txt, off=0, fs=7):
 def setup(ax, title, xl, yl):
     ax.set_aspect("equal"); ax.set_xlim(*xl); ax.set_ylim(*yl); ax.axis("off"); ax.set_title(title, fontsize=10, loc="left")
 # ------------------------------------------------------------------ front panel
-fig, ax = plt.subplots(figsize=(15, 5.2)); setup(ax, "FRONT PANEL: front wall of Hammond 1444-12825, seen from outside. Dimensions in mm from the left and bottom outside edges.", (-12, W + 12), (-30, H + 22))
+fig, ax = plt.subplots(figsize=(15, 5.2)); setup(ax, "FRONT PANEL: front wall of Hammond 1444-12825, seen from outside. Dimensions in mm from the left and bottom outside edges.", (-12, W + 100), (-30, H + 22))
 ax.add_patch(Rectangle((0, 0), W, H, fc="#f2f2ee", ec="k", lw=1.2))
 for i, x in enumerate(SW_X):
     ax.add_patch(Circle((x, SW_Z), M.SW_HOLE / 2, fc="white", ec="k")); ax.add_patch(Circle((x, LED_Z), M.LED_HOLE / 2, fc="white", ec="k"))
@@ -29,11 +29,11 @@ ax.add_patch(Circle((PWR_X, LED_Z), M.LED_HOLE / 2, fc="white", ec="k")); ax.tex
 ax.add_patch(Circle((M.OVL_X, LED_Z), M.LED_HOLE / 2, fc="white", ec="k")); ax.text(M.OVL_X, LED_Z + 6.5, "OVERLOAD", ha="center", fontsize=8, weight="bold")
 ax.plot([M.OVL_X, M.OVL_X], [-4, 0], color="0.4", lw=0.5); ax.text(M.OVL_X, -7, f"{M.OVL_X:.0f}", ha="center", fontsize=7)
 ax.plot([PWR_X, PWR_X], [-4, 0], color="0.4", lw=0.5); ax.text(PWR_X, -7, f"{PWR_X:.0f}", ha="center", fontsize=7)
-ax.add_patch(Circle((M.RESET_X, SW_Z), M.SW_HOLE / 2, fc="white", ec="k", ls="--")); ax.text(M.RESET_X, SW_Z + 8.2, "RESET", ha="center", fontsize=8, weight="bold"); ax.text(M.RESET_X, SW_Z - 10.5, "optional\n(LATCH mode only)", ha="center", va="top", fontsize=6.5)
+ax.add_patch(Circle((M.RESET_X, SW_Z), M.SW_HOLE / 2, fc="white", ec="k")); ax.text(M.RESET_X, SW_Z + 8.2, "RESET", ha="center", fontsize=8, weight="bold"); ax.text(M.RESET_X, SW_Z - 10.5, "push-button\n(clears a trip)", ha="center", va="top", fontsize=6.5)
 ax.plot([M.RESET_X, M.RESET_X], [-4, 0], color="0.4", lw=0.5); ax.text(M.RESET_X, -7, f"{M.RESET_X:.0f}", ha="center", fontsize=7)
 dim(ax, 0, -14, W, -14, f"{W:.1f} (12 in)"); dim(ax, -6, 0, -6, H, f"{H:.1f}", fs=7)
-for z, lab in ((SW_Z, f"{SW_Z:.0f}  toggle row, 4 holes dia 6.35 (1/4 in)"), (LED_Z, f"{LED_Z:.0f}  LED row, 6 holes dia 4.4")):
-    ax.plot([W, W + 4], [z, z], color="0.4", lw=0.5); ax.text(M.OVL_X + 12, z, lab, va="center", fontsize=7)
+for z, lab in ((SW_Z, f"{SW_Z:.0f}  toggle row: 5 holes dia 6.35 (1/4 in), four toggles and RESET"), (LED_Z, f"{LED_Z:.0f}  LED row: 6 holes dia 4.4")):
+    ax.plot([W, W + 4], [z, z], color="0.4", lw=0.5); ax.text(W + 6, z, lab, va="center", fontsize=7)
 dim(ax, SW_X[0], H + 6, SW_X[1], H + 6, "35 pitch"); dim(ax, PWR_X, H + 6, SW_X[0], H + 6, f"{SW_X[0]-PWR_X:.0f}")
 ax.text(0, -22, "Lever up = relay energized = LED lit (ANT B, pad in, filter in). All levers down: antenna A, pad and both switched filters bypassed, no relay current.\n"
                "Toggle: any miniature SPDT on-on with a 1/4-40 bushing (E-Switch 100SP1T1B1M1QEH or C&K 7101SYZQE), 6.35 mm hole, optional 2 mm keyway-washer hole 4.9 mm above each toggle centre if the anti-rotation washer is used (check the washer supplied).\n"
@@ -90,7 +90,7 @@ dim(ax, T, by + 20, bx, by + 20, f"{M.SPARE_W:.0f} spare"); dim(ax, bx + 60, T, 
 ax.text(6, by + 70, f"Insertion: fit the plate to the two antenna\nBNCs (nuts finger tight). Lower the board\nat least {M.SIDE_OFFSET:.0f} mm left and {M.SLIDE:.0f} mm forward of\nits final position. Slide it right until the plate\nmeets the side wall, then back {M.SLIDE:.0f} mm into the\nrear holes. Fit rear nuts, standoff screws,\nthen the six plate screws.", fontsize=8)
 fig.savefig("panel/chassis_drilling.png", dpi=140, bbox_inches="tight"); fig.savefig("panel/chassis_drilling.pdf", bbox_inches="tight"); plt.close(fig)
 # ------------------------------------------------------------------ wiring
-fig, ax = plt.subplots(figsize=(15, 8.6)); setup(ax, "FRONT-PANEL WIRING, revision E. J7 = 2x5 shrouded header on the board; 10-way ribbon, wire n = pin n. Everything right of the dashed line is on the panel.", (0, 150), (-4, 86))
+fig, ax = plt.subplots(figsize=(15, 8.6)); setup(ax, "FRONT-PANEL WIRING, revision E.2. J7 = 2x5 shrouded header on the board; 10-way ribbon, wire n = pin n. Everything right of the dashed line is on the panel.", (0, 150), (-4, 86))
 PIN = {1: ("GND", "0.2"), 2: ("POWER LED +  (R13 3.3k from the relay supply)", "g"), 3: ("KC1  K1 coil return", "b"), 4: ("LA1  (R19 3.3k from the relay supply)", "r"), 5: ("KC2  K2 coil return", "b"),
        6: ("LA2  (R20 3.3k)", "#c9a000"), 7: ("KC3  K3 coil return", "b"), 8: ("LA3  (R21 3.3k)", "#c9a000"), 9: ("KC4  K4 coil return", "b"), 10: ("LA4  (R22 3.3k)", "#c9a000")}
 yp = {n: 80 - 7.2 * (n - 1) for n in PIN}
@@ -126,8 +126,8 @@ ax.text(64, 5.5, "* Find the right end lug with a meter: on most miniature toggl
                  "Each status LED is across its relay coil (anode through its own 3.3k to the relay supply, cathode to the switched coil return): it shows the commanded state, not contact closure.\n"
                  "Shorting any ribbon wire to the chassis is harmless: it lights an LED or energizes a relay. Not compatible with the revision B six-pin harness.\n"
                  "OVERLOAD lights whenever the antenna is disconnected: overload hold, mute, or low supply. J9, J10, J11 and jumper JP1 are in the top right corner of the board; JP2 is beside the DC jack.\n"
-                 "J10 MUTE: pin 1 to the phono jack centre, pin 2 to its shell (twisted pair). Ground the centre to disconnect the antenna.   J11 RESET (optional): a normally-open push-button across pins 1 and 2.\n"
-                 "JP1: shunt 1-2 = AUTO (reconnects after the hold time), 2-3 = LATCH (stays off until RESET or power is cycled).   JP2: shunt fitted = power-off bypass to OUT 1 enabled.", fontsize=7, va="top")
+                 "J10 MUTE: pin 1 to the phono jack centre, pin 2 to its shell (twisted pair). Ground the centre to disconnect the antenna.   J11 RESET: a normally-open push-button across pins 1 and 2 (needed: the default trip mode is LATCH; RESET cannot reconnect while MUTE is held).\n"
+                 "JP1 TRIP: shunt 2-3 = LATCH (DEFAULT: stays off until RESET or power is cycled), 1-2 = AUTO (reconnects after the hold time).   JP2 BYPASS: shunt 2-3 = OFF (DEFAULT), 1-2 = ON (unpowered: ANT A straight to OUT 1, with NO overload protection).", fontsize=7, va="top")
 fig.savefig("panel/panel_wiring.png", dpi=150, bbox_inches="tight"); fig.savefig("panel/panel_wiring.pdf", bbox_inches="tight"); plt.close(fig)
 # ------------------------------------------------------------------ dimension list
 with open("panel/mechanical_dimensions.md", "w") as f:

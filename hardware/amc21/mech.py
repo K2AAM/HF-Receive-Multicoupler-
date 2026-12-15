@@ -1,4 +1,4 @@
-"""Single source of mechanical dimensions for the enclosure, connector plate and front panel (revision E.1).
+"""Single source of mechanical dimensions for the enclosure, connector plate and front panel (revision E.2).
 make_panel.py draws from this file, design_single.py takes the BOM lines from it, and panel/mechanical_dimensions.md is generated from it.
 All positions are in mm. z = height above the chassis OUTSIDE bottom; d = distance from the chassis REAR OUTSIDE face;
 r = distance from the OUTSIDE face of the connector side wall (the right-hand wall seen from the front panel)."""
@@ -42,7 +42,7 @@ PLATE_SCREWS = [(PLATE[0] + END_LAP / 2, _zs[0]), (PLATE[0] + END_LAP / 2, _zs[1
                 (WIN[0] + (WIN[1] - WIN[0]) / 3, _zs[1]), (WIN[0] + 2 * (WIN[1] - WIN[0]) / 3, _zs[1])]
 # ---- front panel (x from the left outside edge seen from the front, z as above)
 SW_X, SW_Z, LED_Z, PWR_X, OVL_X = [85.0, 120.0, 155.0, 190.0], 28.0, 46.0, 45.0, 230.0
-RESET_X = 262.0                                      # optional RESET push-button (only used in LATCH mode), on the toggle row
+RESET_X = 262.0                                      # RESET push-button, on the toggle row. Standard in rev E.2: the default trip mode is LATCH
 # ---- rear wall: MUTE phono jack, beyond OUT 8 where there is no board behind the wall
 MUTE_R, MUTE_Z, MUTE_HOLE, MUTE_NUT = 240.0, 32.0, 6.35, 12.0   # 1/4 in hole; 12 mm reserved for the nut and ground lug
 def checks():

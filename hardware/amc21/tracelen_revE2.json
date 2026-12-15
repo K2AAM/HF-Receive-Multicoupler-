@@ -1,0 +1,61 @@
+{
+ "E1Q": {
+  "net_total_mm": 16.5,
+  "vias": 0,
+  "paths_mm": {
+   "Q1 emitter to D26 anode": 2.8,
+   "Q1 emitter to R5": 6.2,
+   "Q1 emitter to R6 (Q2 base stopper)": 9.6,
+   "Q1 emitter to D27 cathode": 6.6,
+   "Q1 emitter to test point TP4": 12.6
+  }
+ },
+ "B1C": {
+  "net_total_mm": 33.9,
+  "vias": 0,
+  "paths_mm": {
+   "D26 cathode to R4 (Q1 base stopper)": 3.0,
+   "R4 to C14 (coupling capacitor from T1)": 29.4
+  }
+ },
+ "B1Q": {
+  "net_total_mm": 2.8,
+  "vias": 0,
+  "paths_mm": {
+   "R4 to Q1 base": 2.8
+  }
+ },
+ "E2Q": {
+  "net_total_mm": 36.5,
+  "vias": 0,
+  "paths_mm": {
+   "Q2 emitter to D27 anode": 2.6,
+   "Q2 emitter to C16 (bus coupling capacitor)": 10.9,
+   "Q2 emitter to Q3 collector (current sink)": 25.1,
+   "Q2 emitter to test point TP3": 22.1,
+   "Q3 collector to D28 cathode (sink clamp, rev E.2)": 16.2
+  }
+ },
+ "B2Q": {
+  "net_total_mm": 2.6,
+  "vias": 0,
+  "paths_mm": {
+   "R6 to Q2 base": 2.6
+  }
+ },
+ "SBD": {
+  "net_total_mm": 16.1,
+  "vias": 0,
+  "paths_mm": {
+   "Q3 base to D28 anode (sink clamp, rev E.2)": 14.1,
+   "Q3 base to R9": 8.4
+  }
+ },
+ "VCD": {
+  "net_total_mm": 58.8,
+  "vias": 0,
+  "paths_mm": {
+   "Q1 collector to Q2 collector": 18.8
+  }
+ }
+}

@@ -1,9 +1,9 @@
 Quantity,References or use,What it is,What the design says
-1,JP2,BYPASS ENABLE,2-pin 2.54 mm header with shunt
+1,JP2,BYPASS 1-2 ON / 2-3 OFF,3-pin 2.54 mm header with shunt
 2,C35 C32,1n C0G,KEMET C315C102J1G5TA (candidate; confirm stock)
 1,C30,47n X7R,KEMET C320C473K5R5TA (candidate; confirm stock)
 1,C31,0.47u film,"WIMA MKS2 0.47 uF 63 V, 5 mm pitch (candidate; confirm stock)"
-1,JP1,AUTO / LATCH,3-pin 2.54 mm header with shunt
+1,JP1,TRIP 1-2 AUTO / 2-3 LATCH,3-pin 2.54 mm header with shunt
 1,J9,OVERLOAD LED,2-pin 2.54 mm header
 1,J11,RESET,2-pin 2.54 mm header
 1,J10,MUTE (ground to disconnect),2-pin 2.54 mm header
@@ -17,6 +17,7 @@ Quantity,References or use,What it is,What the design says
 2,L7 L8,3.3u,"Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)"
 1,C12,910p C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
 9,C14 C113 C123 C133 C143 C153 C163 C173 C183,1u film,"WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)"
+1,D28,1N5711,STMicroelectronics 1N5711 (DO-35 Schottky; BAT42 or BAT43 also fit)
 1,HS1,SK104 25.4,"Fischer Elektronik SK 104 25,4 STC (14 K/W, 34.9 x 12.7 x 25.4 mm, solder pins)"
 2,R24 R26,0.33,"0.33 ohm 5% 0.5 W metal film, axial, body up to 6.5 x 2.5 mm (candidate: Yageo FMP-50 or Vishay PR01 series; confirm stock)"
 1,J7,PANEL 2x5,"Wurth 61201021621 or any shrouded, keyed 2x5 2.54 mm box header (candidate; confirm stock)"
@@ -29,8 +30,9 @@ Quantity,References or use,What it is,What the design says
 1,J9 to the OVERLOAD LED,"2-way 2.54 mm socket housing with two wires, about 250 mm",(off-board) any
 1,"MUTE, rear panel. Twisted pair to J10","Phono (RCA) jack, panel mount, 1/4 in (6.35 mm) hole, with ground lug",(off-board) Switchcraft 3501FP or equivalent (candidate; confirm stock)
 1,J10 to the MUTE jack,"2-way 2.54 mm socket housing with two wires, about 300 mm",(off-board) any
-1,"Optional RESET, front panel, to J11. Only needed if JP1 is set to LATCH","Push-button, momentary, normally open, panel mount, 1/4 in (6.35 mm) hole",(off-board) any
-2,JP1 (AUTO / LATCH) and JP2 (bypass enable),"Jumper shunt, 2.54 mm",(off-board) any
+1,"RESET, front panel, to J11","Push-button, momentary, normally open, panel mount, 1/4 in (6.35 mm) hole",(off-board) any
+1,J11 to the RESET button,"2-way 2.54 mm socket housing with two wires, about 300 mm",(off-board) any
+2,"JP1 (set to 2-3, LATCH) and JP2 (set to 2-3, bypass OFF)","Jumper shunt, 2.54 mm",(off-board) any
 1,J7 to the panel,"Flat ribbon cable, 10-way, 1.27 mm pitch, about 200 mm",(off-board) 3M 3365/10 or equivalent
 1,"Connector plate, inside the side wall over the window","Aluminium sheet 1.5 mm, 102.5 x 35.2 mm",(off-board) cut and drilled to panel/chassis_drilling.pdf
 6,Connector plate to the side wall,"M3 x 8 pan-head screw, nut and star washer",(off-board) any

@@ -1,4 +1,4 @@
-"""Placement for the single 8-port board, revision E.1. Board coordinates in mm, origin top-left, x right, y down.
+"""Placement for the single 8-port board, revision E.2. Board coordinates in mm, origin top-left, x right, y down.
 (x, y, rot): footprint origin and KiCad rotation (2-pin parts: rot 0 pad 2 to the right, 90 up, 180 left, 270 down).
 
 Left edge: ANT A, ANT B and 13.8 V jacks. Bottom (rear) edge: eight output BNCs at 25 mm pitch.
@@ -29,8 +29,8 @@ PL = {
  "D8": (59.5, 22.62, 90), "D7": (59.5, 12.12, 90), "D6": (56.5, 4.5, 270), "D5": (56.5, 15, 270),
  "R27": (68.4, 16.9, 270), "R28": (68.7, 11.02, 90), "C30": (71.4, 3.74, 0), "D20": (76.2, 4.2, 270),
  # power-off bypass relay K5 and overload relay K7 between K1 and K2; K6 beside OUT 1 (the output nearest the antenna jacks, so the bypass line is a short run down the left edge)
- "K5": (27.58, 45.2, 180), "D16": (21.2, 49.3, 0), "JP2": (13.5, 49.2, 0), "K7": (32.5, 30.0, 0), "D17": (31.2, 46.4, 0), "D21": (31.2, 49.2, 0),
- "K6": (5.2, 109.4, 0), "D18": (2.3, 109.4, 270),
+ "K5": (27.58, 45.2, 180), "D16": (21.2, 49.3, 0), "JP2": (13.5, 47.4, 0), "K7": (32.5, 30.0, 0), "D17": (31.2, 46.4, 0), "D21": (31.2, 49.2, 0),
+ "K6": (5.2, 109.4, 0), "D18": (2.3, 109.4, 270), "R55": (2.2, 120.6, 270),
  # K7 driver beside the relay; its gate parts in the pocket above K2, where the drive line arrives along the top edge
  "Q5": (43.05, 30.3, 180), "C35": (45.0, 3.1, 270), "R53": (48.3, 3.1, 270),
  # protection logic, top right corner (DC only). U2 pin 1 top left. Detector parts to its left, timer below them, combiner / undervoltage to its right
@@ -51,8 +51,8 @@ PL = {
  # fixed low-pass (middle inductor at right angles to the other two)
  "C4": (120, 14, 90), "L1": (123, 14, 0), "C5": (136.5, 14, 90), "L2": (140.5, 14, 270), "C6": (144.5, 19.5, 0), "L3": (145, 24.2, 0), "C7": (158, 24.2, 270),
  # transformer (pads at the top, core area below) and followers running down to the centre
- "T1": (153, 45.5, 180), "R1": (135, 30, 270), "C14": (131, 30, 270), "R2": (131, 38.5, 270), "R3": (134.5, 40.5, 270), "R4": (131, 49.5, 270),
- "D26": (128.2, 56.6, 180), "D27": (119.6, 75.3, 180), "Q1": (136, 61, 0), "R5": (129.5, 62.5, 180), "R6": (129.5, 66.5, 180), "Q2": (116, 67, 180), "C15": (136, 66, 270), "C24": (110.9, 63.2, 270),
+ "T1": (153, 45.5, 180), "R1": (135, 30, 270), "C14": (131, 30, 270), "R2": (131, 38.5, 270), "R3": (134.5, 40.5, 270), "R4": (123.18, 59.5, 0),
+ "D26": (123.18, 62.5, 0), "D27": (128.72, 65.5, 180), "Q1": (136, 61, 0), "R5": (131.6, 65.6, 270), "R6": (128.72, 68.5, 180), "Q2": (116, 67, 180), "C15": (136, 66, 270), "C24": (110.9, 63.2, 270),
  "R7": (124, Y_VCC, 90), "Q3": (109.0, 70.5, 180), "R8": (112.5, 71.5, 0), "R9": (104.9, 76.5, 270),
  "C16": (112.5, 57, 180), "R10": (90, Y_BUS - 7.62, 270), "R11": (100, Y_BUS - 7.62, 270),
  # supply. Row below the filters, left to right: jack, L9, heatsink HS1 with U1 in its channel. Row below that: F1, D11, common-mode
@@ -65,7 +65,7 @@ PL = {
  "J7": (95.2, 6.5, 270), "R13": (102.5, 3.1, 270), "R19": (105.6, 3.1, 270), "R20": (108.7, 3.1, 270), "R21": (111.8, 3.1, 270), "R22": (114.9, 3.1, 270),
  # sink reference on the left edge, R12 with one pad on the VCC rail
  "R12": (3.6, Y_VCC, 270), "D9": (4.4, 96.5, 90), "C17": (4.4, 100.3, 270), "TP2": (4.4, 106.1, 0),
- "TP1": (4.6, 76.6, 0), "TP3": (100, 64, 0), "TP4": (140, 68, 0), "TP5": (200, 70, 0),
+ "TP1": (4.6, 76.6, 0), "TP3": (107.4, 66.0, 0), "D28": (103.9, 59.5, 270), "TP4": (128.4, 71.8, 0), "TP5": (200, 70, 0),
  "TP6": (26.0, 70.2, 0), "TP7": (62.6, 70.0, 0), "TP8": (206.5, 77.4, 0), "TP9": (90.5, 66.0, 0), "TP10": (160, 70, 0), "TP11": (3.4, 128, 0), "TP12": (172, 46, 0),
  "FN1": (94.5, 36, 0), "FN2": (56.0, 36.5, 0),
 }
@@ -102,8 +102,17 @@ PREROUTE = [("BUSA", 1.2, [(X(0, 3.0), Y_BUS), (90, Y_BUS)]), ("BUSB", 1.2, [(10
             # K1 needs each antenna on two diagonally opposite contacts, so one diagonal has to cross the other: 7 mm on the bottom between two relay pins,
             # instead of a loop of top-layer track right round the ANT A input
             ("ANTB", 0.4, [(24.0, 27.16), (29.08, 22.08)], "B"),
+            # Q1 / Q2 protection loops, fixed so the router cannot lengthen them: emitter pad to diode anode, and the diode-to-stopper links
+            ("E1Q", 0.4, [(133.55, 62.5), (130.8, 62.5)]), ("B1C", 0.4, [(123.18, 59.5), (123.18, 62.5)]), ("B1Q", 0.4, [(130.8, 59.5), (133.55, 59.5)]),
+            ("E2Q", 0.4, [(118.45, 65.5), (121.1, 65.5)]), ("E1Q", 0.4, [(128.72, 65.5), (128.72, 68.5)]), ("B2Q", 0.4, [(121.1, 68.5), (118.45, 68.5)]),
+            ("E1Q", 0.4, [(130.8, 62.5), (128.72, 64.58), (128.72, 65.5)]), ("E1Q", 0.4, [(130.8, 62.5), (131.6, 63.3), (131.6, 65.6)]),
+            # test points sit on or beside the fixed copper: TP4 is 3.4 mm below R6's pad; TP3 is 1.9 mm off the run from C16 to the sink Q3
+            ("E1Q", 0.4, [(128.72, 68.5), (128.72, 71.48), (128.4, 71.8)]),
+            ("E2Q", 0.4, [(118.45, 65.5), (112.64, 59.69), (112.5, 59.69), (112.5, 57.0)]), ("E2Q", 0.4, [(112.5, 59.69), (104.09, 59.69), (103.9, 59.5)]), ("E2Q", 0.4, [(108.0, 59.69), (105.5, 62.19), (105.5, 69.54), (106.46, 70.5)]), ("E2Q", 0.4, [(105.5, 66.0), (107.4, 66.0)]),
+            # D28 (sink clamp): cathode on the E2Q run above, anode down the left of Q3 to R9's pad, which the router joins to Q3's base
+            ("SBD", 0.4, [(103.9, 67.12), (103.9, 75.5), (104.9, 76.5)]),
             # power-off bypass line: from the enable jumper JP2 down the left edge on the top layer to K6 at OUT 1, with K6's coil feed inside it
-            ("BYPL", 0.4, [(13.5, 51.74), (0.8, 51.74), (0.8, 114.48), (10.28, 114.48)]), ("BYPL", 0.4, [(5.2, 114.48), (5.2, 117.02)]),
+            ("BYPL", 0.4, [(13.5, 49.94), (0.8, 49.94), (0.8, 114.48), (10.28, 114.48)]), ("BYPL", 0.4, [(5.2, 114.48), (5.2, 117.02)]),
             ("VCC", 0.5, [(2.5, Y_VCC), (1.9, Y_VCC + 0.8), (1.9, 109.4), (5.2, 109.4)]),
             # OUT 1 changeover at K6: amplifier output to the normally-open contact, jack to the common
             ("P1", 0.4, [(10.28, 119.56), (10.28, 121.5), (13.78, 125.0), (16.0, 125.0)]),

@@ -4,7 +4,8 @@ Qty,References,Value,Part,Footprint,Fit
 2,GDT1 GDT2,90V,Bourns 2027-09-BLF,GDT_Bourns_2027_Axial_D8.0mm_L6.0mm_P12.70mm_Horizontal,yes
 7,K1 K5 K6 K7 K2 K3 K4,EC2-12NU,"KEMET EC2-12NU (12 V non-latching, 1028 ohm coil)",Relay_DPDT_Kemet_EC2,yes
 2,R14 R38,100,"Vishay PR01000101000JR500 (PR01 metal film, 1 W, 5 %, 2.5 x 6.5 mm body, 10.16 mm lead pitch; 100 ohm)",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,yes
-1,JP2,BYPASS ENABLE,2-pin 2.54 mm header with shunt,PinHeader_1x02_P2.54mm_Vertical,yes
+1,JP2,BYPASS 1-2 ON / 2-3 OFF,3-pin 2.54 mm header with shunt,PinHeader_1x03_P2.54mm_Vertical,yes
+1,R55,51,Yageo MFR-25FBF52-51R,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,yes
 23,D16 D18 D17 D20 D22 D23 D24 D25 D19 D1 D2 D3 D4 D5 D6 D7 D8 D26 D27 D12 D13 D14 D15,1N4148,onsemi 1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,yes
 1,D21,15V zener,"onsemi 1N5245B (15 V, 0.5 W, DO-35)",D_DO-35_SOD27_P7.62mm_Horizontal,yes
 1,Q5,2N7000,onsemi 2N7000,TO-92_Inline,yes
@@ -27,7 +28,7 @@ Qty,References,Value,Part,Footprint,Fit
 3,R35 R43 R47,22k,Yageo MFR-25FBF52-22K,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 1,C31,0.47u film,"WIMA MKS2 0.47 uF 63 V, 5 mm pitch (candidate; confirm stock)",C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
 1,R31,3.3M,Yageo MFR-25FBF52-3M3,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
-1,JP1,AUTO / LATCH,3-pin 2.54 mm header with shunt,PinHeader_1x03_P2.54mm_Vertical,yes
+1,JP1,TRIP 1-2 AUTO / 2-3 LATCH,3-pin 2.54 mm header with shunt,PinHeader_1x03_P2.54mm_Vertical,yes
 1,R32,1M,Yageo MFR-25FBF52-1M,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 1,R36,10M,Yageo MFR-25FBF52-10M,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 14,R37 R13 R19 R20 R21 R22 R111 R121 R131 R141 R151 R161 R171 R181,3.3k,Yageo MFR-25FBF52-3K3,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
@@ -64,6 +65,7 @@ Qty,References,Value,Part,Footprint,Fit
 1,R6,22,Yageo MFR-25FBF52-22R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 10,R7 R25 R113 R123 R133 R143 R153 R163 R173 R183,4.7,Yageo MFR-25FBF52-4R7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 9,Q3 Q111 Q121 Q131 Q141 Q151 Q161 Q171 Q181,2N4401,onsemi 2N4401BU,TO-92_Inline,yes
+1,D28,1N5711,STMicroelectronics 1N5711 (DO-35 Schottky; BAT42 or BAT43 also fit),D_DO-35_SOD27_P7.62mm_Horizontal,yes
 17,R9 R110 R116 R120 R126 R130 R136 R140 R146 R150 R156 R160 R166 R170 R176 R180 R186,100,Yageo MFR-25FBF52-100R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 1,C16,2.2u film,KEMET R82CC4220DQ70J,C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
 2,R10 R11,2.2,Yageo MFR-25FBF52-2R2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes

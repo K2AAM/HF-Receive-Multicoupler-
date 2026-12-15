@@ -1,5 +1,7 @@
-== amc21_single: 319 components, 168 nets, 695 pin connections
-   pin types: {'passive': 659, 'input': 27, 'open_collector': 4, 'power_in': 4, 'power_out': 1} | nets with a power input: ['GND', 'UIN', 'VLOG']
-   matched 182 simulation elements to parts; 138 parts are board-only (connectors, supply, test points)
-   switching: 977 contact assertions over 16 relay states, K7 released, power off with and without JP2, and 27 transitional states; coil, flyback, logic, indicator-feed and J7 pinout checks done
+== amc21_single: 321 components, 170 nets, 700 pin connections
+   pin types: {'passive': 664, 'input': 27, 'open_collector': 4, 'power_in': 4, 'power_out': 1} | nets with a power input: ['GND', 'UIN', 'VLOG']
+   matched 183 simulation elements to parts; 139 parts are board-only (connectors, supply, test points)
+   transitional: 19683 pole-by-pole states of K1, K5, K6, K7 with JP2 on, off and absent
+   relay report: 16 relay-level rows written to relay_report_revE2.md
+   switching: 394974 contact assertions over 16 relay states powered and with K7 released, power off, and the transitional states, each with JP2 on, off and absent; coil, flyback, logic, indicator-feed and J7 pinout checks done
 RESULT: PASS

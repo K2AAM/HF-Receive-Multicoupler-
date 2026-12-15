@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Revision E.1 thermal estimate. Dissipation comes from the simulated operating points (results_e1_env.json); temperatures come from
-ASSUMED thermal resistances, listed below. Nothing here is a measurement. Writes results_e1_thermal.json and prints a table."""
-import json, os
-HERE = os.path.dirname(os.path.abspath(__file__)); E = {r['case']: r for r in json.load(open(os.path.join(HERE, "results_e1_env.json")))}
+"""Thermal estimate. Dissipation comes from the simulated operating points (results_<rev>_env.json); temperatures come from
+ASSUMED thermal resistances, listed below. Nothing here is a measurement. Writes results_<rev>_thermal.json and prints a table.
+Usage: python3 thermal.py [e2|e1]   (default e2)"""
+import json, os, sys
+REV = sys.argv[1] if len(sys.argv) > 1 else "e2"
+HERE = os.path.dirname(os.path.abspath(__file__)); E = {r['case']: r for r in json.load(open(os.path.join(HERE, f"results_{REV}_env.json")))}
 # ---- assumptions
 RTH = dict(sot89=125.0,     # BFQ19S on its footprint with the collector copper as laid out (K/W junction to air). ASSUMED: typical SOT-89 on about 1 cm2 of 2 oz copper
            to92=200.0,      # 2N4401 junction to air, from the onsemi datasheet
@@ -24,7 +26,7 @@ def unit(case, vjack, ambient, panel=True):
         t[k + '_mW'] = d[k + '_mW']; t['tj_' + k + '_C'] = inside + d[k + '_mW']*1e-3*RTH[rth]
     return t
 rows = [unit("25 C, 12.0 V", 15.0, 25), unit("25 C, 12.0 V", 18.0, 25), unit("12.6 V", 18.0, 35), unit("60 C", 18.0, 35), unit("25 C, 12.0 V", 14.5, 25)]
-json.dump(dict(assumptions=dict(RTH=RTH, PATH_R=PATH_R, I_FIXED_mA=I_FIXED, I_PANEL_mA=I_PANEL, box_area_m2=A_BOX, h_W_m2K=H_BOX), rows=rows), open(os.path.join(HERE, "results_e1_thermal.json"), "w"), indent=1)
+json.dump(dict(assumptions=dict(RTH=RTH, PATH_R=PATH_R, I_FIXED_mA=I_FIXED, I_PANEL_mA=I_PANEL, box_area_m2=A_BOX, h_W_m2K=H_BOX), rows=rows), open(os.path.join(HERE, f"results_{REV}_thermal.json"), "w"), indent=1)
 print("| Case | Jack V | Room C | Total mA | Reg. in V | Headroom V | Reg. W | Unit W | Inside air C | Heatsink C | Reg. Tj C | Port BFQ19S mW / Tj | Q2 mW / Tj | Port sink mW / Tj |")
 print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
 for t in rows:

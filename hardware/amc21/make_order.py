@@ -1,4 +1,4 @@
-"""Distributor order files from the design tables (revision E.1). Works with DigiKey's and Mouser's BOM upload tools, which match on
+"""Distributor order files from the design tables (revision E.2). Works with DigiKey's and Mouser's BOM upload tools, which match on
 manufacturer part number and quantity. Writes:
   order/order_upload.csv      lines with an exact manufacturer part number
   order/order_to_choose.csv   lines where the design names a type but not an exact part number, and items not sold by either distributor
