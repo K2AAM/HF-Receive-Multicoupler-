@@ -207,7 +207,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "R53","220k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",88.300000,-43.100000,-90.000000,top
 "R55","51","R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",42.200000,-160.600000,-90.000000,top
 "R56","22","R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",201.800000,-65.599999,0.000000,top
-"R110","100","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",49.000000,-134.500000,0.000000,top
+"R110","220","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",49.000000,-134.500000,0.000000,top
 "R111","3.3k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",53.500000,-129.620000,90.000000,top
 "R112","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",54.500000,-137.600000,-90.000000,top
 "R113","4.7","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",56.600000,-122.000000,-90.000000,top
@@ -217,7 +217,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "R117","68","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",68.000000,-139.800000,-90.000000,top
 "R118","47","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",64.200000,-147.000000,-90.000000,top
 "R119","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",56.000000,-165.000000,180.000000,top
-"R120","100","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",74.000000,-134.500000,0.000000,top
+"R120","220","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",74.000000,-134.500000,0.000000,top
 "R121","3.3k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",78.500000,-129.620000,90.000000,top
 "R122","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",79.500000,-137.600000,-90.000000,top
 "R123","4.7","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",81.600000,-122.000000,-90.000000,top
@@ -227,7 +227,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "R127","68","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",93.000000,-139.800000,-90.000000,top
 "R128","47","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",89.200000,-147.000000,-90.000000,top
 "R129","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",81.000000,-165.000000,180.000000,top
-"R130","100","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",99.000000,-134.500000,0.000000,top
+"R130","220","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",99.000000,-134.500000,0.000000,top
 "R131","3.3k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",103.500000,-129.620000,90.000000,top
 "R132","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",104.500000,-137.600000,-90.000000,top
 "R133","4.7","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",106.600000,-122.000000,-90.000000,top
@@ -237,7 +237,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "R137","68","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",118.000000,-139.800000,-90.000000,top
 "R138","47","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",114.200000,-147.000000,-90.000000,top
 "R139","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",106.000000,-165.000000,180.000000,top
-"R140","100","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",124.000000,-134.500000,0.000000,top
+"R140","220","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",124.000000,-134.500000,0.000000,top
 "R141","3.3k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",128.500000,-129.620000,90.000000,top
 "R142","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",129.500000,-137.600000,-90.000000,top
 "R143","4.7","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",131.600000,-122.000000,-90.000000,top
@@ -247,7 +247,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "R147","68","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",143.000000,-139.800000,-90.000000,top
 "R148","47","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",139.200000,-147.000000,-90.000000,top
 "R149","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",131.000000,-165.000000,180.000000,top
-"R150","100","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",149.000000,-134.500000,0.000000,top
+"R150","220","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",149.000000,-134.500000,0.000000,top
 "R151","3.3k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",153.500000,-129.620000,90.000000,top
 "R152","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",154.500000,-137.600000,-90.000000,top
 "R153","4.7","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",156.600000,-122.000000,-90.000000,top
@@ -257,7 +257,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "R157","68","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",168.000000,-139.800000,-90.000000,top
 "R158","47","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",164.200000,-147.000000,-90.000000,top
 "R159","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",156.000000,-165.000000,180.000000,top
-"R160","100","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",174.000000,-134.500000,0.000000,top
+"R160","220","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",174.000000,-134.500000,0.000000,top
 "R161","3.3k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",178.500000,-129.620000,90.000000,top
 "R162","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",179.500000,-137.600000,-90.000000,top
 "R163","4.7","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",181.600000,-122.000000,-90.000000,top
@@ -267,7 +267,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "R167","68","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",193.000000,-139.800000,-90.000000,top
 "R168","47","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",189.200000,-147.000000,-90.000000,top
 "R169","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",181.000000,-165.000000,180.000000,top
-"R170","100","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",199.000000,-134.500000,0.000000,top
+"R170","220","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",199.000000,-134.500000,0.000000,top
 "R171","3.3k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",203.500000,-129.620000,90.000000,top
 "R172","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",204.500000,-137.600000,-90.000000,top
 "R173","4.7","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",206.600000,-122.000000,-90.000000,top
@@ -277,7 +277,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "R177","68","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",218.000000,-139.800000,-90.000000,top
 "R178","47","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",214.200000,-147.000000,-90.000000,top
 "R179","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",206.000000,-165.000000,180.000000,top
-"R180","100","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",224.000000,-134.500000,0.000000,top
+"R180","220","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",224.000000,-134.500000,0.000000,top
 "R181","3.3k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",228.500000,-129.620000,90.000000,top
 "R182","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",229.500000,-137.600000,-90.000000,top
 "R183","4.7","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",231.600000,-122.000000,-90.000000,top

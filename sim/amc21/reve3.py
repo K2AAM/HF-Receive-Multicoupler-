@@ -63,6 +63,7 @@ def variant(name, base="MPZT2222A", lb="1.5n", le="1.5n", lc="0.6n", **scale):
     return f".model M{name} {m}\n.subckt {name} c b e\nLB b bi {lb}\nLE e ei {le}\nLC c ci {lc}\nCPBE bi ei 0.1p\nCPBC ci bi 0.1p\nQ1 ci bi ei M{name}\n.ends\n"
 PXT = dict(Q='QPXT2222A')
 # credible range of the 2222A die against the Nexperia data sheet of 2026-10-20: fT 300 MHz minimum at 20 mA (the model gives about 450), Cc 8 pF maximum at 10 V (model 3.2), hFE 100 to 300 at 150 mA (model about 220)
+VSLOW = "transistor model: beyond the data sheet: TF x 2 (fT about 225 MHz)"
 VARIANTS = {"nominal (Philips model)": {}, "slow: TF x 1.5 (fT near the 300 MHz minimum)": dict(TF=1.5), "fast: TF x 0.7": dict(TF=0.7), "Cc at its 8 pF maximum: CJC x 2.5": dict(CJC=2.5),
             "low gain: BF x 0.45": dict(BF=0.45), "high gain: BF x 1.35": dict(BF=1.35), "RB x 3": dict(RB=3.0), "slow and capacitive: TF x 1.5, CJC x 2.5, CJE x 1.2": dict(TF=1.5, CJC=2.5, CJE=1.2)}
 def pxt(vname=None, **k):
@@ -265,6 +266,8 @@ def driver_tracks_e3(P, drv):
         if w[0] == 'RS1': out.append(t('BC', 'b1c', 'b1x', T['b1c_feed']) + f"RS1 b1x r4m {w[3]}\nLTRR4 r4m r4b {LV}\n" + t('B1', 'r4b', 'b1q', T['r4_b1']))
         elif w[0] == 'RE1Q': out.append(t('E1C', 'e1q', 'e1c', T['e1_r6']) + t('E1R', 'e1c', 'e1r', T['e1_r5']) + f"RE1Q e1r e1rl {w[3]}\nLTRR5 e1rl 0 {LV}\n")
         elif w[0] == 'RS2': out.append(f"RS2 e1c r6m {w[3]}\nLTRR6 r6m r6b {LV}\n" + t('B2', 'r6b', 'b2q', T['r6_b2']))
+        elif w[0] == 'RDMP': out.append(t('ZB', 'r6b', 'zbx', T.get('zb_mm', 3.0)) + f"RDMP zbx zbm {w[3]}\nLTRZB zbm zb {LV}\n")
+        elif w[0] == 'CDMP': out.append(f"CDMP zb zbc {w[3]}\nLTRCZ zbc 0 {LL}\n")
         elif w[0] == 'XQ2': out.append(ln + "\n" + t('E2A', 'e2q', 'e2a', T['d27_a']) + t('E2K', 'e2a', 'e2k', T['e2_q3']) + t('E2X', 'e2q', 'e2x', T['e2_c16']) + t('E2D', 'e2a', 'e2d', T['e2_d28']) + stub('E2T', 'e2d', T['e2_tp']))
         elif w[0] == 'DBE1': out.append(t('D1A', 'e1c' if inside else 'e1q', 'd1a_', T['d26_a']) + stub('E1T', 'd1a_', T['e1_tp']) + f"DBE1 d1a_ d1k D4148P\nLTRD1 d1k d1s {LL}\nRDS1 d1s d1p {rds}\n" + t('D1K', 'd1p', 'r4b' if inside else 'b1x', T['d26_k']))
         elif w[0] == 'DBE2': out.append(f"DBE2 e2a d2k D4148P\nLTRD2 d2k d2s {LL}\nRDS2 d2s d2p {rds}\n" + t('D2K', 'd2p', 'r6b' if inside else 'e1c', T['d27_k']))
@@ -354,7 +357,9 @@ def part_repro(ex):
 def part_vals(ex):
     """What the stopper values chosen for damping cost in noise figure, gain and intercept (PXT2222A throughout, no track model, as in the other performance runs)."""
     both = ((7.0e6, 7.2e6), (28.0e6, 28.2e6))
-    rows = [("RS1 33, RI 100 (E.2 values)", pxt()), ("RS1 47, RI 100", pxt(RS1=47)), ("RS1 68, RI 100", pxt(RS1=68)), ("RS1 68, RI 68", pxt(RS1=68, RI=68)), ("RS1 68, RI 47", pxt(RS1=68, RI=47)), ("RS1 100, RI 100", pxt(RS1=100))]
+    rows = [("RS1 33, RI 100 (E.2 values)", pxt()), ("RS1 47, RI 100", pxt(RS1=47)), ("RS1 68, RI 100", pxt(RS1=68)), ("RS1 68, RI 68", pxt(RS1=68, RI=68)), ("RS1 68, RI 47", pxt(RS1=68, RI=47)), ("RS1 100, RI 100", pxt(RS1=100)),
+            ("RS1 68, RI 150", pxt(RS1=68, RI=150)), ("RS1 68, RI 180", pxt(RS1=68, RI=180)), ("RS1 68, RI 220", pxt(RS1=68, RI=220)), ("RS1 47, RI 220", pxt(RS1=47, RI=220)), ("RS1 68, RI 100, bus resistors 22", pxt(RS1=68, RBUS=22)),
+            ("RS1 68, RI 150, bus resistors 10", pxt(RS1=68, RI=150, RBUS=10)), ("RS1 68, RI 100, 47 ohm + 47 pF from Q2 base to ground", pxt(RS1=68, CZB="47p")), ("RS1 68, RI 100, 68 ohm + 33 pF from Q2 base to ground", pxt(RS1=68, RZB=68, CZB="33p"))]
     R = list(ex.map(_opt, [(n, u, both) for n, u in rows])); save("vals", R)
     for r in R: show(r)
 
@@ -489,7 +494,7 @@ def matrix_rows():
          ("T1 leakage 15 nH", dict(LLEAK=15e-9)), ("T1 leakage 60 nH", dict(LLEAK=60e-9)), ("T1 leakage 120 nH", dict(LLEAK=120e-9)), ("T1 leakage 200 nH", dict(LLEAK=200e-9)), ("T1 winding capacitances doubled", dict(CTX=2)), ("T1 winding capacitances halved", dict(CTX=0.5)),
          ("diodes D26, D27 1 pF", dict(CJO='1p')), ("diodes D26, D27 2 pF", dict(CJO='2p')), ("diodes D26, D27 8 pF", dict(CJO='8p')), ("D26, D27 not fitted", dict(NODBE=1)), ("D28 not fitted", dict(NOBAKER=1)),
          ("R56 (damper) 10 ohm", dict(RCF4=10)), ("R56 47 ohm", dict(RCF4=47)), ("R56 shorted, T1 leakage 30 nH", dict(RCF4=1e-3)), ("R56 shorted, T1 leakage 120 nH", dict(RCF4=1e-3, LLEAK=120e-9)),
-         ("R4 47 ohm", dict(RS1=47)), ("R4 100 ohm", dict(RS1=100)), ("R6 15 ohm", dict(RS2=15)), ("R6 33 ohm", dict(RS2=33)), ("port stoppers 68 ohm", dict(RI=68)), ("port stoppers 47 ohm", dict(RI=47)), ("port stoppers 150 ohm", dict(RI=150)),
+         ("R4 47 ohm", dict(RS1=47)), ("R4 100 ohm", dict(RS1=100)), ("R6 15 ohm", dict(RS2=15)), ("R6 33 ohm", dict(RS2=33)), ("port stoppers 100 ohm (the value E.3 started with)", dict(RI=100)), ("port stoppers 150 ohm", dict(RI=150)), ("port stoppers 180 ohm", dict(RI=180)), ("port stoppers 330 ohm", dict(RI=330)),
          ("bus resistors 1 ohm", dict(RBUS=1.0)), ("bus resistors 4.7 ohm", dict(RBUS=4.7)), ("R1 200 ohm", dict(RT=200)), ("R1 240 ohm", dict(RT=240))]
     for nm, u in S: R.append(("S", nm, E(**u), "50", "50"))
     for nm, u in S[:4] + S[18:22] + S[22:26] + S[28:31]: R.append(("S", nm + "; source 1 uH, outputs open", E(**u), "1 uH", "open"))
@@ -617,21 +622,33 @@ def scaled_norm(S):
     return out
 def _sm(a):
     name, P = a
-    try: f, S = smatrix(P); g = scaled_norm(S)
+    try: f, S = smatrix(P, ppd=100); g = scaled_norm(S)
     except Exception as e: return dict(case=name, error=str(e)[-160:])
     k = int(np.argmax(g)); refl = np.max(np.abs(np.einsum('fii->fi', S)), axis=1); kr = int(np.argmax(refl)); rev = np.max(np.abs(S[:, 0, 1:]), axis=1); oo = np.abs(S[:, 1:, 1:].copy())
     for i in range(oo.shape[1]): oo[:, i, i] = 0
     return dict(case=name, scaled_norm_max=float(g[k]), f_MHz=float(f[k]/1e6), unscaled_norm_max=float(max(np.linalg.norm(s, 2) for s in S)), refl_max=float(refl[kr]), f_refl_MHz=float(f[kr]/1e6),
+                norm_20_300=float(g[(f >= 20e6) & (f <= 300e6)].max()), f_norm_20_300_MHz=float(f[(f >= 20e6) & (f <= 300e6)][int(np.argmax(g[(f >= 20e6) & (f <= 300e6)]))]/1e6),
+                s21_peak_dB=float(20*np.log10(abs(S[:, 1, 0]).max())), f_s21_peak_MHz=float(f[int(np.argmax(abs(S[:, 1, 0])))]/1e6), s21_30MHz_dB=float(20*np.log10(abs(S[int(np.argmin(abs(f - 30e6))), 1, 0]))),
                 reverse_max_dB=float(20*np.log10(rev.max())), out_to_out_max_dB=float(20*np.log10(oo.max())), norm_at={f"{x:g}": float(g[int(np.argmin(abs(f - x*1e6)))]) for x in (1, 30, 100, 300, 1000, 3000)})
 def part_jacks(ex):
     """The nine-jack scattering matrix and the scaled small-gain test, for the E.3 circuit as routed and across model, front-end, temperature and parasitic variations."""
     E = lambda fe=None, **k: P_(fe or dict(), **E3(**k)); full = dict(att=1, bsf=1, hpf=1)
     rows = [("as built", E()), ("pad and both filters in", E(full)), ("AM reject in", E(dict(bsf=1))), ("HPF in", E(dict(hpf=1))), ("-10 C", E(TEMP=-10)), ("60 C", E(TEMP=60)), ("rail 11.4 V", E(VCC=11.4)), ("rail 12.6 V", E(VCC=12.6)), ("rail 7 V", E(VCC=7.0)),
             ("T1 leakage 120 nH", E(LLEAK=120e-9)), ("leads 12 nH, all tracks doubled", E(PAR2=dict({k: 2*v for k, v in board3()['PAR2'].items()}, lead=12e-9, lead_v=15e-9), TRK={k: (v if isinstance(v, str) else 2*v) for k, v in board3()['TRK'].items()})),
-            ("port stoppers 68 ohm", E(RI=68)), ("port stoppers 47 ohm", E(RI=47)), ("D26, D27 out", E(NODBE=1))]
+            ("D26, D27 out", E(NODBE=1))]
     rows += [(f"transistor model: {vn}", P_(dict(), **E3(vn))) for vn in VARIANTS if VARIANTS[vn]]
+    SL = [v for v in VARIANTS if v.startswith("slow: TF")][0]; dbl = lambda: dict(PAR2=dict({k: 2*v for k, v in board3()['PAR2'].items()}, lead=12e-9, lead_v=15e-9), TRK={k: (v if isinstance(v, str) else 2*v) for k, v in board3()['TRK'].items()})
+    rows += [("slow transistors at 60 C", P_(dict(), **E3(SL, TEMP=60))), ("slow transistors at -10 C", P_(dict(), **E3(SL, TEMP=-10))), ("slow transistors, rail 11.4 V", P_(dict(), **E3(SL, VCC=11.4))),
+             ("slow transistors, leads 12 nH and all tracks doubled", P_(dict(), **E3(SL, **dbl()))), ("slow transistors, two outputs fitted", P_(dict(), **E3(SL, N=2))), ("slow transistors, four outputs fitted", P_(dict(), **E3(SL, N=4)))]
+    VARIANTS[VSLOW] = dict(TF=2.0); rows += [(VSLOW, P_(dict(), **E3(VSLOW)))]
+    # the port stopper value: 100 ohm is what E.3 started with (and E.2 used); 220 ohm is fitted. Each with nominal and slow transistors
+    for ri in (100, 150, 180, 220, 270):
+        rows += [(f"port stoppers {ri} ohm, nominal transistors", P_(dict(), **E3(RI=ri))), (f"port stoppers {ri} ohm, slow transistors", P_(dict(), **E3(SL, RI=ri)))]
+    rows += [("port stoppers 100 ohm, bus resistors 22 ohm, slow transistors", P_(dict(), **E3(SL, RI=100, RBUS=22))), ("port stoppers 150 ohm, bus resistors 10 ohm, slow transistors", P_(dict(), **E3(SL, RI=150, RBUS=10))),
+             ("port stoppers 100 ohm, 47 ohm + 47 pF from Q2 base to ground, slow transistors", P_(dict(), **E3(SL, RI=100, CZB="47p"))), ("port stoppers 100 ohm, R4 33 ohm, slow transistors", P_(dict(), **E3(SL, RI=100, RS1=33))),
+             ("port stoppers 100 ohm, R6 47 ohm, slow transistors", P_(dict(), **E3(SL, RI=100, RS2=47))), ("port stoppers 100 ohm, 33 ohm + 47 pF from the bus to ground, slow transistors", P_(dict(), **E3(SL, RI=100, XNET="RZ1 bus zz1 33\nCZ1 zz1 0 47p\n")))]
     R = list(ex.map(_sm, rows)); save("jacks", R)
-    for r in R: print(r if 'error' in r else f"{r['case'][:60]:60s} scaled norm max {r['scaled_norm_max']:.3f} at {r['f_MHz']:.0f} MHz | largest reflection {r['refl_max']:.3f} at {r['f_refl_MHz']:.0f} MHz | reverse max {r['reverse_max_dB']:.0f} dB | out-to-out max {r['out_to_out_max_dB']:.0f} dB", flush=True)
+    for r in R: print(r if 'error' in r else f"{r['case'][:60]:60s} scaled norm max {r['scaled_norm_max']:.4f} at {r['f_MHz']:.1f} MHz | 20-300 MHz {r['norm_20_300']:.3f} at {r['f_norm_20_300_MHz']:.0f} | S21 peak {r['s21_peak_dB']:+.1f} dB at {r['f_s21_peak_MHz']:.0f} | largest reflection {r['refl_max']:.3f} at {r['f_refl_MHz']:.0f} MHz | reverse max {r['reverse_max_dB']:.0f} dB | out-to-out max {r['out_to_out_max_dB']:.0f} dB", flush=True)
 
 if __name__ == "__main__":
     parts = sys.argv[1:]

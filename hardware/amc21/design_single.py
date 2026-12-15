@@ -203,7 +203,7 @@ for i in range(1, 9):
     b = 100 + i * 10; bus = "BUSA" if i <= 4 else "BUSB"
     D.section(f"PORT {i}", 9)
     a(f"C{b}", CAP, "220n film", FP["CF"], {"1": bus, "2": f"PI{i}"}, "WIMA MKS2 0.22 uF 63 V, 5 mm pitch (candidate; confirm stock)", gen=f"CI{i}")
-    a(f"R{b}", RES, "100", FP["R"], {"1": f"PI{i}", "2": f"B{i}"}, mfr25("100R"), "Base stopper: mount at the transistor. Tuning range 68 to 150 ohm", gen=f"RI{i}")
+    a(f"R{b}", RES, "220", FP["R"], {"1": f"PI{i}", "2": f"B{i}"}, mfr25("220R"), "Base stopper: mount at the transistor. 220 ohm in rev E.3 (100 before): damps the band-edge peak near 60 MHz. Do not fit less than 180 ohm", gen=f"RI{i}")
     a(f"R{b+1}", RES, "3.3k", FP["R"], {"1": f"B{i}", "2": "VCC"}, mfr25("3K3"), gen=f"RBA{i}")
     a(f"R{b+2}", RES, "4.7k", FP["R"], {"1": f"B{i}", "2": "GND"}, mfr25("4K7"), gen=f"RBB{i}")
     a(f"R{b+3}", RES, "4.7", FP["R"], {"1": "VCC", "2": f"VR{i}"}, mfr25("4R7"), gen=f"RV{i}")

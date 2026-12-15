@@ -25,14 +25,14 @@ Q1 ci bi ei Q3866
 .model D5711 D(IS=315n RS=2.8 N=2.03 CJO=2.2p M=0.333 VJ=0.7 EG=0.69 XTI=2 BV=70 IBV=10u TT=1.44n)
 .model Q4401 NPN(Is=26.03f Xti=3 Eg=1.11 Vaf=90.7 Bf=4.292K Ne=1.244 Ise=26.03f Ikf=.2061 Xtb=1.5 Br=1.01 Nc=2 Isc=0 Ikr=0 Rc=.5 Cjc=11.01p Mjc=.3763 Vjc=.75 Fc=.5 Cje=24.07p Mje=.3641 Vje=.75 Tr=233.7n Tf=466.5p Itf=0 Vtf=0 Xtf=0 Rb=10)
 """
-BASE = dict(N=8, VCC=12, Q='QPXT2222A', RT=220, RQA=4.7e3, RQB=5.6e3, RS1=68, REQ1=390, RS2=22,      # rev E.3: PXT2222A throughout, R4 68 ohm
-            IDRV=0.040, IPORT=0.032, SINK='real', VREF=1.8, RBUS=2.2, RI=100, RBA=3.3e3, RBB=4.7e3,
+BASE = dict(N=8, VCC=12, Q='QPXT2222A', RT=220, RQA=4.7e3, RQB=5.6e3, RS1=68, REQ1=390, RS2=22,      # rev E.3: PXT2222A throughout, R4 68 ohm, port stoppers 220 ohm
+            IDRV=0.040, IPORT=0.032, SINK='real', VREF=1.8, RBUS=2.2, RI=220, RBA=3.3e3, RBB=4.7e3,
             RO=47, PAR=True, RCW=0, LBUS=8e-9, CADJ=0.03e-12, RV=4.7, TLP=1e-3, LLEAK=30e-9,
             RSEP=33, RSED=27,            # sink emitter resistors as fitted (R115.., R8)
             REF='real', RREF=1.5e3,        # R12 + red LED D9 reference, loaded by all nine sink bases
             RAIL='real')                 # regulator output impedance, C20-C23 and the VCC rail trace
 
-E2 = dict(Q='QBFQ19', RS1=33, CF4='43p', RCF4=1e-3)      # the values of revisions up to E.2 (BFQ19S, R4 33 ohm, 43 pF end capacitor with no damper), for the historical runs
+E2 = dict(Q='QBFQ19', RS1=33, CF4='43p', RCF4=1e-3, RI=100)      # the values of revisions up to E.2 (BFQ19S, R4 33 ohm, 43 pF end capacitor with no damper), for the historical runs
 # ---- revision C hardware-correspondence models. Every number in this block is an ASSUMPTION, not a measurement.
 RELAY = dict(RC=0.05, LC=4e-9, COPEN=1e-12, CNODE=2e-12)   # closed contact 50 mohm + 4 nH; open contact 1 pF; 2 pF of pad/trace per switched node
 LED_IS, LED_N, LED_RS = 1.08e-18, 1.9, 8.0                  # red 3 mm LED: 2.0 V at 20 mA, about 1.81 V at 5 mA (typical datasheet curve); EG set for about -2 mV/K
@@ -191,7 +191,7 @@ RS1 b1c b1q {P['RS1']}
 XQ1 vcd b1q e1q {QD}
 RE1Q e1q 0 {P['REQ1']}
 RS2 e1q b2q {P['RS2']}
-XQ2 vcd b2q e2q {QD}
+""" + (f"RDMP b2q zb {P.get('RZB', 47)}\nCDMP zb 0 {P['CZB']}\n" if P.get('CZB') else "") + f"""XQ2 vcd b2q e2q {QD}
 """ + dbe(P) + f"""RVD {vtap['d']} vcd {P['RV']}
 CVD vcd 0 100n
 C7 e2q bus 2.2u

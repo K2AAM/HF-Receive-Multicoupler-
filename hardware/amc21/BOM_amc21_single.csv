@@ -57,7 +57,7 @@ Qty,References,Value,Part,Footprint,Fit
 1,C7,27p C0G 5%,"KEMET Goldmax C0G 27 pF 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
 2,R56 R6,22,Yageo MFR-25FBF52-22R,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,yes
 1,T1,"1:2 autotransformer, 8T bifilar","Fair-Rite 2873000202 (BN-73-202), 8 bifilar turns of AWG 30; footprint takes a larger core",T_Binocular_Large_4pad,yes
-1,R1,220,Yageo MFR-25FBF52-220R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+9,R1 R110 R120 R130 R140 R150 R160 R170 R180,220,Yageo MFR-25FBF52-220R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 9,C14 C113 C123 C133 C143 C153 C163 C173 C183,1u film,"WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)",C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
 9,R2 R112 R122 R132 R142 R152 R162 R172 R182,4.7k,Yageo MFR-25FBF52-4K7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 1,R3,5.6k,Yageo MFR-25FBF52-5K6,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
@@ -67,7 +67,7 @@ Qty,References,Value,Part,Footprint,Fit
 10,R7 R25 R113 R123 R133 R143 R153 R163 R173 R183,4.7,Yageo MFR-25FBF52-4R7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 9,Q3 Q111 Q121 Q131 Q141 Q151 Q161 Q171 Q181,2N4401,onsemi 2N4401BU,TO-92_Inline,yes
 1,D28,1N5711,STMicroelectronics 1N5711 (DO-35 Schottky; BAT42 or BAT43 also fit),D_DO-35_SOD27_P7.62mm_Horizontal,yes
-17,R9 R110 R116 R120 R126 R130 R136 R140 R146 R150 R156 R160 R166 R170 R176 R180 R186,100,Yageo MFR-25FBF52-100R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+9,R9 R116 R126 R136 R146 R156 R166 R176 R186,100,Yageo MFR-25FBF52-100R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 1,C16,2.2u film,KEMET R82CC4220DQ70J,C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
 2,R10 R11,2.2,Yageo MFR-25FBF52-2R2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 1,R12,1.5k,Yageo MFR-25FBF52-1K5,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
