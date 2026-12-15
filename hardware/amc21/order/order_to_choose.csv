@@ -16,7 +16,9 @@ Quantity,References or use,What it is,What the design says
 3,C10 C11 C13,1.5n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
 2,L7 L8,3.3u,"Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)"
 1,C12,910p C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)"
+1,C7,27p C0G 5%,"KEMET Goldmax C0G 27 pF 5%, 2.5 mm pitch (candidate; confirm stock)"
 9,C14 C113 C123 C133 C143 C153 C163 C173 C183,1u film,"WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)"
+10,Q1 Q2 Q110 Q120 Q130 Q140 Q150 Q160 Q170 Q180,PXT2222A,Nexperia PXT2222A
 1,D28,1N5711,STMicroelectronics 1N5711 (DO-35 Schottky; BAT42 or BAT43 also fit)
 1,HS1,SK104 25.4,"Fischer Elektronik SK 104 25,4 STC (14 K/W, 34.9 x 12.7 x 25.4 mm, solder pins)"
 2,R24 R26,0.33,"0.33 ohm 5% 0.5 W metal film, axial, body up to 6.5 x 2.5 mm (candidate: Yageo FMP-50 or Vishay PR01 series; confirm stock)"

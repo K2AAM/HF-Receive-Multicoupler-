@@ -16,7 +16,7 @@ from amc import run
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); PLOTS = os.path.join(HERE, "plots_e2"); os.makedirs(PLOTS, exist_ok=True)
 def P_(fe=None, **k):
-    P = copy.deepcopy(mc2.BASE); P.update(k); P['FE'] = dict() if fe is None else fe
+    P = copy.deepcopy(mc2.BASE); P.update(mc2.E2); P.update(k); P['FE'] = dict() if fe is None else fe      # mc2.BASE is now the E.3 circuit: this file stays on the E.2 values
     return P
 def save(part, obj): json.dump(obj, open(os.path.join(HERE, f"results_e2_{part}.json"), "w"), indent=1, default=float)
 def db(x): return 20*np.log10(abs(x) + 1e-15)

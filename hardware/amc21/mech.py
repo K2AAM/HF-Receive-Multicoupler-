@@ -1,4 +1,4 @@
-"""Single source of mechanical dimensions for the enclosure, connector plate and front panel (revision E.2).
+"""Single source of mechanical dimensions for the enclosure, connector plate and front panel (revision E.3; unchanged since E.2).
 make_panel.py draws from this file, design_single.py takes the BOM lines from it, and panel/mechanical_dimensions.md is generated from it.
 All positions are in mm. z = height above the chassis OUTSIDE bottom; d = distance from the chassis REAR OUTSIDE face;
 r = distance from the OUTSIDE face of the connector side wall (the right-hand wall seen from the front panel)."""

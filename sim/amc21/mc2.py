@@ -25,13 +25,14 @@ Q1 ci bi ei Q3866
 .model D5711 D(IS=315n RS=2.8 N=2.03 CJO=2.2p M=0.333 VJ=0.7 EG=0.69 XTI=2 BV=70 IBV=10u TT=1.44n)
 .model Q4401 NPN(Is=26.03f Xti=3 Eg=1.11 Vaf=90.7 Bf=4.292K Ne=1.244 Ise=26.03f Ikf=.2061 Xtb=1.5 Br=1.01 Nc=2 Isc=0 Ikr=0 Rc=.5 Cjc=11.01p Mjc=.3763 Vjc=.75 Fc=.5 Cje=24.07p Mje=.3641 Vje=.75 Tr=233.7n Tf=466.5p Itf=0 Vtf=0 Xtf=0 Rb=10)
 """
-BASE = dict(N=8, VCC=12, Q='QBFQ19', RT=220, RQA=4.7e3, RQB=5.6e3, RS1=33, REQ1=390, RS2=22,
+BASE = dict(N=8, VCC=12, Q='QPXT2222A', RT=220, RQA=4.7e3, RQB=5.6e3, RS1=68, REQ1=390, RS2=22,      # rev E.3: PXT2222A throughout, R4 68 ohm
             IDRV=0.040, IPORT=0.032, SINK='real', VREF=1.8, RBUS=2.2, RI=100, RBA=3.3e3, RBB=4.7e3,
             RO=47, PAR=True, RCW=0, LBUS=8e-9, CADJ=0.03e-12, RV=4.7, TLP=1e-3, LLEAK=30e-9,
             RSEP=33, RSED=27,            # sink emitter resistors as fitted (R115.., R8)
             REF='real', RREF=1.5e3,        # R12 + red LED D9 reference, loaded by all nine sink bases
             RAIL='real')                 # regulator output impedance, C20-C23 and the VCC rail trace
 
+E2 = dict(Q='QBFQ19', RS1=33, CF4='43p', RCF4=1e-3)      # the values of revisions up to E.2 (BFQ19S, R4 33 ohm, 43 pF end capacitor with no damper), for the historical runs
 # ---- revision C hardware-correspondence models. Every number in this block is an ASSUMPTION, not a measurement.
 RELAY = dict(RC=0.05, LC=4e-9, COPEN=1e-12, CNODE=2e-12)   # closed contact 50 mohm + 4 nH; open contact 1 pF; 2 pF of pad/trace per switched node
 LED_IS, LED_N, LED_RS = 1.08e-18, 1.9, 8.0                  # red 3 mm LED: 2.0 V at 20 mA, about 1.81 V at 5 mA (typical datasheet curve); EG set for about -2 mV/K
@@ -112,7 +113,7 @@ def frontend(P):
     s += switched('hp', 'n2', 'n3', hpf, fe.get('hpf'))
     n = 'n3'
     # fixed low-pass (Build A values)
-    s += f"CF1 {n} 0 43p\nLF1 {n} fx1 220n\nRF1 fx1 f2 1.0\nCF2 f2 0 100p\nLF2 f2 fx2 270n\nRF2 fx2 f3 1.3\nCF3 f3 0 100p\nLF3 f3 fx3 220n\nRF3 fx3 tp 1.0\nCF4 tp 0 43p\n"
+    s += f"CF1 {n} 0 43p\nLF1 {n} fx1 220n\nRF1 fx1 f2 1.0\nCF2 f2 0 100p\nLF2 f2 fx2 270n\nRF2 fx2 f3 1.3\nCF3 f3 0 100p\nLF3 f3 fx3 220n\nRF3 fx3 tp 1.0\nCF4 tp cfd {P.get('CF4', '27p')}\nRCF4 cfd 0 {P.get('RCF4', 22)}\n"
     return s
 
 def dbe(P):
@@ -128,12 +129,23 @@ TRK_L, TRK_C, LEAD_L = 0.68e-9, 0.049e-12, 6e-9
 TRK_E2 = dict(e1_d26=2.8, d26_r4=3.0, r4_b1=2.8, b1c_rest=20.0, e1_r5=3.4, e1_d27=3.9, d27_r6=3.0, r6_b2=2.7, e2_d27=2.7, e2_rest=30.0, e1_tp=0.0, e2_tp=0.0)   # mm, as placed; reve2.py replaces them with the routed lengths
 # Rev E.1 as routed (hardware/amc21/tracelen_revE1.json): each diode sat at the end of a long branch
 TRK_E1 = dict(e1_d26=15.4, d26_r4=8.3, r4_b1=4.2, b1c_rest=17.2, e1_r5=4.0, e1_d27=91.3, e1_r6=8.1, d27_r6=0, r6_b2=3.8, e2_d27=27.5, e2_rest=35.8, e1_tp=23.1, e1_tp_at='e1b', e2_tp=0.0)      # TP4 hung 23 mm beyond D27's pad
+TRK_MODEL = None      # rev E.3: dict(sec_mm=2.5, r_mm=ohm per mm of conductor loss at the reference frequency, tand=dielectric loss tangent, fref=Hz at which both are evaluated)
+def trkseg(n, a, b, mm, L=None, C=None):
+    """One track from node a to node b, `mm` long. Rev E.2 model: one series L and one shunt C. Rev E.3 model (TRK_MODEL set): sections of at most sec_mm, each with series L and R
+    (conductor loss at fref) and shunt C with a parallel resistor (dielectric loss at fref). Fixed resistors stand for losses that really rise with frequency: see the sensitivity runs."""
+    L = TRK_L if L is None else L; C = TRK_C if C is None else C; mm = max(mm, 0.05); M = TRK_MODEL
+    if not M: return f"LTR{n} {a} {b} {mm*L:.4g}\nCTR{n} {b} 0 {mm*C:.4g}\n"
+    k = max(1, int(np.ceil(mm/M['sec_mm']))); d = mm/k; out = []; prev = a
+    for j in range(k):
+        nxt = b if j == k - 1 else f"{b}_t{n}{j}"; mid = f"{b}_m{n}{j}"
+        out.append(f"LTR{n}_{j} {prev} {mid} {d*L:.4g}\nRTR{n}_{j} {mid} {nxt} {max(d*M['r_mm'], 1e-6):.4g}\nCTR{n}_{j} {nxt} 0 {d*C:.4g}\n" + (f"RTD{n}_{j} {nxt} 0 {1/(2*np.pi*M['fref']*d*C*M['tand']):.4g}\n" if M.get('tand') else ""))
+        prev = nxt
+    return "".join(out)
 def driver_tracks(P, drv):
     """Rewrite the Q1 / Q2 driver block with the series inductance and shunt capacitance of each track segment and the lead inductance of R4, R6, D26, D27.
     TRK = lengths in mm (see TRK_E2, TRK_E1). e1_tp / e2_tp are open stubs to test points (e1_tp hangs on node e1_tp_at, default R6's pad). LD28 is the loop inductance in series with the sink clamp D28. Each segment is one L and one C: good to a few hundred MHz, a coarse guide above."""
     T = P['TRK']; out = []
-    def trk(n, a, b, mm):
-        mm = max(mm, 0.05); return f"LTR{n} {a} {b} {mm*TRK_L:.4g}\nCTR{n} {b} 0 {mm*TRK_C:.4g}\n"
+    trk = trkseg
     def stub(n, a, mm): return "" if mm <= 0 else trk(n, a, f"st{n}", mm) + f"RTRST{n} st{n} 0 100Meg\n"
     for ln in drv.splitlines():
         w = ln.split()
@@ -152,6 +164,7 @@ def driver_tracks(P, drv):
         else: out.append(ln + "\n")
     return "".join(out)
 
+E3LIB = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models_e3.lib')).read() + '\n' if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models_e3.lib')) else ''
 def build(P):
     s = _build(P)
     if not P.get('TRK'): return s
@@ -159,26 +172,26 @@ def build(P):
     return s[:i] + driver_tracks(P, s[i:j]) + s[j:]
 
 def _build(P):
-    N = P['N']; half = N//2; par = P['PAR']; Q = P['Q']
+    N = P['N']; half = N//2; par = P['PAR']; Q = P['Q']; QD = P.get('QD', Q); QP = P.get('QP', Q)     # rev E.3: driver and port transistors can differ
     k = np.sqrt(1 - P['LLEAK']/P['TLP']) if par else 0.9999999
     sup, vtap = supply(P)
-    s = MODELS + (f".options temp={P['TEMP']}\n" if 'TEMP' in P else "")
+    s = MODELS + (E3LIB if (QD + QP + Q).replace("QBFQ19", "").replace("Q3866P", "") else "") + P.get('XLIB', '') + (f".options temp={P['TEMP']}\n" if 'TEMP' in P else "")
     if P.get('BF4401'):   # plain Gummel-Poon 2N4401 with an explicit current gain, for the tolerance runs
         s += f".model Q4401V NPN(IS=26.03f BF={P['BF4401']} VAF=90.7 IKF=0.3 BR=1.01 RB=10 RC=0.5 CJC=11.01p MJC=.3763 VJC=.75 CJE=24.07p MJE=.3641 VJE=.75 TR=233.7n TF=466.5p XTB=1.5)\n"
     s += ".model D4148P D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=6n BV=100 IBV=100u)\n"      # rev E.1: base-emitter protection diodes on Q1 and Q2
     s += "\n" + sup + reference(P, vtap['s']) + frontend(P) + f"""CVR vref 0 10u
 LP tp 0 {P['TLP']}
-LSEC s 0 {4*P['TLP']}
+LSEC s 0 {P.get('TN', 2)**2*P['TLP']}
 KT LP LSEC {k:.9f}
 RT s 0 {P['RT']}
 CC1 s b1c 1u
 RQ1A b1c vcd {P['RQA']}
 RQ1B b1c 0 {P['RQB']}
 RS1 b1c b1q {P['RS1']}
-XQ1 vcd b1q e1q {Q}
+XQ1 vcd b1q e1q {QD}
 RE1Q e1q 0 {P['REQ1']}
 RS2 e1q b2q {P['RS2']}
-XQ2 vcd b2q e2q {Q}
+XQ2 vcd b2q e2q {QD}
 """ + dbe(P) + f"""RVD {vtap['d']} vcd {P['RV']}
 CVD vcd 0 100n
 C7 e2q bus 2.2u
@@ -210,7 +223,7 @@ CV{i} vr{i} 0 100n
             s += f"RCW{i} vr{i} {col} {P['RCW']}\n"
         else:
             s += f"RCW{i} vr{i} {col} 1m\n"
-        s += f"CES{i} e{i} 0 0.5p\nXQP{i} {col} b{i} e{i} {Q}\n" + sink(f"P{i}", f"e{i}", P['IPORT'], P, white_from=(col if P['RCW'] else None))
+        s += f"CES{i} e{i} 0 0.5p\nXQP{i} {col} b{i} e{i} {QP}\n" + sink(f"P{i}", f"e{i}", P['IPORT'], P, white_from=(col if P['RCW'] else None))
         if par:
             if i == 1:    # rev E.1: OUT 1 reaches its jack through K6 (energized); the open contact looks into the grounded bypass line
                 s += f"RO1 e1 ol1 {P['RO']}\nLO1 ol1 oc1 3n\nCO1 oc1 p1a 1u\n" + _closed('K6', 'p1a', 'p1') + "CKK6 p1 0 1p\nCPC1 p1 0 2p\n"

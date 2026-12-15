@@ -50,19 +50,20 @@ Qty,References,Value,Part,Footprint,Fit
 3,C10 C11 C13,1.5n C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
 2,L7 L8,3.3u,"Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)",L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm,yes
 1,C12,910p C0G,"KEMET Goldmax C0G 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
-2,C4 C7,43p C0G 5%,KEMET C325C430JAG5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+1,C4,43p C0G 5%,KEMET C325C430JAG5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
 2,L1 L3,220n,Bourns 78FR22K-RC (VNA-selected),L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,yes
 2,C5 C6,100p C0G 2%,KEMET C315C101G1G5TA,C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
 1,L2,270n,Bourns 78FR27K-RC (VNA-selected),L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,yes
+1,C7,27p C0G 5%,"KEMET Goldmax C0G 27 pF 5%, 2.5 mm pitch (candidate; confirm stock)",C_Disc_D3.8mm_W2.6mm_P2.50mm,yes
+2,R56 R6,22,Yageo MFR-25FBF52-22R,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,yes
 1,T1,"1:2 autotransformer, 8T bifilar","Fair-Rite 2873000202 (BN-73-202), 8 bifilar turns of AWG 30; footprint takes a larger core",T_Binocular_Large_4pad,yes
 1,R1,220,Yageo MFR-25FBF52-220R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 9,C14 C113 C123 C133 C143 C153 C163 C173 C183,1u film,"WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)",C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
 9,R2 R112 R122 R132 R142 R152 R162 R172 R182,4.7k,Yageo MFR-25FBF52-4K7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 1,R3,5.6k,Yageo MFR-25FBF52-5K6,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
-9,R4 R115 R125 R135 R145 R155 R165 R175 R185,33,Yageo MFR-25FBF52-33R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
-10,Q1 Q2 Q110 Q120 Q130 Q140 Q150 Q160 Q170 Q180,BFQ19S,Infineon BFQ19SH6327XTSA1,SOT-89-3_Handsoldering,yes
-1,R5,390,Yageo MFR-25FBF52-390R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
-1,R6,22,Yageo MFR-25FBF52-22R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+1,R4,68,Yageo MFR-25FBF52-68R,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,yes
+10,Q1 Q2 Q110 Q120 Q130 Q140 Q150 Q160 Q170 Q180,PXT2222A,Nexperia PXT2222A,SOT-89-3_Handsoldering,yes
+1,R5,390,Yageo MFR-25FBF52-390R,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,yes
 10,R7 R25 R113 R123 R133 R143 R153 R163 R173 R183,4.7,Yageo MFR-25FBF52-4R7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 9,Q3 Q111 Q121 Q131 Q141 Q151 Q161 Q171 Q181,2N4401,onsemi 2N4401BU,TO-92_Inline,yes
 1,D28,1N5711,STMicroelectronics 1N5711 (DO-35 Schottky; BAT42 or BAT43 also fit),D_DO-35_SOD27_P7.62mm_Horizontal,yes
@@ -87,6 +88,7 @@ Qty,References,Value,Part,Footprint,Fit
 1,FN2,shield fence,"brass or tinplate strip, about 12 mm high",ShieldFence_4x5mm,yes
 8,C110 C120 C130 C140 C150 C160 C170 C180,220n film,"WIMA MKS2 0.22 uF 63 V, 5 mm pitch (candidate; confirm stock)",C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,yes
 8,R114 R124 R134 R144 R154 R164 R174 R184,0R link,wire link / Yageo MFR-25FBF52-33R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
+8,R115 R125 R135 R145 R155 R165 R175 R185,33,Yageo MFR-25FBF52-33R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,yes
 8,C112 C122 C132 C142 C152 C162 C172 C182,10n,KEMET Goldmax 10 nF X7R (candidate),C_Disc_D3.8mm_W2.6mm_P2.50mm,no (push-pull option)
 8,R117 R127 R137 R147 R157 R167 R177 R187,68,Yageo MFR-25FBF52-68R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,no (push-pull option)
 1,J110,OUT 1,Amphenol RF 031-5431-10RFX,BNC_Amphenol_031-5431-10RFX_Horizontal,yes

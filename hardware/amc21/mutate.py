@@ -1,6 +1,6 @@
 """Does check.py catch wiring mistakes? Two kinds of mutation, each expected to FAIL: (1) pins moved between nets in the exported netlist, so that it no longer
 agrees with the design table; (2) the mistake made in the design table and everything regenerated, so that only the independent rules can catch it.
-The design table and netlist on disk are restored afterwards. Usage: python3 mutate.py   (writes mutation_report_revE2.txt)"""
+The design table and netlist on disk are restored afterwards. Usage: python3 mutate.py   (writes mutation_report_revE3.txt)"""
 import re, subprocess, shutil, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); NET = os.path.join(HERE, "amc21_single.net"); KEEP = "/tmp/amc21_single.net.keep"
 def move(txt, moves):
@@ -43,7 +43,13 @@ DMUT = [("K5 second pole grounds the bypass line when energized", 'relay("K5", "
         ("mute diode D19 reversed", 'a("D19", DIO, "1N4148", FP["D35"], {"2": "GATE", "1": "MUTEF"}', 'a("D19", DIO, "1N4148", FP["D35"], {"1": "GATE", "2": "MUTEF"}'),
         ("D26 reversed", 'a("D26", DIO, "1N4148", FP["D35"], {"2": "E1Q", "1": "B1C"}', 'a("D26", DIO, "1N4148", FP["D35"], {"1": "E1Q", "2": "B1C"}'),
         ("D27 across Q1 instead of Q2", 'a("D27", DIO, "1N4148", FP["D35"], {"2": "E2Q", "1": "E1Q"}', 'a("D27", DIO, "1N4148", FP["D35"], {"2": "E1Q", "1": "B1C"}'),
-        ("R55 is 5.1 k instead of 51 ohm", 'a("R55", RES, "51", FP["RV"]', 'a("R55", RES, "5.1k", FP["RV"]')]
+        ("R55 is 5.1 k instead of 51 ohm", 'a("R55", RES, "51", FP["RV"]', 'a("R55", RES, "5.1k", FP["RV"]'),
+        # rev E.3
+        ("Q1 drawn with the BFQ19S pin order (base on pin 1, emitter on pin 3)", 'a("Q1", QPX, "PXT2222A", FP["QRF"], {"2": "VCD", "3": "B1Q", "1": "E1Q"}', 'a("Q1", QPX, "PXT2222A", FP["QRF"], {"2": "VCD", "1": "B1Q", "3": "E1Q"}'),
+        ("every port transistor drawn with the BFQ19S pin order", '{"2": f"VC{i}", "3": f"B{i}", "1": f"E{i}"}', '{"2": f"VC{i}", "1": f"B{i}", "3": f"E{i}"}'),
+        ("damper R56 bypassed: C7 returned straight to ground", 'a("C7", CAP, "27p C0G 5%", FP["CK"], {"1": "TP", "2": "CFD"}', 'a("C7", CAP, "27p C0G 5%", FP["CK"], {"1": "TP", "2": "GND"}'),
+        ("damper R56 is 220 ohm instead of 22", 'a("R56", RES, "22", FP["RV"]', 'a("R56", RES, "220", FP["RV"]'),
+        ("Q1 stopper R4 is 6.8 ohm instead of 68", 'a("R4", RES, "68", FP["RV"]', 'a("R4", RES, "6.8", FP["RV"]')]
 def regen():
     subprocess.run([sys.executable, "make_sch.py", "design_single"], cwd=HERE, capture_output=True, text=True, check=True)
     subprocess.run(["kicad-cli", "sch", "export", "netlist", "-o", "amc21_single.net", "amc21_single.kicad_sch"], cwd=HERE, capture_output=True, text=True, check=True)
@@ -65,5 +71,5 @@ try:
     finally:
         open(DES, "w").write(dbase); regen()
 finally:
-    shutil.copy(KEEP, NET); subprocess.run([sys.executable, "check.py"], cwd=HERE, capture_output=True, text=True)     # restores relay_report_revE2.md from the real netlist
-rep.append("ALL MUTATIONS CAUGHT" if ok else "SOME MUTATIONS MISSED"); open(os.path.join(HERE, "mutation_report_revE2.txt"), "w").write("\n".join(rep) + "\n"); print("\n".join(rep))
+    shutil.copy(KEEP, NET); subprocess.run([sys.executable, "check.py"], cwd=HERE, capture_output=True, text=True)     # restores relay_report_revE3.md from the real netlist
+rep.append("ALL MUTATIONS CAUGHT" if ok else "SOME MUTATIONS MISSED"); open(os.path.join(HERE, "mutation_report_revE3.txt"), "w").write("\n".join(rep) + "\n"); print("\n".join(rep))

@@ -1,0 +1,5020 @@
+[
+ {
+  "case": "all outputs on: 50; source: 50",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691817647382715,
+   1168.798164279434,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691817647382715,
+   1168.798164279434,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967872627757,
+   5588.707527337044,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019614621537854884,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: open; source: 50",
+  "source": "50",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691666176240507,
+   1168.8041931848459,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691666176240507,
+   1168.8041931848459,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504403444329588,
+   5588.703598043887,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001907087700088332,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: short; source: 50",
+  "source": "50",
+  "load": "short",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056902300748752556,
+   1168.7958272357057,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056902300748752556,
+   1168.7958272357057,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507876636665746,
+   5588.699662789137,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.00190224657781615,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 100 pF; source: 50",
+  "source": "50",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01650780728495041,
+   5588.699691294031,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001901948760845776,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 3 m open coax; source: 50",
+  "source": "50",
+  "load": "3 m open coax",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012338438989493418,
+   465.00915010638386,
+   "b1"
+  ],
+  "least_100_to_fmax": [
+   0.012338438989493418,
+   465.00915010638386,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.016583534832795423,
+   5588.729173722808,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.30154410454648617,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 1 m coax into 1 k || 20 pF; source: 50",
+  "source": "50",
+  "load": "1 m coax into 1 k || 20 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.02037449918967869,
+   654.52267195142,
+   "e8"
+  ],
+  "least_100_to_fmax": [
+   0.02037449918967869,
+   654.52267195142,
+   "e8"
+  ],
+  "least_above_fmax": [
+   0.01658353446916945,
+   5588.961228971373,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.15006214637459703,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 10 m coax, shorted; source: 50",
+  "source": "50",
+  "load": "10 m coax, shorted",
+  "rhp": [
+   [
+    "e2q",
+    3747.7890886203118,
+    0.5614999190859056
+   ]
+  ],
+  "least_below_fmax": [
+   0.0035739670906735506,
+   76.55562740038542,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.008631739968513985,
+   104.89428280199417,
+   "ta1"
+  ],
+  "least_above_fmax": [
+   -0.5614999190859056,
+   3747.7890886203118,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.42989351056459696,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 50; source: open",
+  "source": "open",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.015380669021781703,
+   52.260577632732016,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.056918176475495755,
+   1168.798164277307,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967883049042,
+   5588.707527387071,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019614621537854884,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: open; source: open",
+  "source": "open",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.01423197285703872,
+   52.2771284570912,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.05691666166922776,
+   1168.8041928698,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01650440345518358,
+   5588.703598077549,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001907087699994057,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: short; source: open",
+  "source": "open",
+  "load": "short",
+  "rhp": [],
+  "least_below_fmax": [
+   0.016161203030149725,
+   61.71853551874588,
+   "b2q"
+  ],
+  "least_100_to_fmax": [
+   0.05690230074411727,
+   1168.7958272031747,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507876636665746,
+   5588.699662789137,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.00190224657781615,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 100 pF; source: open",
+  "source": "open",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.01609180875589382,
+   52.17585704128705,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507807312785124,
+   5588.699691431361,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001923830595483547,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 3 m open coax; source: open",
+  "source": "open",
+  "load": "3 m open coax",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012338438989493418,
+   465.00915010638386,
+   "b1"
+  ],
+  "least_100_to_fmax": [
+   0.012338438989493418,
+   465.00915010638386,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.016583534834456407,
+   5588.729173717382,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.3015441045492171,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 1 m coax into 1 k || 20 pF; source: open",
+  "source": "open",
+  "load": "1 m coax into 1 k || 20 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.015319743675503332,
+   61.579767268507375,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.02037449918967869,
+   654.52267195142,
+   "e8"
+  ],
+  "least_above_fmax": [
+   0.01658353446916945,
+   5588.961228971373,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.15006214832036407,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 10 m coax, shorted; source: open",
+  "source": "open",
+  "load": "10 m coax, shorted",
+  "rhp": [
+   [
+    "e2q",
+    3747.7890886203118,
+    0.5614999190859056
+   ]
+  ],
+  "least_below_fmax": [
+   0.0035707872491121777,
+   76.55490099067201,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.008630417217609248,
+   104.89433131501934,
+   "ta1"
+  ],
+  "least_above_fmax": [
+   -0.5614999190859056,
+   3747.7890886203118,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.42989351056459696,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 50; source: short",
+  "source": "short",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691817647382715,
+   1168.798164279434,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691817647382715,
+   1168.798164279434,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967872627757,
+   5588.707527337044,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019614621537854884,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: open; source: short",
+  "source": "short",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056916661762253434,
+   1168.8041931849318,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056916661762253434,
+   1168.8041931849318,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504403444329588,
+   5588.703598043887,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001907087700088332,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: short; source: short",
+  "source": "short",
+  "load": "short",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056902300748752556,
+   1168.7958272357057,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056902300748752556,
+   1168.7958272357057,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507876636665746,
+   5588.699662789137,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.00190224657781615,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 100 pF; source: short",
+  "source": "short",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01650780728495041,
+   5588.699691294031,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001958462731098933,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 3 m open coax; source: short",
+  "source": "short",
+  "load": "3 m open coax",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012338438989493418,
+   465.00915010638386,
+   "b1"
+  ],
+  "least_100_to_fmax": [
+   0.012338438989493418,
+   465.00915010638386,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.016583534834456407,
+   5588.729173717382,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.30154410454628294,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 1 m coax into 1 k || 20 pF; source: short",
+  "source": "short",
+  "load": "1 m coax into 1 k || 20 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.02037449918967869,
+   654.52267195142,
+   "e8"
+  ],
+  "least_100_to_fmax": [
+   0.02037449918967869,
+   654.52267195142,
+   "e8"
+  ],
+  "least_above_fmax": [
+   0.01658353446916945,
+   5588.961228971373,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.15006214637459703,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 10 m coax, shorted; source: short",
+  "source": "short",
+  "load": "10 m coax, shorted",
+  "rhp": [
+   [
+    "e2q",
+    3747.7890886203118,
+    0.5614999190859056
+   ]
+  ],
+  "least_below_fmax": [
+   0.003587936196617281,
+   76.555378847546,
+   "b1q"
+  ],
+  "least_100_to_fmax": [
+   0.008632450228043745,
+   104.89419855166027,
+   "ta1"
+  ],
+  "least_above_fmax": [
+   -0.5614999190859056,
+   3747.7890886203118,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.42989351056459696,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 50; source: 1 uH",
+  "source": "1 uH",
+  "load": "50",
+  "rhp": [
+   [
+    "b8",
+    32.6348667321303,
+    0.49149451407011274
+   ]
+  ],
+  "least_below_fmax": [
+   -0.49149451407011274,
+   32.6348667321303,
+   "b8"
+  ],
+  "least_100_to_fmax": [
+   0.0569181764756359,
+   1168.7981642772272,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967872627757,
+   5588.707527337044,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019614621537854884,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: open; source: 1 uH",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012901559408650717,
+   62.547573055927145,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05691666176421423,
+   1168.80419318265,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01650440345518358,
+   5588.703598077549,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001907087700088332,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: short; source: 1 uH",
+  "source": "1 uH",
+  "load": "short",
+  "rhp": [],
+  "least_below_fmax": [
+   0.01252994330146633,
+   62.75609963927012,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05690230074697637,
+   1168.7958272376084,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507876688927555,
+   5588.699662183222,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019022466778623021,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 100 pF; source: 1 uH",
+  "source": "1 uH",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.015357608782895014,
+   62.84119824501343,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.056902714191227374,
+   1168.7960241328933,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507807312785124,
+   5588.699691431361,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001901948736188881,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 3 m open coax; source: 1 uH",
+  "source": "1 uH",
+  "load": "3 m open coax",
+  "rhp": [],
+  "least_below_fmax": [
+   0.01226268962309477,
+   62.58833199212638,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.012338438989493418,
+   465.00915010638386,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.016583534834456407,
+   5588.729173717382,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.3015441045721322,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 1 m coax into 1 k || 20 pF; source: 1 uH",
+  "source": "1 uH",
+  "load": "1 m coax into 1 k || 20 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012184742599304112,
+   62.64108101694952,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.02037449918967869,
+   654.52267195142,
+   "e8"
+  ],
+  "least_above_fmax": [
+   0.01658353446916945,
+   5588.961228971373,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.15006214832036407,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 10 m coax, shorted; source: 1 uH",
+  "source": "1 uH",
+  "load": "10 m coax, shorted",
+  "rhp": [
+   [
+    "e2q",
+    3747.7890886203118,
+    0.5614999190859056
+   ]
+  ],
+  "least_below_fmax": [
+   0.0035693104882388075,
+   76.55484692032843,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.008630870959457982,
+   104.89439603313872,
+   "ta1"
+  ],
+  "least_above_fmax": [
+   -0.5614999190859056,
+   3747.7890886203118,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.42989351056459696,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 50; source: 100 pF",
+  "source": "100 pF",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05316023396154369,
+   56.623353446052576,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.0569181764756359,
+   1168.7981642772272,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967872627757,
+   5588.707527337044,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019614621537854884,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: open; source: 100 pF",
+  "source": "100 pF",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.04749868948825169,
+   56.321968623606786,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691666166922776,
+   1168.8041928698,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01650440345518358,
+   5588.703598077549,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001907087700088332,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: short; source: 100 pF",
+  "source": "100 pF",
+  "load": "short",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05402480275804989,
+   57.1377547258622,
+   "b1q"
+  ],
+  "least_100_to_fmax": [
+   0.05690230074295018,
+   1168.7958272039023,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507876688927555,
+   5588.699662183222,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019022466778623021,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 100 pF; source: 100 pF",
+  "source": "100 pF",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056902714191227374,
+   1168.7960241328933,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056902714191227374,
+   1168.7960241328933,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507807312785124,
+   5588.699691431361,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001901948736188881,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 3 m open coax; source: 100 pF",
+  "source": "100 pF",
+  "load": "3 m open coax",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012338438989493418,
+   465.00915010638386,
+   "b1"
+  ],
+  "least_100_to_fmax": [
+   0.012338438989493418,
+   465.00915010638386,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.016583534834456407,
+   5588.729173717382,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.301544104554637,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 1 m coax into 1 k || 20 pF; source: 100 pF",
+  "source": "100 pF",
+  "load": "1 m coax into 1 k || 20 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.02037449918967869,
+   654.52267195142,
+   "e8"
+  ],
+  "least_100_to_fmax": [
+   0.02037449918967869,
+   654.52267195142,
+   "e8"
+  ],
+  "least_above_fmax": [
+   0.01658353446916945,
+   5588.961228971373,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.15006214832036407,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 10 m coax, shorted; source: 100 pF",
+  "source": "100 pF",
+  "load": "10 m coax, shorted",
+  "rhp": [
+   [
+    "e2q",
+    3747.7890886203118,
+    0.5614999190859056
+   ]
+  ],
+  "least_below_fmax": [
+   0.003581757549254359,
+   76.55520817749463,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.008630788491137055,
+   104.89436679650798,
+   "ta1"
+  ],
+  "least_above_fmax": [
+   -0.5614999190859056,
+   3747.7890886203118,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.42989351056459696,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 50; source: 5 m coax, open",
+  "source": "5 m coax, open",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056918176475612314,
+   1168.7981642774719,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056918176475612314,
+   1168.7981642774719,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967889483704,
+   5588.707527991542,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019614621537854884,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: open; source: 5 m coax, open",
+  "source": "5 m coax, open",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.051492161491963305,
+   53.2305719601675,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691666176240507,
+   1168.8041931848459,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504403470400286,
+   5588.703598051434,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001907087700088332,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: short; source: 5 m coax, open",
+  "source": "5 m coax, open",
+  "load": "short",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05690230074411727,
+   1168.7958272031747,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05690230074411727,
+   1168.7958272031747,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507876636665746,
+   5588.699662789137,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.00190224657781615,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 100 pF; source: 5 m coax, open",
+  "source": "5 m coax, open",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.011784322355762865,
+   60.67155394295633,
+   "b1q"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01650780728495041,
+   5588.699691294031,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019930380563867754,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 3 m open coax; source: 5 m coax, open",
+  "source": "5 m coax, open",
+  "load": "3 m open coax",
+  "rhp": [],
+  "least_below_fmax": [
+   0.01233843899069517,
+   465.0091501064505,
+   "b1"
+  ],
+  "least_100_to_fmax": [
+   0.01233843899069517,
+   465.0091501064505,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.016583534834456407,
+   5588.729173717382,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.3015441045492171,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 1 m coax into 1 k || 20 pF; source: 5 m coax, open",
+  "source": "5 m coax, open",
+  "load": "1 m coax into 1 k || 20 pF",
+  "rhp": [
+   [
+    "b1",
+    128.68237611150653,
+    0.22838715755274966
+   ]
+  ],
+  "least_below_fmax": [
+   -0.22838715755274966,
+   128.68237611150653,
+   "b1"
+  ],
+  "least_100_to_fmax": [
+   -0.22838715755274966,
+   128.68237611150653,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.01658353446916945,
+   5588.961228971373,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.15006214637459703,
+  "group": "T"
+ },
+ {
+  "case": "all outputs on: 10 m coax, shorted; source: 5 m coax, open",
+  "source": "5 m coax, open",
+  "load": "10 m coax, shorted",
+  "rhp": [
+   [
+    "e2q",
+    3747.7890886203118,
+    0.5614999190859056
+   ]
+  ],
+  "least_below_fmax": [
+   0.0035541246040945162,
+   76.55453496651513,
+   "b1q"
+  ],
+  "least_100_to_fmax": [
+   0.00864202344443876,
+   104.89335235162655,
+   "ta1"
+  ],
+  "least_above_fmax": [
+   -0.5614999190859056,
+   3747.7890886203118,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.42989351056459696,
+  "group": "T"
+ },
+ {
+  "case": "OUT 1 open, the rest 50 ohm",
+  "source": "50",
+  "load": {
+   "1": "open"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.0569161235255033,
+   1168.799403244676,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.0569161235255033,
+   1168.799403244676,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504887551923073,
+   5588.707301941686,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018727732989244688,
+  "group": "M"
+ },
+ {
+  "case": "OUT 1 shorted",
+  "source": "50",
+  "load": {
+   "1": "short"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691629120260009,
+   1168.7966945981664,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691629120260009,
+   1168.7966945981664,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016505380237575678,
+   5588.705479519204,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019300181175219606,
+  "group": "M"
+ },
+ {
+  "case": "OUT 1 on 100 pF",
+  "source": "50",
+  "load": {
+   "1": "100 pF"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691630737015443,
+   1168.7967633325347,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691630737015443,
+   1168.7967633325347,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01650536480059085,
+   5588.705543691919,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019277830208550275,
+  "group": "M"
+ },
+ {
+  "case": "OUT 1 on 3 m of open coax",
+  "source": "50",
+  "load": {
+   "1": "3 m open coax"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.012349925148287014,
+   465.0055637046584,
+   "b1"
+  ],
+  "least_100_to_fmax": [
+   0.012349925148287014,
+   465.0055637046584,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.01651388457078927,
+   5588.765431878605,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.11098851875169627,
+  "group": "M"
+ },
+ {
+  "case": "OUT 8 on 3 m of open coax, OUT 1 shorted",
+  "source": "50",
+  "load": {
+   "8": "3 m open coax",
+   "1": "short"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.012758213469430232,
+   500.4527367912523,
+   "b8"
+  ],
+  "least_100_to_fmax": [
+   0.012758213469430232,
+   500.4527367912523,
+   "b8"
+  ],
+  "least_above_fmax": [
+   0.016506773936125253,
+   5588.717812032054,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.2572595817113429,
+  "group": "M"
+ },
+ {
+  "case": "outputs alternately open and shorted",
+  "source": "50",
+  "load": {
+   "1": "open",
+   "2": "short",
+   "3": "open",
+   "4": "short",
+   "5": "open",
+   "6": "short",
+   "7": "open",
+   "8": "short"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.05690791275902682,
+   1168.8019708569736,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05690791275902682,
+   1168.8019708569736,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504352604495936,
+   5588.704147308371,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018959314149814633,
+  "group": "M"
+ },
+ {
+  "case": "outputs alternately 100 pF and 10 m shorted coax",
+  "source": "50",
+  "load": {
+   "1": "100 pF",
+   "2": "10 m coax, shorted",
+   "3": "100 pF",
+   "4": "10 m coax, shorted",
+   "5": "100 pF",
+   "6": "10 m coax, shorted",
+   "7": "100 pF",
+   "8": "10 m coax, shorted"
+  },
+  "rhp": [
+   [
+    "e2q",
+    3825.2795569371033,
+    0.5723196994405798
+   ]
+  ],
+  "least_below_fmax": [
+   0.012908005589173445,
+   76.29293834997065,
+   "e2q"
+  ],
+  "least_100_to_fmax": [
+   0.015913963093852016,
+   125.83833072394256,
+   "b8"
+  ],
+  "least_above_fmax": [
+   -0.5723196994405798,
+   3825.2795569371033,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.4240445819600815,
+  "group": "M"
+ },
+ {
+  "case": "1 output stage fitted",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05724024897723234,
+   1168.6804758871845,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05724024897723234,
+   1168.6804758871845,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.017165764460115935,
+   5578.563574585434,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018766968099317692,
+  "group": "N"
+ },
+ {
+  "case": "1 fitted, outputs open, source 1 uH",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.015236537056364215,
+   52.270948194969165,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05724050529077549,
+   1168.6809862287832,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.017168853533945167,
+   5578.632427960812,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019178023466250404,
+  "group": "N"
+ },
+ {
+  "case": "2 output stages fitted",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05730014549910761,
+   1167.9498097391563,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05730014549910761,
+   1167.9498097391563,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016655832434924328,
+   5588.459337802873,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001965951658594607,
+  "group": "N"
+ },
+ {
+  "case": "2 fitted, outputs open, source 1 uH",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.01532840405592981,
+   52.262452395743395,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05725156641762656,
+   1167.9945309335676,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01665609995330488,
+   5588.455700258406,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001969173228661929,
+  "group": "N"
+ },
+ {
+  "case": "4 output stages fitted",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.057105731739629226,
+   1168.5913996115908,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.057105731739629226,
+   1168.5913996115908,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016654574833529688,
+   5588.717208789909,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001836967297565782,
+  "group": "N"
+ },
+ {
+  "case": "4 fitted, outputs open, source 1 uH",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.015516490842386257,
+   52.24381002239341,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.057135107211208604,
+   1168.6398109466759,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016653580100675917,
+   5588.714254363292,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001886469864210221,
+  "group": "N"
+ },
+ {
+  "case": "front end: HPF",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.0569181764756359,
+   1168.7981642772272,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.0569181764756359,
+   1168.7981642772272,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967872627757,
+   5588.707527337044,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019614621537854884,
+  "group": "F"
+ },
+ {
+  "case": "front end: HPF; source open, outputs 100 pF",
+  "source": "open",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.015062970633924205,
+   63.126578473978846,
+   "ta1"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507807312785124,
+   5588.699691431361,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001901948736188881,
+  "group": "F"
+ },
+ {
+  "case": "front end: AM reject ",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.0569181764756359,
+   1168.7981642772272,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.0569181764756359,
+   1168.7981642772272,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967872627757,
+   5588.707527337044,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019975695672309847,
+  "group": "F"
+ },
+ {
+  "case": "front end: AM reject ; source open, outputs 100 pF",
+  "source": "open",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.024167250871294108,
+   61.34920562987309,
+   "b2q"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507807312785124,
+   5588.699691431361,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001901948736188881,
+  "group": "F"
+ },
+ {
+  "case": "front end: AM reject HPF",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.0569181764756359,
+   1168.7981642772272,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.0569181764756359,
+   1168.7981642772272,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967872627757,
+   5588.707527337044,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019915728784056456,
+  "group": "F"
+ },
+ {
+  "case": "front end: AM reject HPF; source open, outputs 100 pF",
+  "source": "open",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.017963252632371224,
+   62.65592681035688,
+   "b2q"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507807312785124,
+   5588.699691431361,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001901948736188881,
+  "group": "F"
+ },
+ {
+  "case": "front end: pad ",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056918176475612314,
+   1168.7981642774719,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056918176475612314,
+   1168.7981642774719,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967898855544,
+   5588.707527851564,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019614621537854884,
+  "group": "F"
+ },
+ {
+  "case": "front end: pad ; source open, outputs 100 pF",
+  "source": "open",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507807312785124,
+   5588.699691431361,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001901948736188881,
+  "group": "F"
+ },
+ {
+  "case": "front end: pad HPF",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056918176475612314,
+   1168.7981642774719,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056918176475612314,
+   1168.7981642774719,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967898855544,
+   5588.707527851564,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019614621537854884,
+  "group": "F"
+ },
+ {
+  "case": "front end: pad HPF; source open, outputs 100 pF",
+  "source": "open",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507807312785124,
+   5588.699691431361,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001901948736188881,
+  "group": "F"
+ },
+ {
+  "case": "front end: pad AM reject ",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056918176352519584,
+   1168.7981647064153,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056918176352519584,
+   1168.7981647064153,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967898855544,
+   5588.707527851564,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019614621537854884,
+  "group": "F"
+ },
+ {
+  "case": "front end: pad AM reject ; source open, outputs 100 pF",
+  "source": "open",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507807312785124,
+   5588.699691431361,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001901948736188881,
+  "group": "F"
+ },
+ {
+  "case": "front end: pad AM reject HPF",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056918176475612314,
+   1168.7981642774719,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056918176475612314,
+   1168.7981642774719,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504967898855544,
+   5588.707527851564,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019627125221606157,
+  "group": "F"
+ },
+ {
+  "case": "front end: pad AM reject HPF; source open, outputs 100 pF",
+  "source": "open",
+  "load": "100 pF",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05690271420300062,
+   1168.7960241222108,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016507807312785124,
+   5588.699691431361,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001901948736188881,
+  "group": "F"
+ },
+ {
+  "case": "rail 11.4 V",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05754679123426355,
+   1149.793527796467,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05754679123426355,
+   1149.793527796467,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016517333079712402,
+   5588.606618600078,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019580505289109496,
+  "group": "V"
+ },
+ {
+  "case": "rail 12.6 V",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05642351032131023,
+   1186.5399230912387,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05642351032131023,
+   1186.5399230912387,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01649295008149294,
+   5588.806575736872,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019648540899693243,
+  "group": "V"
+ },
+ {
+  "case": "rail 10.5 V",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05903252428659526,
+   1118.224470486646,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05903252428659526,
+   1118.224470486646,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01653660279556111,
+   5588.451498489175,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019888870136498377,
+  "group": "V"
+ },
+ {
+  "case": "rail 9.0 V",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.06400230140991112,
+   1051.6684650569528,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.06400230140991112,
+   1051.6684650569528,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01657100454859529,
+   5588.181518289174,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019445695472043345,
+  "group": "V"
+ },
+ {
+  "case": "rail 7.0 V",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.07244492023037764,
+   903.6788838110792,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.07244492023037764,
+   903.6788838110792,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.0166235702244361,
+   5587.786890155713,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019359165022567251,
+  "group": "V"
+ },
+ {
+  "case": "rail 5.0 V",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.06578464435383503,
+   56.97672911097062,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.10176901033186371,
+   675.9945646253774,
+   "s"
+  ],
+  "least_above_fmax": [
+   0.016696668646024166,
+   5587.304676090283,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019458582556702978,
+  "group": "V"
+ },
+ {
+  "case": "-10 C",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05685661178443889,
+   1166.2733752471727,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05685661178443889,
+   1166.2733752471727,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01648590003777973,
+   5588.881395419537,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001962117804494871,
+  "group": "V"
+ },
+ {
+  "case": "-10 C, outputs open, source 1 uH",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [
+   [
+    "ta1",
+    278.9607680417376,
+    0.48083195536571394
+   ]
+  ],
+  "least_below_fmax": [
+   -0.48083195536571394,
+   278.9607680417376,
+   "ta1"
+  ],
+  "least_100_to_fmax": [
+   -0.48083195536571394,
+   278.9607680417376,
+   "ta1"
+  ],
+  "least_above_fmax": [
+   0.016485341605261068,
+   5588.877497448668,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.00190520440379199,
+  "group": "V"
+ },
+ {
+  "case": "60 C",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056995446158724365,
+   1173.495963775798,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056995446158724365,
+   1173.495963775798,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016518637775540926,
+   5588.582950353253,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001962897049831894,
+  "group": "V"
+ },
+ {
+  "case": "60 C, outputs open, source 1 uH",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.013299320308370017,
+   62.56005247960782,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05699690652883869,
+   1173.5030658897028,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01651806687663557,
+   5588.579011231007,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019108034787462458,
+  "group": "V"
+ },
+ {
+  "case": "60 C and 12.6 V",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056532660744884514,
+   1190.9120243503241,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056532660744884514,
+   1190.9120243503241,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016506821743559604,
+   5588.683251663586,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001966421386819876,
+  "group": "V"
+ },
+ {
+  "case": "-10 C and 11.4 V",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.0576722380449999,
+   1146.6107548911214,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.0576722380449999,
+   1146.6107548911214,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016498559184324805,
+   5588.780501383257,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019765475144903396,
+  "group": "V"
+ },
+ {
+  "case": "transistor model: slow: TF x 1.5 (fT near the 300 MHz minimum)",
+  "source": "50",
+  "load": "50",
+  "rhp": [
+   [
+    "b1q",
+    56.00467065302269,
+    0.5532721332031864
+   ]
+  ],
+  "least_below_fmax": [
+   -0.5532721332031864,
+   56.00467065302269,
+   "b1q"
+  ],
+  "least_100_to_fmax": [
+   0.05709676885366766,
+   1168.2748094619503,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01653275711707052,
+   5588.655497665062,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019797995147554075,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: slow: TF x 1.5 (fT near the 300 MHz minimum); source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.017383955906436998,
+   52.075922030906646,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.0571201396188667,
+   1168.2976564096844,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016532175770591327,
+   5588.651545881208,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019831181869128306,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: fast: TF x 0.7",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05703450021329092,
+   1169.144193754137,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05703450021329092,
+   1169.144193754137,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01647744294921062,
+   5588.759507295028,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019423156425261397,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: fast: TF x 0.7; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.015281874933369194,
+   52.226236562423885,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.05702880137106036,
+   1169.1510830649868,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016476895077138353,
+   5588.755599236181,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001883773667102105,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: Cc at its 8 pF maximum: CJC x 2.5",
+  "source": "50",
+  "load": "50",
+  "rhp": [
+   [
+    "b1q",
+    51.123607079249545,
+    0.6111120996553402
+   ]
+  ],
+  "least_below_fmax": [
+   -0.6111120996553402,
+   51.123607079249545,
+   "b1q"
+  ],
+  "least_100_to_fmax": [
+   0.05780286172245598,
+   1170.1023351323065,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01679278165041455,
+   5585.520361062931,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019186830901421485,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: Cc at its 8 pF maximum: CJC x 2.5; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.014618017373530731,
+   52.65400475262177,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.0578186048178992,
+   1170.0958078985439,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016792220804569727,
+   5585.514986719934,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019627173844203186,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: low gain: BF x 0.45",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.057112427204894976,
+   1160.1775008840782,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.057112427204894976,
+   1160.1775008840782,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016502702957750654,
+   5588.7474486595975,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001967184528198425,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: low gain: BF x 0.45; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012837415687426563,
+   62.55669548144418,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05711143638798171,
+   1160.1862102948885,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016502138774714983,
+   5588.743541503984,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019286048509070963,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: high gain: BF x 1.35",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056885008526086,
+   1170.6336336353806,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056885008526086,
+   1170.6336336353806,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01650546521596472,
+   5588.698829718302,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019602070373085138,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: high gain: BF x 1.35; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012913527135563232,
+   62.54561855862451,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05688349372397906,
+   1170.639241151071,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016504900827094608,
+   5588.694894834839,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019024774688919772,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: RB x 3",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056930206257785054,
+   1168.7942476122869,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056930206257785054,
+   1168.7942476122869,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.018540677778361325,
+   5591.230059425277,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019018978596791333,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: RB x 3; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012932406596699761,
+   62.55003229585802,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05692838580355086,
+   1168.8000510390682,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01854009971688707,
+   5591.225924549546,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018442480561661474,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: slow and capacitive: TF x 1.5, CJC x 2.5, CJE x 1.2",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05780441537159571,
+   1170.0874093170632,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05780441537159571,
+   1170.0874093170632,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016804608174108795,
+   5585.435802401661,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001918972644155046,
+  "group": "X"
+ },
+ {
+  "case": "transistor model: slow and capacitive: TF x 1.5, CJC x 2.5, CJE x 1.2; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.01167694925316758,
+   53.15040324541398,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.057820697712015895,
+   1170.0845805518325,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01680404078574493,
+   5585.430397304398,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019717985715621447,
+  "group": "X"
+ },
+ {
+  "case": "axial lead inductance 3 nH",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05731291900498455,
+   1167.8655961435966,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05731291900498455,
+   1167.8655961435966,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.03285302072323712,
+   5780.830215000387,
+   "b2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018811443106764437,
+  "group": "S"
+ },
+ {
+  "case": "axial lead inductance 12 nH",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05729578127677336,
+   1169.442055292784,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05729578127677336,
+   1169.442055292784,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.010060481006343045,
+   5430.453726341155,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018367237556975071,
+  "group": "S"
+ },
+ {
+  "case": "tracks 0.25 mm wide (more inductance)",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05530675185786518,
+   1157.6193682336732,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05530675185786518,
+   1157.6193682336732,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.015637437104626287,
+   5647.67710973938,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018344268659208087,
+  "group": "S"
+ },
+ {
+  "case": "tracks 0.8 mm wide (less inductance)",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.06114844138552814,
+   1186.9020639958087,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.06114844138552814,
+   1186.9020639958087,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.018031972747187548,
+   5456.760517962997,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018737937642732024,
+  "group": "S"
+ },
+ {
+  "case": "FR-4 permittivity 4.2",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05687995026370095,
+   1172.302663440741,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05687995026370095,
+   1172.302663440741,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016063424146021636,
+   5721.177852313483,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001924819975186786,
+  "group": "S"
+ },
+ {
+  "case": "FR-4 permittivity 4.8",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056957415545918516,
+   1165.3134206726577,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056957415545918516,
+   1165.3134206726577,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016994601529930407,
+   5468.719029943053,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018468029319166441,
+  "group": "S"
+ },
+ {
+  "case": "board 1.5 mm thick",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05727856630985953,
+   1170.7545224787177,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05727856630985953,
+   1170.7545224787177,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016695973381551293,
+   5577.79291848607,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019107790496054593,
+  "group": "S"
+ },
+ {
+  "case": "no track or dielectric loss",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.0549476582949286,
+   1227.1770992409863,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.0549476582949286,
+   1227.1770992409863,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01900339747119908,
+   5611.123656183608,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019290342546089045,
+  "group": "S"
+ },
+ {
+  "case": "losses evaluated at 100 MHz",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05592578053045301,
+   1207.7511851421236,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05592578053045301,
+   1207.7511851421236,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01613424269114993,
+   5588.489469634757,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019912655600178185,
+  "group": "S"
+ },
+ {
+  "case": "losses evaluated at 1 GHz",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.06253692854042961,
+   1040.0045846284315,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.06253692854042961,
+   1040.0045846284315,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.017663390405935932,
+   5589.220828600796,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018757056210108693,
+  "group": "S"
+ },
+ {
+  "case": "loss tangent 0.01",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056405929236703935,
+   1197.5887781162946,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056405929236703935,
+   1197.5887781162946,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01630373802268075,
+   5588.547216339518,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019770364046845525,
+  "group": "S"
+ },
+ {
+  "case": "loss tangent 0.03",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05788064516302731,
+   1141.7725432960613,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05788064516302731,
+   1141.7725432960613,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01670799590510798,
+   5588.845282659187,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019460950295521777,
+  "group": "S"
+ },
+ {
+  "case": "no capacitance across resistor bodies",
+  "source": "50",
+  "load": "50",
+  "rhp": [
+   [
+    "ta1",
+    1646.6700924024724,
+    0.43753534297535235
+   ]
+  ],
+  "least_below_fmax": [
+   0.05685783638308196,
+   1168.8196913009913,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05685783638308196,
+   1168.8196913009913,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   -0.43753534297535235,
+   1646.6700924024724,
+   "ta1"
+  ],
+  "errors": [],
+  "fit_err": 0.001930555307380225,
+  "group": "S"
+ },
+ {
+  "case": "0.5 pF across resistor bodies",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056842852033050104,
+   1169.6293460731333,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056842852033050104,
+   1169.6293460731333,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01721328046208507,
+   5324.118398906106,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.001853737388464556,
+  "group": "S"
+ },
+ {
+  "case": "decoupling capacitors 0.5 nH, 0.01 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [
+   [
+    "b2q",
+    5537.400690078227,
+    0.2646410986442951
+   ]
+  ],
+  "least_below_fmax": [
+   0.0566629592434146,
+   1168.4911584579668,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.0566629592434146,
+   1168.4911584579668,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   -0.2646410986442951,
+   5537.400690078227,
+   "b2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001953811282943013,
+  "group": "S"
+ },
+ {
+  "case": "decoupling capacitors 3 nH, 0.2 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05703844770213717,
+   1169.259938939124,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05703844770213717,
+   1169.259938939124,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01669258022869625,
+   5587.799896943167,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019935916993974396,
+  "group": "S"
+ },
+ {
+  "case": "0.2 pF between each base track and its emitter track",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": null,
+  "least_100_to_fmax": null,
+  "least_above_fmax": null,
+  "errors": [
+   "b1q",
+   "e1q",
+   "b2q",
+   "e2q",
+   "ta1",
+   "b1",
+   "e1",
+   "b8",
+   "e8",
+   "vcd",
+   "e2k",
+   "s"
+  ],
+  "fit_err": 0,
+  "group": "S"
+ },
+ {
+  "case": "0.5 pF between each base track and its emitter track",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": null,
+  "least_100_to_fmax": null,
+  "least_above_fmax": null,
+  "errors": [
+   "b1q",
+   "e1q",
+   "b2q",
+   "e2q",
+   "ta1",
+   "b1",
+   "e1",
+   "b8",
+   "e8",
+   "vcd",
+   "e2k",
+   "s"
+  ],
+  "fit_err": 0,
+  "group": "S"
+ },
+ {
+  "case": "driver track lengths doubled",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.051670631258797964,
+   974.258983014198,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.051670631258797964,
+   974.258983014198,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.004444511581066878,
+   4749.985335168396,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019030517233955368,
+  "group": "S"
+ },
+ {
+  "case": "driver track lengths halved",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.07356195521529767,
+   1290.1495701487233,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.07356195521529767,
+   1290.1495701487233,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.04743003341708477,
+   3521.2245169817425,
+   "b1"
+  ],
+  "errors": [],
+  "fit_err": 0.0018985462556549634,
+  "group": "S"
+ },
+ {
+  "case": "port track lengths doubled",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05783346606590652,
+   1168.7946738252292,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05783346606590652,
+   1168.7946738252292,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016748923559842917,
+   5770.503912155585,
+   "e1"
+  ],
+  "errors": [],
+  "fit_err": 0.001953729896023661,
+  "group": "S"
+ },
+ {
+  "case": "all track lengths doubled, leads 12 nH",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05055567601248259,
+   972.6601207706256,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05055567601248259,
+   972.6601207706256,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.004227973032260521,
+   4640.367496678653,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018395011259384393,
+  "group": "S"
+ },
+ {
+  "case": "T1 leakage 15 nH",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691358578370157,
+   1168.7891778417145,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691358578370157,
+   1168.7891778417145,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016513367647227356,
+   5588.686036895707,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019613397174787386,
+  "group": "S"
+ },
+ {
+  "case": "T1 leakage 60 nH",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691862089768556,
+   1168.80252830482,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691862089768556,
+   1168.80252830482,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016500796969447326,
+   5588.7180495052435,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019615224269022083,
+  "group": "S"
+ },
+ {
+  "case": "T1 leakage 120 nH",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691861562080272,
+   1168.8045947127232,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691861562080272,
+   1168.8045947127232,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01649871854473184,
+   5588.723256045962,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019647923173050936,
+  "group": "S"
+ },
+ {
+  "case": "T1 leakage 200 nH",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691858281982303,
+   1168.805397635625,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691858281982303,
+   1168.805397635625,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01649788867066355,
+   5588.725328096722,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019615644472397733,
+  "group": "S"
+ },
+ {
+  "case": "T1 winding capacitances doubled",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05703396013220955,
+   1168.8062641198717,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05703396013220955,
+   1168.8062641198717,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01528110261345747,
+   5578.443439835639,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019383141892128587,
+  "group": "S"
+ },
+ {
+  "case": "T1 winding capacitances halved",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056461963900732035,
+   1169.4949583788405,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056461963900732035,
+   1169.4949583788405,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.018222623601099056,
+   5601.132869146751,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001991760051605876,
+  "group": "S"
+ },
+ {
+  "case": "diodes D26, D27 1 pF",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056746011533170465,
+   1169.7630391962912,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056746011533170465,
+   1169.7630391962912,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01625175153726507,
+   5602.313997239212,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001961296196039713,
+  "group": "S"
+ },
+ {
+  "case": "diodes D26, D27 2 pF",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05633492282514505,
+   1167.4490365083382,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05633492282514505,
+   1167.4490365083382,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016427055849068346,
+   5593.010614401346,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001990526858414181,
+  "group": "S"
+ },
+ {
+  "case": "diodes D26, D27 8 pF",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05707535639924906,
+   1169.3471396987418,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05707535639924906,
+   1169.3471396987418,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.0165417958532313,
+   5586.636432432264,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.00196256907403642,
+  "group": "S"
+ },
+ {
+  "case": "D26, D27 not fitted",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05670716531313744,
+   1174.623414690699,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05670716531313744,
+   1174.623414690699,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.015778013284857135,
+   5420.807998649618,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019194299326185027,
+  "group": "S"
+ },
+ {
+  "case": "D28 not fitted",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.1045783887960225,
+   58.30112999979405,
+   "ta1"
+  ],
+  "least_100_to_fmax": [
+   0.11375496642765193,
+   680.9455757793568,
+   "s"
+  ],
+  "least_above_fmax": [
+   0.017255314576889044,
+   5584.060749816512,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018700376425710905,
+  "group": "S"
+ },
+ {
+  "case": "R56 (damper) 10 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05692628948772786,
+   1168.7818755951675,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05692628948772786,
+   1168.7818755951675,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016184176203868347,
+   5582.23608308019,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.00194436395170499,
+  "group": "S"
+ },
+ {
+  "case": "R56 47 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691485670204698,
+   1168.8341160206771,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691485670204698,
+   1168.8341160206771,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016084789224185197,
+   5593.955425422834,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019807666820776944,
+  "group": "S"
+ },
+ {
+  "case": "R56 shorted, T1 leakage 30 nH",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.055853104291866455,
+   184.1824658208133,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.055853104291866455,
+   184.1824658208133,
+   "e1q"
+  ],
+  "least_above_fmax": [
+   0.014718191509246598,
+   5578.750960260124,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019865937607299548,
+  "group": "S"
+ },
+ {
+  "case": "R56 shorted, T1 leakage 120 nH",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.004778307938599724,
+   106.06546950253156,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.004778307938599724,
+   106.06546950253156,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.014718135371661752,
+   5578.744155181083,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001954187616671375,
+  "group": "S"
+ },
+ {
+  "case": "R4 47 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05687763796144068,
+   1168.8991279428012,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05687763796144068,
+   1168.8991279428012,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.014321357646239203,
+   5593.291225690563,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001998932152099452,
+  "group": "S"
+ },
+ {
+  "case": "R4 100 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05695821566373544,
+   1168.6368577302173,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05695821566373544,
+   1168.6368577302173,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01934970590067217,
+   5578.547107875199,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001923005333126053,
+  "group": "S"
+ },
+ {
+  "case": "R6 15 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056856242297984194,
+   1168.8595848966638,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056856242297984194,
+   1168.8595848966638,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01643466506657888,
+   5588.577584811343,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001998473786059134,
+  "group": "S"
+ },
+ {
+  "case": "R6 33 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.057010292684943675,
+   1168.7024479766674,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.057010292684943675,
+   1168.7024479766674,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016617310445866864,
+   5588.848890812129,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001980728694981084,
+  "group": "S"
+ },
+ {
+  "case": "port stoppers 68 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05692617645547084,
+   1168.7894310271734,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05692617645547084,
+   1168.7894310271734,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016481741117529123,
+   5588.568307966381,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.001863595720003667,
+  "group": "S"
+ },
+ {
+  "case": "port stoppers 47 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05693347861441905,
+   1168.7999112672733,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05693347861441905,
+   1168.7999112672733,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016474728641146373,
+   5588.576030572094,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019154821227098733,
+  "group": "S"
+ },
+ {
+  "case": "port stoppers 150 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.056913052652256775,
+   1168.7979727679592,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.056913052652256775,
+   1168.7979727679592,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01654051176724492,
+   5588.809995228092,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019946529608529124,
+  "group": "S"
+ },
+ {
+  "case": "bus resistors 1 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691799321745878,
+   1168.7969511691622,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691799321745878,
+   1168.7969511691622,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016493500928105833,
+   5588.69094953588,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019623271572675248,
+  "group": "S"
+ },
+ {
+  "case": "bus resistors 4.7 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691872215895463,
+   1168.8004897142273,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691872215895463,
+   1168.8004897142273,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016528892787902802,
+   5588.741461413454,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019598063905763084,
+  "group": "S"
+ },
+ {
+  "case": "R1 200 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.0569175648352803,
+   1168.8007395632837,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.0569175648352803,
+   1168.8007395632837,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016518039534483223,
+   5588.6385515213,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001961178895584473,
+  "group": "S"
+ },
+ {
+  "case": "R1 240 ohm",
+  "source": "50",
+  "load": "50",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691909161789501,
+   1168.795870186181,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691909161789501,
+   1168.795870186181,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016493989494561927,
+   5588.764766365407,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001961698551969433,
+  "group": "S"
+ },
+ {
+  "case": "axial lead inductance 3 nH; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012862955889893432,
+   62.54856412147723,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05731220359488486,
+   1167.8660204533714,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.03282746628403141,
+   5780.651949940098,
+   "b2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019433878738699857,
+  "group": "S"
+ },
+ {
+  "case": "axial lead inductance 12 nH; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012964325227995706,
+   62.54591475427519,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.057290472897960486,
+   1169.4405194304218,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.010060948345358034,
+   5430.450360524984,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019711309752822757,
+  "group": "S"
+ },
+ {
+  "case": "tracks 0.25 mm wide (more inductance); source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.013003460184444706,
+   62.541412744068985,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.0553053176132956,
+   1157.6259048796874,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.015636669353243447,
+   5647.671775413574,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018465853144089563,
+  "group": "S"
+ },
+ {
+  "case": "tracks 0.8 mm wide (less inductance); source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012670116955640626,
+   62.56123486294764,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.06109669846792301,
+   1187.0308814895625,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01804108510067134,
+   5456.709516986203,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018466413522847359,
+  "group": "S"
+ },
+ {
+  "case": "driver track lengths doubled; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.011916520212456488,
+   62.60802742040599,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05165826842792273,
+   974.1975562196612,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.004443713399239376,
+   4749.975669376184,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019734944881665533,
+  "group": "S"
+ },
+ {
+  "case": "driver track lengths halved; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [
+   [
+    "ta1",
+    198.8372617967751,
+    0.5690862287070815
+   ]
+  ],
+  "least_below_fmax": [
+   -0.5690862287070815,
+   198.8372617967751,
+   "ta1"
+  ],
+  "least_100_to_fmax": [
+   -0.5690862287070815,
+   198.8372617967751,
+   "ta1"
+  ],
+  "least_above_fmax": [
+   0.045868214207736784,
+   3535.6019844311095,
+   "e1"
+  ],
+  "errors": [],
+  "fit_err": 0.001858493497907456,
+  "group": "S"
+ },
+ {
+  "case": "port track lengths doubled; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.013031488923775786,
+   62.540650389180634,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05833947553402962,
+   1168.689770559778,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016589610572877306,
+   5771.815678282946,
+   "e1"
+  ],
+  "errors": [],
+  "fit_err": 0.0019450301120344272,
+  "group": "S"
+ },
+ {
+  "case": "all track lengths doubled, leads 12 nH; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [
+   [
+    "e1q",
+    561.3420708137519,
+    0.5613679090154656
+   ]
+  ],
+  "least_below_fmax": [
+   -0.5613679090154656,
+   561.3420708137519,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   -0.5613679090154656,
+   561.3420708137519,
+   "e1q"
+  ],
+  "least_above_fmax": [
+   0.004228119681218544,
+   4640.3680908403385,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.00186954286536333,
+  "group": "S"
+ },
+ {
+  "case": "T1 leakage 15 nH; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [
+   [
+    "e1q",
+    294.19630918773095,
+    0.4574415526439723
+   ]
+  ],
+  "least_below_fmax": [
+   -0.4574415526439723,
+   294.19630918773095,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   -0.4574415526439723,
+   294.19630918773095,
+   "e1q"
+  ],
+  "least_above_fmax": [
+   0.01651280217699817,
+   5588.6821068725185,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001905304415117561,
+  "group": "S"
+ },
+ {
+  "case": "T1 leakage 60 nH; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.011785607965564255,
+   52.19378499291567,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05691687644765531,
+   1168.8084952608124,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016500232957583353,
+   5588.714120070854,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019302591601927214,
+  "group": "S"
+ },
+ {
+  "case": "T1 leakage 120 nH; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691676708178552,
+   1168.8105385253787,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691676708178552,
+   1168.8105385253787,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016498154863185704,
+   5588.719326200058,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019327675353153888,
+  "group": "S"
+ },
+ {
+  "case": "T1 leakage 200 nH; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.05691669522724372,
+   1168.8113338455648,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.05691669522724372,
+   1168.8113338455648,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016497325062315278,
+   5588.721398205171,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019160242282736403,
+  "group": "S"
+ },
+ {
+  "case": "diodes D26, D27 1 pF; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012644427434773214,
+   62.54418913977639,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.05674466127305951,
+   1169.7674642345821,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016251280469502326,
+   5602.3096001066215,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.001996381523543664,
+  "group": "S"
+ },
+ {
+  "case": "diodes D26, D27 2 pF; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.012728245470145986,
+   62.5453504894123,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.056337931571375933,
+   1167.4831243226188,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016426500865904952,
+   5593.006574016466,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0019325099980434788,
+  "group": "S"
+ },
+ {
+  "case": "diodes D26, D27 8 pF; source 1 uH, outputs open",
+  "source": "1 uH",
+  "load": "open",
+  "rhp": [],
+  "least_below_fmax": [
+   0.013272222895121534,
+   62.55150095217372,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.057068856915182604,
+   1169.3541156527765,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.016541231223302148,
+   5586.632528632661,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.0018969695832509556,
+  "group": "S"
+ },
+ {
+  "case": "random case 1: tolerances, model, parasitics, rail, temperature, source short, a different load on every output",
+  "source": "short",
+  "load": {
+   "1": "10 m coax, shorted",
+   "2": "10 m coax, shorted",
+   "3": "3 m open coax",
+   "4": "short",
+   "5": "1 m coax into 1 k || 20 pF",
+   "6": "100 pF",
+   "7": "3 m open coax",
+   "8": "50"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.014636117582156232,
+   125.55923797669698,
+   "e1"
+  ],
+  "least_100_to_fmax": [
+   0.014636117582156232,
+   125.55923797669698,
+   "e1"
+  ],
+  "least_above_fmax": [
+   0.023219141999683755,
+   3981.0981315580743,
+   "ta1"
+  ],
+  "errors": [],
+  "fit_err": 0.40237721652558534,
+  "group": "R"
+ },
+ {
+  "case": "random case 2: tolerances, model, parasitics, rail, temperature, source 5 m coax, open, a different load on every output",
+  "source": "5 m coax, open",
+  "load": {
+   "1": "50",
+   "2": "10 m coax, shorted",
+   "3": "1 m coax into 1 k || 20 pF",
+   "4": "100 pF",
+   "5": "short",
+   "6": "short",
+   "7": "100 pF",
+   "8": "50"
+  },
+  "rhp": [
+   [
+    "ta1",
+    2016.9639270278474,
+    0.1906276180518841
+   ]
+  ],
+  "least_below_fmax": [
+   0.009261015961325012,
+   52.51824559743982,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.058952289760099884,
+   1166.7091721758518,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   -0.1906276180518841,
+   2016.9639270278474,
+   "ta1"
+  ],
+  "errors": [],
+  "fit_err": 0.02738591152266827,
+  "group": "R"
+ },
+ {
+  "case": "random case 3: tolerances, model, parasitics, rail, temperature, source 1 uH, a different load on every output",
+  "source": "1 uH",
+  "load": {
+   "1": "100 pF",
+   "2": "3 m open coax",
+   "3": "1 m coax into 1 k || 20 pF",
+   "4": "10 m coax, shorted",
+   "5": "10 m coax, shorted",
+   "6": "100 pF",
+   "7": "1 m coax into 1 k || 20 pF",
+   "8": "3 m open coax"
+  },
+  "rhp": [
+   [
+    "e1q",
+    44.40237128153217,
+    0.5467962068682914
+   ],
+   [
+    "b2q",
+    233.19580544171095,
+    0.5080741719940384
+   ]
+  ],
+  "least_below_fmax": [
+   -0.5467962068682914,
+   44.40237128153217,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   -0.5080741719940384,
+   233.19580544171095,
+   "b2q"
+  ],
+  "least_above_fmax": [
+   0.026782792786505916,
+   3907.8037228146472,
+   "ta1"
+  ],
+  "errors": [],
+  "fit_err": 0.31364491979427667,
+  "group": "R"
+ },
+ {
+  "case": "random case 4: tolerances, model, parasitics, rail, temperature, source short, a different load on every output",
+  "source": "short",
+  "load": {
+   "1": "100 pF",
+   "2": "10 m coax, shorted",
+   "3": "1 m coax into 1 k || 20 pF",
+   "4": "50",
+   "5": "1 m coax into 1 k || 20 pF",
+   "6": "10 m coax, shorted",
+   "7": "open",
+   "8": "50"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.018231400345399378,
+   86.55466152647698,
+   "ta1"
+  ],
+  "least_100_to_fmax": [
+   0.030430748316900128,
+   166.42855185038914,
+   "ta1"
+  ],
+  "least_above_fmax": [
+   0.014390381720914454,
+   5510.038859572061,
+   "b2q"
+  ],
+  "errors": [],
+  "fit_err": 0.02518006658142398,
+  "group": "R"
+ },
+ {
+  "case": "random case 5: tolerances, model, parasitics, rail, temperature, source 100 pF, a different load on every output",
+  "source": "100 pF",
+  "load": {
+   "1": "short",
+   "2": "open",
+   "3": "50",
+   "4": "1 m coax into 1 k || 20 pF",
+   "5": "1 m coax into 1 k || 20 pF",
+   "6": "1 m coax into 1 k || 20 pF",
+   "7": "open",
+   "8": "short"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.02939758225574612,
+   57.68559173754682,
+   "b8"
+  ],
+  "least_100_to_fmax": [
+   0.05660012859909717,
+   1179.6359070283684,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01558896634093331,
+   5274.0609349057695,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.016750435366970982,
+  "group": "R"
+ },
+ {
+  "case": "random case 6: tolerances, model, parasitics, rail, temperature, source 100 pF, a different load on every output",
+  "source": "100 pF",
+  "load": {
+   "1": "short",
+   "2": "10 m coax, shorted",
+   "3": "short",
+   "4": "3 m open coax",
+   "5": "100 pF",
+   "6": "3 m open coax",
+   "7": "100 pF",
+   "8": "100 pF"
+  },
+  "rhp": [
+   [
+    "e2k",
+    106.17275364525902,
+    0.2928287050155124
+   ]
+  ],
+  "least_below_fmax": [
+   -0.2928287050155124,
+   106.17275364525902,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   -0.2928287050155124,
+   106.17275364525902,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.02054197583217801,
+   5551.211665763498,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.023836336766251767,
+  "group": "R"
+ },
+ {
+  "case": "random case 7: tolerances, model, parasitics, rail, temperature, source open, a different load on every output",
+  "source": "open",
+  "load": {
+   "1": "50",
+   "2": "100 pF",
+   "3": "100 pF",
+   "4": "50",
+   "5": "1 m coax into 1 k || 20 pF",
+   "6": "1 m coax into 1 k || 20 pF",
+   "7": "1 m coax into 1 k || 20 pF",
+   "8": "short"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.0580592373922374,
+   1198.1778463347637,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.0580592373922374,
+   1198.1778463347637,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.022699889625340804,
+   3865.822303644103,
+   "ta1"
+  ],
+  "errors": [],
+  "fit_err": 0.007858848369151758,
+  "group": "R"
+ },
+ {
+  "case": "random case 8: tolerances, model, parasitics, rail, temperature, source 50, a different load on every output",
+  "source": "50",
+  "load": {
+   "1": "1 m coax into 1 k || 20 pF",
+   "2": "open",
+   "3": "100 pF",
+   "4": "1 m coax into 1 k || 20 pF",
+   "5": "3 m open coax",
+   "6": "100 pF",
+   "7": "open",
+   "8": "50"
+  },
+  "rhp": [
+   [
+    "b1",
+    177.16370040187482,
+    0.3298743150061081
+   ]
+  ],
+  "least_below_fmax": [
+   -0.3298743150061081,
+   177.16370040187482,
+   "b1"
+  ],
+  "least_100_to_fmax": [
+   -0.3298743150061081,
+   177.16370040187482,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.014856373530721412,
+   5661.10072186006,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.1059940146530583,
+  "group": "R"
+ },
+ {
+  "case": "random case 9: tolerances, model, parasitics, rail, temperature, source 5 m coax, open, a different load on every output",
+  "source": "5 m coax, open",
+  "load": {
+   "1": "100 pF",
+   "2": "3 m open coax",
+   "3": "3 m open coax",
+   "4": "10 m coax, shorted",
+   "5": "1 m coax into 1 k || 20 pF",
+   "6": "3 m open coax",
+   "7": "10 m coax, shorted",
+   "8": "short"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.02137382222524396,
+   76.61452462096275,
+   "ta1"
+  ],
+  "least_100_to_fmax": [
+   0.028265413895868816,
+   105.3263947602519,
+   "s"
+  ],
+  "least_above_fmax": [
+   0.019261197001991213,
+   5240.125675019716,
+   "b2q"
+  ],
+  "errors": [],
+  "fit_err": 0.03089227029891868,
+  "group": "R"
+ },
+ {
+  "case": "random case 10: tolerances, model, parasitics, rail, temperature, source 50, a different load on every output",
+  "source": "50",
+  "load": {
+   "1": "10 m coax, shorted",
+   "2": "100 pF",
+   "3": "100 pF",
+   "4": "100 pF",
+   "5": "10 m coax, shorted",
+   "6": "10 m coax, shorted",
+   "7": "open",
+   "8": "100 pF"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.016600143086272036,
+   125.67329546092904,
+   "e1"
+  ],
+  "least_100_to_fmax": [
+   0.016600143086272036,
+   125.67329546092904,
+   "e1"
+  ],
+  "least_above_fmax": [
+   0.014705337833975235,
+   5425.922011485897,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.2922051486618336,
+  "group": "R"
+ },
+ {
+  "case": "random case 11: tolerances, model, parasitics, rail, temperature, source 1 uH, a different load on every output",
+  "source": "1 uH",
+  "load": {
+   "1": "50",
+   "2": "short",
+   "3": "short",
+   "4": "1 m coax into 1 k || 20 pF",
+   "5": "3 m open coax",
+   "6": "100 pF",
+   "7": "50",
+   "8": "100 pF"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.008745434289351426,
+   62.397153114801846,
+   "b1q"
+  ],
+  "least_100_to_fmax": [
+   0.05783580914819281,
+   1133.137499176204,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.020691583394590842,
+   5368.374185803199,
+   "b2q"
+  ],
+  "errors": [],
+  "fit_err": 0.01642007189870727,
+  "group": "R"
+ },
+ {
+  "case": "random case 12: tolerances, model, parasitics, rail, temperature, source short, a different load on every output",
+  "source": "short",
+  "load": {
+   "1": "1 m coax into 1 k || 20 pF",
+   "2": "3 m open coax",
+   "3": "3 m open coax",
+   "4": "50",
+   "5": "10 m coax, shorted",
+   "6": "50",
+   "7": "open",
+   "8": "open"
+  },
+  "rhp": [
+   [
+    "e2k",
+    93.83437741740192,
+    0.30679930750366885
+   ]
+  ],
+  "least_below_fmax": [
+   -0.30679930750366885,
+   93.83437741740192,
+   "e2k"
+  ],
+  "least_100_to_fmax": [
+   0.020796066390839238,
+   552.0981796261718,
+   "e1"
+  ],
+  "least_above_fmax": [
+   0.025557558805809608,
+   5701.179758951496,
+   "vcd"
+  ],
+  "errors": [],
+  "fit_err": 0.08555237540864537,
+  "group": "R"
+ },
+ {
+  "case": "random case 13: tolerances, model, parasitics, rail, temperature, source 50, a different load on every output",
+  "source": "50",
+  "load": {
+   "1": "open",
+   "2": "short",
+   "3": "1 m coax into 1 k || 20 pF",
+   "4": "3 m open coax",
+   "5": "3 m open coax",
+   "6": "short",
+   "7": "50",
+   "8": "1 m coax into 1 k || 20 pF"
+  },
+  "rhp": [
+   [
+    "b8",
+    797.5100591545818,
+    0.3184819545868744
+   ]
+  ],
+  "least_below_fmax": [
+   -0.3184819545868744,
+   797.5100591545818,
+   "b8"
+  ],
+  "least_100_to_fmax": [
+   -0.3184819545868744,
+   797.5100591545818,
+   "b8"
+  ],
+  "least_above_fmax": [
+   0.030794011832278704,
+   4287.247035981265,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.13772668044183842,
+  "group": "R"
+ },
+ {
+  "case": "random case 14: tolerances, model, parasitics, rail, temperature, source open, a different load on every output",
+  "source": "open",
+  "load": {
+   "1": "short",
+   "2": "1 m coax into 1 k || 20 pF",
+   "3": "10 m coax, shorted",
+   "4": "50",
+   "5": "100 pF",
+   "6": "50",
+   "7": "3 m open coax",
+   "8": "100 pF"
+  },
+  "rhp": [
+   [
+    "b1",
+    884.5372824318127,
+    0.5738477573265381
+   ]
+  ],
+  "least_below_fmax": [
+   -0.5738477573265381,
+   884.5372824318127,
+   "b1"
+  ],
+  "least_100_to_fmax": [
+   -0.5738477573265381,
+   884.5372824318127,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.02284662233437181,
+   5243.346090476482,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.04671605391702611,
+  "group": "R"
+ },
+ {
+  "case": "random case 15: tolerances, model, parasitics, rail, temperature, source 1 uH, a different load on every output",
+  "source": "1 uH",
+  "load": {
+   "1": "50",
+   "2": "3 m open coax",
+   "3": "3 m open coax",
+   "4": "3 m open coax",
+   "5": "3 m open coax",
+   "6": "1 m coax into 1 k || 20 pF",
+   "7": "100 pF",
+   "8": "10 m coax, shorted"
+  },
+  "rhp": [
+   [
+    "b8",
+    54.2569955901245,
+    0.3427021948707503
+   ]
+  ],
+  "least_below_fmax": [
+   -0.3427021948707503,
+   54.2569955901245,
+   "b8"
+  ],
+  "least_100_to_fmax": [
+   0.01648555348233948,
+   125.5140344251974,
+   "e8"
+  ],
+  "least_above_fmax": [
+   0.023762925629348862,
+   5245.83737390132,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.42347954402908566,
+  "group": "R"
+ },
+ {
+  "case": "random case 16: tolerances, model, parasitics, rail, temperature, source open, a different load on every output",
+  "source": "open",
+  "load": {
+   "1": "10 m coax, shorted",
+   "2": "open",
+   "3": "short",
+   "4": "50",
+   "5": "1 m coax into 1 k || 20 pF",
+   "6": "short",
+   "7": "50",
+   "8": "short"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.016110050760261257,
+   125.52921723814379,
+   "e1"
+  ],
+  "least_100_to_fmax": [
+   0.016110050760261257,
+   125.52921723814379,
+   "e1"
+  ],
+  "least_above_fmax": [
+   0.01765376890400408,
+   5495.679225137512,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.3338297817510193,
+  "group": "R"
+ },
+ {
+  "case": "random case 17: tolerances, model, parasitics, rail, temperature, source open, a different load on every output",
+  "source": "open",
+  "load": {
+   "1": "100 pF",
+   "2": "open",
+   "3": "short",
+   "4": "1 m coax into 1 k || 20 pF",
+   "5": "short",
+   "6": "3 m open coax",
+   "7": "3 m open coax",
+   "8": "10 m coax, shorted"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.017445042122607217,
+   125.94930763452574,
+   "e8"
+  ],
+  "least_100_to_fmax": [
+   0.017445042122607217,
+   125.94930763452574,
+   "e8"
+  ],
+  "least_above_fmax": [
+   0.012656374509540122,
+   5380.235844026894,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.28352280560763277,
+  "group": "R"
+ },
+ {
+  "case": "random case 18: tolerances, model, parasitics, rail, temperature, source 100 pF, a different load on every output",
+  "source": "100 pF",
+  "load": {
+   "1": "50",
+   "2": "50",
+   "3": "100 pF",
+   "4": "3 m open coax",
+   "5": "3 m open coax",
+   "6": "1 m coax into 1 k || 20 pF",
+   "7": "10 m coax, shorted",
+   "8": "10 m coax, shorted"
+  },
+  "rhp": [
+   [
+    "b2q",
+    243.79631198284108,
+    0.4522918864148375
+   ]
+  ],
+  "least_below_fmax": [
+   -0.4522918864148375,
+   243.79631198284108,
+   "b2q"
+  ],
+  "least_100_to_fmax": [
+   -0.4522918864148375,
+   243.79631198284108,
+   "b2q"
+  ],
+  "least_above_fmax": [
+   0.021809005291838966,
+   3897.8443038048476,
+   "ta1"
+  ],
+  "errors": [],
+  "fit_err": 0.273437088940136,
+  "group": "R"
+ },
+ {
+  "case": "random case 19: tolerances, model, parasitics, rail, temperature, source open, a different load on every output",
+  "source": "open",
+  "load": {
+   "1": "open",
+   "2": "3 m open coax",
+   "3": "1 m coax into 1 k || 20 pF",
+   "4": "open",
+   "5": "10 m coax, shorted",
+   "6": "10 m coax, shorted",
+   "7": "open",
+   "8": "50"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.013239883902470845,
+   60.37987649760975,
+   "b1q"
+  ],
+  "least_100_to_fmax": [
+   0.05755369411740658,
+   1168.5894601409163,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.028100639067138104,
+   3838.4815791514834,
+   "ta1"
+  ],
+  "errors": [],
+  "fit_err": 0.03959097908033933,
+  "group": "R"
+ },
+ {
+  "case": "random case 20: tolerances, model, parasitics, rail, temperature, source 100 pF, a different load on every output",
+  "source": "100 pF",
+  "load": {
+   "1": "open",
+   "2": "3 m open coax",
+   "3": "1 m coax into 1 k || 20 pF",
+   "4": "open",
+   "5": "short",
+   "6": "short",
+   "7": "1 m coax into 1 k || 20 pF",
+   "8": "short"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.03263828356339561,
+   56.600295842281966,
+   "b2q"
+  ],
+  "least_100_to_fmax": [
+   0.0577607602980484,
+   1192.2377117086407,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.02746640807697802,
+   5466.2432335375515,
+   "b2q"
+  ],
+  "errors": [],
+  "fit_err": 0.013522107914189794,
+  "group": "R"
+ },
+ {
+  "case": "random case 21: tolerances, model, parasitics, rail, temperature, source 50, a different load on every output",
+  "source": "50",
+  "load": {
+   "1": "3 m open coax",
+   "2": "1 m coax into 1 k || 20 pF",
+   "3": "10 m coax, shorted",
+   "4": "open",
+   "5": "10 m coax, shorted",
+   "6": "1 m coax into 1 k || 20 pF",
+   "7": "10 m coax, shorted",
+   "8": "3 m open coax"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.010140602686266426,
+   464.587917701427,
+   "b1"
+  ],
+  "least_100_to_fmax": [
+   0.010140602686266426,
+   464.587917701427,
+   "b1"
+  ],
+  "least_above_fmax": [
+   0.019570318102847442,
+   5355.393811793007,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.24678626081403324,
+  "group": "R"
+ },
+ {
+  "case": "random case 22: tolerances, model, parasitics, rail, temperature, source open, a different load on every output",
+  "source": "open",
+  "load": {
+   "1": "1 m coax into 1 k || 20 pF",
+   "2": "open",
+   "3": "50",
+   "4": "open",
+   "5": "100 pF",
+   "6": "open",
+   "7": "50",
+   "8": "50"
+  },
+  "rhp": [
+   [
+    "e1q",
+    332.3215350251859,
+    0.4058138581680698
+   ]
+  ],
+  "least_below_fmax": [
+   -0.4058138581680698,
+   332.3215350251859,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   -0.4058138581680698,
+   332.3215350251859,
+   "e1q"
+  ],
+  "least_above_fmax": [
+   0.014024774246383698,
+   5358.601492622562,
+   "b2q"
+  ],
+  "errors": [],
+  "fit_err": 0.07832724808906318,
+  "group": "R"
+ },
+ {
+  "case": "random case 23: tolerances, model, parasitics, rail, temperature, source short, a different load on every output",
+  "source": "short",
+  "load": {
+   "1": "100 pF",
+   "2": "50",
+   "3": "100 pF",
+   "4": "1 m coax into 1 k || 20 pF",
+   "5": "open",
+   "6": "10 m coax, shorted",
+   "7": "50",
+   "8": "50"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.02415825552587984,
+   57.14113599664433,
+   "s"
+  ],
+  "least_100_to_fmax": [
+   0.057696243965804,
+   1155.9628756924672,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.026067472202834306,
+   4760.96501567244,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.010788122782957458,
+  "group": "R"
+ },
+ {
+  "case": "random case 24: tolerances, model, parasitics, rail, temperature, source short, a different load on every output",
+  "source": "short",
+  "load": {
+   "1": "1 m coax into 1 k || 20 pF",
+   "2": "open",
+   "3": "100 pF",
+   "4": "short",
+   "5": "short",
+   "6": "100 pF",
+   "7": "10 m coax, shorted",
+   "8": "3 m open coax"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.011568534243489748,
+   499.9152338164129,
+   "b8"
+  ],
+  "least_100_to_fmax": [
+   0.011568534243489748,
+   499.9152338164129,
+   "b8"
+  ],
+  "least_above_fmax": [
+   0.024098734509482137,
+   3920.9625818140694,
+   "ta1"
+  ],
+  "errors": [],
+  "fit_err": 0.2919423017401518,
+  "group": "R"
+ },
+ {
+  "case": "random case 25: tolerances, model, parasitics, rail, temperature, source 100 pF, a different load on every output",
+  "source": "100 pF",
+  "load": {
+   "1": "50",
+   "2": "short",
+   "3": "3 m open coax",
+   "4": "open",
+   "5": "short",
+   "6": "short",
+   "7": "1 m coax into 1 k || 20 pF",
+   "8": "open"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.031769425862851884,
+   56.458565866771885,
+   "b2q"
+  ],
+  "least_100_to_fmax": [
+   0.051193447503577856,
+   1421.106659267243,
+   "e1q"
+  ],
+  "least_above_fmax": [
+   0.02978719592106074,
+   5687.996035519507,
+   "e2q"
+  ],
+  "errors": [],
+  "fit_err": 0.012076498559739466,
+  "group": "R"
+ },
+ {
+  "case": "random case 26: tolerances, model, parasitics, rail, temperature, source 100 pF, a different load on every output",
+  "source": "100 pF",
+  "load": {
+   "1": "50",
+   "2": "50",
+   "3": "50",
+   "4": "10 m coax, shorted",
+   "5": "10 m coax, shorted",
+   "6": "open",
+   "7": "open",
+   "8": "3 m open coax"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.010264658108858652,
+   499.3955873314749,
+   "e8"
+  ],
+  "least_100_to_fmax": [
+   0.010264658108858652,
+   499.3955873314749,
+   "e8"
+  ],
+  "least_above_fmax": [
+   0.04183515966079228,
+   3560.1904337140495,
+   "b1"
+  ],
+  "errors": [],
+  "fit_err": 0.2595779648408099,
+  "group": "R"
+ },
+ {
+  "case": "random case 27: tolerances, model, parasitics, rail, temperature, source 1 uH, a different load on every output",
+  "source": "1 uH",
+  "load": {
+   "1": "100 pF",
+   "2": "1 m coax into 1 k || 20 pF",
+   "3": "100 pF",
+   "4": "10 m coax, shorted",
+   "5": "10 m coax, shorted",
+   "6": "100 pF",
+   "7": "short",
+   "8": "100 pF"
+  },
+  "rhp": [],
+  "least_below_fmax": [
+   0.014051730179369637,
+   52.34645769906124,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.056837158613891305,
+   1216.7625270017213,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   0.01572453740784783,
+   5299.823129230073,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.032707670999118546,
+  "group": "R"
+ },
+ {
+  "case": "random case 28: tolerances, model, parasitics, rail, temperature, source 1 uH, a different load on every output",
+  "source": "1 uH",
+  "load": {
+   "1": "10 m coax, shorted",
+   "2": "1 m coax into 1 k || 20 pF",
+   "3": "open",
+   "4": "open",
+   "5": "short",
+   "6": "100 pF",
+   "7": "short",
+   "8": "open"
+  },
+  "rhp": [
+   [
+    "b1q",
+    3000.2202437367278,
+    0.5042015725816171
+   ]
+  ],
+  "least_below_fmax": [
+   0.014154209400002032,
+   53.66710773480495,
+   "e1q"
+  ],
+  "least_100_to_fmax": [
+   0.017074876304613403,
+   125.8045259141911,
+   "e1"
+  ],
+  "least_above_fmax": [
+   -0.5042015725816171,
+   3000.2202437367278,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.34421333258311193,
+  "group": "R"
+ },
+ {
+  "case": "random case 29: tolerances, model, parasitics, rail, temperature, source short, a different load on every output",
+  "source": "short",
+  "load": {
+   "1": "1 m coax into 1 k || 20 pF",
+   "2": "10 m coax, shorted",
+   "3": "10 m coax, shorted",
+   "4": "10 m coax, shorted",
+   "5": "50",
+   "6": "1 m coax into 1 k || 20 pF",
+   "7": "10 m coax, shorted",
+   "8": "3 m open coax"
+  },
+  "rhp": [
+   [
+    "b8",
+    103.05548049638978,
+    0.4359066815659957
+   ],
+   [
+    "b1",
+    210.20750510469864,
+    0.3048600375480784
+   ],
+   [
+    "s",
+    147.67433648445518,
+    0.2986291259664245
+   ]
+  ],
+  "least_below_fmax": [
+   -0.4359066815659957,
+   103.05548049638978,
+   "b8"
+  ],
+  "least_100_to_fmax": [
+   -0.4359066815659957,
+   103.05548049638978,
+   "b8"
+  ],
+  "least_above_fmax": [
+   0.015603359743136131,
+   5541.088388169703,
+   "e1q"
+  ],
+  "errors": [],
+  "fit_err": 0.31461180926268834,
+  "group": "R"
+ },
+ {
+  "case": "random case 30: tolerances, model, parasitics, rail, temperature, source 100 pF, a different load on every output",
+  "source": "100 pF",
+  "load": {
+   "1": "open",
+   "2": "50",
+   "3": "10 m coax, shorted",
+   "4": "1 m coax into 1 k || 20 pF",
+   "5": "50",
+   "6": "50",
+   "7": "open",
+   "8": "50"
+  },
+  "rhp": [
+   [
+    "b1q",
+    1535.5566657491345,
+    0.4994665280609422
+   ],
+   [
+    "e1",
+    61.0131311277042,
+    0.4122506846739694
+   ],
+   [
+    "b1q",
+    3936.779409343647,
+    0.26184997661648485
+   ]
+  ],
+  "least_below_fmax": [
+   -0.4122506846739694,
+   61.0131311277042,
+   "e1"
+  ],
+  "least_100_to_fmax": [
+   0.058186928119204416,
+   1126.938972541363,
+   "e2k"
+  ],
+  "least_above_fmax": [
+   -0.4994665280609422,
+   1535.5566657491345,
+   "b1q"
+  ],
+  "errors": [],
+  "fit_err": 0.01611705180160301,
+  "group": "R"
+ }
+]

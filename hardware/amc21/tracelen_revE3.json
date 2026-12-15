@@ -1,0 +1,142 @@
+{
+ "E1Q": {
+  "net_total_mm": 15.1,
+  "vias": 0,
+  "paths_mm": {
+   "Q1 emitter to R6 (Q2 base stopper, far pad)": 2.8,
+   "R6 to R5": 3.1,
+   "Q1 emitter to D26 anode": 3.0,
+   "D27 cathode to R6 far pad": 3.0,
+   "D26 anode to test point TP4": 3.2
+  }
+ },
+ "B1C": {
+  "net_total_mm": 34.4,
+  "vias": 0,
+  "paths_mm": {
+   "D26 cathode to R4 far pad": 3.0,
+   "R4 far pad to C14 (coupling capacitor from T1)": 30.0
+  }
+ },
+ "B1Q": {
+  "net_total_mm": 2.8,
+  "vias": 0,
+  "paths_mm": {
+   "R4 to Q1 base": 2.8
+  }
+ },
+ "B2Q": {
+  "net_total_mm": 2.8,
+  "vias": 0,
+  "paths_mm": {
+   "R6 to Q2 base": 2.8
+  }
+ },
+ "E2Q": {
+  "net_total_mm": 17.7,
+  "vias": 0,
+  "paths_mm": {
+   "Q2 emitter to D27 anode": 3.0,
+   "D27 anode to Q3 collector (current sink)": 3.5,
+   "Q2 emitter to C16 (bus coupling capacitor)": 3.5,
+   "D27 anode to D28 cathode (sink clamp)": 3.5,
+   "D28 cathode to test point TP3": 4.2
+  }
+ },
+ "SBD": {
+  "net_total_mm": 15.2,
+  "vias": 0,
+  "paths_mm": {
+   "Q3 base to D28 anode": 8.2,
+   "Q3 base to R9": 15.2
+  }
+ },
+ "VCD": {
+  "net_total_mm": 50.8,
+  "vias": 0,
+  "paths_mm": {
+   "Q1 collector to C15": 2.4,
+   "Q2 collector to C24": 2.5,
+   "Q1 collector to Q2 collector": 14.8
+  }
+ },
+ "CFD": {
+  "net_total_mm": 4.0,
+  "vias": 0,
+  "paths_mm": {
+   "C7 to R56 (damper)": 4.0
+  }
+ },
+ "B1": {
+  "net_total_mm": 13.2,
+  "vias": 0,
+  "paths_mm": {
+   "R110 (port 1 base stopper) to Q110 base": 2.9
+  }
+ },
+ "E1": {
+  "net_total_mm": 16.3,
+  "vias": 0,
+  "paths_mm": {
+   "Q110 emitter to R118 (47 ohm output)": 15.3,
+   "Q110 emitter to Q111 collector (sink)": 12.5
+  }
+ },
+ "VC1": {
+  "net_total_mm": 12.5,
+  "vias": 0,
+  "paths_mm": {
+   "Q110 collector to R114 (link)": 3.8
+  }
+ },
+ "VR1": {
+  "net_total_mm": 14.3,
+  "vias": 0,
+  "paths_mm": {
+   "R114 (link) to C111 (decoupler)": 9.4
+  }
+ },
+ "B8": {
+  "net_total_mm": 13.2,
+  "vias": 0,
+  "paths_mm": {
+   "R180 (port 8 base stopper) to Q180 base": 2.9
+  }
+ },
+ "E8": {
+  "net_total_mm": 16.3,
+  "vias": 0,
+  "paths_mm": {
+   "Q180 emitter to R188 (47 ohm output)": 15.3,
+   "Q180 emitter to Q181 collector (sink)": 12.5
+  }
+ },
+ "driver": {
+  "topo": "E3",
+  "b1c_feed": 30.0,
+  "r4_b1": 2.8,
+  "d26_k": 3.0,
+  "d26_a": 3.0,
+  "e1_r6": 2.8,
+  "e1_r5": 3.1,
+  "e1_tp": 3.2,
+  "r6_b2": 2.8,
+  "d27_k": 3.0,
+  "d27_a": 3.0,
+  "e2_q3": 3.5,
+  "e2_c16": 3.5,
+  "e2_d28": 3.5,
+  "e2_tp": 4.2,
+  "sbd_q3": 8.2,
+  "d28_mm": 11.7
+ },
+ "par2": {
+  "port_b": 2.9,
+  "port_e_ro": 15.3,
+  "port_e_sink": 12.5,
+  "port_c": 20.82,
+  "drv_c1": 2.4,
+  "drv_c2": 2.5
+ },
+ "note": "port_c counts the wire link R114 (7.62 mm) as track; the model adds one lead inductance for it as well"
+}

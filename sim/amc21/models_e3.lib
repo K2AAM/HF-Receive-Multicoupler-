@@ -1,0 +1,303 @@
+* Rev E.3 candidate transistor models. Provenance of every entry: docs/amc21-revE3-models.md
+* Infineon entries: Infineon SPICE model library for RF transistors, version 2.1, 2016-04-06, copied unaltered (comments removed)
+* from a public mirror (github.com/kicad-spice-library/KiCad-Spice-Library); not downloaded from infineon.com in this work.
+
+.SUBCKT BFQ19S 11 22 33
+CBEPAR 2 3 1.941E-014
+CBCPAR 2 1 5.476E-013
+CCEPAR 1 3 7.843E-013
+LB    2 20 2.448E-009
+LE   3 30 1.706E-009
+Rci 1 10 0.002258
+CBEPCK 20 30  8.568E-016
+CBCPCK 10 20  1.201E-014
+CCEPCK 10 30  8.448E-014
+LBX    20 22 7.525E-013
+LEX   30 33 1.178E-010
+LCX   10 11  2.449E-010
+Q1 1 2 3 M_BFQ19S
+.MODEL  M_BFQ19S NPN(
++ TNOM = 25
++ IS = 1.734E-015
++ BF = 126.2
++ NF = 0.9968
++ VAF = 52.15
++ IKF = 1.035
++ ISE = 7.715E-015
++ NE = 1.81
++ BR = 13.1
++ NR = 0.9968
++ VAR = 3.079
++ IKR = 0.1214
++ ISC = 6.257E-015
++ NC = 1.6
++ RB = 5.552
++ IRB = 2.4E-005
++ RBM = 1.524
++ RE = 0.2261
++ RC = 1.814
++ XTB = 0.854
++ EG = 1.11
++ XTI = 9.516
++ CJE = 4.551E-012
++ VJE = 0.7397
++ MJE = 0.3271
++ TF = 2.467E-011
++ XTF = 4.69
++ VTF = 6.79
++ ITF = 1.027
++ PTF = 9.546E-017
++ CJC = 1.164E-012
++ VJC = 0.6791
++ MJC = 0.3983
++ XCJC = 0.007944
++ TR = 3.412E-008
++ CJS = 0
++ VJS = 0.3601
++ MJS = 0.02997
++ FC = 0.567
++ KF = 2.2E-14
++ AF = 1.6)
+.ENDS BFQ19S
+
+.SUBCKT BFR106 1 2 3
+CBEPAR 22 33 2.22E-012
+CBCPAR 22 11 4.288E-013
+CCEPAR 11  33 2.621E-015
+LB    22 20 6.736E-010
+LE   33 30 6.937E-010
+CBEPCK 20 30  1.567E-014
+CBCPCK 11 20  1.975E-013
+CCEPCK 11 30  1.497E-013
+LBX    20 2 7.342E-010
+LEX   30 3 6.492E-010
+LCX   11 1  6.908E-010
+Q1 11 22 33  M_BFR106
+.MODEL  M_BFR106 NPN(
++ TNOM = 25
++ IS = 1.779E-015
++ BF = 113.8
++ NF = 1
++ VAF = 27.87
++ IKF = 1.181
++ ISE = 1.644E-014
++ NE = 2
++ BR = 22
++ NR = 0.9964
++ VAR = 3.898
++ IKR = 0.1065
++ ISC = 8.839E-014
++ NC = 1.567
++ RB = 4.5
++ IRB = 0
++ RBM = 2.5
++ RE = 0.07303
++ RC = 5.1
++ XTB = 1.303
++ EG = 1.12
++ XTI = 6.548
++ CJE = 4.149E-012
++ VJE = 0.8551
++ MJE = 0.4611
++ TF = 2.345E-011
++ XTF = 10.29
++ VTF = 7.452
++ ITF = 0.5446
++ PTF = 0.08058
++ CJC = 9.627E-013
++ VJC = 0.5893
++ MJC = 0.4818
++ XCJC = 0.5631
++ TR = 1.434E-010
++ CJS = 0
++ VJS = 1
++ MJS = 1
++ FC = 0.5
++ KF = 8.22E-015
++ AF = 1.51)
+.ENDS BFR106
+
+.SUBCKT BFP196W 11 22 31 32
+CBEPAR 2 3 1.2E-013
+CBCPAR 2 1 7.844E-014
+CCEPAR 1 3 3.498E-013
+LE    33 30 1.015E-010
+LB    22 20 4.236E-011
+LC   1 11  2.817E-010
+CBEPCK 20 30  1E-013
+CBCPCK 20 1  9.69E-014
+CCEPCK 1 30  8.868E-014
+LBI    20 2 7.351E-010
+LEI   30 3 1.754E-010
+RE1 33 31 1E-03
+RE2 33 32 1E-03
+Q1 1 2 3 M_BFP196W
+.MODEL  M_BFP196W NPN(
++ TNOM = 25
++ IS = 8.079E-016
++ BF = 116.3
++ NF = 0.9936
++ VAF = 32.47
++ IKF = 0.436
++ ISE = 8.832E-015
++ NE = 1.845
++ BR = 9.117
++ NR = 1
++ VAR = 3.152
++ IKR = 0.4253
++ ISC = 1.854E-014
++ NC = 2
++ RB = 2.151
++ IRB = 0
++ RBM = 0.4429
++ RE = 0.1105
++ RC = 0.629
++ XTB = 1.303
++ EG = 1.1
++ XTI = 6.548
++ CJE = 4.386E-012
++ VJE = 0.8631
++ MJE = 0.3378
++ TF = 9E-012
++ XTF = 12.99
++ VTF = 1.823
++ ITF = 0.3266
++ PTF = 0.2043
++ CJC = 1.45E-012
++ VJC = 0.552
++ MJC = 0.2504
++ XCJC = 1
++ TR = 1.456E-008
++ CJS = 0
++ MJS = 0.3753
++         VJS       =         0.783
++ FC = 0.9999
++ KF = 8.931E-017
++ AF = 1.512)
+.ENDS BFP196W
+
+.SUBCKT BFR193W 11 22 33
+CBEPAR 2 3 5.631E-013
+CBCPAR 2 1 1.951E-013
+CCEPAR 1 3 2.672E-013
+LE    33 30 1.321E-010
+LB    22 20 1.799E-010
+LC   1 11  4.115E-010
+CBEPCK 20 30  7.019E-014
+CBCPCK 1 20  1.127E-013
+CCEPCK 30 1  1.608E-014
+LBI    20 2 8.707E-010
+LEI   30 3 7.404E-010
+Q1 1 2 3 M_BFR193W
+.MODEL  M_BFR193W NPN(
++ TNOM = 25
++ IS = 4.786E-016
++ BF = 120
++ NF = 0.9942
++ VAF = 50.17
++ IKF = 0.5423
++ ISE = 5.105E-015
++ NE = 1.84
++ BR = 8.857
++ NR = 1.013
++ VAR = 3.542
++ IKR = 0.05596
++ ISC = 3.304E-012
++ NC = 13.24
++ RB = 9.337
++ IRB = 3.606E-005
++ RBM = 0.8415
++ RE = 0.1095
++ RC = 1.707
++ XTB = 1.303
++ EG = 1.11
++ XTI = 6.548
++ CJE = 2.131E-012
++ VJE = 0.9537
++ MJE = 0.4469
++ TF = 7.90231E-012
++ XTF = 500
++ VTF = 4.13692
++ ITF = 5.28251
++ PTF = 0.0695
++ CJC = 8.04E-013
++ VJC = 0.6315
++ MJC = 0.3621
++ XCJC = 0.848
++ TR = 1.568E-008
++ CJS = 0
++ MJS = 0.1549
++         VJS       =         0.4556
++ FC = 0.8585
++ KF = 0
++ AF = 1)
+.ENDS BFR193W
+
+* NXP / Nexperia parameter sets for the BC56 die (BCX56 in SOT-89, BCP56-16 in SOT-223), from the same mirror
+.model MBCX56 NPN IS=6.119E-14 NF=0.9948 ISE=5.844E-15 NE=1.469 BF=130.4 IKF=0.8 VAF=54.27 NR=0.9905 ISC=1.342E-13 NC=1.183 BR=14.53 IKR=0.2049 VAR=30 RB=0.5 IRB=1E-06 RBM=0.5 RE=0.1114 RC=0.082 XTB=0 EG=1.11 XTI=3 CJE=1.234E-10 VJE=0.6917 MJE=0.338 TF=6.543E-10 XTF=223.8 VTF=1.892 ITF=10 PTF=0 CJC=3.49E-11 VJC=0.5 MJC=0.388 XCJC=0.15 TR=1E-32 CJS=0 VJS=0.75 MJS=0.333 FC=0.9232
+.model MBCP5616 NPN IS=8.811E-014 NF=0.9954 ISE=1.113E-014 NE=1.52 BF=146 IKF=0.465 VAF=8 NR=0.9943 ISC=2.266E-014 NC=1.361 BR=35.83 IKR=1.8 VAR=81 RB=10.4 IRB=0.0011 RBM=2.5 RE=0.0864 RC=0.1173 XTB=0 EG=1.11 XTI=3 CJE=1.442E-010 VJE=0.7013 MJE=0.3245 TF=7.8E-010 XTF=7 VTF=5 ITF=2 PTF=0 CJC=2.052E-011 VJC=0.5 MJC=0.4015 XCJC=1 TR=2.3E-008 CJS=0 VJS=0.75 MJS=0.333 FC=0.9
+* Philips PZT2222A (the 2222A die in SOT-223; PXT2222A is the same die in SOT-89)
+.model MPZT2222A NPN IS=29.13f NF=992.6m ISE=9.652f NE=1.516 BF=256.7 IKF=489.9m VAF=80.99 NR=984.4m ISC=320.3p NC=1.608 BR=6.59 IKR=192.9m VAR=101.2 RB=1 RE=193.4m RC=224.8m XTB=0 EG=1.11 XTI=3 CJE=25.89p VJE=689.1m MJE=366.8m TF=293.9p XTF=71.78 VTF=20 ITF=4.797 CJC=10.11p VJC=662.2m MJC=416m XCJC=0.5946 TR=320n FC=938.8m
+* Motorola 2N5109 (legacy reference only)
+.model M2N5109 NPN ( BF=44 VAF=160 VAR=16 RC=0.69 RB=1.57 RE=2.75 IKF=0.28 ISE=0.36E-13 TF=0.111n TR=8n ITF=0.82E-01 VTF=0.66E+01 CJC=3p CJE=2p XTI=3.0 NE=1.5 ISC=0.12E-13 EG=1.11 XTB=1.5 BR=1.14 VJC=0.75 VJE=0.75 IS=0.40E-14 MJC=0.33 MJE=0.33 XTF=4 IKR=0.28 KF=1f NC=1.7 FC=0.5 RBM=1.1 IRB=0.40E-01 XCJC=0.5 )
+
+.subckt QBFQ19M c b e
+X1 c b e BFQ19S
+.ends
+
+.subckt QBFR106 c b e
+X1 c b e BFR106
+.ends
+
+.subckt QBFP196W c b e
+X1 c b e e BFP196W
+.ends
+
+.subckt QBFR193W c b e
+X1 c b e BFR193W
+.ends
+
+.subckt QBCX56 c b e
+LB b bi 1.5n
+LE e ei 1.5n
+LC c ci 0.6n
+CPBE bi ei 1e-13
+CPBC ci bi 1e-13
+Q1 ci bi ei MBCX56
+.ends
+
+.subckt QBCP56 c b e
+LB b bi 2n
+LE e ei 2n
+LC c ci 0.6n
+CPBE bi ei 1e-13
+CPBC ci bi 1e-13
+Q1 ci bi ei MBCP5616
+.ends
+
+.subckt QPXT2222A c b e
+LB b bi 1.5n
+LE e ei 1.5n
+LC c ci 0.6n
+CPBE bi ei 1e-13
+CPBC ci bi 1e-13
+Q1 ci bi ei MPZT2222A
+.ends
+
+.subckt Q2N5109 c b e
+LB b bi 3n
+LE e ei 3n
+LC c ci 2n
+CPBE bi ei 0.3p
+CPBC ci bi 0.3p
+Q1 ci bi ei M2N5109
+.ends
+
+.subckt Q4401F c b e
+LB b bi 4n
+LE e ei 4n
+LC c ci 4n
+CPBE bi ei 0.2p
+CPBC ci bi 0.2p
+Q1 ci bi ei Q4401
+.ends

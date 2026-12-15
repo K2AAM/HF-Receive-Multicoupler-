@@ -1,4 +1,4 @@
-"""Placement for the single 8-port board, revision E.2. Board coordinates in mm, origin top-left, x right, y down.
+"""Placement for the single 8-port board, revision E.3. Board coordinates in mm, origin top-left, x right, y down.
 (x, y, rot): footprint origin and KiCad rotation (2-pin parts: rot 0 pad 2 to the right, 90 up, 180 left, 270 down).
 
 Left edge: ANT A, ANT B and 13.8 V jacks. Bottom (rear) edge: eight output BNCs at 25 mm pitch.
@@ -51,10 +51,13 @@ PL = {
  # fixed low-pass (middle inductor at right angles to the other two)
  "C4": (120, 14, 90), "L1": (123, 14, 0), "C5": (136.5, 14, 90), "L2": (140.5, 14, 270), "C6": (144.5, 19.5, 0), "L3": (145, 24.2, 0), "C7": (158, 24.2, 270),
  # transformer (pads at the top, core area below) and followers running down to the centre
- "T1": (153, 45.5, 180), "R1": (135, 30, 270), "C14": (131, 30, 270), "R2": (131, 38.5, 270), "R3": (134.5, 40.5, 270), "R4": (123.18, 59.5, 0),
- "D26": (123.18, 62.5, 0), "D27": (128.72, 65.5, 180), "Q1": (136, 61, 0), "R5": (131.6, 65.6, 270), "R6": (128.72, 68.5, 180), "Q2": (116, 67, 180), "C15": (136, 66, 270), "C24": (110.9, 63.2, 270),
- "R7": (124, Y_VCC, 90), "Q3": (109.0, 70.5, 180), "R8": (112.5, 71.5, 0), "R9": (104.9, 76.5, 270),
- "C16": (112.5, 57, 180), "R10": (90, Y_BUS - 7.62, 270), "R11": (100, Y_BUS - 7.62, 270),
+ "T1": (153, 45.5, 180), "R1": (135, 30, 270), "C14": (131, 30, 270), "R2": (131, 38.5, 270), "R3": (134.5, 40.5, 270),
+ # rev E.3 driver, in a line from right to left along y = 64.0 (the pin row of both SOT-89s, which lie with their pins down: emitter left, base right):
+ # R4 (on end) - Q1 - R6 (on end) - Q2 - C16. Each protection diode lies 3 mm below its transistor, anode under the emitter pad, cathode under the far pad of the stopper.
+ "R4": (133.29, 64.0, 180), "R56": (161.8, 25.6, 0),
+ "D26": (132.82, 67.0, 180), "D27": (121.82, 67.0, 180), "Q1": (126.5, 61.55, 90), "R5": (122.2, 60.9, 90), "R6": (122.25, 64.0, 180), "Q2": (115.46, 61.55, 90), "C15": (126.5, 56.3, 0), "C24": (115.46, 56.3, 0),
+ "R7": (124, Y_VCC, 90), "Q3": (117.14, 70.5, 180), "R8": (120.2, 69.9, 270), "R9": (104.9, 76.5, 270),
+ "C16": (110.5, 64.0, 180), "R10": (90, Y_BUS - 7.62, 270), "R11": (100, Y_BUS - 7.62, 270),
  # supply. Row below the filters, left to right: jack, L9, heatsink HS1 with U1 in its channel. Row below that: F1, D11, common-mode
  # choke L10, reservoir C26 (right under U1's input pin), then the output network R24, C20, C21 and the relay feed R25, C25.
  "J6": (11.4, 61, 0), "C27": (15.3, 59.5, 90), "L9": (20.0, 58.5, 0), "F1": (15.5, 69.9, 0), "D11": (14.5, 75.6, 0),
@@ -65,7 +68,7 @@ PL = {
  "J7": (95.2, 6.5, 270), "R13": (102.5, 3.1, 270), "R19": (105.6, 3.1, 270), "R20": (108.7, 3.1, 270), "R21": (111.8, 3.1, 270), "R22": (114.9, 3.1, 270),
  # sink reference on the left edge, R12 with one pad on the VCC rail
  "R12": (3.6, Y_VCC, 270), "D9": (4.4, 96.5, 90), "C17": (4.4, 100.3, 270), "TP2": (4.4, 106.1, 0),
- "TP1": (4.6, 76.6, 0), "TP3": (107.4, 66.0, 0), "D28": (103.9, 59.5, 270), "TP4": (128.4, 71.8, 0), "TP5": (200, 70, 0),
+ "TP1": (4.6, 76.6, 0), "TP3": (107.5, 70.0, 0), "D28": (111.7, 69.4, 270), "TP4": (123.6, 69.8, 0), "TP5": (200, 70, 0),
  "TP6": (26.0, 70.2, 0), "TP7": (62.6, 70.0, 0), "TP8": (206.5, 77.4, 0), "TP9": (90.5, 66.0, 0), "TP10": (160, 70, 0), "TP11": (3.4, 128, 0), "TP12": (172, 46, 0),
  "FN1": (94.5, 36, 0), "FN2": (56.0, 36.5, 0),
 }
@@ -77,7 +80,7 @@ STRIP = {  # local to each port strip
     "R3": (10.6, Y_VCC - SY, 270), # Rx3  VCC - VR, pad 1 on the VCC rail
     "C1": (15.5, 2.5, 0),          # Cx1  VR bypass
     "R4": (21.0, 7.6, 180),        # Rx4  VR - VC link
-    "Q0": (16.0, 12.0, 0),         # Qx0  BFQ19S
+    "Q0": (15.05, 12.95, 270),     # Qx0  PXT2222A, pins up: base left (on the pad the BFQ19S base used), collector centre, emitter right
     "Q1": (14.0, 19.5, 0),         # Qx1  2N4401 sink
     "R5": (11.6, 23.0, 270),       # Rx5  sink emitter
     "T0": (8.0, 26.0, 0),          # TPx0 bias test point on the sink emitter
@@ -102,15 +105,19 @@ PREROUTE = [("BUSA", 1.2, [(X(0, 3.0), Y_BUS), (90, Y_BUS)]), ("BUSB", 1.2, [(10
             # K1 needs each antenna on two diagonally opposite contacts, so one diagonal has to cross the other: 7 mm on the bottom between two relay pins,
             # instead of a loop of top-layer track right round the ANT A input
             ("ANTB", 0.4, [(24.0, 27.16), (29.08, 22.08)], "B"),
-            # Q1 / Q2 protection loops, fixed so the router cannot lengthen them: emitter pad to diode anode, and the diode-to-stopper links
-            ("E1Q", 0.4, [(133.55, 62.5), (130.8, 62.5)]), ("B1C", 0.4, [(123.18, 59.5), (123.18, 62.5)]), ("B1Q", 0.4, [(130.8, 59.5), (133.55, 59.5)]),
-            ("E2Q", 0.4, [(118.45, 65.5), (121.1, 65.5)]), ("E1Q", 0.4, [(128.72, 65.5), (128.72, 68.5)]), ("B2Q", 0.4, [(121.1, 68.5), (118.45, 68.5)]),
-            ("E1Q", 0.4, [(130.8, 62.5), (128.72, 64.58), (128.72, 65.5)]), ("E1Q", 0.4, [(130.8, 62.5), (131.6, 63.3), (131.6, 65.6)]),
-            # test points sit on or beside the fixed copper: TP4 is 3.4 mm below R6's pad; TP3 is 1.9 mm off the run from C16 to the sink Q3
-            ("E1Q", 0.4, [(128.72, 68.5), (128.72, 71.48), (128.4, 71.8)]),
-            ("E2Q", 0.4, [(118.45, 65.5), (112.64, 59.69), (112.5, 59.69), (112.5, 57.0)]), ("E2Q", 0.4, [(112.5, 59.69), (104.09, 59.69), (103.9, 59.5)]), ("E2Q", 0.4, [(108.0, 59.69), (105.5, 62.19), (105.5, 69.54), (106.46, 70.5)]), ("E2Q", 0.4, [(105.5, 66.0), (107.4, 66.0)]),
-            # D28 (sink clamp): cathode on the E2Q run above, anode down the left of Q3 to R9's pad, which the router joins to Q3's base
-            ("SBD", 0.4, [(103.9, 67.12), (103.9, 75.5), (104.9, 76.5)]),
+            # rev E.3 driver copper, all fixed so the router cannot lengthen it. Stopper to base: 2.75 mm. Emitter to diode anode: 3 mm. Diode cathode to the stopper's far pad: 3 mm.
+            ("B1Q", 0.4, [(130.75, 64.0), (128.0, 64.0)]), ("B2Q", 0.4, [(119.71, 64.0), (116.96, 64.0)]),
+            ("E1Q", 0.4, [(125.0, 64.0), (122.25, 64.0)]), ("E1Q", 0.4, [(125.0, 64.0), (125.0, 65.7), (125.2, 67.0)]), ("E1Q", 0.4, [(121.82, 67.0), (122.25, 64.0)]),
+            ("E1Q", 0.4, [(122.25, 64.0), (122.2, 60.9)]), ("E1Q", 0.4, [(125.2, 67.0), (123.6, 69.8)]),
+            ("B1C", 0.4, [(132.82, 67.0), (133.29, 64.0)]),
+            ("E2Q", 0.4, [(113.96, 64.0), (110.5, 64.0)]), ("E2Q", 0.4, [(113.96, 64.0), (113.96, 65.7), (114.2, 67.0)]), ("E2Q", 0.4, [(114.2, 67.0), (114.6, 70.5)]),
+            ("E2Q", 0.4, [(114.2, 67.0), (111.7, 69.4)]), ("E2Q", 0.4, [(111.7, 69.4), (107.5, 70.0)]),
+            ("CFD", 0.4, [(158.0, 26.7), (161.8, 25.6)]),      # C7 to its damper R56
+            # collector decouplers straight above the two collector strips
+            ("VCD", 0.8, [(126.5, 56.3), (126.5, 58.8)]), ("VCD", 0.8, [(115.46, 56.3), (115.46, 58.8)]),
+            # sink: emitter resistor R8, and D28 (anode) to Q3's base and on to R9
+            ("SED", 0.4, [(117.14, 70.5), (120.2, 69.9)]),
+            ("SBD", 0.4, [(111.7, 77.02), (113.0, 75.7), (115.87, 72.83), (115.87, 70.5)]), ("SBD", 0.4, [(111.7, 77.02), (105.6, 77.02), (104.9, 76.5)]),
             # power-off bypass line: from the enable jumper JP2 down the left edge on the top layer to K6 at OUT 1, with K6's coil feed inside it
             ("BYPL", 0.4, [(13.5, 49.94), (0.8, 49.94), (0.8, 114.48), (10.28, 114.48)]), ("BYPL", 0.4, [(5.2, 114.48), (5.2, 117.02)]),
             ("VCC", 0.5, [(2.5, Y_VCC), (1.9, Y_VCC + 0.8), (1.9, 109.4), (5.2, 109.4)]),

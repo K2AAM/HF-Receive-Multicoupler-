@@ -1,4 +1,4 @@
-"""Signal-flow and protection block diagram for revision E.2 (amc21_signal_flow_revE2.png / .pdf). Block level only; the KiCad schematic is the electrical source."""
+"""Signal-flow and protection block diagram for revision E.3 (amc21_signal_flow_revE3.png / .pdf). Block level only; the KiCad schematic is the electrical source."""
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
@@ -19,12 +19,12 @@ k1 = box(20, y, 12, h, "K1\nselect A / B\n(unused: 50 ohm)", fs=7.2); k5 = box(3
 k2 = box(68, y, 12, h, "K2\n10 dB pad\n(1 W parts)"); cl = box(84, y, 12, h, "diode clamp\n2 x 4 x 1N4148\n+ sense R27", fc="#fde9d9")
 k3 = box(100, y, 11, h, "K3\nAM reject"); k4 = box(115, y, 11, h, "K4\n2 MHz HPF"); lp = box(130, y, 10, h, "low-pass\n(fixed)"); t1 = box(144, y, 9, h, "T1\n1 : 2"); 
 for p, q in ((R(a), (20, y + 7)), (R(b_), (20, y + 2)), (R(k1), L(k5)), (R(k5), L(k7)), (R(k7), L(k2)), (R(k2), L(cl)), (R(cl), L(k3)), (R(k3), L(k4)), (R(k4), L(lp)), (R(lp), L(t1))): arrow(p, q)
-q12 = box(144, 44, 20, 9, "Q1, Q2  BFQ19S followers\nQ3 sink, B-E protection\ndiodes D26, D27")
+q12 = box(144, 44, 20, 9, "Q1, Q2  PXT2222A followers\nQ3 sink, B-E protection\ndiodes D26, D27")
 arrow(B(t1), (148.5, 53))
 bus = box(40, 30, 124, 5, "low-impedance bus: ports 1 to 4 and 5 to 8, each half through 2.2 ohm", fc="#f4f4ee"); arrow(B(q12), (154, 35))
 ports = []
 for i in range(8):
-    p = box(42 + i * 15.3, 14, 13, 10, f"port {i+1}\nBFQ19S follower\n32 mA, 2N4401 sink\n47 ohm, 1 uF", fs=6.8); arrow((48.5 + i * 15.3, 30), T(p)); ports.append(p)
+    p = box(42 + i * 15.3, 14, 13, 10, f"port {i+1}\nPXT2222A follower\n32 mA, 2N4401 sink\n47 ohm, 1 uF", fs=6.8); arrow((48.5 + i * 15.3, 30), T(p)); ports.append(p)
     if i: o = box(43.5 + i * 15.3, 2, 10, 5, f"OUT {i+1}"); arrow(B(p), T(o))
 k6 = box(18, 14, 14, 10, "K6\nOUT 1 changeover;\nline to R55 51 ohm\nwhen powered"); o1 = box(20, 2, 10, 5, "OUT 1"); arrow(L(ports[0]), R(k6)); arrow(B(k6), T(o1))
 jp = box(22, 46, 11, 6, "JP2  1-2 ON\n2-3 OFF (default)", fs=7.2); arrow((40, y), (31, 52.3), col="#777"); ax.text(27, 57.5, "bypass line\n(no power)", fontsize=6.8, color="#777", ha="center"); arrow(B(jp), T(k6), col="#777")
@@ -36,6 +36,6 @@ mu = box(74, 37, 17, 4.6, "MUTE J10 (rear phono jack)", fs=6.8); arrow(T(mu), (8
 led = box(112, 37, 16, 4.6, "OVERLOAD LED J9", fs=6.8); arrow((120, 44), T(led), col="#b5651d", ls="--")
 rs = box(94, 37, 15, 4.6, "RESET J11 (button)", fs=6.8); arrow(T(rs), (101.5, 44), col="#b5651d", ls="--")
 ps = box(1, 44, 17, 10, "15 V DC in  J6\nfuse, TVS, chokes\nLM2940CT-12, heatsink\n12 V rail; relay rail\nthrough 4.7 ohm", fc="#f4f4ee", fs=6.8)
-ax.text(2, 84, "HF receive multicoupler, revision E.2: signal flow and protection (block level)", fontsize=11, weight="bold")
+ax.text(2, 84, "HF receive multicoupler, revision E.3: signal flow and protection (block level)", fontsize=11, weight="bold")
 ax.text(2, 79.5, "Orange: protection path. K7 is energized in normal use; overload, mute, low supply or loss of drive release it (two open contacts between the antenna and the amplifier; no contact goes to ground).\nDefaults: JP1 LATCH (a trip stays off until RESET, and RESET cannot reconnect while MUTE is held), JP2 OFF. Grey: power-off bypass, ANT A to OUT 1, only with JP2 on 1-2; it has NO overload protection.", fontsize=7.5, va="top")
-fig.savefig("amc21_signal_flow_revE2.png", dpi=130, bbox_inches="tight"); fig.savefig("amc21_signal_flow_revE2.pdf", bbox_inches="tight"); print("signal-flow diagram written")
+fig.savefig("amc21_signal_flow_revE3.png", dpi=130, bbox_inches="tight"); fig.savefig("amc21_signal_flow_revE3.pdf", bbox_inches="tight"); print("signal-flow diagram written")

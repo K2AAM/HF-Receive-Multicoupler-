@@ -121,7 +121,8 @@ a("C5", CAP, "100p C0G 2%", FP["CK"], {"1": "F2", "2": "GND"}, "KEMET C315C101G1
 a("L2", IND, "270n", FP["LAX"], {"1": "F2", "2": "F3"}, "Bourns 78FR27K-RC (VNA-selected)", gen="LF2")
 a("C6", CAP, "100p C0G 2%", FP["CK"], {"1": "F3", "2": "GND"}, "KEMET C315C101G1G5TA", gen="CF3")
 a("L3", IND, "220n", FP["LAX"], {"1": "F3", "2": "TP"}, "Bourns 78FR22K-RC (VNA-selected)", gen="LF3")
-a("C7", CAP, "43p C0G 5%", FP["CK"], {"1": "TP", "2": "GND"}, "KEMET C325C430JAG5TA", gen="CF4")
+a("C7", CAP, "27p C0G 5%", FP["CK"], {"1": "TP", "2": "CFD"}, "KEMET Goldmax C0G 27 pF 5%, 2.5 mm pitch (candidate; confirm stock)", "Rev E.3: 27 pF (was 43 pF) to absorb the larger input capacitance of the PXT2222A", gen="CF4")
+a("R56", RES, "22", FP["RV"], {"1": "CFD", "2": "GND"}, mfr25("22R"), "Rev E.3 damper, in series with C7. T1's leakage inductance resonates with C7 between about 90 and 220 MHz, where Q1's input lowers the damping; this resistor damps that mode for any leakage from 15 to 200 nH in simulation. Tuning range 10 to 47 ohm. Mounted on end", gen="RCF4")
 D.section("STEP-UP TRANSFORMER AND FOLLOWERS", 9)
 a("T1", ("Device", "Transformer_1P_1S"), "1:2 autotransformer, 8T bifilar", FP["T1L"], {"1": "TP", "2": "GND", "3": "S", "4": "TP"},
   "Fair-Rite 2873000202 (BN-73-202), 8 bifilar turns of AWG 30; footprint takes a larger core",
@@ -130,13 +131,13 @@ a("R1", RES, "220", FP["R"], {"1": "S", "2": "GND"}, mfr25("220R"), "Sets the in
 a("C14", CAP, "1u film", FP["CF"], {"1": "S", "2": "B1C"}, "WIMA MKS2 1.0 uF 63 V, 5 mm pitch (candidate; confirm stock)", gen="CC1")
 a("R2", RES, "4.7k", FP["R"], {"1": "B1C", "2": "VCD"}, mfr25("4K7"), "Bias from the decoupled collector rail", gen="RQ1A")
 a("R3", RES, "5.6k", FP["R"], {"1": "B1C", "2": "GND"}, mfr25("5K6"), gen="RQ1B")
-a("R4", RES, "33", FP["R"], {"1": "B1C", "2": "B1Q"}, mfr25("33R"), "Base stopper: mount at the transistor", gen="RS1")
-a("Q1", QRF, "BFQ19S", FP["QRF"], {"2": "VCD", "1": "B1Q", "3": "E1Q"}, BFQ, gen="XQ1")
-a("R5", RES, "390", FP["R"], {"1": "E1Q", "2": "GND"}, mfr25("390R"), "14 mA", gen="RE1Q")
-a("R6", RES, "22", FP["R"], {"1": "E1Q", "2": "B2Q"}, mfr25("22R"), "Base stopper: mount at the transistor", gen="RS2")
-a("Q2", QRF, "BFQ19S", FP["QRF"], {"2": "VCD", "1": "B2Q", "3": "E2Q"}, BFQ, gen="XQ2")
-a("D26", DIO, "1N4148", FP["D35"], {"2": "E1Q", "1": "B1C"}, "onsemi 1N4148", "FIT ONLY AFTER THE OSCILLATION CHECK (commissioning 4.9). Limits Q1's reverse base-emitter voltage during an overload. Lies beside R4, anode 2.75 mm from Q1's emitter pad. With track inductance in the model the driver oscillates near 600 MHz when this diode's capacitance is present (rev E.2 document, section 2.3)", gen="DBE1")
-a("D27", DIO, "1N4148", FP["D35"], {"2": "E2Q", "1": "E1Q"}, "onsemi 1N4148", "FIT ONLY AFTER THE OSCILLATION CHECK (commissioning 4.9). Limits Q2's reverse base-emitter voltage during an overload. Lies beside R6, anode 2.65 mm from Q2's emitter pad. With track inductance in the model the driver oscillates near 600 MHz when this diode's capacitance is present (rev E.2 document, section 2.3)", gen="DBE2")
+a("R4", RES, "68", FP["RV"], {"1": "B1C", "2": "B1Q"}, mfr25("68R"), "Base stopper, mounted on end beside Q1's base pad. Tuning range 47 to 100 ohm; a ferrite bead can be slipped over the bare lead", gen="RS1")
+a("Q1", QPX, "PXT2222A", FP["QRF"], {"2": "VCD", "3": "B1Q", "1": "E1Q"}, PXT, "14 mA. Rev E.3: PXT2222A in place of the discontinued BFQ19S. PIN 1 IS THE EMITTER", gen="XQ1")
+a("R5", RES, "390", FP["RV"], {"1": "E1Q", "2": "GND"}, mfr25("390R"), "14 mA. Mounted on end", gen="RE1Q")
+a("R6", RES, "22", FP["RV"], {"1": "E1Q", "2": "B2Q"}, mfr25("22R"), "Base stopper, mounted on end beside Q2's base pad. Tuning range 15 to 47 ohm; a ferrite bead can be slipped over the bare lead", gen="RS2")
+a("Q2", QPX, "PXT2222A", FP["QRF"], {"2": "VCD", "3": "B2Q", "1": "E2Q"}, PXT, "39 mA. PIN 1 IS THE EMITTER", gen="XQ2")
+a("D26", DIO, "1N4148", FP["D35"], {"2": "E1Q", "1": "B1C"}, "onsemi 1N4148", "Limits Q1's reverse base-emitter voltage during an overload. Anode 3 mm from Q1's emitter pad, cathode on the far side of the stopper R4. Fitted by default from rev E.3 (with the PXT2222A the model is stable with it in place)", gen="DBE1")
+a("D27", DIO, "1N4148", FP["D35"], {"2": "E2Q", "1": "E1Q"}, "onsemi 1N4148", "Limits Q2's reverse base-emitter voltage during an overload. Anode 3 mm from Q2's emitter pad, cathode on the far side of the stopper R6. Fitted by default from rev E.3", gen="DBE2")
 a("R7", RES, "4.7", FP["R"], {"1": "VCC", "2": "VCD"}, mfr25("4R7"), "Sits across the bus rail with one pad on the VCC rail", gen="RVD")
 a("C15", CAP, "100n X7R", FP["CK"], {"1": "VCD", "2": "GND"}, "KEMET C320C104K5R5TA", "At Q1", gen="CVD")
 a("C24", CAP, "100n X7R", FP["CK"], {"1": "VCD", "2": "GND"}, "KEMET C320C104K5R5TA", "At Q2")
@@ -202,13 +203,13 @@ for i in range(1, 9):
     b = 100 + i * 10; bus = "BUSA" if i <= 4 else "BUSB"
     D.section(f"PORT {i}", 9)
     a(f"C{b}", CAP, "220n film", FP["CF"], {"1": bus, "2": f"PI{i}"}, "WIMA MKS2 0.22 uF 63 V, 5 mm pitch (candidate; confirm stock)", gen=f"CI{i}")
-    a(f"R{b}", RES, "100", FP["R"], {"1": f"PI{i}", "2": f"B{i}"}, mfr25("100R"), "Base stopper: mount at the transistor", gen=f"RI{i}")
+    a(f"R{b}", RES, "100", FP["R"], {"1": f"PI{i}", "2": f"B{i}"}, mfr25("100R"), "Base stopper: mount at the transistor. Tuning range 68 to 150 ohm", gen=f"RI{i}")
     a(f"R{b+1}", RES, "3.3k", FP["R"], {"1": f"B{i}", "2": "VCC"}, mfr25("3K3"), gen=f"RBA{i}")
     a(f"R{b+2}", RES, "4.7k", FP["R"], {"1": f"B{i}", "2": "GND"}, mfr25("4K7"), gen=f"RBB{i}")
     a(f"R{b+3}", RES, "4.7", FP["R"], {"1": "VCC", "2": f"VR{i}"}, mfr25("4R7"), gen=f"RV{i}")
     a(f"C{b+1}", CAP, "100n X7R", FP["CK"], {"1": f"VR{i}", "2": "GND"}, "KEMET C320C104K5R5TA", gen=f"CV{i}")
     a(f"R{b+4}", RES, "0R link", FP["R"], {"1": f"VR{i}", "2": f"VC{i}"}, "wire link / " + mfr25("33R"), "Fit a wire link for the plain stage; 33 ohm for push-pull", gen=f"RCW{i}")
-    a(f"Q{b}", QRF, "BFQ19S", FP["QRF"], {"2": f"VC{i}", "1": f"B{i}", "3": f"E{i}"}, BFQ, "31 mA", gen=f"XQP{i}")
+    a(f"Q{b}", QPX, "PXT2222A", FP["QRF"], {"2": f"VC{i}", "3": f"B{i}", "1": f"E{i}"}, PXT, "32 mA. PIN 1 IS THE EMITTER", gen=f"XQP{i}")
     a(f"Q{b+1}", Q92, "2N4401", FP["Q92"], {"3": f"E{i}", "2": f"SBP{i}", "1": f"SEP{i}"}, N4401, "Current sink", gen=f"QSP{i}")
     a(f"R{b+5}", RES, "33", FP["R"], {"1": f"SEP{i}", "2": "GND"}, mfr25("33R"), gen=f"RSEP{i}")
     a(f"TP{b}", TPS, "1.07V", FP["TP"], {"1": f"SEP{i}"}, "Keystone 5000 (red) or 5001 (black, for GND)", f"Port {i} bias: volts across R{b+5} (33 ohm); 1.07 V = 32 mA, 0.92 to 1.28 V is inside the predicted spread")
@@ -221,13 +222,13 @@ for i in range(1, 9):
     a(f"J{b}", COAX, f"OUT {i}", FP["BNC"], {"1": "PJ1" if i == 1 else f"P{i}", "2": "GND"}, BNC_MPN, "Rear edge" + ("; reaches the amplifier or the bypass line through K6" if i == 1 else ""))
 D.flags = ["GND", "UIN", "VLOG"]      # VLOG is fed through R40 and powers U2: the flag states that the net is driven      # VCC is driven by U1's power-output pin and must not carry a PWR_FLAG as well
 D.paper = ("A1", 841.0, 594.0)
-D.notes = ("Single 8-port board, rev E.2. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
+D.notes = ("Single 8-port board, rev E.3. Net names = sim/amc21/mc2.py node names; SimName field = simulation element.\\n"
            "Relays released: antenna A, attenuator out, both switched filters out. Panel toggles ground the KC lines (J7 pins 3, 5, 7, 9).\\n"
            "Supply: 15 V DC linear wall supply (14.5 to 18 V under load). Relays and LEDs run from the regulated rail through R25. 2 oz copper.\\n"
            "Panel LEDs: anode to LAn, cathode to KCn (commanded state, not contact closure). POWER LED: anode J7-2, cathode J7-1.\\n"
            "Plain port stage: wire link at Rx4, 100 ohm at Rx6, leave Cx2 and Rx7 out. Push-pull option: Rx4 = 33, Rx6 = 1k, Cx2 = 10n, Rx7 = 68.\\n"
            "Defaults: JP1 on 2-3 (LATCH), JP2 on 2-3 (power-off bypass OFF).\\n"
-           "D26 and D27: fit only after the oscillation check in the commissioning manual (step 4.9).\\n"
+           "Rev E.3: all ten followers are PXT2222A (SOT-89, pin 1 = EMITTER, 3 = base: the mirror image of the BFQ19S). D26, D27 fitted. R56 damps the T1 leakage resonance.\\n"
            "Simulated design, hardware unbuilt.")
 # Parts that are not on the board: front panel, harness, enclosure. (qty, item, part, note)
 import mech as _M

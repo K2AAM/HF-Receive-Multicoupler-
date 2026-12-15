@@ -1,0 +1,32 @@
+unmodified netlist: RESULT: PASS
+CAUGHT  K7 spare contact (pin 10) tied to ground, as rev E.1 had it: 1 failure lines; first: FAIL amc21_single: K7 pin 10 is on GND, table says INM
+CAUGHT  K5 second-pole contact (pin 8) tied to ground, as rev E.1 had it: 1 failure lines; first: FAIL amc21_single: K5 pin 8 is on GND, table says BYPA
+CAUGHT  K6 pin 5 straight to ground instead of to R55: 2 failure lines; first: FAIL amc21_single: net BT6 has a single pin [('R55', '1', 'passive')]
+CAUGHT  JP2 pins 1 and 2 exchanged: 2 failure lines; first: FAIL amc21_single: JP2 pin 1 is on BYPL, table says BYPA
+CAUGHT  JP2 pin 3 not grounded (joined to the antenna side): 1 failure lines; first: FAIL amc21_single: JP2 pin 3 is on BYPA, table says GND
+CAUGHT  K6 jack pole contacts exchanged (pins 10 and 8): 2 failure lines; first: FAIL amc21_single: K6 pin 10 is on P1, table says BYPL
+CAUGHT  K7 second pole bypassed: amplifier input wired to the first pole's contact: 2 failure lines; first: FAIL amc21_single: net IN has a single pin [('K2', '4', 'passive')]
+CAUGHT  D26 reversed: 2 failure lines; first: FAIL amc21_single: D26 pin 2 is on B1C, table says E1Q
+CAUGHT  D27 reversed: 2 failure lines; first: FAIL amc21_single: D27 pin 2 is on E1Q, table says E2Q
+CAUGHT  JP1 AUTO and LATCH positions exchanged: 2 failure lines; first: FAIL amc21_single: JP1 pin 1 is on BH, table says VLOG
+CAUGHT  mute diode D19 reversed: 2 failure lines; first: FAIL amc21_single: D19 pin 2 is on MUTEF, table says GATE
+CAUGHT  R55 shorted out (pin 1 to ground): 2 failure lines; first: FAIL amc21_single: net BT6 has a single pin [('K6', '5', 'passive')]
+-- mistakes made in the design table, schematic and netlist regenerated --
+CAUGHT  K5 second pole grounds the bypass line when energized: 4375 failure lines; first: FAIL amc21_single: transitional state {'K1.4': 0, 'K1.9': 0, 'K5.4': 0, 'K5.9': 1, 'K6.4': 0, 'K6.9': 0, 'K7.4': 0, 'K7.9': 0} JP2 on: ANTA joined to GND
+CAUGHT  K7 second pole grounds the amplifier input when released (the rev E.1 arrangement): 9964 failure lines; first: FAIL amc21_single: transitional state {'K1.4': 0, 'K1.9': 0, 'K5.4': 0, 'K5.9': 0, 'K6.4': 0, 'K6.9': 0, 'K7.4': 0, 'K7.9': 0} JP2 on: INM joined to GND
+CAUGHT  K7 first pole grounds the antenna when released: 10255 failure lines; first: FAIL amc21_single: K7 released (0, 0, 0, 0) JP2 on: ANTA and GND should not be joined
+CAUGHT  K6 jack pole contacts exchanged: 181 failure lines; first: FAIL amc21_single: powered (0, 0, 0, 0) JP2 on: PJ1 and P1 should be joined
+CAUGHT  K6 line pole puts the amplifier output on the bypass line: 11583 failure lines; first: FAIL amc21_single: net BT6 has a single pin [('R55', '1', 'passive')]
+CAUGHT  K7 coil returned to ground (always energized, protection defeated): 1 failure lines; first: FAIL amc21_single: K7 coil is on URLY, GND
+CAUGHT  JP2 OFF position joined to the antenna side instead of ground: 1 failure lines; first: FAIL amc21_single: jumper wiring
+CAUGHT  JP1 AUTO and LATCH positions exchanged: 1 failure lines; first: FAIL amc21_single: jumper wiring
+CAUGHT  mute diode D19 reversed: 1 failure lines; first: FAIL amc21_single: D19 must have its anode on GATE and cathode on MUTEF
+CAUGHT  D26 reversed: 1 failure lines; first: FAIL amc21_single: D26 connections do not match the simulation ([('e1q', 'B1C'), ('b1c', 'E1Q')])
+CAUGHT  D27 across Q1 instead of Q2: 1 failure lines; first: FAIL amc21_single: D27 connections do not match the simulation ([('e2q', 'E1Q'), ('e1q', 'B1C')])
+CAUGHT  R55 is 5.1 k instead of 51 ohm: 1 failure lines; first: FAIL amc21_single: R55 (bypass-line termination) is 5100.0 ohm, expected 47 to 56
+CAUGHT  Q1 drawn with the BFQ19S pin order (base on pin 1, emitter on pin 3): 1 failure lines; first: FAIL amc21_single: Q1 connections do not match the simulation ([('vcd', 'VCD'), ('b1q', 'E1Q'), ('e1q', 'B1Q')])
+CAUGHT  every port transistor drawn with the BFQ19S pin order: 8 failure lines; first: FAIL amc21_single: Q110 connections do not match the simulation ([('vc1', 'VC1'), ('b1', 'E1'), ('e1', 'B1')])
+CAUGHT  damper R56 bypassed: C7 returned straight to ground: 2 failure lines; first: FAIL amc21_single: net CFD has a single pin [('R56', '1', 'passive')]
+CAUGHT  damper R56 is 220 ohm instead of 22: 1 failure lines; first: FAIL amc21_single: R56 value 220 differs from simulation RCF4 = 22
+CAUGHT  Q1 stopper R4 is 6.8 ohm instead of 68: 1 failure lines; first: FAIL amc21_single: R4 value 6.8 differs from simulation RS1 = 68
+ALL MUTATIONS CAUGHT

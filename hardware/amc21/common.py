@@ -28,6 +28,8 @@ CONN2 = ("Connector_Generic", "Conn_01x02"); COAX = ("Connector", "Conn_Coaxial"
 BNC_MPN = "Amphenol RF 031-5431-10RFX"; RLY_MPN = "KEMET EC2-12NU (12 V non-latching, 1028 ohm coil)"; TPS = ("Connector", "TestPoint"); MHS = ("Mechanical", "MountingHole_Pad")
 def mfr25(v): return f"Yageo MFR-25FBF52-{v}"
 BFQ = "Infineon BFQ19SH6327XTSA1"; N4401 = "onsemi 2N4401BU"
+QPX = ("Device", "Q_NPN_ECB")            # PXT2222A SOT-89: 1 = E, 2 = C (and tab), 3 = B, per the Nexperia data sheet of 2026-10-20: the mirror image of the BFQ19S
+PXT = "Nexperia PXT2222A"
 
 class Design:
     def __init__(self, name, title, comment):

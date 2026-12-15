@@ -90,7 +90,7 @@ dim(ax, T, by + 20, bx, by + 20, f"{M.SPARE_W:.0f} spare"); dim(ax, bx + 60, T, 
 ax.text(6, by + 70, f"Insertion: fit the plate to the two antenna\nBNCs (nuts finger tight). Lower the board\nat least {M.SIDE_OFFSET:.0f} mm left and {M.SLIDE:.0f} mm forward of\nits final position. Slide it right until the plate\nmeets the side wall, then back {M.SLIDE:.0f} mm into the\nrear holes. Fit rear nuts, standoff screws,\nthen the six plate screws.", fontsize=8)
 fig.savefig("panel/chassis_drilling.png", dpi=140, bbox_inches="tight"); fig.savefig("panel/chassis_drilling.pdf", bbox_inches="tight"); plt.close(fig)
 # ------------------------------------------------------------------ wiring
-fig, ax = plt.subplots(figsize=(15, 8.6)); setup(ax, "FRONT-PANEL WIRING, revision E.2. J7 = 2x5 shrouded header on the board; 10-way ribbon, wire n = pin n. Everything right of the dashed line is on the panel.", (0, 150), (-4, 86))
+fig, ax = plt.subplots(figsize=(15, 8.6)); setup(ax, "FRONT-PANEL WIRING, revision E.3. J7 = 2x5 shrouded header on the board; 10-way ribbon, wire n = pin n. Everything right of the dashed line is on the panel.", (0, 150), (-4, 86))
 PIN = {1: ("GND", "0.2"), 2: ("POWER LED +  (R13 3.3k from the relay supply)", "g"), 3: ("KC1  K1 coil return", "b"), 4: ("LA1  (R19 3.3k from the relay supply)", "r"), 5: ("KC2  K2 coil return", "b"),
        6: ("LA2  (R20 3.3k)", "#c9a000"), 7: ("KC3  K3 coil return", "b"), 8: ("LA3  (R21 3.3k)", "#c9a000"), 9: ("KC4  K4 coil return", "b"), 10: ("LA4  (R22 3.3k)", "#c9a000")}
 yp = {n: 80 - 7.2 * (n - 1) for n in PIN}

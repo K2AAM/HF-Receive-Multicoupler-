@@ -1,4 +1,4 @@
-"""Distributor order files from the design tables (revision E.2). Works with DigiKey's and Mouser's BOM upload tools, which match on
+"""Distributor order files from the design tables (revision E.3). Works with DigiKey's and Mouser's BOM upload tools, which match on
 manufacturer part number and quantity. Writes:
   order/order_upload.csv      lines with an exact manufacturer part number
   order/order_to_choose.csv   lines where the design names a type but not an exact part number, and items not sold by either distributor
@@ -6,7 +6,7 @@ Part numbers come from design_single.py. For prices and stock see make_costed_bo
 import csv, collections, os, re, design_single
 D = design_single.D; os.makedirs("order", exist_ok=True)
 EXACT = re.compile(r"^(Amphenol RF|Bourns|Keystone|KEMET|Yageo|onsemi|Infineon|Panasonic|Same Sky \(CUI\)|Littelfuse|TI|Fair-Rite|C&K|E-Switch|Vishay|Kingbright|Hammond) ([A-Za-z0-9][A-Za-z0-9/\-.]+)")
-SPARE = {"BFQ19SH6327XTSA1": 5, "2N4401BU": 2, "EC2-12NU": 1, "1N4148": 5, "2N7000": 1, "LM339N": 1, "LM2940CT-12/NOPB": 1, "RUEF090": 1, "031-5431-10RFX": 1}
+SPARE = {"PXT2222A,115": 5, "2N4401BU": 2, "EC2-12NU": 1, "1N4148": 5, "2N7000": 1, "LM339N": 1, "LM2940CT-12/NOPB": 1, "RUEF090": 1, "031-5431-10RFX": 1}
 MFR = {"Same Sky (CUI)": "Same Sky", "TI": "Texas Instruments"}
 up = collections.OrderedDict(); choose = []
 def add(mpn_text, qty, refs, desc):
