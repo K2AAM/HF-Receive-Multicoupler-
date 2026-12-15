@@ -27,46 +27,52 @@ rel = open(os.path.join(HW, "relay_report_revE2.md")).read(); i = rel.index("| J
 TL = json.load(open(os.path.join(HW, "tracelen_revE2.json")))
 V["D28_MM"] = f1(TL["E2Q"]["paths_mm"]["Q3 collector to D28 cathode (sink clamp, rev E.2)"] + TL["SBD"]["paths_mm"]["Q3 base to D28 anode (sink clamp, rev E.2)"], 0)
 
-# ---------------------------------------------------------------- stability
-if have('stab') or not DRY:
-    S = J("stab"); V["LD28"] = f1(S["track_model"]["D28_loop_nH"], 0)
-    rows = []; allconv = True; worst = 0; negre = []
-    for r in S["cases"]:
-        nc = r["kick_cases_not_converged"]; fb = r["kick_cases_needing_fallback"]; allconv &= not nc; worst = max(worst, r["kick_worst"] or 0)
-        if r.get("min_re_z_ohm", 1) <= 0: negre.append(r["case"])
-        rows.append((r["case"], f"{r['min_re_z_ohm']:.2f} at {r['f_MHz']:.0f} MHz" if "min_re_z_ohm" in r else "screen failed", f"{r['kick_worst']:.4f}" if r["kick_worst"] is not None else "none ran", f"{r['kick_cases_run']} of 12",
-                     ("all on the first setting" if not fb and not nc else "; ".join(f"{k}: {v}" for k, v in fb.items()) + ("; **not converged: " + ", ".join(nc) + "**" if nc else ""))))
-    V["TABLE_STAB"] = md(["Case", "Lowest real part of impedance, ohm", "Worst kick ratio (late / early)", "Kick cases run", "Solver"], rows)
-    rows = []; e1case_ok = True
-    for r in S["e1_nonconvergent_case"]:
-        ran = [x for x in r["settings"] if x["ran"]]; vals = [x["late_over_early"] for x in ran]
-        rows.append((r["case"], r["kick"], "; ".join(f"{x['setting']}: " + (f"{x['late_over_early']:.5f}" if x["ran"] else f"stopped at {x['stopped_at_s']*1e9:.2f} ns" if x["stopped_at_s"] else "stopped") for x in r["settings"]), f"{min(vals):.5f} to {max(vals):.5f}" if vals else "none"))
-        if "E.2 tracks" in r["case"] and not ran: e1case_ok = False
-    V["TABLE_KICKALL"] = md(["Circuit", "Kick case", "Result for each solver setting (late / early ratio)", "Range of the settings that ran"], rows)
-    nonconv = [(r["case"], r["kick_cases_not_converged"]) for r in S["cases"] if r["kick_cases_not_converged"]]
-    e2rows = [r for r in S["cases"] if not r["case"].startswith(("BEFORE", "no track"))]
-    V["STAB_VERDICT"] = ("Every kick case converged with at least one solver setting; real part of the impedance positive in every condition" if allconv and not negre else
-                         "Real part positive everywhere; " + "; ".join(f"{c}: {', '.join(k)}" for c, k in nonconv) + " did not converge and remain open" if not negre else "NEGATIVE REAL PART in: " + ", ".join(negre))
-    stall = [x for r in S["e1_nonconvergent_case"] for x in r["settings"] if not x["ran"]]
-    V["STAB_TEXT"] = (f"Across the E.2 rows the real part of the impedance stays positive (lowest {min(r['min_re_z_ohm'] for r in e2rows):.2f} ohm) and the worst kick ratio is {max(r['kick_worst'] for r in e2rows):.4f}: "
-                      "ringing has died to under one percent of its early size 50 ns after the kick. " +
-                      ("Where a solver setting stopped, it stopped with \"timestep too small\" at the leading edge of the 0.1 ns kick; the other settings ran the same case and agree with each other to the figures shown. "
-                       "The non-convergence is therefore a numerical stall of one integration setting on a very fast edge, not a sign of an unstable circuit. " if stall else
-                       "Every solver setting ran the E.1 case on the E.2 netlist; the stall seen in E.1 does not recur. ") +
-                      ("**Every kick case in every row converged with at least one setting.** " if allconv else "**Cases that did not converge with any setting are listed in the table and remain open.** ") +
-                      "The E.1 routing, by the same model, is also stable: the long diode branches were a layout fault and a pickup risk, not an oscillation. "
-                      "Doubling every E.2 length, or leaving D28 out, does not change the conclusion. "
-                      "This screen uses an approximate transistor model: the bench check for oscillation (commissioning 4.6, 5.7) is still required.")
-else:
-    V.update({'LD28': '(pending)', 'TABLE_STAB': '(pending)', 'TABLE_KICKALL': '(pending)', 'STAB_VERDICT': '(pending)', 'STAB_TEXT': '(pending)'})
+# ---------------------------------------------------------------- stability and the oscillation with D26 / D27
+S = J("stab"); V["LD28"] = f1(S["track_model"]["D28_loop_nH"], 0)
+O = J("osc"); assert not [r for r in O if "error" in r], [r for r in O if "error" in r]
+V["TABLE_OSC"] = md(["Netlist", "Rings most at", "Peak to peak, mV: 5-15 ns / 50-60 ns / 110-120 ns", "Verdict"],
+                    [(r["case"].replace("  the same", "... the same"), r["node"], " / ".join(f"{x:.3g}" for x in r["pp_mV_early_mid_late"]), f"**oscillates**, {r['f_MHz']:.0f} MHz" if r["oscillates"] else "dies away") for r in O])
+by = {r["case"]: r for r in O}
+# the prose in section 2.3 states these as facts: fail the build if the results say otherwise
+assert by["E.2 tracks, D26 and D27 fitted, as designed"]["oscillates"] and by["  the same with no kick at all"]["oscillates"] and not by["E.2 tracks, D26 and D27 LEFT OUT"]["oscillates"] and not by["no track model, D26 and D27 fitted (how E.1 was analysed)"]["oscillates"]
+assert by["cause: diodes replaced by 3 pF capacitors"]["oscillates"] and by["cause: diodes replaced by 1 pF capacitors"]["oscillates"] and not by["cause: diodes given 0.05 pF junction capacitance"]["oscillates"]
+assert by["E.2 tracks, only D26 fitted"]["oscillates"] and by["E.2 tracks, only D27 fitted"]["oscillates"] and by["model: rev E.1 track lengths"]["oscillates"] and all(r["oscillates"] for r in O if r["case"].startswith(("tried:", "model:")))
+rows = []
+for r in S["cases"]:
+    nc = r["kick_cases_not_converged"]; fb = r["kick_cases_needing_fallback"]; kw = r["kick_worst"]
+    rows.append((r["case"], f"{r['min_re_z_ohm']:.2f} at {r['f_MHz']:.0f} MHz" if "min_re_z_ohm" in r else "screen failed", ("none ran" if kw is None else f"{kw:.4f}" if kw < 1 else f"**{kw:.1f}: growing**"), f"{r['kick_cases_run']} of 12",
+                 ("first setting for all" if not fb and not nc else f"{len(fb)} needed a second setting" + ("; **not converged: " + ", ".join(nc) + "**" if nc else ""))))
+V["TABLE_STAB"] = md(["Case (E.2 tracks unless it says otherwise)", "Lowest real part of impedance at the jacks, ohm", "Worst kick ratio (late / early)", "Kick cases run", "Solver"], rows)
+out = [r for r in S["cases"] if r["case"].startswith("D26, D27 out")]; fit = [r for r in S["cases"] if r["case"].startswith("D26, D27 FITTED")]
+out_ok = all(r["kick_worst"] is not None and r["kick_worst"] < 1 and not r["kick_cases_not_converged"] and r.get("min_re_z_ohm", -1) > 0 for r in out)
+bad = [r for r in out if not (r["kick_worst"] is not None and r["kick_worst"] < 1 and not r["kick_cases_not_converged"])]
+V["STAB_TEXT"] = ((f"With D26 and D27 out, every one of the {sum(r['kick_cases_run'] for r in out)} kick cases in the {len(out)} rows converged and dies away: worst ratio {max(r['kick_worst'] for r in out):.3f}, "
+                   f"against {max(r['kick_worst'] for r in S['cases'] if r['case'].startswith('D26, D27 fitted, no track')):.4f} without the track model. "
+                   "The ringing is at 700 to 800 MHz and decays with a time constant of roughly 15 ns: stable in the model, but a lightly damped resonance, not a comfortable margin. " if out_ok else
+                   "**With D26 and D27 out the model is not stable in every row**: " + "; ".join(f"{r['case']} (worst ratio {r['kick_worst']}, not converged {r['kick_cases_not_converged']})" for r in bad) + ". ") +
+                  "The real part of the impedance seen at the jacks is positive in every row, including the rows that oscillate: **that screen looks only at the connectors and does not see an oscillation inside the driver**. Its minimum is the same 0.01 ohm in all twelve rows, at the 10 GHz end of the sweep where the model's capacitances have all but shorted the port, so it is the edge of the sweep and not a measure of margin. The screen is kept for continuity with E.1 and carries no weight in the assessment. "
+                  f"With the diodes fitted the kick ratio is {min(r['kick_worst'] for r in fit):.1f} to {max(r['kick_worst'] for r in fit):.1f} (the ringing is growing, as in the table above). "
+                  "The bench check for oscillation (commissioning 4.6 and 4.9) is required whatever these numbers say.")
+V["_STAB_OUT_OK"] = out_ok
+rows = []
+for r in S["e1_nonconvergent_case"]:
+    ran = [x for x in r["settings"] if x["ran"]]; vals = [x["late_over_early"] for x in ran]
+    rows.append((r["case"], "; ".join(f"{x['setting']}: " + (f"{x['late_over_early']:.5f}" if x["ran"] else f"stopped at {x['stopped_at_s']*1e9:.1f} ns" if x["stopped_at_s"] else "stopped") for x in r["settings"]), f"{min(vals):.5f} to {max(vals):.5f}" if vals else "none ran"))
+V["TABLE_KICKALL"] = md(["Circuit", "Late / early ratio for each solver setting", "Range of the settings that ran"], rows)
+e1c = S["e1_nonconvergent_case"][0]; st = [x for x in e1c["settings"] if not x["ran"]]; rn = [x for x in e1c["settings"] if x["ran"]]
+assert rn, "the E.1 case ran with no setting"
+V["KICKALL_TEXT"] = (f"On the E.1 circuit (first row) {len(st)} of the {len(e1c['settings'])} settings stop with \"timestep too small\" a few tens of nanoseconds into the run; the other {len(rn)} run it and agree "
+                     f"({min(x['late_over_early'] for x in rn):.5f} to {max(x['late_over_early'] for x in rn):.5f}). The settings that stop are the two that use trapezoidal integration; Gear integration gets through. "
+                     "So the E.1 non-convergence was a numerical stall, not a circuit event, and that open item is closed. It was also beside the point: that netlist had no track inductance in it." if st else
+                     "Every solver setting ran the E.1 case; the stall reported in E.1 did not recur here.")
 
 # ---------------------------------------------------------------- track model effect
-if have('trk') or not DRY:
-    T = J("trk")
-    V["TABLE_TRK"] = md(["Netlist", "Gain 1 / 7 / 30 MHz, dB", "Input return loss 1 / 7 / 30 MHz, dB", "IIP3 at 7 MHz, dBm", "IIP2 at 7 MHz, dBm"],
-                        [(r["case"], " / ".join(f1(r["gain"][i], 2) for i in (1, 2, 4)), " / ".join(f1(-r["s11"][i], 1) for i in (1, 2, 4)), f1(r.get('iip3_7MHz')), f1(r.get("iip2_7MHz"))) for r in T])
-else:
-    V.update({'TABLE_TRK': '(pending)'})
+T = J("trk")
+V["TABLE_TRK"] = md(["Netlist", "Gain 1 / 7 / 30 MHz, dB", "Input return loss 1 / 7 / 30 MHz, dB"],
+                    [(r["case"], " / ".join(f1(r["gain"][i], 2) for i in (1, 2, 4)), " / ".join(f1(-r["s11"][i], 1) for i in (1, 2, 4))) for r in T])
+t0, t2, t1 = T[0], T[1], T[2]
+V["TRK_TEXT"] = (f"The track model lowers the input return loss at 30 MHz from {-t0['s11'][4]:.1f} to {-t2['s11'][4]:.1f} dB and lifts the gain at 30 MHz by {t2['gain'][4] - t0['gain'][4]:.2f} dB. "
+                 f"The E.1 routing by the same model gives {-t1['s11'][4]:.1f} dB, so the longer R4 to C14 run costs {t2['s11'][4] - t1['s11'][4]:.1f} dB of return loss. Treat {-t2['s11'][4]:.0f} dB, not the figure in section 9, as the expected input return loss at 30 MHz.")
 
 # ---------------------------------------------------------------- stress
 ST = [r for r in J("stress") + J("stress8") if "error" not in r]
@@ -88,17 +94,33 @@ def worst(q, p, sel=lambda r: stt.base(r) and not r["fe"].get("att")):
 qib = lambda r: max(r["q1"]["Ib_fwd_pk_mA"], r["q1"]["Ib_rev_pk_mA"]); qib2 = lambda r: max(r["q2"]["Ib_fwd_pk_mA"], r["q2"]["Ib_rev_pk_mA"], r["port1"]["Ib_fwd_pk_mA"], r["port1"]["Ib_rev_pk_mA"]); qpv = lambda r: r["port1"]["Vbe_rev_pk_V"]; q2c = lambda r: r["q2"]["Ic_pk_mA"]; qpc = lambda r: r["port1"]["Ic_pk_mA"]; qcl = lambda r: r["clamp_Ipk_mA"]; qca = lambda r: r["clamp_string_avg_mA"]
 LV = (20, 21, 24, 27, 30, 37)
 def verdict(v, lim): return "inside" if v <= lim else f"**{v/lim:.1f} x the rating**"
-rd = [("Q1 base current, larger of the two directions (21 mA)",) + tuple(f"{worst(qib, p):.0f} mA: {verdict(worst(qib, p), 21)}" for p in LV),
-      ("Q2 and port follower base current, either direction (21 mA)",) + tuple(f"{worst(qib2, p):.0f} mA: {verdict(worst(qib2, p), 21)}" for p in LV),
+rd = [("Q1 base current, larger of the two directions (21 mA)",) + tuple(f"{worst(qib, p):.1f} mA: {verdict(worst(qib, p), 21)}" for p in LV),
+      ("Q2 and port follower base current, either direction (21 mA)",) + tuple(f"{worst(qib2, p):.1f} mA: {verdict(worst(qib2, p), 21)}" for p in LV),
       ("Q2 collector current (210 mA), eight ports where run",) + tuple(f"{worst(q2c, p):.0f} mA: {verdict(worst(q2c, p), 210)}" for p in LV),
       ("Port follower collector current (210 mA)",) + tuple(f"{worst(qpc, p):.0f} mA: {verdict(worst(qpc, p), 210)}" for p in LV),
       ("Port follower reverse base-emitter voltage (3 V)",) + tuple(f"{worst(qpv, p):.2f} V: {verdict(worst(qpv, p), 3)}" for p in LV),
       ("Q1 and Q2 reverse base-emitter voltage (3 V), with D26 and D27",) + tuple(f"{max(worst(lambda r: r['q1']['Vbe_rev_pk_V'], p), worst(lambda r: r['q2']['Vbe_rev_pk_V'], p)):.2f} V: inside" for p in LV),
       ("Clamp diode repetitive peak (450 mA)",) + tuple(f"{worst(qcl, p):.0f} mA: {verdict(worst(qcl, p), 450)}" for p in LV),
       ("Clamp diode average (150 mA)",) + tuple(f"{worst(qca, p):.0f} mA: {verdict(worst(qca, p), 150)}" for p in LV)]
-V["TABLE_STRESS_READING"] = md(["Stress (rating)"] + [f"+{p} dBm" for p in LV], rd) + "\n\nPad out; worst over every frequency and filter state run at that level. The clamp figures at +37 dBm last only until K7 opens; against the surge ratings (1 A for 1 ms) the peak is inside, against the repetitive rating it is not."
+V["TABLE_STRESS_READING"] = md(["Stress (rating)"] + [f"+{p} dBm" for p in LV], rd) + "\n\nPad out; worst over every frequency and filter state run at that level. The clamp figures at +37 dBm last only until K7 opens; against the surge ratings (1 A for 1 ms) the peak is inside, against the repetitive rating it is not. Q2's collector current was run with eight ports at +20, +24, +27 and +30 dBm only; the +21 and +37 dBm entries are two-port runs, which understate it (compare +20 with +21 dBm)."
 # highest level at which every one of these is inside its rating
 ok = [p for p in LV if worst(qib, p) <= 21 and worst(qib2, p) <= 21 and worst(q2c, p) <= 210 and worst(qpc, p) <= 210 and worst(qpv, p) <= 3 and worst(qcl, p) <= 450 and worst(qca, p) <= 150]; V["_L_OK"] = max(ok)
+# D26 and D27 left out
+ND = [r for r in J("stressnd") if "error" not in r]; assert len(ND) >= 48, len(ND)
+ndw = lambda q, p: max(q(r) for r in ND if r["pin"] == p); NL = (21, 24, 27, 30)
+qv1 = lambda r: r["q1"]["Vbe_rev_pk_V"]; qv2 = lambda r: r["q2"]["Vbe_rev_pk_V"]
+V["TABLE_STRESS_ND"] = md(["Stress, D26 and D27 not fitted"] + [f"+{p} dBm" for p in NL], [
+    ("Q1 reverse base-emitter voltage, V",) + tuple(f"{ndw(qv1, p):.2f}" for p in NL), ("Q2 reverse base-emitter voltage, V",) + tuple(f"{ndw(qv2, p):.2f}" for p in NL), ("Port follower reverse base-emitter voltage, V",) + tuple(f"{ndw(qpv, p):.2f}" for p in NL),
+    ("Q1 base current peak, forward / reverse, mA",) + tuple(f"{ndw(lambda r: r['q1']['Ib_fwd_pk_mA'], p):.0f} / {ndw(lambda r: r['q1']['Ib_rev_pk_mA'], p):.0f}" for p in NL),
+    ("Q2 base current peak, forward / reverse, mA",) + tuple(f"{ndw(lambda r: r['q2']['Ib_fwd_pk_mA'], p):.0f} / {ndw(lambda r: r['q2']['Ib_rev_pk_mA'], p):.0f}" for p in NL),
+    ("Q1 / Q2 collector current peak, mA",) + tuple(f"{ndw(lambda r: r['q1']['Ic_pk_mA'], p):.0f} / {ndw(q2c, p):.0f}" for p in NL), ("Port follower collector current peak, mA",) + tuple(f"{ndw(qpc, p):.0f}" for p in NL)]) + f"\n\nRuns behind this table: {len(ND)} (0.1, 1.8, 7 and 28 MHz; filters out, HPF in, both in)."
+V["TABLE_READING_ND"] = md(["Stress (rating), D26 and D27 not fitted"] + [f"+{p} dBm" for p in NL], [
+    ("Q1 reverse base-emitter voltage (3 V)",) + tuple(f"{ndw(qv1, p):.2f} V: {verdict(ndw(qv1, p), 3)}" for p in NL), ("Q2 reverse base-emitter voltage (3 V)",) + tuple(f"{ndw(qv2, p):.2f} V: {verdict(ndw(qv2, p), 3)}" for p in NL),
+    ("Q1 base current, either direction (21 mA)",) + tuple(f"{ndw(qib, p):.1f} mA: {verdict(ndw(qib, p), 21)}" for p in NL), ("Q2 and port follower base current, either direction (21 mA)",) + tuple(f"{ndw(qib2, p):.1f} mA: {verdict(ndw(qib2, p), 21)}" for p in NL),
+    ("Port follower reverse base-emitter voltage (3 V)",) + tuple(f"{ndw(qpv, p):.2f} V: {verdict(ndw(qpv, p), 3)}" for p in NL)])
+okn = [p for p in NL if ndw(qv1, p) <= 3 and ndw(qv2, p) <= 3 and ndw(qib, p) <= 21 and ndw(qib2, p) <= 21 and ndw(qpv, p) <= 3 and ndw(q2c, p) <= 210]; V["_L_OK_ND"] = max(okn) if okn else None
+V["L_OK_ND"] = f"+{max(okn)}" if okn else "below +21"
+V["ND_30_TEXT"] = f"Q1 and Q2 see {ndw(qv1, 30):.1f} V and {ndw(qv2, 30):.1f} V of reverse base-emitter voltage against a 3 V rating"
 slow = {r["pin"]: r for r in ST if "after 6 ms" in r["case"]}; V["VBE_6MS_30"] = f1(slow[30]["port1"]["Vbe_rev_pk_V"], 1); V["VBE_6MS_37"] = f1(slow[37]["port1"]["Vbe_rev_pk_V"], 1)
 V["D26_30"] = f"{max(worst(lambda r: r['d26_Ipk_mA'], 30), worst(lambda r: r['d27_Ipk_mA'], 30)):.0f}"; V["D26_37"] = f"{max(worst(lambda r: r['d26_Ipk_mA'], 37), worst(lambda r: r['d27_Ipk_mA'], 37)):.0f}"
 V["T1V_30"] = f1(worst(lambda r: r["t1_primary_Vpk"], 30)); lf = lambda p: max(r["t1_flux_peak_mT"] for r in ST if stt.base(r) and r["f"] == 1e5 and r["pin"] == p and not r["fe"].get("att"))
@@ -200,6 +222,9 @@ V["TABLE_PERF"] = md(["Parameter", "Target", "E.1 (simulated)", "E.2 (simulated)
     ("IIP2 at 7 MHz, dBm", "none given", P1["iip2"], P2["iip2"], ""), ("Second / third harmonic at 0 dBm, dBc", "", P1["hd"], P2["hd"], ""), ("Input 1 dB compression, dBm", "", P1["p1db"], P2["p1db"], ""),
     ("Supply current of the amplifier, mA", "", P1["itot"], P2["itot"], "relays, logic and LEDs extra"), ("Analogue only; two-layer 2 oz board; same Hammond enclosure", "yes", "yes", "yes", "no microcontroller, no switching regulator")])
 V["ISO_TEXT"] = P2["iso_txt"].replace("CADJ ", "")
+NB = {r["case"]: r for r in J("nodbe") if "error" not in r}; w7, o7, w28, o28 = NB["with D26 and D27"], NB["without D26 and D27"], NB["with, 28 MHz"], NB["without, 28 MHz"]
+V["PERF_ND_TEXT"] = (f"The table is for the circuit as drawn, D26 and D27 fitted. With them left out the two-tone results are the same: IIP3 {o7['iip3']:.2f} against {w7['iip3']:.2f} dBm at 7 MHz and {o28['iip3']:.2f} against {w28['iip3']:.2f} dBm at 28 MHz, "
+                     f"IIP2 {o7['iip2']:.2f} against {w7['iip2']:.2f} dBm. The diodes are reverse-biased in normal operation and contribute nothing to gain, match or noise.")
 to = J("tol"); V["TABLE_TOL"] = (f"Tolerance spread, {to['runs']} runs ({to['tolerances']}): gain at 7 MHz {to['gain_min'][2]:.2f} to {to['gain_max'][2]:.2f} dB; input return loss, worst run, {-to['s11_worst_out']:.1f} dB with pad and filters out, "
                                  f"{-to['s11_worst_pad']:.1f} dB with the pad in, {-to['s11_worst_filters_7MHz_up']:.1f} dB with both filters in from 7 MHz up.")
 V["LIN_OUT"] = P2["lin"]; V["LIN_IN"] = P2["lin1"]; V["P1DB_OUT"] = "+" + P2["p1db"] + " dBm"; V["P1DB_IN"] = ("+" + P2["p1db_in"] + " dBm") if P2["p1db_in"][0].isdigit() else f"about +{float(P2['p1db']) + 10:.0f} dBm (10 dB above the pad-out figure; the pad-in sweep stops below it)"
@@ -221,4 +246,5 @@ missing = sorted(set(re.findall(r"@@(\w+)@@", txt)) - set(V)); assert not missin
 txt = re.sub(r"@@(\w+)@@", lambda m: str(V[m.group(1)]), txt); assert "@@" not in txt
 open("/tmp/amc21-revE2.draft.md" if DRY else os.path.join(DOCS, "amc21-revE2.md"), "w").write(txt)
 print("docs/amc21-revE2.md written:", len(txt.splitlines()), "lines")
+print("without D26 / D27:", V["_L_OK_ND"], "dBm |", V["ND_30_TEXT"])
 print("highest level with every checked stress inside its rating (pad out):", V["_L_OK"], "dBm | Q1 base current by level:", {k: round(v, 1) for k, v in V["_Q1IB"].items()}, "| Q2 with eight ports:", {k: round(v) for k, v in V["_E8"].items()})

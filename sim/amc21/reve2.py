@@ -7,7 +7,8 @@ The LM339, TL431, 2N7000, relay coil and relay contact motion in the protection 
 New in E.2: stab (track parasitics from the routed board, every kick case reported, extended solver ladder), stress (component stress under
 overload), sense at 28 MHz with two diode recovery times, bypass (R55 termination, JP2 on / off), logic (LATCH default, reset during mute,
 brownout while latched, power cycling), mute (timing budget), trip (power-up into an overload, closed loop with K7), trk (effect of the tracks),
-d28 (what the sink clamp diode costs in normal operation).
+d28 (what the sink clamp diode costs in normal operation), osc (the oscillation the track model shows with D26 and D27 fitted, its cause,
+and every remedy tried), stressnd (the stress runs with D26 and D27 left out).
 Usage: python3 reve2.py part [part ...]
 Results: results_e2_<part>.json and plots_e2/*.png"""
 import mc2, stab, copy, json, os, sys, re, itertools, numpy as np
@@ -166,14 +167,15 @@ def _kickall(a):
     name, fe, upd, inp, il, ld = a; return dict(case=name, kick=f"input {il}, loads {ld}", settings=kick_one(P_(fe, **upd), inp, ld, every=True))
 def part_stab(ex):
     T2, T1 = trk_board("E2"), trk_board("E1"); full = dict(att=1, bsf=1, hpf=1); B = dict(TRK=T2, LD28=ld28())      # E.2 as routed: driver tracks and the D28 loop
-    cases = [("everything bypassed", dict(), B), ("pad and both filters in", full, B), ("AM reject in", dict(bsf=1), B), ("HPF in", dict(hpf=1), B),
-             ("everything bypassed, 60 C", dict(), dict(B, TEMP=60)), ("everything bypassed, rail 12.6 V", dict(), dict(B, VCC=12.6)),
-             ("E.2 track lengths doubled", dict(), dict(TRK={k: (v if isinstance(v, str) else 2*v) for k, v in T2.items()}, LD28=2*ld28())), ("E.2 tracks, D28 left out", dict(), dict(TRK=T2, NOBAKER=1)),
-             ("BEFORE: rev E.1 track lengths (no D28), everything bypassed", dict(), dict(TRK=T1, NOBAKER=1)), ("no track model, everything bypassed", dict(), {})]
+    ND = dict(B, NODBE=1)      # D26 and D27 left out
+    cases = [("D26, D27 out: everything bypassed", dict(), ND), ("D26, D27 out: pad and both filters in", full, ND), ("D26, D27 out: AM reject in", dict(bsf=1), ND), ("D26, D27 out: HPF in", dict(hpf=1), ND),
+             ("D26, D27 out: everything bypassed, 60 C", dict(), dict(ND, TEMP=60)), ("D26, D27 out: everything bypassed, -10 C", dict(), dict(ND, TEMP=-10)), ("D26, D27 out: rail 12.6 V", dict(), dict(ND, VCC=12.6)),
+             ("D26, D27 out: track lengths doubled", dict(), dict(TRK={k: (v if isinstance(v, str) else 2*v) for k, v in T2.items()}, LD28=2*ld28(), NODBE=1)), ("D26, D27 out: D28 also out", dict(), dict(TRK=T2, NOBAKER=1, NODBE=1)),
+             ("D26, D27 FITTED: everything bypassed", dict(), B), ("D26, D27 FITTED: rev E.1 track lengths, no D28", dict(), dict(TRK=T1, NOBAKER=1)), ("D26, D27 fitted, no track model (the E.1 method)", dict(), {})]
     R = dict(track_model=dict(L_nH_per_mm=mc2.TRK_L*1e9, C_pF_per_mm=mc2.TRK_C*1e12, lead_nH=mc2.LEAD_L*1e9, E2_mm=T2, E1_mm=T1, D28_loop_nH=ld28()*1e9), cases=list(ex.map(_stab, cases)))
     # the case that did not converge in rev E.1 (pad and both filters in, inductive source, capacitive loads): every solver setting, with and without the track model
-    R['e1_nonconvergent_case'] = list(ex.map(_kickall, [("pad and both filters in, E.2 tracks", full, B, KICK_IN[0][0], "inductive", "cap"), ("pad and both filters in, no track model", full, {}, KICK_IN[0][0], "inductive", "cap"),
-                                                        ("pad and both filters in, no track model, no D28 (the E.1 circuit)", full, dict(NOBAKER=1), KICK_IN[0][0], "inductive", "cap"), ("everything bypassed, E.2 tracks", dict(), B, KICK_IN[0][0], "inductive", "cap")]))
+    R['e1_nonconvergent_case'] = list(ex.map(_kickall, [("pad and both filters in, no track model, no D28 (the E.1 circuit)", full, dict(NOBAKER=1), KICK_IN[0][0], "inductive", "cap"), ("pad and both filters in, no track model", full, {}, KICK_IN[0][0], "inductive", "cap"),
+                                                        ("pad and both filters in, E.2 tracks, D26 and D27 out", full, ND, KICK_IN[0][0], "inductive", "cap")]))
     save("stab", R)
     for r in R['cases']: print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items() if k != 'kick'}, flush=True)
     for r in R['e1_nonconvergent_case']: print(r['case'], "|", r['kick'], [(x['setting'], round(x['late_over_early'], 5) if x['ran'] else f"stopped at {x['stopped_at_s']}") for x in r['settings']])
@@ -454,6 +456,7 @@ def probes(net):
     """Zero-volt sources to read the currents of Q1, Q2, the port 1 follower, D26, D27 and the clamp."""
     for a, b in (("XQ1 vcd b1q e1q", "VPC1 vcd c1p 0\nVPB1 b1q b1p 0\nXQ1 c1p b1p e1q"), ("XQ2 vcd b2q e2q", "VPC2 vcd c2p 0\nVPB2 b2q b2p 0\nXQ2 c2p b2p e2q"), ("XQP1 vc1 b1 e1", "VPCP vc1 cpp 0\nVPBP b1 bpp 0\nXQP1 cpp bpp e1"),
                  ("DBE1 e1q b1c D4148P", "RPD1 e1q d1a 0.1\nDBE1 d1a b1c D4148P"), ("DBE2 e2q e1q D4148P", "RPD2 e2q d2a 0.1\nDBE2 d2a e1q D4148P")):      # 0.1 ohm sense resistors for the diodes; the clamp link RKD is 1 mohm
+        if a.startswith("DBE") and a not in net: net += f"RPD{a[3]} e{a[3]}q d{a[3]}a 0.1\n"; continue          # D26 / D27 left out (NODBE): dummy sense node, no current
         assert net.count(a) == 1, a; net = net.replace(a, b)
     if "QSD e2q" in net: net = net.replace("QSD e2q", "VPSK e2q e2s 0\nQSD e2s")       # collector current of the driver's current sink Q3
     return net
@@ -489,6 +492,54 @@ def part_stress(ex):
         if 'error' in r: print("FAILED", r); continue
         print(f"{r['case'][:44]:44s} {r['f']/1e6:6.2f} MHz {r['pin']:4} dBm | clamp {r['clamp_node_Vpk']:5.2f} V {r['clamp_Ipk_mA']:6.0f} mA | T1 {r['t1_primary_Vpk']:5.2f} V {r['t1_flux_peak_mT']:6.1f} mT | Q1 Ic {r['q1']['Ic_pk_mA']:5.0f} Ib {r['q1']['Ib_fwd_pk_mA']:5.1f}/-{r['q1']['Ib_rev_pk_mA']:4.1f} Vbe- {r['q1']['Vbe_rev_pk_V']:4.2f} P {r['q1']['P_avg_mW']:4.0f} | Q2 Ic {r['q2']['Ic_pk_mA']:5.0f} Vbe- {r['q2']['Vbe_rev_pk_V']:4.2f} P {r['q2']['P_avg_mW']:4.0f} | port Ic {r['port1']['Ic_pk_mA']:5.0f} Vbe- {r['port1']['Vbe_rev_pk_V']:4.2f} | D26 {r['d26_Ipk_mA']:5.1f} D27 {r['d27_Ipk_mA']:5.1f} mA | L {max(r['inductor_Ipk_mA'].values()):5.0f} mA | Q3 {r['sink_q3_Ic_pk_mA'] or 0:4.0f} mA", flush=True)
 
+def part_stressnd(ex):
+    """The same overload runs with D26 and D27 left out (they are fitted only if the oscillation check passes: see part "osc")."""
+    cases = [("no D26 / D27, pad out, " + cname((0, b, h)), dict(bsf=b, hpf=h), f, p, 60, 20, dict(N=2, NODBE=1)) for (b, h) in ((0, 0), (0, 1), (1, 1)) for f in (1e5, 1.8e6, 7e6, 28e6) for p in (21, 24, 27, 30)]
+    cases += [("no D26 / D27, 8 ports, pad out, all out", dict(), 7e6, p, 60, 20, dict(NODBE=1)) for p in (24, 30)]
+    R = list(ex.map(_stress, cases)); save("stressnd", R)
+    for p in (21, 24, 27, 30):
+        c = [x for x in R if 'error' not in x and x['pin'] == p]; q = lambda k, kk: max(x[k][kk] for x in c)
+        print(f"+{p} dBm ({len(c)} runs): Q1 reverse Vbe {q('q1', 'Vbe_rev_pk_V'):.2f} V, Q2 {q('q2', 'Vbe_rev_pk_V'):.2f} V, port {q('port1', 'Vbe_rev_pk_V'):.2f} V | Q1 Ib fwd {q('q1', 'Ib_fwd_pk_mA'):.1f} rev {q('q1', 'Ib_rev_pk_mA'):.1f} mA | Q2 Ib fwd {q('q2', 'Ib_fwd_pk_mA'):.1f} rev {q('q2', 'Ib_rev_pk_mA'):.1f} | Q2 Ic {q('q2', 'Ic_pk_mA'):.0f} mA", flush=True)
+    print("failed:", [x for x in R if 'error' in x])
+
+# ---------------------------------------------------------------- the oscillation found with the track model: what causes it, what was tried
+def _osc(a):
+    label, upd, lead, edits, kick, tend = a
+    old = mc2.LEAD_L; mc2.LEAD_L = lead
+    try:
+        P = P_(dict(), **upd); nodes = "v(p1) v(e2q) v(b1q) v(e1q) v(b2q)"; net = mc2.build(P)
+    finally: mc2.LEAD_L = old
+    for o, n in edits:
+        if net.count(o) < 1: return dict(case=label, error="edit not applied: " + o)
+        net = net.replace(o, n)
+    fn = f"/tmp/os_{os.getpid()}.txt"; net = "* osc\n" + net + "RS in 0 50\n" + stab.loads(P['N'], '50') + (f"IK 0 ta1 PULSE(0 {kick} 1n 0.1n 0.1n 0.5n 1)\n" if kick else "")
+    try: run(net + f".options reltol=1e-4 method=gear maxord=2\n.control\ntran 5p {tend}n 0 5p\nlinearize {nodes}\nset wr_singlescale\nwrdata {fn} {nodes}\n.endc\n.end\n")
+    except Exception as e: return dict(case=label, error=str(e)[-120:])
+    d = np.loadtxt(fn); os.remove(fn); t = d[:, 0]*1e9; wins = ((5, 15), (tend/2 - 10, tend/2), (tend - 10, tend)); names = nodes.replace('v(', '').replace(')', '').split()
+    pp = {n: [float(np.ptp(d[(t > x) & (t < y), k])*1e3) for x, y in wins] for k, n in enumerate(names, 1)}; w = max(pp, key=lambda n: pp[n][2]); v = d[t > tend/2, names.index(w) + 1]; v = v - v.mean()
+    f = np.fft.rfftfreq(len(v), 5e-12); sp = abs(np.fft.rfft(v*np.hanning(len(v)))); late = pp[w][2]
+    return dict(case=label, lead_nH=lead*1e9, kick_mA=kick*1e3 if kick else 0, node=w, pp_mV_early_mid_late=pp[w], f_MHz=float(f[np.argmax(sp[1:]) + 1]/1e6) if late > 5 else None, oscillates=bool(late > 5))
+def part_osc(ex):
+    """With the track model the driver oscillates near 600 MHz whenever D26 and D27 are fitted. Each row: the kick transient to tend ns, peak-to-peak at the node that rings most,
+    5 to 15 ns, the middle 10 ns and the last 10 ns. "oscillates" = more than 5 mV still there at the end. Every remedy that was tried is listed, including those that failed."""
+    T2 = trk_board("E2"); B = dict(TRK=T2, LD28=ld28()); L = 6e-9; K = 20e-3
+    Q1E = lambda x: ("XQ1 vcd b1q e1q QBFQ19", f"XQ1 vcd b1q e1int QBFQ19\nREM1 e1int e1q {x}"); Q2E = lambda x: ("XQ2 vcd b2q e2q QBFQ19", f"XQ2 vcd b2q e2int QBFQ19\nREM2 e2int e2q {x}")
+    SER = lambda x: [("DBE1 e1a d1k D4148P", f"DBE1 e1a ds1 D4148P\nRDSER1 ds1 d1k {x}"), ("DBE2 e2a d2k D4148P", f"DBE2 e2a ds2 D4148P\nRDSER2 ds2 d2k {x}")]
+    CAP = lambda c: [("DBE1 e1a d1k D4148P", f"CDBE1 e1a d1k {c}"), ("DBE2 e2a d2k D4148P", f"CDBE2 e2a d2k {c}")]; BASE = [("LTRD1B d1p b1x", "LTRD1B d1p b1q"), ("LTRD2 d2k e1b", "LTRD2 d2k b2q")]
+    cases = [("no track model, D26 and D27 fitted (how E.1 was analysed)", {}, L, [], K, 120),
+             ("E.2 tracks, D26 and D27 fitted, as designed", B, L, [], K, 120), ("  the same with no kick at all", B, L, [], 0, 120), ("  the same, 0.2 mA kick", B, L, [], 0.2e-3, 120),
+             ("E.2 tracks, D26 and D27 LEFT OUT", dict(B, NODBE=1), L, [], K, 120), ("E.2 tracks, only D26 fitted", B, L, [("DBE2 e2a d2k D4148P", "RDBE2 e2a d2k 1e9")], K, 120), ("E.2 tracks, only D27 fitted", B, L, [("DBE1 e1a d1k D4148P", "RDBE1 e1a d1k 1e9")], K, 120),
+             ("cause: diodes replaced by 3 pF capacitors", B, L, CAP("3p"), K, 120), ("cause: diodes replaced by 1 pF capacitors", B, L, CAP("1p"), K, 120), ("cause: diodes given 0.05 pF junction capacitance", B, L, [("CJO=4p M=0.4 TT=6n", "CJO=0.05p M=0.4 TT=6n")], K, 120),
+             ("model: 3 nH per lead instead of 6", B, 3e-9, [], K, 120), ("model: 1 nH per lead", B, 1e-9, [], K, 120), ("model: rev E.1 track lengths", dict(TRK=trk_board("E1"), NOBAKER=1), L, [], K, 120),
+             ("tried: 22 ohm in series with each diode", B, L, SER(22), K, 120), ("tried: 100 ohm in series with each diode", B, L, SER(100), K, 120), ("tried: diode cathodes on the bases (inside the stoppers)", B, L, BASE, K, 120),
+             ("tried: base stoppers 68 and 47 ohm", dict(B, RS1=68, RS2=47), L, [], K, 120), ("tried: base stoppers 150 and 100 ohm", dict(B, RS1=150, RS2=100), L, [], K, 120),
+             ("tried: 22 ohm in Q1's emitter lead", B, L, [Q1E(22)], K, 120), ("tried: 22 ohm in Q1's and 10 ohm in Q2's emitter lead", B, L, [Q1E(22), Q2E(10)], K, 120),
+             ("tried: 10 pF from each base to ground", B, L, [("XQ1 vcd b1q", "CBB1 b1q 0 10p\nXQ1 vcd b1q"), ("XQ2 vcd b2q", "CBB2 b2q 0 10p\nXQ2 vcd b2q")], K, 120),
+             ("tried: 47 ohm + 10 pF snubber at the far end of R4", B, L, [("RS1 b1x r4m", "RSNB b1x snb 47\nCSNB snb 0 10p\nRS1 b1x r4m")], K, 120), ("tried: half-capacitance diodes (2 pF)", B, L, [("CJO=4p M=0.4 TT=6n", "CJO=2p M=0.4 TT=6n")], K, 120),
+             ("tried: R4 to C14 run cut to 8 mm", dict(B, TRK=dict(T2, b1c_rest=8.0)), L, [], K, 120)]
+    R = list(ex.map(_osc, cases)); save("osc", R)
+    for r in R: print(("OSCILLATES " if r.get('oscillates') else "dies away " if 'error' not in r else "FAILED     ") + f"{r['case']:62s}", "" if 'error' in r else f"{r['node']:4s} p-p mV " + " / ".join(f"{x:9.3f}" for x in r['pp_mV_early_mid_late']) + (f" | {r['f_MHz']:.0f} MHz" if r['f_MHz'] else ""), r.get('error', ''), flush=True)
+
 def part_stress8(ex):
     """Two follow-ups to part "stress". (1) Q2 feeds every port, so its current depends on how many are fitted: the level sweep again with all eight ports (the two-port runs understate Q2).
     (2) Q1's base current is highest with a filter in circuit: the filter states again at +24 and +27 dBm, to find where it passes the 21 mA rating."""
@@ -505,26 +556,7 @@ def part_stress8(ex):
 # ---------------------------------------------------------------- what the track model changes in the small-signal and two-tone results
 def _trk(a):
     name, upd = a; P = P_(dict(), **upd); F = [1e5, 1e6, 7e6, 14e6, 30e6, 50e6]; r = dict(case=name, f_MHz=[x/1e6 for x in F]); acr = mc2.ac(P, F); r.update(gain=acr['gain_dB'], s11=acr['s11_dB'], s22=acr['s22_dB'])
-    for f1 in (7.0e6,):
-        try: t = mc2.twotone(P, f1, f1 + 0.2e6, 0); r[f"iip3_{f1/1e6:g}MHz"] = t['iip3']; r[f"iip2_{f1/1e6:g}MHz"] = t['iip2']
-        except Exception as e: r[f"error_{f1/1e6:g}MHz"] = str(e)[-120:]
     return r
-def _d28(a):
-    name, upd = a; P = P_(dict(), **upd); F = [1e5, 1e6, 7e6, 30e6]; acr = mc2.ac(P, F); r = dict(case=name, f_MHz=[x/1e6 for x in F], gain=acr['gain_dB'], s11=acr['s11_dB'], nf_1_7_28MHz=mc2.noise(P, [1e6, 7e6, 28e6]))
-    for f1, p in ((2.0e6, 0), (7.0e6, 0), (28.0e6, 0), (7.0e6, 10)):
-        try: t = mc2.twotone(P, f1, f1 + 0.2e6, p); r[f"iip3_{f1/1e6:g}MHz_{p}dBm"] = t['iip3']; r[f"iip2_{f1/1e6:g}MHz_{p}dBm"] = t['iip2']; r[f"iip2diff_{f1/1e6:g}MHz_{p}dBm"] = t['iip2_diff']
-        except Exception as e: r[f"error_{f1/1e6:g}MHz_{p}dBm"] = str(e)[-120:]
-    return r
-def part_d28(ex):
-    """Cost of the sink clamp D28 in normal operation: the same small-signal, noise and two-tone runs with and without it."""
-    R = dict(normal_operation=list(ex.map(_d28, [("with D28 (rev E.2)", {}), ("without D28", dict(NOBAKER=1))])))
-    for r in R['normal_operation']: print({k: ([round(x, 3) for x in v] if isinstance(v, list) else round(v, 2) if isinstance(v, float) else v) for k, v in r.items()})
-    # does the clamp still work through the inductance of its tracks and leads (from the routed board)? Overload runs as in part "stress"
-    L = ld28(); R['loop_nH'] = L*1e9
-    R['overload'] = list(ex.map(_stress, [(f"D28 {w}", dict(), f, p, 60, 20, dict(N=2, **u)) for f in (7e6, 28e6) for p in (20, 30) for w, u in (("ideal connection", {}), ("through its loop inductance as routed", dict(LD28=L)), ("through twice that", dict(LD28=2*L)))]))
-    save("d28", R)
-    for r in R['overload']: print(r['case'], r['f']/1e6, r['pin'], "| Q2 Ic pk", round(r['q2']['Ic_pk_mA']), "mA | Q3 Ic pk", round(r['sink_q3_Ic_pk_mA']), "mA") if 'error' not in r else print(r)
-
 def part_trk(ex):
     R = list(ex.map(_trk, [("no track model (as in the other parts)", {}), ("rev E.2 tracks as routed", dict(TRK=trk_board("E2"), LD28=ld28())), ("rev E.1 tracks as routed (before; no D28)", dict(TRK=trk_board("E1"), NOBAKER=1))])); save("trk", R)
     for r in R: print({k: ([round(x, 3) for x in v] if isinstance(v, list) else round(v, 2) if isinstance(v, float) else v) for k, v in r.items()})

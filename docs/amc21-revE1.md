@@ -1,5 +1,7 @@
 # AMC-21-architecture multicoupler: revision E.1 (engineering correction)
 
+> **Superseded by revision E.2: [amc21-revE2.md](amc21-revE2.md).** E.2 corrects the Q1 / Q2 protection-diode layout, removes every relay contact that could short the antenna, changes the jumper defaults, adds a clamp on the driver's current sink and replaces the input limits given below, which E.2 found were not supported. This document is kept unchanged below this note as the record of E.1.
+
 Revision E.1 corrects the protection, bypass and attenuator weaknesses of revision E and re-runs every simulation on
 the corrected circuit. The architecture is unchanged: one common amplifier, a low-impedance bus, eight independently
 buffered 50 ohm outputs, relay-switched input functions, analogue throughout, one two-layer 2 oz board of

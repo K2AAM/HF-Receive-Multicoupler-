@@ -1,0 +1,9 @@
+{
+ "ramp": "0 to 12 V in 20 ms, down in 20 ms (the real regulator and its 470 uF reservoir will be slower)",
+ "out1_peak_mV_up": 28.802203799999997,
+ "out1_peak_mV_down": 18.4985303,
+ "out5_peak_mV": 28.7964726,
+ "settle_ms": 20.9609029,
+ "ve_port_final": 5.641033060224293,
+ "vref_final": 1.8182694600000002
+}

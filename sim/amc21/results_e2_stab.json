@@ -1,0 +1,1232 @@
+{
+ "track_model": {
+  "L_nH_per_mm": 0.68,
+  "C_pF_per_mm": 0.049,
+  "lead_nH": 6.0,
+  "E2_mm": {
+   "e1_d26": 2.8,
+   "d26_r4": 3.0,
+   "r4_b1": 2.8,
+   "b1c_rest": 29.4,
+   "e1_r5": 3.4000000000000004,
+   "e1_d27": 3.8,
+   "d27_r6": 3.0,
+   "r6_b2": 2.6,
+   "e2_d27": 2.6,
+   "e2_rest": 25.1,
+   "e1_tp": 3.0,
+   "e1_tp_at": "e1c",
+   "e2_tp": 1.9
+  },
+  "E1_mm": {
+   "e1_d26": 15.4,
+   "d26_r4": 8.3,
+   "r4_b1": 4.2,
+   "b1c_rest": 17.2,
+   "e1_r5": 4.0,
+   "e1_d27": 91.3,
+   "e1_r6": 8.1,
+   "d27_r6": 0,
+   "r6_b2": 3.8,
+   "e2_d27": 27.5,
+   "e2_rest": 35.8,
+   "e1_tp": 23.1,
+   "e1_tp_at": "e1b",
+   "e2_tp": 0.0
+  },
+  "D28_loop_nH": 26.604000000000003
+ },
+ "cases": [
+  {
+   "case": "D26, D27 out: everything bypassed",
+   "min_re_z_ohm": 0.00999168736,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 0.06467194843614119,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads open": {
+     "late_over_early": 0.05970301629489961,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 0.06535694485766984,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads short": {
+     "late_over_early": 0.06559712012293825,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads 50": {
+     "late_over_early": 0.06466723964631294,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads open": {
+     "late_over_early": 0.059625995948775184,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads cap": {
+     "late_over_early": 0.06526725290467406,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads short": {
+     "late_over_early": 0.06571627770571563,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads 50": {
+     "late_over_early": 0.06460756649520139,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads open": {
+     "late_over_early": 0.059568027444403725,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads cap": {
+     "late_over_early": 0.0652898048940192,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads short": {
+     "late_over_early": 0.06564795345427686,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    }
+   },
+   "kick_worst": 0.06571627770571563,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input inductive, loads open": "Gear 2, 5 ps",
+    "input inductive, loads cap": "Gear 2, 5 ps",
+    "input open, loads short": "Gear 2, 5 ps",
+    "input 50, loads cap": "Gear 2, 5 ps",
+    "input 50, loads short": "Gear 2, 5 ps"
+   }
+  },
+  {
+   "case": "D26, D27 out: pad and both filters in",
+   "min_re_z_ohm": 0.00999168736,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 0.0646807994051292,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads open": {
+     "late_over_early": 0.05965080941212794,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 0.06529560615861335,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads short": {
+     "late_over_early": 0.06565516223911244,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads 50": {
+     "late_over_early": 0.06461516155898138,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads open": {
+     "late_over_early": 0.059566866519109314,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads cap": {
+     "late_over_early": 0.06520254917391159,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads short": {
+     "late_over_early": 0.06565387638465554,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads 50": {
+     "late_over_early": 0.06460649153424015,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads open": {
+     "late_over_early": 0.059571917506507935,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads cap": {
+     "late_over_early": 0.0652904951121009,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads short": {
+     "late_over_early": 0.06564914525979453,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    }
+   },
+   "kick_worst": 0.06565516223911244,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input inductive, loads 50": "Gear 2, 5 ps",
+    "input inductive, loads open": "Gear 2, 5 ps",
+    "input inductive, loads cap": "Gear 2, 5 ps",
+    "input inductive, loads short": "Gear 2, 5 ps",
+    "input open, loads short": "Gear 2, 5 ps",
+    "input 50, loads cap": "Gear 2, 5 ps",
+    "input 50, loads short": "Gear 2, 5 ps"
+   }
+  },
+  {
+   "case": "D26, D27 out: AM reject in",
+   "min_re_z_ohm": 0.00999168736,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 0.06467637703041292,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads open": {
+     "late_over_early": 0.05971270303256938,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 0.06528665487625511,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads short": {
+     "late_over_early": 0.06572718509317675,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads 50": {
+     "late_over_early": 0.06474929799930951,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads open": {
+     "late_over_early": 0.059629280266613884,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads cap": {
+     "late_over_early": 0.06536940798897457,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads short": {
+     "late_over_early": 0.0657272086293488,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads 50": {
+     "late_over_early": 0.06461953236135312,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads open": {
+     "late_over_early": 0.05956592826714109,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads cap": {
+     "late_over_early": 0.06529196871967373,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads short": {
+     "late_over_early": 0.0656507476336639,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    }
+   },
+   "kick_worst": 0.0657272086293488,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input inductive, loads open": "Gear 2, 5 ps",
+    "input inductive, loads short": "Gear 2, 5 ps",
+    "input open, loads 50": "Gear 2, 5 ps",
+    "input open, loads cap": "Gear 2, 5 ps",
+    "input open, loads short": "Gear 2, 5 ps",
+    "input 50, loads cap": "Gear 2, 5 ps",
+    "input 50, loads short": "Gear 2, 5 ps"
+   }
+  },
+  {
+   "case": "D26, D27 out: HPF in",
+   "min_re_z_ohm": 0.00999168736,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 0.0646634566752487,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads open": {
+     "late_over_early": 0.059612437131525656,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 0.06535130670863874,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads short": {
+     "late_over_early": 0.06571006742458727,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads 50": {
+     "late_over_early": 0.0646634256338669,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads open": {
+     "late_over_early": 0.059614885675446004,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads cap": {
+     "late_over_early": 0.06535112019332082,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads short": {
+     "late_over_early": 0.06570999683448532,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads 50": {
+     "late_over_early": 0.0646020533742294,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads open": {
+     "late_over_early": 0.05956953105205145,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads cap": {
+     "late_over_early": 0.06529151879171219,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads short": {
+     "late_over_early": 0.06532341934405642,
+     "setting": "Gear 2, 1 fF per node, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps",
+      "Gear 2, 5 ps",
+      "trapezoidal, 2 ps"
+     ]
+    }
+   },
+   "kick_worst": 0.06571006742458727,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input inductive, loads cap": "Gear 2, 5 ps",
+    "input inductive, loads short": "Gear 2, 5 ps",
+    "input open, loads cap": "Gear 2, 5 ps",
+    "input open, loads short": "Gear 2, 5 ps",
+    "input 50, loads cap": "Gear 2, 5 ps",
+    "input 50, loads short": "Gear 2, 1 fF per node, 5 ps"
+   }
+  },
+  {
+   "case": "D26, D27 out: everything bypassed, 60 C",
+   "min_re_z_ohm": 0.00999342647,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 0.06097466721917114,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads open": {
+     "late_over_early": 0.05599798220599442,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 0.061496468145981247,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads short": {
+     "late_over_early": 0.06188946676798886,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads 50": {
+     "late_over_early": 0.06096930350594131,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads open": {
+     "late_over_early": 0.05596015257381761,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads cap": {
+     "late_over_early": 0.06149751415041987,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads short": {
+     "late_over_early": 0.061891054723961385,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads 50": {
+     "late_over_early": 0.06091565460281359,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads open": {
+     "late_over_early": 0.05591877392877827,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads cap": {
+     "late_over_early": 0.06144493900834125,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads short": {
+     "late_over_early": 0.06183900129825814,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    }
+   },
+   "kick_worst": 0.061891054723961385,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input inductive, loads open": "Gear 2, 5 ps",
+    "input inductive, loads cap": "Gear 2, 5 ps",
+    "input inductive, loads short": "Gear 2, 5 ps",
+    "input open, loads cap": "Gear 2, 5 ps",
+    "input open, loads short": "Gear 2, 5 ps",
+    "input 50, loads cap": "Gear 2, 5 ps",
+    "input 50, loads short": "Gear 2, 5 ps"
+   }
+  },
+  {
+   "case": "D26, D27 out: everything bypassed, -10 C",
+   "min_re_z_ohm": 0.00998992538,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 0.06465358633543847,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads open": {
+     "late_over_early": 0.059673750625104646,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 0.06551540506710539,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads short": {
+     "late_over_early": 0.06562116287823667,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads 50": {
+     "late_over_early": 0.06465390963388074,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads open": {
+     "late_over_early": 0.059591856639117015,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads cap": {
+     "late_over_early": 0.065517421622642,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads short": {
+     "late_over_early": 0.06571947961218827,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads 50": {
+     "late_over_early": 0.0647364129465893,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads open": {
+     "late_over_early": 0.05966841639066544,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads cap": {
+     "late_over_early": 0.06547380466236233,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads short": {
+     "late_over_early": 0.0657239983097528,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    }
+   },
+   "kick_worst": 0.0657239983097528,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input inductive, loads 50": "Gear 2, 5 ps",
+    "input inductive, loads open": "Gear 2, 5 ps",
+    "input inductive, loads cap": "Gear 2, 5 ps",
+    "input open, loads 50": "Gear 2, 5 ps",
+    "input open, loads cap": "Gear 2, 5 ps",
+    "input open, loads short": "Gear 2, 5 ps",
+    "input 50, loads 50": "Gear 2, 5 ps"
+   }
+  },
+  {
+   "case": "D26, D27 out: rail 12.6 V",
+   "min_re_z_ohm": 0.00998939002,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 0.07410479486805127,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads open": {
+     "late_over_early": 0.06852439338076588,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 0.07414390122442555,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads short": {
+     "late_over_early": 0.0748560269687465,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads 50": {
+     "late_over_early": 0.07410539252864846,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads open": {
+     "late_over_early": 0.06852891612699603,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads cap": {
+     "late_over_early": 0.07413643244566182,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads short": {
+     "late_over_early": 0.07485436293646777,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads 50": {
+     "late_over_early": 0.07404605479739758,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads open": {
+     "late_over_early": 0.06867478285138057,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads cap": {
+     "late_over_early": 0.07407987192272078,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads short": {
+     "late_over_early": 0.07479485629477706,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    }
+   },
+   "kick_worst": 0.0748560269687465,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input inductive, loads 50": "Gear 2, 5 ps",
+    "input inductive, loads short": "Gear 2, 5 ps",
+    "input open, loads 50": "Gear 2, 5 ps",
+    "input open, loads short": "Gear 2, 5 ps",
+    "input 50, loads 50": "Gear 2, 5 ps",
+    "input 50, loads open": "Gear 2, 5 ps",
+    "input 50, loads short": "Gear 2, 5 ps"
+   }
+  },
+  {
+   "case": "D26, D27 out: track lengths doubled",
+   "min_re_z_ohm": 0.00999169015,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 0.028554128953336696,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads open": {
+     "late_over_early": 0.0314517574027898,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 0.02501910310888839,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads short": {
+     "late_over_early": 0.022975797325544226,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads 50": {
+     "late_over_early": 0.028553685648847162,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads open": {
+     "late_over_early": 0.03144877652625861,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads cap": {
+     "late_over_early": 0.025012834748301047,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads short": {
+     "late_over_early": 0.02297800758997308,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads 50": {
+     "late_over_early": 0.027255790846526552,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads open": {
+     "late_over_early": 0.03211626939160324,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads cap": {
+     "late_over_early": 0.023460795696847087,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads short": {
+     "late_over_early": 0.021893132415363177,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    }
+   },
+   "kick_worst": 0.03211626939160324,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input inductive, loads open": "Gear 2, 5 ps",
+    "input inductive, loads cap": "Gear 2, 5 ps",
+    "input inductive, loads short": "Gear 2, 5 ps",
+    "input open, loads open": "Gear 2, 5 ps",
+    "input open, loads cap": "Gear 2, 5 ps",
+    "input 50, loads open": "Gear 2, 5 ps",
+    "input 50, loads cap": "Gear 2, 5 ps",
+    "input 50, loads short": "Gear 2, 5 ps"
+   }
+  },
+  {
+   "case": "D26, D27 out: D28 also out",
+   "min_re_z_ohm": 0.00999168735,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 0.0909609639115519,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads open": {
+     "late_over_early": 0.0835498983123925,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 0.08997396934342726,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads short": {
+     "late_over_early": 0.09064193316001162,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads 50": {
+     "late_over_early": 0.09096058739248411,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads open": {
+     "late_over_early": 0.0836118377416285,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads cap": {
+     "late_over_early": 0.08998824013029318,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads short": {
+     "late_over_early": 0.09064300086734836,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads 50": {
+     "late_over_early": 0.09092267735465848,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads open": {
+     "late_over_early": 0.08350847652414121,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads cap": {
+     "late_over_early": 0.0899135587646335,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads short": {
+     "late_over_early": 0.09059362227539691,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    }
+   },
+   "kick_worst": 0.0909609639115519,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input inductive, loads short": "Gear 2, 5 ps",
+    "input open, loads open": "Gear 2, 5 ps",
+    "input open, loads short": "Gear 2, 5 ps",
+    "input 50, loads short": "Gear 2, 5 ps"
+   }
+  },
+  {
+   "case": "D26, D27 FITTED: everything bypassed",
+   "min_re_z_ohm": 0.00999168736,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 1.861256771568777,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads open": {
+     "late_over_early": 1.4386561144527759,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 2.2366396758797373,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads short": {
+     "late_over_early": 1.308781454505137,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads 50": {
+     "late_over_early": 1.983469209431413,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads open": {
+     "late_over_early": 1.4381736672642627,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads cap": {
+     "late_over_early": 1.944003820040986,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads short": {
+     "late_over_early": 1.4060848892357676,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads 50": {
+     "late_over_early": 1.8468411999350591,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads open": {
+     "late_over_early": 1.476068172753108,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads cap": {
+     "late_over_early": 2.2688999177068676,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads short": {
+     "late_over_early": 1.4544812220584158,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    }
+   },
+   "kick_worst": 2.2688999177068676,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {}
+  },
+  {
+   "case": "D26, D27 FITTED: rev E.1 track lengths, no D28",
+   "min_re_z_ohm": 0.00999168859,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 14.354637136126163,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads open": {
+     "late_over_early": 10.417027669934084,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 15.671422008316824,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads short": {
+     "late_over_early": 16.304643773592463,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads 50": {
+     "late_over_early": 14.354827014121383,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads open": {
+     "late_over_early": 10.416605049554015,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads cap": {
+     "late_over_early": 15.67181125075193,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads short": {
+     "late_over_early": 16.304461338492107,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads 50": {
+     "late_over_early": 14.353316587790466,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads open": {
+     "late_over_early": 10.425684109741145,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads cap": {
+     "late_over_early": 15.670503288350066,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads short": {
+     "late_over_early": 16.303340901684678,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    }
+   },
+   "kick_worst": 16.304643773592463,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input 50, loads open": "Gear 2, 5 ps"
+   }
+  },
+  {
+   "case": "D26, D27 fitted, no track model (the E.1 method)",
+   "min_re_z_ohm": 0.00999168951,
+   "f_MHz": 10000.0,
+   "where": "p1, others cap, input 50",
+   "kick": {
+    "input inductive, loads 50": {
+     "late_over_early": 0.002549286199862924,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads open": {
+     "late_over_early": 0.0013079441412769317,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input inductive, loads cap": {
+     "late_over_early": 0.003783720658470884,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input inductive, loads short": {
+     "late_over_early": 0.003883189283038791,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads 50": {
+     "late_over_early": 0.0025498849196662335,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads open": {
+     "late_over_early": 0.0013079144161856574,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input open, loads cap": {
+     "late_over_early": 0.0037870699087797152,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input open, loads short": {
+     "late_over_early": 0.0038866801588569207,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads 50": {
+     "late_over_early": 0.0024106408100939038,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads open": {
+     "late_over_early": 0.0011545100321268917,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    },
+    "input 50, loads cap": {
+     "late_over_early": 0.0036102167130898587,
+     "setting": "Gear 2, 5 ps",
+     "settings_that_stopped": [
+      "trapezoidal, reltol 1e-4, 5 ps"
+     ]
+    },
+    "input 50, loads short": {
+     "late_over_early": 0.0036983008362574937,
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "settings_that_stopped": []
+    }
+   },
+   "kick_worst": 0.0038866801588569207,
+   "kick_cases_run": 12,
+   "kick_cases_not_converged": [],
+   "kick_cases_needing_fallback": {
+    "input inductive, loads 50": "Gear 2, 5 ps",
+    "input inductive, loads cap": "Gear 2, 5 ps",
+    "input open, loads cap": "Gear 2, 5 ps",
+    "input 50, loads 50": "Gear 2, 5 ps",
+    "input 50, loads cap": "Gear 2, 5 ps"
+   }
+  }
+ ],
+ "e1_nonconvergent_case": [
+  {
+   "case": "pad and both filters in, no track model, no D28 (the E.1 circuit)",
+   "kick": "input inductive, loads cap",
+   "settings": [
+    {
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "ran": false,
+     "stopped_at_s": 3.19334e-08
+    },
+    {
+     "setting": "Gear 2, 5 ps",
+     "ran": true,
+     "late_over_early": 0.002262787728073298,
+     "early_pp_mV": 56.237381500000005
+    },
+    {
+     "setting": "trapezoidal, 2 ps",
+     "ran": false,
+     "stopped_at_s": 2.19684e-08
+    },
+    {
+     "setting": "Gear 2, 1 fF per node, 5 ps",
+     "ran": true,
+     "late_over_early": 0.002277088905900436,
+     "early_pp_mV": 56.1632948
+    },
+    {
+     "setting": "Gear 2, 1 fF per node, 2 ps",
+     "ran": true,
+     "late_over_early": 0.0022656104875657976,
+     "early_pp_mV": 56.1531613
+    },
+    {
+     "setting": "Gear 2, 10 fF per node, 5 ps",
+     "ran": true,
+     "late_over_early": 0.0023838263955846964,
+     "early_pp_mV": 55.50048219999999
+    }
+   ]
+  },
+  {
+   "case": "pad and both filters in, no track model",
+   "kick": "input inductive, loads cap",
+   "settings": [
+    {
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "ran": false,
+     "stopped_at_s": 2.511e-08
+    },
+    {
+     "setting": "Gear 2, 5 ps",
+     "ran": true,
+     "late_over_early": 0.002258902980520991,
+     "early_pp_mV": 55.88334879999999
+    },
+    {
+     "setting": "trapezoidal, 2 ps",
+     "ran": false,
+     "stopped_at_s": 1.47542e-08
+    },
+    {
+     "setting": "Gear 2, 1 fF per node, 5 ps",
+     "ran": true,
+     "late_over_early": 0.002269195421665315,
+     "early_pp_mV": 55.811501299999996
+    },
+    {
+     "setting": "Gear 2, 1 fF per node, 2 ps",
+     "ran": true,
+     "late_over_early": 0.002290487288373042,
+     "early_pp_mV": 55.803131199999996
+    },
+    {
+     "setting": "Gear 2, 10 fF per node, 5 ps",
+     "ran": true,
+     "late_over_early": 0.0023763920199430105,
+     "early_pp_mV": 55.16638629999999
+    }
+   ]
+  },
+  {
+   "case": "pad and both filters in, E.2 tracks, D26 and D27 out",
+   "kick": "input inductive, loads cap",
+   "settings": [
+    {
+     "setting": "trapezoidal, reltol 1e-4, 5 ps",
+     "ran": false,
+     "stopped_at_s": 4.22598e-08
+    },
+    {
+     "setting": "Gear 2, 5 ps",
+     "ran": true,
+     "late_over_early": 0.06529560615861335,
+     "early_pp_mV": 130.55104000000028
+    },
+    {
+     "setting": "trapezoidal, 2 ps",
+     "ran": false,
+     "stopped_at_s": 2.24277e-14
+    },
+    {
+     "setting": "Gear 2, 1 fF per node, 5 ps",
+     "ran": true,
+     "late_over_early": 0.0649673102706663,
+     "early_pp_mV": 130.70624999999936
+    },
+    {
+     "setting": "Gear 2, 1 fF per node, 2 ps",
+     "ran": true,
+     "late_over_early": 0.06495260246378234,
+     "early_pp_mV": 130.93586000000013
+    },
+    {
+     "setting": "Gear 2, 10 fF per node, 5 ps",
+     "ran": true,
+     "late_over_early": 0.06251054219931394,
+     "early_pp_mV": 133.03798559999998
+    }
+   ]
+  }
+ ]
+}

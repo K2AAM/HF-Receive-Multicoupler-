@@ -1,5 +1,7 @@
 # Revision E.1: assembly, commissioning and troubleshooting
 
+> **Superseded by [amc21-revE2-commissioning.md](amc21-revE2-commissioning.md).** Do not build a revision E.2 board from this manual: the jumper defaults, the fit lists and several expected readings differ.
+
 For the design itself see [amc21-revE1.md](amc21-revE1.md). This manual builds the board in seven stages, each with a
 test that must pass before the next stage is soldered. **Expected readings are simulated or calculated, not measured;
 write down what you actually see.** If a reading is well outside the range given, stop and use the troubleshooting

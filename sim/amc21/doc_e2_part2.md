@@ -34,8 +34,10 @@ level just under the trip does for ever.
 
 Full amplifier netlist driven by a single carrier, 100 kHz to 28 MHz, every filter state, steady state after
 twenty cycles; one run of 6 ms to see where the bias settles while K7 is still closed. Two ports fitted in most
-runs to keep them short; Q2's current is higher with eight (last table). D28 fitted. Each cell is the largest value
-over the frequencies and filter states run, with the case that gave it.
+runs to keep them short; Q2's current is higher with eight (third table). D28 fitted. **D26 and D27 fitted in the
+first three tables and left out in the fourth** (section 2.3: they may have to stay out). These runs use the netlist
+without the track model, which does not oscillate. Each cell is the largest value over the frequencies and filter
+states run, with the case that gave it.
 
 @@TABLE_STRESS_OUT@@
 
@@ -46,9 +48,24 @@ over the frequencies and filter states run, with the case that gave it.
 In no run does the average dissipation of Q1, Q2 or a port follower exceed its no-signal value (89, 291 and 203 mW):
 overdrive is a matter of peak current and reverse voltage, not of heat.
 
-Reading these against the ratings:
+**With D26 and D27 left out** (pad out, two ports; one eight-port run at +24 and +30 dBm):
+
+@@TABLE_STRESS_ND@@
+
+Reading these against the ratings, with D26 and D27 fitted:
 
 @@TABLE_STRESS_READING@@
+
+And with D26 and D27 left out:
+
+@@TABLE_READING_ND@@
+
+Two cautions on the table without the diodes. At +24 dBm both of Q1's figures sit at the edge of their ratings
+(2.5 V of 3 V; 20.9 mA of 21 mA), in a simulation whose transistor model is approximate: read "+24 dBm" as "at the
+rating", not as margin. And the transistor model has no base-emitter breakdown in it, so above 3 V the table shows
+the reverse voltage the junction is asked to stand, not what a real junction does there (it avalanches, and
+repeated avalanche degrades gain and noise). That is why no target above +24 dBm is given for a unit without D26
+and D27.
 
 **Where the bias goes while K7 is still closed.** The coupling capacitors recharge within milliseconds under a
 clipped signal. After 6 ms at 200 kHz: at +30 dBm the picture is the same as in the first cycles (port follower
@@ -90,7 +107,7 @@ At the selected antenna jack, 50 ohm source, single carrier. "Pad in" adds 10 dB
 | 2 | **Amplifier compression threshold** (1 dB) | @@P1DB_OUT@@ | @@P1DB_IN@@ | Simulated. Set by the driver's negative swing |
 | 3 | **Clamp conduction threshold** (1 mA peak) | about +17 dBm | about +27 dBm | Simulated |
 | 4 | **Detector trip threshold** | +20.5 to +21 dBm, 100 kHz to 7 MHz; +21 to +22.5 dBm at 28 MHz | +30.5 to +31 dBm; +31 to +32.5 dBm at 28 MHz | Simulated. A comparator offset of 9 mV moves it by about 0.5 dB |
-| 5 | **Maximum continuous survivable input** | **@@L_OK@@ dBm (@@L_OK_W@@ W) consistent with every rating in simulation; +30 dBm (1 W) engineering target** | @@L_OK_IN@@ dBm and +40 dBm for the milliseconds before the trip; after it the antenna is open | Above the trip level the unit disconnects, so "continuous" means surviving the first few milliseconds (row 6) and then standing open-circuited, which costs nothing up to +40 dBm. @@L_OK_NOTE@@. Just below the trip nothing disconnects: see the note |
+| 5 | **Maximum continuous survivable input** | **@@L_OK@@ dBm (@@L_OK_W@@ W) consistent with every rating in simulation; +30 dBm (1 W) engineering target. With D26 and D27 not fitted: @@L_OK_ND@@ dBm and no higher target, because at +30 dBm @@ND_30_TEXT@@** | @@L_OK_IN@@ dBm and +40 dBm for the milliseconds before the trip; after it the antenna is open | Above the trip level the unit disconnects, so "continuous" means surviving the first few milliseconds (row 6) and then standing open-circuited, which costs nothing up to +40 dBm. @@L_OK_NOTE@@. Just below the trip nothing disconnects: see the note |
 | 6 | **Maximum transient survivable input** against duration | Any duration, from microseconds to the disconnect time (6 ms) and beyond: @@L_OK@@ dBm within ratings, +30 dBm target. **No higher level is claimed for any duration**, however short: the limiting stresses are peak currents and voltages, not heating, so a shorter pulse does not earn a higher level | @@L_OK_IN@@ dBm within ratings in simulation, +40 dBm target, for the 6 ms before K7 opens | Sections 6.3 and 6.4 |
 | 7 | **Maximum safe input while unpowered** | JP2 OFF: ANT A is open-circuited: +40 dBm (10 W) before the gas tube can strike. ANT B is on its termination: +30 dBm. **JP2 ON: the limit is the OUT 1 receiver's own input rating; this unit adds no protection** | the same (the pad is not in the unpowered path) | Voltage arithmetic; engineering target |
 
@@ -192,6 +209,8 @@ contact in the signal path and by D28.
 
 @@TABLE_PERF@@
 
+@@PERF_ND_TEXT@@ All of these come from the netlist without the track model (section 2.4).
+
 Isolation above about 60 dB is set by the stray coupling the model assumes between adjacent output jacks (0.03 pF
 by default), not by the circuit: @@ISO_TEXT@@. The target is a **measured** 40 dB.
 
@@ -223,7 +242,7 @@ E.2 adds no heat: R55 carries no current in normal use and D28 is reverse-biased
 | BOM consistency | Performed | BOM, costed BOM and order files are generated from the same design table as the schematic; every fitted part is priced |
 | One revision everywhere | Performed | `release.sh E2` regenerates schematic, netlist, PDF, reports, BOMs, drawings, Gerbers, drill and position files and images from the design table and the routed board. All simulation results quoted are `results_e2_*` |
 | RF frequency response, return loss, isolation | Simulated only | Section 9 |
-| Stability | Simulated only, with track parasitics | Section 2.3 |
+| Stability | Simulated only, with track parasitics | **Not passed with D26 and D27 fitted: the model oscillates.** Passed with them left out. Section 2.3 |
 | Overload response, mute timing, power-up and power-down transients | Simulated only, behavioural logic models | Sections 4, 6, 7 |
 | Component stress | Simulated and by data-sheet arithmetic | Section 6 |
 | Anything measured on hardware | **Nothing** | |
@@ -240,32 +259,33 @@ USD before shipping and tax.
 
 | # | Risk | Consequence | What settles it |
 | --- | --- | --- | --- |
-| 1 | **KiCad ERC not run** | An electrical-rule error that `check.py` does not model | Run it in the GUI before ordering |
-| 2 | Transistor models are approximate (no maker's model for the BFQ19S; generic 2N4401) | Intercepts, noise, stability margins and every stress figure in section 6 may differ | Commissioning stages 4 to 6; step 4.8 for the sink pulse |
-| 3 | **Q1 base current under overload exceeds its rating above about @@L_OK@@ dBm for the milliseconds before K7 opens** (simulated: @@Q1IB_30@@ mA at +30 dBm against 21 mA) | Possible degradation of Q1 from repeated large overloads | Keep to the limits in section 6.6. LATCH default limits repeats. A measured answer needs an RF source of 1 W |
-| 4 | Port followers' reverse base-emitter voltage reaches @@PORTVBE_30@@ V at +30 dBm (rating 3 V) and far more above it | Gain or noise degradation of the port transistors from overloads above 1 W | Nothing above +30 dBm is claimed. A diode per port would fix it and is not fitted |
-| 5 | The two BFQ19S data-sheet editions disagree on maximum collector and base current | Margins in section 6 are smaller, or negative just below the trip, if the older figures apply | Read the data sheet for the parts bought; step 4.8 |
-| 6 | D28's benefit depends on the real 2N4401's storage time | The pulse it removes may be larger or smaller than simulated | Step 4.8, with and without D28 if curious |
-| 7 | Relay armature time and bounce are data-sheet "approximately" figures; coil inductance is assumed | Disconnect and mute times differ from the budget | Commissioning 2.19 to 2.21 |
-| 8 | RF switching by K7 is outside the relay's data sheet | Contact wear when opening under a strong signal | LATCH default; avoid AUTO near strong sources |
-| 9 | Single faults that leave K7 energized (Q5 shorted, combiner output stuck high, welded contact) | No protection | Accepted, as in E.1 |
-| 10 | A supply interruption clears a latched trip; behaviour of the latch in a deep brownout is not established | One more exposure of a few milliseconds when power returns | Bench test: trip, dip the supply to 4 V and back |
-| 11 | Enabled bypass (JP2 on 1-2) is unprotected when unpowered | OUT 1 receiver exposed | Default is OFF |
-| 12 | Isolation is set by layout coupling the model does not contain | Could be 45 dB, not 67 | Commissioning 5.4, 6.6 |
-| 13 | Input return loss at 30 MHz is 15 to 16 dB once track parasitics are included, with little margin on the 15 dB target; 12 to 14 dB with the AM reject filter in | Slight mismatch at the top of the band | Commissioning 5.6; the low-pass end capacitors can be trimmed on the VNA |
-| 14 | LM2940CT-12 was out of stock at DigiKey on 2026-12-15 (26-week lead time) | Cannot build | Find stock before ordering anything |
-| 15 | BFQ19S is on last-time-buy (last order 2027-05-15) | No long-term supply | Buy spares with the first order |
-| 16 | LM2940 loop stability unproven | Oscillation on the rail | Commissioning 1.7, 6.4 |
-| 17 | T1 core loss and saturation unmodelled; core area estimated | Low-band distortion; compression below 500 kHz | Commissioning 5.8 repeated at 200 kHz |
-| 18 | Relay, choke, 2N7000 and 1N5711 orientation unconfirmed on parts | A wrong contact sense, a shorted supply, a dead driver or a clamp that does nothing | Meter the parts before soldering |
-| 19 | Enclosure details partly assumed | Holes in the wrong place | Check the chassis before drilling |
-| 20 | Half the cost total is estimate; several capacitor and resistor part numbers are candidates | Substitution at order time | Check at order time |
-| 21 | The protection logic has only been simulated with behavioural models | A logic error would show at stage 2 | Stage 2 tests every function with DC only |
-| 22 | A bias tee wired with DC on its receiver port | DC shorted through this unit's input | Meter the plug first (operating instructions) |
-| 23 | A receiver on OUT 1 with its own bias-tee output switched on | With this unit unpowered that DC is shorted (JP2 OFF) or sent to the antenna (JP2 ON) | Switch the receiver's bias tee off (operating instructions) |
+| 1 | **The Q1/Q2 driver oscillates near 600 MHz in simulation when D26 and D27 are fitted and track inductance is modelled; no remedy was found in the model** (section 2.3). Without them the model is stable but lightly damped | The unit is unusable if it oscillates; with the diodes left out Q1 and Q2 lose their reverse-voltage protection (@@ND_30_TEXT@@ at +30 dBm) | Commissioning 4.6 and 4.9, with a spectrum analyser to at least 3 GHz. If it oscillates even without the diodes, the driver needs redesign |
+| 2 | **KiCad ERC not run** | An electrical-rule error that `check.py` does not model | Run it in the GUI before ordering |
+| 3 | Transistor models are approximate (no maker's model for the BFQ19S; generic 2N4401) | Intercepts, noise, stability margins and every stress figure in section 6 may differ | Commissioning stages 4 to 6; step 4.8 for the sink pulse |
+| 4 | **Q1 base current under overload exceeds its rating above about @@L_OK@@ dBm for the milliseconds before K7 opens** (simulated: @@Q1IB_30@@ mA at +30 dBm against 21 mA) | Possible degradation of Q1 from repeated large overloads | Keep to the limits in section 6.6. LATCH default limits repeats. A measured answer needs an RF source of 1 W |
+| 5 | Port followers' reverse base-emitter voltage reaches @@PORTVBE_30@@ V at +30 dBm (rating 3 V) and far more above it | Gain or noise degradation of the port transistors from overloads above 1 W | Nothing above +30 dBm is claimed. A diode per port would fix it and is not fitted |
+| 6 | The two BFQ19S data-sheet editions disagree on maximum collector and base current | Margins in section 6 are smaller, or negative just below the trip, if the older figures apply | Read the data sheet for the parts bought; step 4.8 |
+| 7 | D28's benefit depends on the real 2N4401's storage time | The pulse it removes may be larger or smaller than simulated | Step 4.8, with and without D28 if curious |
+| 8 | Relay armature time and bounce are data-sheet "approximately" figures; coil inductance is assumed | Disconnect and mute times differ from the budget | Commissioning 2.19 to 2.21 |
+| 9 | RF switching by K7 is outside the relay's data sheet | Contact wear when opening under a strong signal | LATCH default; avoid AUTO near strong sources |
+| 10 | Single faults that leave K7 energized (Q5 shorted, combiner output stuck high, welded contact) | No protection | Accepted, as in E.1 |
+| 11 | A supply interruption clears a latched trip; behaviour of the latch in a deep brownout is not established | One more exposure of a few milliseconds when power returns | Bench test: trip, dip the supply to 4 V and back |
+| 12 | Enabled bypass (JP2 on 1-2) is unprotected when unpowered | OUT 1 receiver exposed | Default is OFF |
+| 13 | Isolation is set by layout coupling the model does not contain | Could be 45 dB, not 67 | Commissioning 5.4, 6.6 |
+| 14 | Input return loss at 30 MHz is 15 to 16 dB once track parasitics are included, with little margin on the 15 dB target; 12 to 14 dB with the AM reject filter in | Slight mismatch at the top of the band | Commissioning 5.6; the low-pass end capacitors can be trimmed on the VNA |
+| 15 | LM2940CT-12 was out of stock at DigiKey on 2026-12-15 (26-week lead time) | Cannot build | Find stock before ordering anything |
+| 16 | BFQ19S is on last-time-buy (last order 2027-05-15) | No long-term supply | Buy spares with the first order |
+| 17 | LM2940 loop stability unproven | Oscillation on the rail | Commissioning 1.7, 6.4 |
+| 18 | T1 core loss and saturation unmodelled; core area estimated | Low-band distortion; compression below 500 kHz | Commissioning 5.8 repeated at 200 kHz |
+| 19 | Relay, choke, 2N7000 and 1N5711 orientation unconfirmed on parts | A wrong contact sense, a shorted supply, a dead driver or a clamp that does nothing | Meter the parts before soldering |
+| 20 | Enclosure details partly assumed | Holes in the wrong place | Check the chassis before drilling |
+| 21 | Half the cost total is estimate; several capacitor and resistor part numbers are candidates | Substitution at order time | Check at order time |
+| 22 | The protection logic has only been simulated with behavioural models | A logic error would show at stage 2 | Stage 2 tests every function with DC only |
+| 23 | A bias tee wired with DC on its receiver port | DC shorted through this unit's input | Meter the plug first (operating instructions) |
+| 24 | A receiver on OUT 1 with its own bias-tee output switched on | With this unit unpowered that DC is shorted (JP2 OFF) or sent to the antenna (JP2 ON) | Switch the receiver's bias tee off (operating instructions) |
 
-Closed since E.1: the long Q1 emitter net (E.1 risk 18) and the non-convergent stability case (E.1 risk 17, see
-section 2.3). Changed: E.1 risk 9 (clamp diode peak current above 2 W) is superseded by the lower limits here.
+Closed since E.1: the long Q1 emitter net (E.1 risk 18). The non-convergent stability case (E.1 risk 17) is explained
+(a solver stall) but is replaced by risk 1 here, which is more serious. Changed: E.1 risk 9 (clamp diode peak current above 2 W) is superseded by the lower limits here.
 
 ## 14. Fabrication readiness
 
@@ -276,17 +296,21 @@ section 2.3). Changed: E.1 risk 9 (clamp diode peak current above 2 W) is supers
 - No relay state or transition connects an antenna to ground, joins the two antennas, grounds the amplifier input
   or connects the amplifier to the bypass path.
 - JP2 on 2-3 leaves no path from the antenna to OUT 1; RESET and MUTE are wired so that RESET cannot override MUTE.
-- D26, D27 and D28 are where the layout says, with the connection lengths in section 2.1.
+- D26, D27 and D28 are where the layout says, with the connection lengths in section 2.1 (whether D26 and D27 can be fitted is a separate question: section 2.3).
 - BOM, order files, drawings, Gerbers and images all come from one design table and one routed board.
 - The checker catches the 24 wiring errors it was tested with.
 
 ### Supported by simulation only
 
 - Gain, flatness, match, noise figure, intercepts, compression (section 9).
-- Stability, including the track parasitics of the routed board (section 2.3).
+- Stability **with D26 and D27 left out**, including the track parasitics of the routed board (section 2.3).
 - Trip levels and times, hold time, latch, mute, lockout, power sequences (sections 4, 7).
 - Component stress and the limits derived from it (section 6).
 - D28's effect (section 3).
+
+### Contradicted by simulation
+
+- **Stability with D26 and D27 fitted.** With track inductance in the model the driver oscillates. Section 2.3.
 
 ### Needs physical measurement before it can be relied on
 
@@ -305,16 +329,29 @@ section 2.3). Changed: E.1 risk 9 (clamp diode peak current above 2 W) is supers
 
 ### Assessment
 
-I know of no error in the design files that would stop a prototype working, and E.2 removes the three defects
-that E.1's review identified (diode layout, antenna shorting during relay transitions, unsupported overload
-ratings) plus one that review did not know about (the sink pulse). **The files are ready to order a first
-prototype** once four things that cost only time are done: run ERC in the KiCad GUI; find an LM2940CT-12 in stock;
-meter a relay, the choke, a 2N7000 and a 1N5711 when the parts arrive; check the chassis against the drilling
-drawing.
+E.2 removes the three defects that E.1's review identified (diode layout, antenna shorting during relay
+transitions, unsupported overload ratings) and one that review did not know about (the sink pulse). In doing the
+stability work the specification asked for, it also found a problem it does not solve: **in simulation the driver
+stage oscillates when the two protection diodes are fitted**, and I found no change that cures it in the model.
 
-That is not the same as the design being proven. It has never been built. "Final pre-fabrication revision" means
-no further change is known to be needed before boards are made; it does not mean the prototype's measurements will
-match the simulations, and the staged commissioning procedure exists because some of them will not.
+So this is **not** the clean "final pre-fabrication revision" the specification aimed at, and I am not presenting it
+as one. What it is:
+
+- **A sound basis for a first prototype.** The board can be built and brought up without D26 and D27, which is the
+  configuration the model finds stable, and the diodes can then be tried one at a time. Their footprints are in
+  the right place if they turn out to be harmless. The question of whether the real stage oscillates cannot be
+  answered by these models; only the board can answer it.
+- **Not a design whose driver stage is proven stable in any configuration.** Even without the diodes the model
+  shows a lightly damped resonance near 750 MHz. If the prototype oscillates without the diodes, the driver needs
+  work (damping, a different protection arrangement, or a shorter base feed) and the board would need another
+  revision.
+
+Before ordering: run ERC in the KiCad GUI; find an LM2940CT-12 in stock; and decide whether you would rather have
+the driver-stage question investigated further on paper first. When the parts arrive: meter a relay, the choke, a
+2N7000 and a 1N5711; check the chassis against the drilling drawing.
+
+It has never been built. Nothing here means the prototype's measurements will match the simulations, and the
+staged commissioning procedure exists because some of them will not.
 
 ## 15. Deliverables
 
@@ -331,7 +368,8 @@ match the simulations, and the staged commissioning procedure exists because som
 | ERC report | **None: not performed** |
 | DRC report | `hardware/amc21/amc21_single.drc.rpt` |
 | Relay verification reports | `relay_report_revE2.md`, `check.txt`, `mutation_report_revE2.txt` |
-| Overload stress analysis | Section 6 of this document; `results_e2_stress.json`, `results_e2_stress8.json`, `results_e2_sense.json`, `results_e2_trip.json`, `results_e2_d28.json` |
+| Overload stress analysis | Section 6 of this document; `results_e2_stress.json`, `results_e2_stress8.json`, `results_e2_stressnd.json`, `results_e2_sense.json`, `results_e2_trip.json`, `results_e2_d28.json` |
+| Stability investigation | Section 2.3; `results_e2_stab.json`, `results_e2_osc.json` |
 | Commissioning procedures | [amc21-revE2-commissioning.md](amc21-revE2-commissioning.md) |
 | Operating instructions | [amc21-revE2-operating.md](amc21-revE2-operating.md) |
 | Risk register | Section 13 |
@@ -354,6 +392,7 @@ Schematic:
 - JP2: three-pin header (1 BYPA, 2 BYPL, 3 GND).
 - **D28 (1N5711)** from Q3's base to Q3's collector.
 - JP1 and JP2 value text carries the positions; notes record the defaults.
+- D26 and D27: unchanged electrically; their notes now say to fit them only after the oscillation check.
 - RESET push-button and its lead are standard off-board parts.
 
 Board:
@@ -370,8 +409,8 @@ Checks and tools:
 Simulation:
 
 - `mc2.py`: K7's second contact, D28, optional track model for the driver, optional series inductance for D28.
-- `reve2.py`: every E.1 analysis re-run, plus track-model stability with every kick case reported, component
-  stress, 28 MHz clamp behaviour with two diode recovery times, the E.2 bypass wiring, LATCH-default logic
+- `reve2.py`: every E.1 analysis re-run, plus track-model stability with every kick case reported, the oscillation
+  investigation (`osc`), component stress with and without D26 and D27, 28 MHz clamp behaviour with two diode recovery times, the E.2 bypass wiring, LATCH-default logic
   sequences, mute timing, closed-loop power-up into an overload, and the cost of D28.
 
 Documents:

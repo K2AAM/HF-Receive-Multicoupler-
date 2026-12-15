@@ -30,11 +30,17 @@ board. They are the electrical source for layout; use the signal-path drawing to
    connection (transistor and diode polarity included) and by value. Filters are checked with both
    switches in. Verified to catch a swapped transistor pin, a reversed diode, a wrong value and a miswired inductor.
 
-KiCad 7 has no command-line ERC; run Inspect > Electrical Rules Checker once in the GUI.
+KiCad 7 has no command-line ERC, so **KiCad's ERC has not been run on any revision here**; run Inspect > Electrical Rules Checker once in the GUI (or `kicad-cli sch erc` in KiCad 8 or later) before ordering.
 
-## Single 8-port board, revision E.1 (current)
+## Single 8-port board, revision E.2 (current)
 
-**Start here: [`docs/amc21-revE1.md`](../../docs/amc21-revE1.md)** (what changed, analyses, simulation results, risks, readiness) and [`docs/amc21-revE1-commissioning.md`](../../docs/amc21-revE1-commissioning.md) (staged build, tests, troubleshooting). Gerbers: `fab/amc21_single_revE1_gerbers.zip`. Costed BOMs: `order/`. The paragraph below is the revision E note, kept for history.
+**Start here: [`docs/amc21-revE2.md`](../../docs/amc21-revE2.md)** (what changed from E.1, stress analysis, limits, relay verification, risks, readiness), [`docs/amc21-revE2-commissioning.md`](../../docs/amc21-revE2-commissioning.md) (staged build and tests) and [`docs/amc21-revE2-operating.md`](../../docs/amc21-revE2-operating.md) (use, jumpers, mute sequencing, limits). Gerbers: `fab/amc21_single_revE2_gerbers.zip`. Costed BOMs: `order/`.
+
+After routing (`./best_of.sh 3`), `./release.sh E2` regenerates the schematic PDF, netlist, `check.txt`, `mutation_report_revE2.txt`, `relay_report_revE2.md`, `check_pcb.txt`, the DRC report, `tracelen_revE2.json`, the BOMs, order files, drawings, fabrication files and images, so that everything in the tree belongs to one revision. New helper scripts in E.2: `mutate.py` (does the checker catch wiring mistakes), `tracelen.py` (along-the-track lengths round Q1 and Q2), `crop.py` (board detail images), `fab_out.py` (Gerbers, drill, position file, images), `release.sh`.
+
+### Revision E.1 (superseded by E.2, kept for reference)
+
+**[`docs/amc21-revE1.md`](../../docs/amc21-revE1.md)** (what changed, analyses, simulation results, risks, readiness) and [`docs/amc21-revE1-commissioning.md`](../../docs/amc21-revE1-commissioning.md) (staged build, tests, troubleshooting). Gerbers: `fab/amc21_single_revE1_gerbers.zip`. Costed BOMs: `order/`. The paragraph below is the revision E note, kept for history.
 
 **Start with the build document: [`docs/amc21-build.md`](../../docs/amc21-build.md).** Revision E adds the overload trip and LED, the mute input and the power-off bypass to OUT 1: [`docs/amc21-revE.md`](../../docs/amc21-revE.md). Gerbers: `fab/amc21_single_revE_gerbers.zip`.
 
@@ -45,7 +51,7 @@ Input is now 15 V DC (14.5 to 18 V under load) from a linear wall supply. Order 
 | File | What it is |
 | --- | --- |
 | `design_single.py` | Parts and nets (source of truth), plus the off-board panel and enclosure parts |
-| `amc21_single.kicad_sch`, `.pdf`, `.net` | Schematic, 256 parts: 214 to fit, 16 push-pull option parts |
+| `amc21_single.kicad_sch`, `.pdf`, `.net` | Schematic, 321 parts in revision E.2 (16 push-pull option parts and the mounting holes are not fitted) |
 | `amc21_single.kicad_pcb` | Board, 212 x 141.6 mm, 2 layers |
 | `place_single.py`, `port_template.json` | Placement, pre-routed rails and links, and the copper template every port is laid from |
 | `img/amc21_single_front.png`, `_back.png` | Copper views |

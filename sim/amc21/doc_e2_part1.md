@@ -6,6 +6,11 @@ ratings. Figures that rest on an assumption or an estimate say so. **KiCad's ele
 performed**: the only KiCad available to this work is 7.0.11, which has no command-line ERC. Section 11 lists every
 check with its status, including the ones not done.
 
+**One open problem was found by this revision's own analysis and is not solved: with track inductance in the model, the
+Q1/Q2 driver oscillates near 600 MHz in simulation whenever the protection diodes D26 and D27 are fitted (section 2.3).**
+It is stable in the same model with them left out. E.2 therefore fits those two diodes only after an oscillation check on
+the bench. Read section 2.3 before deciding to order boards.
+
 Revision E.2 corrects revision E.1 ([amc21-revE1.md](amc21-revE1.md)); it is not a redesign. The RF architecture, the
 enclosure, the board outline (212 x 141.6 mm, two layers, 2 oz), the connectors, the panel and the eight outputs are
 unchanged. To build it: [amc21-revE2-commissioning.md](amc21-revE2-commissioning.md). To use it:
@@ -19,9 +24,9 @@ for signals picked up by a receive antenna.
 
 | # | Issue in E.1 | What E.2 does | Verification status |
 | --- | --- | --- | --- |
-| 1 | D26 and D27 sat at the ends of long tracks: 15 mm and 91 mm from Q1's emitter, 28 mm from Q2's | Each diode lies beside its transistor's base stopper on fixed copper: every diode connection is 2.6 to 3.0 mm (D27's cathode 6.6 mm) | Lengths measured on the routed board by `tracelen.py`; DRC clean. Electrical effect simulated only (section 2) |
+| 1 | D26 and D27 sat at the ends of long tracks: 15 mm and 91 mm from Q1's emitter, 28 mm from Q2's | Each diode lies beside its transistor's base stopper on fixed copper: every diode connection is 2.6 to 3.0 mm (D27's cathode 6.6 mm) | Lengths measured on the routed board by `tracelen.py`; DRC clean |
 | 2 | Q1's emitter net was 119 mm long | 16.5 mm. The extra length was the long branch to D27 with test point TP4 hung 23 mm beyond it; TP4 is now 3 mm from R6's pad | Measured on the board |
-| 3 | One stability transient did not converge and was carried forward as an open item | Re-run with track parasitics taken from the routed board and a longer solver ladder; every case is reported individually (section 2.3) | Simulated. @@STAB_VERDICT@@ |
+| 3 | One stability transient did not converge and was carried forward. No stability run included track inductance | The non-convergence is a solver stall: the same case runs with four other solver settings, which agree. **The re-run with track parasitics found a real problem instead: the driver oscillates in simulation when D26 and D27 are fitted**, in the E.1 layout as well as this one. Nine remedies were tried in the model; none worked. D26 and D27 are now fitted only after a bench oscillation check | **OPEN.** Simulated only, with a coarse lossless track model and an approximate transistor model. Stable in the model without the diodes. Bench: commissioning 4.6 and 4.9 |
 | 4 | K5's second pole grounded the bypass line and K6 grounded its other end, so the antenna was shorted for the instant between K5 and K6 moving | No relay contact goes to ground. The bypass line ends in R55 (51 ohm) while powered. JP2 has an OFF position that grounds the line on the receiver side only | Netlist analysis: @@NT@@ pole-by-pole states, none with an antenna on ground (section 5). Not a measurement |
 | 5 | K7's second pole grounded the amplifier input when released: if its two poles moved at different instants the antenna was shorted | K7's two poles are in series (double break). Nothing is grounded | Same analysis |
 | 6 | Defaults were AUTO retry and bypass enabled; RESET was optional | JP1 default LATCH, JP2 default OFF, RESET button part of the standard build. RESET cannot reconnect while MUTE is asserted | Wiring rules in `check.py`; behaviour simulated with behavioural logic models (section 4). Bench: commissioning 2.9 to 2.14 |
@@ -81,39 +86,80 @@ Both images are top copper with silkscreen and fabrication outlines at the same 
 Two things got longer and are accepted:
 
 - **R4 to C14: 29.4 mm (was 17.2 mm).** Moving R4 beside Q1 took its far end away from T1. This run is on the source
-  side of the stopper, where it is part of the 200 ohm feed from T1 and does not sit on the transistor. Its effect is
-  included in section 2.4: about 0.3 dB of input return loss at 30 MHz compared with the E.1 routing.
+  side of the stopper. Its small-signal effect is in section 2.4. It is also 20 nH of inductance in Q1's base feed,
+  which matters for section 2.3; cutting it to 8 mm in the model does not change that section's result.
 - **The sink Q3 is 25 mm from Q2's emitter.** Inductance in series with a current sink does not load the emitter.
 
 **Thermal copper.** The SOT-89 footprints and the copper on the collector tabs are as in E.1; nothing was removed
 and no pour was added. The thermal estimate (section 10) assumes 125 K/W for this arrangement, which is an
 assumption for a tab pad with its tracks, not a measured figure. Q2 dissipates 0.29 W.
 
-### 2.3 Stability with track parasitics
+### 2.3 Stability with track parasitics: the driver oscillates in simulation with D26 and D27 fitted
 
 The stability analysis was re-run with the tracks round Q1 and Q2 in the netlist (`mc2.driver_tracks`), using the
 lengths above. Each segment is a series inductance and a shunt capacitance of **0.68 nH and 0.049 pF per mm**
 (calculated for a 0.4 mm track over the ground plane on 1.6 mm FR-4, about 118 ohm; not measured), and each axial
-part adds **6 nH** of lead (assumed). D28's loop (section 3) is included as @@LD28@@ nH. The model is one L and one
-C per segment: sound to a few hundred megahertz, a coarse guide above that. The transistor model is still the
+part adds **6 nH** of lead (assumed). D28's loop (section 3) is included as @@LD28@@ nH. The model is one lossless L
+and one C per segment: sound to a few hundred megahertz, a coarse guide above that. The transistor model is the
 approximate one used throughout (no maker's SPICE model exists for the BFQ19S).
 
-Two tests, as in E.1. **Screen:** the real part of the impedance looking into OUT 1 and into the antenna jack from
-100 kHz to 10 GHz, for 50 ohm, open, short, 100 pF and open-ended cable on the other ports and 50 ohm, open, short
-and inductive sources; a negative real part would mean some passive load could make it oscillate. **Kick:** a
-20 mA, 0.5 ns pulse into the bus, comparing the ringing 50 to 60 ns later with that at 5 to 15 ns, for three source
-and four load conditions (twelve cases per row); a ratio under 1 means it dies away.
+**Result: with the track model the Q1/Q2 driver oscillates near 600 MHz whenever D26 and D27 are fitted.** It starts
+by itself, with no disturbance applied, and settles at several volts peak to peak on the bases and emitters of Q1
+and Q2. With D26 and D27 left out, the same netlist is stable. Without the track model it is stable either way,
+which is why every earlier revision's stability run passed: none of them contained any track inductance.
+
+Each row below is a transient of 120 ns after a 20 mA, 0.5 ns kick on the bus (unless it says otherwise), with the
+peak-to-peak voltage at the node that rings most, 5 to 15 ns, 50 to 60 ns and 110 to 120 ns after the start
+(`reve2.py osc`, `results_e2_osc.json`).
+
+@@TABLE_OSC@@
+
+What this says:
+
+- **The cause is the diodes' capacitance**, about 3 pF each. Plain 3 pF capacitors in their place give the same
+  oscillation; 1 pF still oscillates; 0.05 pF does not. Either diode alone is enough.
+- **The mechanism** is an emitter follower with an inductive source at its base and a capacitor from its emitter
+  back to the base side: a Colpitts oscillator. The inductance is the base feed (the 29 mm run from C14 for Q1,
+  Q1's inductive output for Q2) and the leads; the diode supplies the capacitor. The base stoppers do not sit in
+  that loop when the diode's cathode is on their far side, and are too small to matter when it is on the base.
+- **It is not a property of the E.2 layout.** The E.1 routing oscillates in the same model. Lead inductance of 1,
+  3 or 6 nH makes no difference to the verdict.
+- **Nothing I tried cures it in the model**: series resistors with the diodes, cathodes moved to the bases, larger
+  base stoppers, resistors in the emitter leads, capacitors from base to ground, a snubber on the base feed,
+  lower-capacitance diodes, a shorter base feed. All are in the table. I did not find a change that makes the
+  diode-fitted driver stable in this model, so **no compensation or damping part has been added**: adding one that
+  the analysis does not support would be guesswork.
+
+How far to trust it. The track model has no loss at all, treats each run as one lumped section, and feeds a
+transistor model built from data-sheet figures. A real board has skin-effect and dielectric loss, lossy resistor
+bodies and radiation, all of which damp a 600 MHz resonance, and real followers of this kind are routinely made
+stable with base stoppers alone. So this result does **not** show that the built unit will oscillate. It does show
+that the margin the E.1 document claimed did not exist in any analysis, and that the two diodes move the stage in
+the wrong direction. That cannot be settled by more simulation with these models; it needs the board.
+
+**What E.2 does about it.** The footprints for D26 and D27 are where the specification asked for them, and the
+parts are in the BOM. **They are fitted only after the driver has passed an oscillation check without them**, one
+at a time, with the check repeated after each (commissioning step 4.9). If the stage oscillates with them, they
+stay out, and the input limits of section 6.6 for "D26 and D27 not fitted" apply. If it oscillates without them,
+the design needs work that this revision does not contain: stop and report.
+
+**Stability of the driver without D26 and D27** (the configuration the model finds stable), by the two tests used
+in E.1. Screen: the real part of the impedance looking into OUT 1 and into the antenna jack from 100 kHz to 10 GHz,
+for 50 ohm, open, short, 100 pF and open-ended cable on the other ports and 50 ohm, open, short and inductive
+sources. Kick: the ringing 50 to 60 ns after the kick over that at 5 to 15 ns, for three source and four load
+conditions (twelve cases per row); under 1 means it is dying away. Rows with the diodes fitted are included for
+comparison.
 
 @@TABLE_STAB@@
 
-**The case that did not converge in E.1** (pad and both filters in, inductive source, capacitive loads) was run with
-every solver setting in the ladder, with and without the track model:
+@@STAB_TEXT@@
+
+**The case that did not converge in E.1** (pad and both filters in, inductive source, capacitive loads), run with
+every solver setting:
 
 @@TABLE_KICKALL@@
 
-@@STAB_TEXT@@
-
-No compensation or damping component has been added: nothing in these results calls for one.
+@@KICKALL_TEXT@@
 
 ### 2.4 What the track model does to the small-signal results
 
@@ -122,10 +168,8 @@ can be compared. With it:
 
 @@TABLE_TRK@@
 
-The track model lowers the input return loss at 30 MHz by about 1.5 dB whichever routing is used, and lifts the gain
-at 30 MHz by about 0.2 dB. The E.2 routing costs about 0.3 dB of return loss at 30 MHz against the E.1 routing, the
-price of the longer R4 to C14 run. Treat 15 to 16 dB as the expected input return loss at 30 MHz, not the 17.5 dB of
-the table in section 9.
+@@TRK_TEXT@@ These are small-signal AC results at the DC operating point: they say nothing about the oscillation of
+section 2.3, which an AC analysis does not show.
 
 ## 3. New finding: the driver's current sink saturates under overdrive (D28)
 

@@ -1,0 +1,314 @@
+[
+ {
+  "case": "no track model, D26 and D27 fitted (how E.1 was analysed)",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   12.706939999999278,
+   0.01077000000027084,
+   0.0026899999996388146
+  ],
+  "f_MHz": null,
+  "oscillates": false
+ },
+ {
+  "case": "E.2 tracks, D26 and D27 fitted, as designed",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   6479.90066,
+   6424.8043,
+   7995.47407
+  ],
+  "f_MHz": 600.0,
+  "oscillates": true
+ },
+ {
+  "case": "  the same with no kick at all",
+  "lead_nH": 6.0,
+  "kick_mA": 0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   0.10639000000001175,
+   6569.133510000001,
+   8798.70168
+  ],
+  "f_MHz": 733.3333333333334,
+  "oscillates": true
+ },
+ {
+  "case": "  the same, 0.2 mA kick",
+  "lead_nH": 6.0,
+  "kick_mA": 0.2,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   4514.772720000001,
+   7548.519649999999,
+   6276.847440000001
+  ],
+  "f_MHz": 600.0,
+  "oscillates": true
+ },
+ {
+  "case": "E.2 tracks, D26 and D27 LEFT OUT",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   53.888539999999985,
+   2.936430000000101,
+   0.0790699999999589
+  ],
+  "f_MHz": null,
+  "oscillates": false
+ },
+ {
+  "case": "E.2 tracks, only D26 fitted",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   3959.52986,
+   3811.28788,
+   3767.30582
+  ],
+  "f_MHz": 600.0,
+  "oscillates": true
+ },
+ {
+  "case": "E.2 tracks, only D27 fitted",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   10088.435780000002,
+   10355.55936,
+   9788.46122
+  ],
+  "f_MHz": 566.6666666666667,
+  "oscillates": true
+ },
+ {
+  "case": "cause: diodes replaced by 3 pF capacitors",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b1q",
+  "pp_mV_early_mid_late": [
+   5650.05668,
+   4617.920529999999,
+   4607.1511199999995
+  ],
+  "f_MHz": 633.3333333333334,
+  "oscillates": true
+ },
+ {
+  "case": "cause: diodes replaced by 1 pF capacitors",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "e2q",
+  "pp_mV_early_mid_late": [
+   2461.55107,
+   9416.937462,
+   11852.88307
+  ],
+  "f_MHz": 1250.0,
+  "oscillates": true
+ },
+ {
+  "case": "cause: diodes given 0.05 pF junction capacitance",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   52.00092000000023,
+   3.2103499999998064,
+   0.10228000000012116
+  ],
+  "f_MHz": null,
+  "oscillates": false
+ },
+ {
+  "case": "model: 3 nH per lead instead of 6",
+  "lead_nH": 3.0,
+  "kick_mA": 20.0,
+  "node": "b1q",
+  "pp_mV_early_mid_late": [
+   4551.906779999999,
+   4102.468339999999,
+   4048.67435
+  ],
+  "f_MHz": 633.3333333333334,
+  "oscillates": true
+ },
+ {
+  "case": "model: 1 nH per lead",
+  "lead_nH": 1.0,
+  "kick_mA": 20.0,
+  "node": "b1q",
+  "pp_mV_early_mid_late": [
+   4828.5835799999995,
+   5498.8085900000015,
+   5631.37848
+  ],
+  "f_MHz": 650.0,
+  "oscillates": true
+ },
+ {
+  "case": "model: rev E.1 track lengths",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "e2q",
+  "pp_mV_early_mid_late": [
+   17.585559999999667,
+   252.8311099999998,
+   1518.3918199999998
+  ],
+  "f_MHz": 516.6666666666667,
+  "oscillates": true
+ },
+ {
+  "case": "tried: 22 ohm in series with each diode",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   4841.819730000001,
+   4471.01787,
+   4454.16456
+  ],
+  "f_MHz": 616.6666666666667,
+  "oscillates": true
+ },
+ {
+  "case": "tried: 100 ohm in series with each diode",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   616.89228,
+   4627.25693,
+   4625.540550000001
+  ],
+  "f_MHz": 650.0,
+  "oscillates": true
+ },
+ {
+  "case": "tried: diode cathodes on the bases (inside the stoppers)",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   4190.39884,
+   4368.92508,
+   4366.55444
+  ],
+  "f_MHz": 650.0,
+  "oscillates": true
+ },
+ {
+  "case": "tried: base stoppers 68 and 47 ohm",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   2803.2418100000004,
+   2171.2878600000004,
+   1961.84168
+  ],
+  "f_MHz": 583.3333333333334,
+  "oscillates": true
+ },
+ {
+  "case": "tried: base stoppers 150 and 100 ohm",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   87.8480899999996,
+   849.5346599999998,
+   850.0725200000003
+  ],
+  "f_MHz": 566.6666666666667,
+  "oscillates": true
+ },
+ {
+  "case": "tried: 22 ohm in Q1's emitter lead",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b1q",
+  "pp_mV_early_mid_late": [
+   5745.929099999999,
+   5085.10534,
+   4974.524630000001
+  ],
+  "f_MHz": 650.0,
+  "oscillates": true
+ },
+ {
+  "case": "tried: 22 ohm in Q1's and 10 ohm in Q2's emitter lead",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b1q",
+  "pp_mV_early_mid_late": [
+   2700.0527100000004,
+   3667.033720000001,
+   3660.82943
+  ],
+  "f_MHz": 650.0,
+  "oscillates": true
+ },
+ {
+  "case": "tried: 10 pF from each base to ground",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "e2q",
+  "pp_mV_early_mid_late": [
+   3764.8275900000003,
+   14341.38085,
+   14400.74718
+  ],
+  "f_MHz": 3783.3333333333335,
+  "oscillates": true
+ },
+ {
+  "case": "tried: 47 ohm + 10 pF snubber at the far end of R4",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   5043.65191,
+   6661.74074,
+   6966.664960000001
+  ],
+  "f_MHz": 666.6666666666667,
+  "oscillates": true
+ },
+ {
+  "case": "tried: half-capacitance diodes (2 pF)",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "e2q",
+  "pp_mV_early_mid_late": [
+   5268.91025,
+   6657.695499999999,
+   6507.699339999999
+  ],
+  "f_MHz": 616.6666666666667,
+  "oscillates": true
+ },
+ {
+  "case": "tried: R4 to C14 run cut to 8 mm",
+  "lead_nH": 6.0,
+  "kick_mA": 20.0,
+  "node": "b2q",
+  "pp_mV_early_mid_late": [
+   2897.8512,
+   6792.253559999999,
+   6845.419140000001
+  ],
+  "f_MHz": 683.3333333333334,
+  "oscillates": true
+ }
+]

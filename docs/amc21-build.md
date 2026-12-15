@@ -1,6 +1,6 @@
 # K2AAM HF receive multicoupler: build document (revision E)
 
-> **Superseded by revision E.1.** This document describes revision E and is kept as written. The current design, its corrections and the commissioning manual are in [amc21-revE1.md](amc21-revE1.md) and [amc21-revE1-commissioning.md](amc21-revE1-commissioning.md). The board files in `hardware/amc21/` are revision E.1.
+> **Superseded by revision E.1.** This document describes revision E and is kept as written. The current design, its corrections and the commissioning manual are in [amc21-revE1.md](amc21-revE1.md) and [amc21-revE1-commissioning.md](amc21-revE1-commissioning.md). Revision E.1 has in turn been superseded by revision E.2, which is what the board files in `hardware/amc21/` now are: [amc21-revE2.md](amc21-revE2.md).
 
 One active loop or other receive antenna in, eight receivers out. A modern take on the TMC AMC-21's architecture: a
 common amplifier driving a low-impedance bus, and one emitter-follower per output so the receivers cannot see each

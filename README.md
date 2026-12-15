@@ -1,6 +1,6 @@
 # HF Receive Multicoupler — Rev B
 
-> **On this branch the current design is the eight-port AMC-21-architecture board, revision E.1.** Start at [docs/amc21-revE1.md](docs/amc21-revE1.md). The four-port Rev B design described below is the earlier one.
+> **On this branch the current design is the eight-port AMC-21-architecture board, revision E.2 (final pre-fabrication correction).** Start at [docs/amc21-revE2.md](docs/amc21-revE2.md); to build it, [docs/amc21-revE2-commissioning.md](docs/amc21-revE2-commissioning.md); to use it, [docs/amc21-revE2-operating.md](docs/amc21-revE2-operating.md). Revision E.1 is kept for reference: [docs/amc21-revE1.md](docs/amc21-revE1.md). Nothing has been built or measured. The four-port Rev B design described below is the earlier, separate design.
 
 One antenna (an active receive loop such as the LZ1AQ AAA-1C or W6LVP) feeding four receivers: an RX888 or RSPdx plus vintage communications receivers. Four ports, through-hole, no hand-wound transformers, 13.8 V supply.
 

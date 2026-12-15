@@ -135,8 +135,8 @@ a("Q1", QRF, "BFQ19S", FP["QRF"], {"2": "VCD", "1": "B1Q", "3": "E1Q"}, BFQ, gen
 a("R5", RES, "390", FP["R"], {"1": "E1Q", "2": "GND"}, mfr25("390R"), "14 mA", gen="RE1Q")
 a("R6", RES, "22", FP["R"], {"1": "E1Q", "2": "B2Q"}, mfr25("22R"), "Base stopper: mount at the transistor", gen="RS2")
 a("Q2", QRF, "BFQ19S", FP["QRF"], {"2": "VCD", "1": "B2Q", "3": "E2Q"}, BFQ, gen="XQ2")
-a("D26", DIO, "1N4148", FP["D35"], {"2": "E1Q", "1": "B1C"}, "onsemi 1N4148", "Limits Q1's reverse base-emitter voltage during an overload (-2.6 V at +30 dBm without it). Lies beside R4, anode 2.75 mm from Q1's emitter pad; on the far side of the base stopper", gen="DBE1")
-a("D27", DIO, "1N4148", FP["D35"], {"2": "E2Q", "1": "E1Q"}, "onsemi 1N4148", "Limits Q2's reverse base-emitter voltage during an overload (-4.3 V at +30 dBm without it). Lies beside R6, anode 2.65 mm from Q2's emitter pad; on the far side of the base stopper", gen="DBE2")
+a("D26", DIO, "1N4148", FP["D35"], {"2": "E1Q", "1": "B1C"}, "onsemi 1N4148", "FIT ONLY AFTER THE OSCILLATION CHECK (commissioning 4.9). Limits Q1's reverse base-emitter voltage during an overload. Lies beside R4, anode 2.75 mm from Q1's emitter pad. With track inductance in the model the driver oscillates near 600 MHz when this diode's capacitance is present (rev E.2 document, section 2.3)", gen="DBE1")
+a("D27", DIO, "1N4148", FP["D35"], {"2": "E2Q", "1": "E1Q"}, "onsemi 1N4148", "FIT ONLY AFTER THE OSCILLATION CHECK (commissioning 4.9). Limits Q2's reverse base-emitter voltage during an overload. Lies beside R6, anode 2.65 mm from Q2's emitter pad. With track inductance in the model the driver oscillates near 600 MHz when this diode's capacitance is present (rev E.2 document, section 2.3)", gen="DBE2")
 a("R7", RES, "4.7", FP["R"], {"1": "VCC", "2": "VCD"}, mfr25("4R7"), "Sits across the bus rail with one pad on the VCC rail", gen="RVD")
 a("C15", CAP, "100n X7R", FP["CK"], {"1": "VCD", "2": "GND"}, "KEMET C320C104K5R5TA", "At Q1", gen="CVD")
 a("C24", CAP, "100n X7R", FP["CK"], {"1": "VCD", "2": "GND"}, "KEMET C320C104K5R5TA", "At Q2")
@@ -227,6 +227,7 @@ D.notes = ("Single 8-port board, rev E.2. Net names = sim/amc21/mc2.py node name
            "Panel LEDs: anode to LAn, cathode to KCn (commanded state, not contact closure). POWER LED: anode J7-2, cathode J7-1.\\n"
            "Plain port stage: wire link at Rx4, 100 ohm at Rx6, leave Cx2 and Rx7 out. Push-pull option: Rx4 = 33, Rx6 = 1k, Cx2 = 10n, Rx7 = 68.\\n"
            "Defaults: JP1 on 2-3 (LATCH), JP2 on 2-3 (power-off bypass OFF).\\n"
+           "D26 and D27: fit only after the oscillation check in the commissioning manual (step 4.9).\\n"
            "Simulated design, hardware unbuilt.")
 # Parts that are not on the board: front panel, harness, enclosure. (qty, item, part, note)
 import mech as _M
