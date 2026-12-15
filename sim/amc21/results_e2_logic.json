@@ -1,0 +1,157 @@
+{
+ "L: LATCH (default), Q5 threshold 2.1 V": {
+  "coil_on_after_power_up_s": 0.0643188042,
+  "vr25": 2.4970862600000006,
+  "vlog": 11.791242840199999,
+  "coil_mA": 11.611819599999999,
+  "kc7_peak_V": 27.8062693,
+  "on_before_first_trip": true,
+  "trip1_coil_off_ms": 0.6075639999999494,
+  "on_while_latched_0p52_to_1p5_s": false,
+  "on_during_mute_including_reset_pressed_at_2p5_s": false,
+  "coil_back_after_mute_released_ms": 7.587069999999585,
+  "on_between_second_trip_and_reset": false,
+  "coil_back_after_reset_ms": 4.322789999999799,
+  "on_during_overload_with_reset_held": false,
+  "coil_back_after_that_overload_ms": 4.743459999998478,
+  "on_at_end": true
+ },
+ "L: LATCH, Q5 threshold 0.8 V": {
+  "coil_on_after_power_up_s": 0.0643509462,
+  "vr25": 2.4970862600000006,
+  "vlog": 11.791242840299999,
+  "coil_mA": 11.613392499999996,
+  "kc7_peak_V": 27.7890048,
+  "on_before_first_trip": true,
+  "trip1_coil_off_ms": 0.6621009999999705,
+  "on_while_latched_0p52_to_1p5_s": false,
+  "on_during_mute_including_reset_pressed_at_2p5_s": false,
+  "coil_back_after_mute_released_ms": 7.644580000000012,
+  "on_between_second_trip_and_reset": false,
+  "coil_back_after_reset_ms": 4.219499999999599,
+  "on_during_overload_with_reset_held": false,
+  "coil_back_after_that_overload_ms": 4.70516999999937,
+  "on_at_end": true
+ },
+ "L: LATCH, Q5 threshold 3.0 V": {
+  "coil_on_after_power_up_s": 0.0643646905,
+  "vr25": 2.4970862600000006,
+  "vlog": 11.791242840499999,
+  "coil_mA": 11.6102071,
+  "kc7_peak_V": 27.8040803,
+  "on_before_first_trip": true,
+  "trip1_coil_off_ms": 0.5703630000000182,
+  "on_while_latched_0p52_to_1p5_s": false,
+  "on_during_mute_including_reset_pressed_at_2p5_s": false,
+  "coil_back_after_mute_released_ms": 7.594980000000362,
+  "on_between_second_trip_and_reset": false,
+  "coil_back_after_reset_ms": 4.256950000000259,
+  "on_during_overload_with_reset_held": false,
+  "coil_back_after_that_overload_ms": 4.76609999999944,
+  "on_at_end": true
+ },
+ "A: AUTO (option)": {
+  "coil_on_after_power_up_s": 0.0643467766,
+  "vr25": 2.4970862600000006,
+  "vlog": 11.791242840199999,
+  "coil_mA": 11.611819599999999,
+  "kc7_peak_V": 27.8336345,
+  "hold_s": 1.40503452,
+  "mute_coil_off_ms": 0.5017399999998062,
+  "mute_release_coil_on_ms": 7.654370000000021,
+  "on_during_mute": false,
+  "on_during_hold_or_second_mute": false,
+  "coil_back_after_second_mute_s": 6.50762604,
+  "on_during_brownout": false,
+  "brownout_coil_off_ms": 8.164889999999758,
+  "brownout_coil_back_ms": 4.935640000000241
+ },
+ "B: latched trip through supply dips": {
+  "coil_on_after_power_up_s": 0.0643188042,
+  "vr25": 2.4970862600000006,
+  "vlog": 11.791242840199999,
+  "coil_mA": 11.611819599999999,
+  "kc7_peak_V": 27.798607,
+  "on_while_latched": false,
+  "on_during_or_after_dip_to_8p5_V": false,
+  "on_during_or_after_dip_to_3_V": false,
+  "on_after_full_power_cycle": true,
+  "note": "the comparator model has no supply pin, so behaviour below about 3 V on the logic rail is not credible: bench check required"
+ },
+ "C: power cycling and slow ramps": {
+  "coil_on_after_power_up_s": 0.0643188042,
+  "vr25": 2.4970862600000006,
+  "vlog": 11.791242840199999,
+  "coil_mA": 11.611819599999999,
+  "kc7_peak_V": 25.1496187,
+  "coil_transitions": [
+   {
+    "t_s": 0.0643188042,
+    "to": "on",
+    "rail_V": 12.0
+   },
+   {
+    "t_s": 1.00078636,
+    "to": "off",
+    "rail_V": 2.56366235
+   },
+   {
+    "t_s": 1.05197809,
+    "to": "on",
+    "rail_V": 12.0
+   },
+   {
+    "t_s": 1.10079282,
+    "to": "off",
+    "rail_V": 2.4861436
+   },
+   {
+    "t_s": 1.15204032,
+    "to": "on",
+    "rail_V": 12.0
+   },
+   {
+    "t_s": 1.20077456,
+    "to": "off",
+    "rail_V": 2.70523147
+   },
+   {
+    "t_s": 1.25201804,
+    "to": "on",
+    "rail_V": 12.0
+   },
+   {
+    "t_s": 1.30076966,
+    "to": "off",
+    "rail_V": 2.76410909
+   },
+   {
+    "t_s": 1.35201141,
+    "to": "on",
+    "rail_V": 12.0
+   },
+   {
+    "t_s": 1.40076875,
+    "to": "off",
+    "rail_V": 2.77497482
+   },
+   {
+    "t_s": 1.45196969,
+    "to": "on",
+    "rail_V": 12.0
+   },
+   {
+    "t_s": 2.43958959,
+    "to": "off",
+    "rail_V": 9.36246247
+   },
+   {
+    "t_s": 6.13499029,
+    "to": "on",
+    "rail_V": 9.80994173
+   }
+  ],
+  "transitions_in_slow_fall_2_to_4_s": 1,
+  "transitions_in_slow_rise_4p5_to_6p5_s": 1
+ }
+}

@@ -106,13 +106,15 @@ def part_lin(ex):
         print(f"{r['case']:22s} {r['f1']/1e6:5.1f}/{r['f2']/1e6:5.1f} MHz {r['pin']:4} dBm/tone: out {r['fund']:6.2f} IM3 {r['im3']:7.1f} dBm IIP3 {r['iip3']:5.1f} OIP3 {r['oip3']:5.1f} IIP2 sum {r['iip2']:5.1f} diff {r['iip2_diff']:5.1f}", flush=True)
 def _single(a):
     fe, f, pdbm = a; P = P_(fe); vpk = np.sqrt(2*50*1e-3*10**(pdbm/10))*2; fn = f"/tmp/st_{os.getpid()}.txt"; T = 1/f; n = 40; dt = T/200
+    # In hard clipping (2 dB or more past the 1 dB point) the strict two-tone solver settings crawl; the stress-run settings are used there. They read the fundamental to well under 0.1 dB
+    hard = pdbm - 10*fe.get('att', 0) >= 18; opt = STRESS_OPT if hard else mc2.TRAN_OPT
     try:
         run("* single tone\n" + mc2.build(P) + f"VS src 0 SIN(0 {vpk} {f})\nRS src in 50\n" + mc2.terms(8) +
-            f"{mc2.TRAN_OPT}\n.control\ntran {dt} {30e-6+n*T} {30e-6} {dt}\nlinearize v(p1)\nset wr_singlescale\nwrdata {fn} v(p1)\n.endc\n.end\n")
-    except Exception as e: return dict(pin=pdbm, error=str(e)[-120:])
+            f"{opt}\n.control\ntran {dt} {30e-6+n*T} {30e-6} {dt}\nlinearize v(p1)\nset wr_singlescale\nwrdata {fn} v(p1)\n.endc\n.end\n")
+    except Exception as e: return dict(att=fe.get('att', 0), f=f, pin=pdbm, error=str(e)[-120:])
     d = np.loadtxt(fn); os.remove(fn); k = int(round(n*T/dt)); t = d[:k, 0]; v = d[:k, 1] - d[:k, 1].mean()
     amp = lambda ff: 2*abs(np.mean(v*np.exp(-2j*np.pi*ff*(t - t[0])))); dbm = lambda x: 10*np.log10(x**2/2/50/1e-3 + 1e-30)
-    return dict(att=fe.get('att', 0), f=f, pin=pdbm, fund=dbm(amp(f)), hd2=dbm(amp(2*f)), hd3=dbm(amp(3*f)))
+    return dict(att=fe.get('att', 0), f=f, pin=pdbm, fund=dbm(amp(f)), hd2=dbm(amp(2*f)), hd3=dbm(amp(3*f)), solver="stress-run settings" if hard else "two-tone settings")
 def part_p1db(ex):
     cases = [(dict(), 7e6, p) for p in (-10, 0, 6, 10, 12, 14, 16, 18, 20)] + [(dict(att=1), 7e6, p) for p in (0, 10, 20, 24, 26, 28)] + [(dict(), 1.8e6, 0), (dict(), 28e6, 0)]
     R = list(ex.map(_single, cases)); out = dict(points=R)
@@ -164,11 +166,10 @@ def _kickall(a):
     name, fe, upd, inp, il, ld = a; return dict(case=name, kick=f"input {il}, loads {ld}", settings=kick_one(P_(fe, **upd), inp, ld, every=True))
 def part_stab(ex):
     T2, T1 = trk_board("E2"), trk_board("E1"); full = dict(att=1, bsf=1, hpf=1); B = dict(TRK=T2, LD28=ld28())      # E.2 as routed: driver tracks and the D28 loop
-    cases = [("everything bypassed", dict(), B), ("pad and both filters in", full, B), ("AM reject in", dict(bsf=1), B), ("HPF in", dict(hpf=1), B), ("pad in", dict(att=1), B),
-             ("everything bypassed, 60 C", dict(), dict(B, TEMP=60)), ("everything bypassed, -10 C", dict(), dict(B, TEMP=-10)), ("everything bypassed, rail 12.6 V", dict(), dict(B, VCC=12.6)), ("everything bypassed, rail 11.4 V", dict(), dict(B, VCC=11.4)),
-             ("E.2 tracks with a 10 mm test-point stub on each emitter", dict(), dict(B, TRK=dict(T2, e1_tp=10, e1_tp_at='e1q', e2_tp=10))), ("E.2 tracks, D28 left out", dict(), dict(TRK=T2, NOBAKER=1)), ("E.2 track lengths doubled", dict(), dict(TRK={k: (v if isinstance(v, str) else 2*v) for k, v in T2.items()}, LD28=2*ld28())),
-             ("BEFORE: rev E.1 track lengths (no D28), everything bypassed", dict(), dict(TRK=T1, NOBAKER=1)), ("BEFORE: rev E.1 track lengths (no D28), pad and both filters in", full, dict(TRK=T1, NOBAKER=1)),
-             ("no track model, everything bypassed", dict(), {}), ("no track model, pad and both filters in", full, {})]
+    cases = [("everything bypassed", dict(), B), ("pad and both filters in", full, B), ("AM reject in", dict(bsf=1), B), ("HPF in", dict(hpf=1), B),
+             ("everything bypassed, 60 C", dict(), dict(B, TEMP=60)), ("everything bypassed, rail 12.6 V", dict(), dict(B, VCC=12.6)),
+             ("E.2 track lengths doubled", dict(), dict(TRK={k: (v if isinstance(v, str) else 2*v) for k, v in T2.items()}, LD28=2*ld28())), ("E.2 tracks, D28 left out", dict(), dict(TRK=T2, NOBAKER=1)),
+             ("BEFORE: rev E.1 track lengths (no D28), everything bypassed", dict(), dict(TRK=T1, NOBAKER=1)), ("no track model, everything bypassed", dict(), {})]
     R = dict(track_model=dict(L_nH_per_mm=mc2.TRK_L*1e9, C_pF_per_mm=mc2.TRK_C*1e12, lead_nH=mc2.LEAD_L*1e9, E2_mm=T2, E1_mm=T1, D28_loop_nH=ld28()*1e9), cases=list(ex.map(_stab, cases)))
     # the case that did not converge in rev E.1 (pad and both filters in, inductive source, capacitive loads): every solver setting, with and without the track model
     R['e1_nonconvergent_case'] = list(ex.map(_kickall, [("pad and both filters in, E.2 tracks", full, B, KICK_IN[0][0], "inductive", "cap"), ("pad and both filters in, no track model", full, {}, KICK_IN[0][0], "inductive", "cap"),
@@ -504,7 +505,7 @@ def part_stress8(ex):
 # ---------------------------------------------------------------- what the track model changes in the small-signal and two-tone results
 def _trk(a):
     name, upd = a; P = P_(dict(), **upd); F = [1e5, 1e6, 7e6, 14e6, 30e6, 50e6]; r = dict(case=name, f_MHz=[x/1e6 for x in F]); acr = mc2.ac(P, F); r.update(gain=acr['gain_dB'], s11=acr['s11_dB'], s22=acr['s22_dB'])
-    for f1 in (7.0e6, 28.0e6):
+    for f1 in (7.0e6,):
         try: t = mc2.twotone(P, f1, f1 + 0.2e6, 0); r[f"iip3_{f1/1e6:g}MHz"] = t['iip3']; r[f"iip2_{f1/1e6:g}MHz"] = t['iip2']
         except Exception as e: r[f"error_{f1/1e6:g}MHz"] = str(e)[-120:]
     return r

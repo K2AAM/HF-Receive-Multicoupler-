@@ -1,0 +1,345 @@
+{
+ "open_loop": [
+  {
+   "att": 0,
+   "pin": 20,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": true,
+   "t_detect_ms": null,
+   "t_coil_20pct_ms": null,
+   "t_gate_below_threshold_ms": null,
+   "kc7_peak_V": 0.00847392342,
+   "ct_min_V": 11.7844589,
+   "ovs_final_mV": 32.566630887500004,
+   "clamp_node_Vpk": 2.93967359
+  },
+  {
+   "att": 0,
+   "pin": 21,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": true,
+   "t_detect_ms": 0.8643333300000001,
+   "t_coil_20pct_ms": 1.2556666699999999,
+   "t_gate_below_threshold_ms": 0.9776666699999997,
+   "kc7_peak_V": 27.7963152,
+   "ct_min_V": 0.399086146,
+   "ovs_final_mV": 60.330905805499995,
+   "clamp_node_Vpk": 3.18867841
+  },
+  {
+   "att": 0,
+   "pin": 22,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": true,
+   "t_detect_ms": 0.45333332999999976,
+   "t_coil_20pct_ms": 0.84466667,
+   "t_gate_below_threshold_ms": 0.56633333,
+   "kc7_peak_V": 27.7963114,
+   "ct_min_V": 0.395782449,
+   "ovs_final_mV": 98.934404339,
+   "clamp_node_Vpk": 3.45084687
+  },
+  {
+   "att": 0,
+   "pin": 24,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": true,
+   "t_detect_ms": 0.29299999999999987,
+   "t_coil_20pct_ms": 0.6840000000000002,
+   "t_gate_below_threshold_ms": 0.40600000000000014,
+   "kc7_peak_V": 27.7963204,
+   "ct_min_V": 0.39460775,
+   "ovs_final_mV": 177.376056975,
+   "clamp_node_Vpk": 3.85195936
+  },
+  {
+   "att": 0,
+   "pin": 30,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": true,
+   "t_detect_ms": 0.2196666699999998,
+   "t_coil_20pct_ms": 0.611,
+   "t_gate_below_threshold_ms": 0.33266667000000005,
+   "kc7_peak_V": 27.7962882,
+   "ct_min_V": 0.394091164,
+   "ovs_final_mV": 325.24147625,
+   "clamp_node_Vpk": 4.69511541
+  },
+  {
+   "att": 0,
+   "pin": 37,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": true,
+   "t_detect_ms": 0.19666666999999977,
+   "t_coil_20pct_ms": 0.5876666700000001,
+   "t_gate_below_threshold_ms": 0.30966667000000003,
+   "kc7_peak_V": 27.7963206,
+   "ct_min_V": 0.393930186,
+   "ovs_final_mV": 471.9502663999999,
+   "clamp_node_Vpk": 6.17157791
+  },
+  {
+   "att": 1,
+   "pin": 30,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": true,
+   "t_detect_ms": null,
+   "t_coil_20pct_ms": null,
+   "t_gate_below_threshold_ms": null,
+   "kc7_peak_V": 0.00847392342,
+   "ct_min_V": 11.7844589,
+   "ovs_final_mV": 30.414259466999997,
+   "clamp_node_Vpk": 2.91612252
+  },
+  {
+   "att": 1,
+   "pin": 31,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": true,
+   "t_detect_ms": 0.9659999999999999,
+   "t_coil_20pct_ms": 1.3573333300000001,
+   "t_gate_below_threshold_ms": 1.0790000000000002,
+   "kc7_peak_V": 27.7963129,
+   "ct_min_V": 0.399973424,
+   "ovs_final_mV": 57.185985553500004,
+   "clamp_node_Vpk": 3.16382638
+  },
+  {
+   "att": 1,
+   "pin": 32,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": true,
+   "t_detect_ms": 0.4723333300000001,
+   "t_coil_20pct_ms": 0.8636666699999999,
+   "t_gate_below_threshold_ms": 0.5853333299999999,
+   "kc7_peak_V": 27.7963015,
+   "ct_min_V": 0.395925773,
+   "ovs_final_mV": 94.90567115800002,
+   "clamp_node_Vpk": 3.42626041
+  },
+  {
+   "att": 1,
+   "pin": 36,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": true,
+   "t_detect_ms": 0.2529999999999998,
+   "t_coil_20pct_ms": 0.6443333299999999,
+   "t_gate_below_threshold_ms": 0.3663333299999999,
+   "kc7_peak_V": 27.7963074,
+   "ct_min_V": 0.394325698,
+   "ovs_final_mV": 232.83048888500002,
+   "clamp_node_Vpk": 4.12127886
+  },
+  {
+   "att": 0,
+   "pin": 21,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 9.0,
+   "zener": true,
+   "t_detect_ms": 0.6189999999999998,
+   "t_coil_20pct_ms": 1.01,
+   "t_gate_below_threshold_ms": 0.732,
+   "kc7_peak_V": 27.796319,
+   "ct_min_V": 0.397059457,
+   "ovs_final_mV": 60.33060488,
+   "clamp_node_Vpk": 3.18867841
+  },
+  {
+   "att": 0,
+   "pin": 20,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": -9.0,
+   "zener": true,
+   "t_detect_ms": null,
+   "t_coil_20pct_ms": null,
+   "t_gate_below_threshold_ms": null,
+   "kc7_peak_V": 0.00847392342,
+   "ct_min_V": 11.7844589,
+   "ovs_final_mV": 32.566630887500004,
+   "clamp_node_Vpk": 2.93967359
+  },
+  {
+   "att": 0,
+   "pin": 24,
+   "f": 200000.0,
+   "vto": 2.1,
+   "vos_mV": 0.0,
+   "zener": false,
+   "t_detect_ms": 0.29299999999999987,
+   "t_coil_20pct_ms": 1.3636666699999997,
+   "t_gate_below_threshold_ms": 0.40600000000000014,
+   "kc7_peak_V": 12.65008,
+   "ct_min_V": 0.39460775,
+   "ovs_final_mV": 177.376056975,
+   "clamp_node_Vpk": 3.85195634
+  }
+ ],
+ "closed_loop": [
+  {
+   "case": "power-up into +30 dBm, LATCH (default)",
+   "att": 0,
+   "pin": 30,
+   "carrier_Hz": 200000.0,
+   "latch": true,
+   "contact_lag_ms": 1.0,
+   "closures": 1,
+   "closed_at_s": [
+    0.0297733
+   ],
+   "closed_for_ms": [
+    1.1678000000000002
+   ],
+   "rail_V_at_first_closure": 12.0,
+   "contact_Ipk_A_while_closed": 0.319661265,
+   "clamp_node_Vpk": 4.69927706,
+   "closed_at_end": false,
+   "conducting_ms_total": 1.1678000000000002
+  },
+  {
+   "case": "power-up into +37 dBm, LATCH",
+   "att": 0,
+   "pin": 37,
+   "carrier_Hz": 200000.0,
+   "latch": true,
+   "contact_lag_ms": 1.0,
+   "closures": 1,
+   "closed_at_s": [
+    0.0297733
+   ],
+   "closed_for_ms": [
+    1.1325000000000016
+   ],
+   "rail_V_at_first_closure": 12.0,
+   "contact_Ipk_A_while_closed": 0.787392747,
+   "clamp_node_Vpk": 6.17988384,
+   "closed_at_end": false,
+   "conducting_ms_total": 1.1325000000000016
+  },
+  {
+   "case": "power-up into +30 dBm, LATCH, 3 ms contact lag",
+   "att": 0,
+   "pin": 30,
+   "carrier_Hz": 200000.0,
+   "latch": true,
+   "contact_lag_ms": 3.0,
+   "closures": 1,
+   "closed_at_s": [
+    0.0317831
+   ],
+   "closed_for_ms": [
+    1.7881999999999967
+   ],
+   "rail_V_at_first_closure": 12.0,
+   "contact_Ipk_A_while_closed": 0.319455826,
+   "clamp_node_Vpk": 4.69919593,
+   "closed_at_end": false,
+   "conducting_ms_total": 1.7881999999999967
+  },
+  {
+   "case": "slow power-up (2 s ramp) into +30 dBm, LATCH",
+   "att": 0,
+   "pin": 30,
+   "carrier_Hz": 20000.0,
+   "latch": true,
+   "contact_lag_ms": 1.0,
+   "closures": 1,
+   "closed_at_s": [
+    1.643998
+   ],
+   "closed_for_ms": [
+    0.9809999999998986
+   ],
+   "rail_V_at_first_closure": 9.863988,
+   "contact_Ipk_A_while_closed": 0.319603342,
+   "clamp_node_Vpk": 4.69917237,
+   "closed_at_end": false,
+   "conducting_ms_total": 0.9809999999998986
+  },
+  {
+   "case": "power-up into +30 dBm, AUTO: retries",
+   "att": 0,
+   "pin": 30,
+   "carrier_Hz": 20000.0,
+   "latch": false,
+   "contact_lag_ms": 1.0,
+   "closures": 3,
+   "closed_at_s": [
+    0.029774,
+    1.423007,
+    2.81742
+   ],
+   "closed_for_ms": [
+    1.1890000000000025,
+    0.8830000000001892,
+    0.93600000000027
+   ],
+   "rail_V_at_first_closure": 12.0,
+   "contact_Ipk_A_while_closed": 0.31965301,
+   "clamp_node_Vpk": 4.69917635,
+   "closed_at_end": false,
+   "conducting_ms_total": 3.008000000000462
+  },
+  {
+   "case": "power-up into +36 dBm with the pad in, LATCH",
+   "att": 1,
+   "pin": 36,
+   "carrier_Hz": 200000.0,
+   "latch": true,
+   "contact_lag_ms": 1.0,
+   "closures": 1,
+   "closed_at_s": [
+    0.0297733
+   ],
+   "closed_for_ms": [
+    1.218300000000002
+   ],
+   "rail_V_at_first_closure": 12.0,
+   "contact_Ipk_A_while_closed": 0.416031389,
+   "clamp_node_Vpk": 4.12488801,
+   "closed_at_end": false,
+   "conducting_ms_total": 1.218300000000002
+  },
+  {
+   "case": "power-up into +19 dBm (below the trip level), LATCH",
+   "att": 0,
+   "pin": 19,
+   "carrier_Hz": 200000.0,
+   "latch": true,
+   "contact_lag_ms": 1.0,
+   "closures": 1,
+   "closed_at_s": [
+    0.0297733
+   ],
+   "closed_for_ms": [
+    90.2267
+   ],
+   "rail_V_at_first_closure": 12.0,
+   "contact_Ipk_A_while_closed": 0.0589113359,
+   "clamp_node_Vpk": 2.70468777,
+   "closed_at_end": true,
+   "conducting_ms_total": 90.2267
+  }
+ ]
+}
