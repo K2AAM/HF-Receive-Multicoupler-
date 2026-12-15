@@ -1,0 +1,456 @@
+[
+ {
+  "case": "no excitation, 50 ohm everywhere",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 4.0218923746948576e-05,
+  "late_pp_mV": 4.005243425808658e-05,
+  "late_node": "e2q",
+  "late_over_early": 0.9958604190925265,
+  "late_f_MHz": 8411.448568928881,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "no excitation, source 1 uH, outputs open",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 7.026064219317618e-05,
+  "late_pp_mV": 6.0006652979893715e-05,
+  "late_node": "e2q",
+  "late_over_early": 0.8540578495555176,
+  "late_f_MHz": 7974.0032495937985,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "no excitation, source open, outputs 100 pF",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 4.715048129710908e-05,
+  "late_pp_mV": 4.148332344300343e-05,
+  "late_node": "e2q",
+  "late_over_early": 0.879806998821598,
+  "late_f_MHz": 8911.386076740406,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick 20 mA into the bus; source 50, outputs 50",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 102.03690103133914,
+  "late_pp_mV": 0.26992227313661216,
+  "late_node": "ta1",
+  "late_over_early": 0.0026453397781427083,
+  "late_f_MHz": 49.99375078115234,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick 20 mA into the bus; source 1 uH, outputs open",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 194.18969607691227,
+  "late_pp_mV": 1.0570583943820822,
+  "late_node": "e8",
+  "late_over_early": 0.0054434319417412105,
+  "late_f_MHz": 62.49218847644043,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick 20 mA into the bus; source open, outputs 100 pF",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 81.70914230285243,
+  "late_pp_mV": 2.544720114992849,
+  "late_node": "e8",
+  "late_over_early": 0.031143640029421948,
+  "late_f_MHz": 62.49218847644043,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick 20 mA into the bus; source 50, outputs 3 m open coax",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 106.55082301601304,
+  "late_pp_mV": 7.480346571322016,
+  "late_node": "e8",
+  "late_over_early": 0.07020449358892168,
+  "late_f_MHz": 74.99062617172852,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick 20 mA into the bus; source short, outputs short",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 82.3980323095293,
+  "late_pp_mV": 0.09071770029236222,
+  "late_node": "ta1",
+  "late_over_early": 0.0011009692555712979,
+  "late_f_MHz": 49.99375078115234,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick 20 mA into the bus; source 100 pF, outputs 1 m coax into 1 k || 20 pF",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 115.34895173777008,
+  "late_pp_mV": 0.7933647247726308,
+  "late_node": "p1",
+  "late_over_early": 0.006877953486532205,
+  "late_f_MHz": 87.4890638670166,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick 20 mA into the bus; source 5 m coax, open, outputs 10 m coax, shorted",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 106.55648880369704,
+  "late_pp_mV": 15.758911845901835,
+  "late_node": "e8",
+  "late_over_early": 0.1478925593628895,
+  "late_f_MHz": 74.99062617172852,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick 5 mA into Q1's base feed",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 276.86158854987485,
+  "late_pp_mV": 8.362996674443401,
+  "late_node": "e8",
+  "late_over_early": 0.030206417286870624,
+  "late_f_MHz": 49.99375078115234,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick 20 mA into port 1's emitter",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 92.10656454599419,
+  "late_pp_mV": 0.0341473563622137,
+  "late_node": "ta1",
+  "late_over_early": 0.0003707374879361821,
+  "late_f_MHz": 49.99375078115234,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick 20 mA into the driver collector rail",
+  "solver": "reltol=1e-4 method=gear maxord=2 cshunt=1e-15",
+  "early_pp_mV": 52.26616475900059,
+  "late_pp_mV": 0.006454941096922373,
+  "late_node": "ta1",
+  "late_over_early": 0.0001235013344997882,
+  "late_f_MHz": 49.99375078115234,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick into the bus, two outputs fitted, open",
+  "error": "ote: Simulation executed from .control section \nUsing SPARSE 1.3 as Direct Linear Solver\nError: no such vector v(e8)\nError: no such vector e8\n  in term: v(e8)\n\n"
+ },
+ {
+  "case": "kick into the bus, slow and capacitive transistors",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 79.5320623480236,
+  "late_pp_mV": 6.912725559775623,
+  "late_node": "e8",
+  "late_over_early": 0.08691746895140595,
+  "late_f_MHz": 49.99375078115234,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick into the bus, fast transistors",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 95.35082283073584,
+  "late_pp_mV": 0.8625432529569821,
+  "late_node": "e8",
+  "late_over_early": 0.009045996954721042,
+  "late_f_MHz": 62.49218847644043,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick into the bus, T1 leakage 120 nH",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 100.03719215070295,
+  "late_pp_mV": 0.26366038157021876,
+  "late_node": "e8",
+  "late_over_early": 0.002635623570611843,
+  "late_f_MHz": 49.99375078115234,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick into the bus, leads 12 nH and tracks doubled",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 130.95635347341343,
+  "late_pp_mV": 5.01457542445749,
+  "late_node": "e8",
+  "late_over_early": 0.03829195981297343,
+  "late_f_MHz": 62.49218847644043,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick into the bus, -10 C",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 209.67002932953437,
+  "late_pp_mV": 0.855362616891675,
+  "late_node": "e8",
+  "late_over_early": 0.004079565494538649,
+  "late_f_MHz": 62.49218847644043,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "kick into the bus, 60 C, 12.6 V",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 184.7789458667126,
+  "late_pp_mV": 1.275744849437821,
+  "late_node": "e8",
+  "late_over_early": 0.0069041678068564125,
+  "late_f_MHz": 62.49218847644043,
+  "growing": false,
+  "early_window_ns": [
+   4,
+   24
+  ],
+  "late_window_ns": [
+   220,
+   300
+  ]
+ },
+ {
+  "case": "overdrive: +20 dBm at 7 MHz for 1 us, then off",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 1773.5533617780798,
+  "late_pp_mV": 14.950234626443404,
+  "late_node": "e8",
+  "late_over_early": 0.008429537531058559,
+  "late_f_MHz": 49.99500049995001,
+  "growing": false,
+  "early_window_ns": [
+   1004,
+   1024
+  ],
+  "late_window_ns": [
+   1300,
+   1400
+  ]
+ },
+ {
+  "case": "overdrive: +20 dBm at 28 MHz for 1 us, then off, outputs open",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 1635.656329696963,
+  "late_pp_mV": 58.05325986920451,
+  "late_node": "e8",
+  "late_over_early": 0.03549233345366627,
+  "late_f_MHz": 49.99500049995001,
+  "growing": false,
+  "early_window_ns": [
+   1004,
+   1024
+  ],
+  "late_window_ns": [
+   1300,
+   1400
+  ]
+ },
+ {
+  "case": "overdrive: +16 dBm at 1.8 MHz for 2 us, then off",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 358.1213162836147,
+  "late_pp_mV": 47.012323491858105,
+  "late_node": "ta1",
+  "late_over_early": 0.1312748539509629,
+  "late_f_MHz": 49.99500049995001,
+  "growing": false,
+  "early_window_ns": [
+   2004,
+   2024
+  ],
+  "late_window_ns": [
+   2300,
+   2400
+  ]
+ },
+ {
+  "case": "antenna disconnected for 300 ns and reconnected (mute), -10 dBm at 7 MHz present",
+  "solver": "reltol=1e-4 method=gear maxord=2 cshunt=1e-15",
+  "early_pp_mV": 20.878775400777094,
+  "late_pp_mV": 47.06433519995912,
+  "late_node": "b1q",
+  "late_over_early": 2.254171247907931,
+  "late_f_MHz": 19.99800019998,
+  "growing": true,
+  "early_window_ns": [
+   455,
+   475
+  ],
+  "late_window_ns": [
+   800,
+   900
+  ]
+ },
+ {
+  "case": "supply ramped 0 to 12 V in 200 ns from a dead start",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 0.0029746790446618515,
+  "late_pp_mV": 3.5594728861436387e-05,
+  "late_node": "e1q",
+  "late_over_early": 0.01196590567487009,
+  "late_f_MHz": 19.99800019998,
+  "growing": false,
+  "early_window_ns": [
+   205,
+   225
+  ],
+  "late_window_ns": [
+   1100,
+   1200
+  ]
+ },
+ {
+  "case": "supply ramped 12 V to 0 in 200 ns",
+  "solver": "reltol=1e-4 method=gear maxord=2",
+  "early_pp_mV": 0.024491381971358805,
+  "late_pp_mV": 6.0085707520585174e-05,
+  "late_node": "e2q",
+  "late_over_early": 0.002453340836007204,
+  "late_f_MHz": 8259.17408259174,
+  "growing": false,
+  "early_window_ns": [
+   100,
+   300
+  ],
+  "late_window_ns": [
+   700,
+   800
+  ]
+ }
+]

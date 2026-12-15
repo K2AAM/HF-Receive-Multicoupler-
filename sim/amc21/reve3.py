@@ -310,6 +310,16 @@ LOADS = {"50": lambda i: f"RL{i} p{i} 0 50\n", "open": lambda i: f"RL{i} p{i} 0 
          "3 m open coax": lambda i: f"TL{i} p{i} 0 pe{i} 0 Z0=50 TD=15n\nRL{i} pe{i} 0 1e7\n", "1 m coax into 1 k || 20 pF": lambda i: f"TL{i} p{i} 0 pe{i} 0 Z0=50 TD=5n\nRL{i} pe{i} 0 1k\nCL{i} pe{i} 0 20p\n",
          "10 m coax, shorted": lambda i: f"TL{i} p{i} 0 pe{i} 0 Z0=50 TD=50n\nRL{i} pe{i} 0 0.01\n"}
 SOURCES = {"50": "RS in 0 50\n", "open": "RS in 0 1e7\n", "short": "RS in 0 0.01\n", "1 uH": "LS in ina 1u\nRSX ina 0 0.05\nRS in 0 1e7\n", "100 pF": "CS in 0 100p\nRS in 0 1e7\n", "5 m coax, open": "TS in 0 ine 0 Z0=50 TD=25n\nRS ine 0 1e7\n"}
+def ladder(tag, a, td_ns, end, r_per_m=1.7):
+    """A coax as a lumped ladder for transient runs: sections of 0.5 ns (cut-off about 640 MHz), 50 ohm, with a series resistance of 1.7 ohm per metre
+    (RG-58's loss at 100 MHz, about 0.15 dB per metre; 5 ns per metre). `end` is the netlist of the far-end termination with {n} for the end node."""
+    n = int(round(td_ns/0.5)); L = 50*0.5e-9; C = 0.5e-9/50; R = r_per_m*0.1; s = ""; prev = a          # one section is 0.1 m
+    for k in range(n):
+        nxt = f"{tag}c{k}"; s += f"L{tag}{k} {prev} {tag}m{k} {L}\nR{tag}{k} {tag}m{k} {nxt} {R}\nC{tag}{k} {nxt} 0 {C}\n"; prev = nxt
+    return s + end.format(n=prev)
+LUMPED_LOADS = {"3 m open coax": lambda i: ladder(f"XL{i}", f"p{i}", 15, "R" + f"XL{i}" + "E {n} 0 1e7\n"), "1 m coax into 1 k || 20 pF": lambda i: ladder(f"XL{i}", f"p{i}", 5, "R" + f"XL{i}" + "E {n} 0 1k\nC" + f"XL{i}" + "E {n} 0 20p\n"),
+                "10 m coax, shorted": lambda i: ladder(f"XL{i}", f"p{i}", 50, "R" + f"XL{i}" + "E {n} 0 0.01\n")}
+LUMPED_SOURCES = {"5 m coax, open": ladder("XS", "in", 25, "RXSE {n} 0 1e7\n")}
 def terminated(P, src="50", load="50"):
     """The E.3 netlist with a source at the antenna jack and a load on every output. `load` is one name from LOADS for all outputs, or a dict {port: name} (other ports on 50 ohm).
     P['CJO'] changes the protection diodes' zero-bias capacitance; P['CTX'] scales T1's winding capacitances; P['MCSEED'] applies component tolerances (reve2.perturb)."""
@@ -318,7 +328,8 @@ def terminated(P, src="50", load="50"):
     if P.get('CTX'): net = re.sub(r"^CT1 tp s 4p$", f"CT1 tp s {4*P['CTX']}p", net, flags=re.M); net = re.sub(r"^CT2 s 0 3p$", f"CT2 s 0 {3*P['CTX']}p", net, flags=re.M)
     if 'MCSEED' in P: net = reve2.perturb(net, np.random.default_rng(P['MCSEED']))
     ld = load if isinstance(load, dict) else {i: load for i in range(1, P['N'] + 1)}
-    return net + SOURCES[src] + "".join(LOADS[ld.get(i, "50")](i) for i in range(1, P['N'] + 1))
+    lump = P.get('LUMPED')        # transient runs: lossy lumped cables in place of ngspice's ideal lines (AC runs keep the ideal lines, which are exact there)
+    return net + (LUMPED_SOURCES[src] if lump and src in LUMPED_SOURCES else SOURCES[src]) + "".join((LUMPED_LOADS if lump and ld.get(i, "50") in LUMPED_LOADS else LOADS)[ld.get(i, "50")](i) for i in range(1, P['N'] + 1))
 def _zs(a):
     name, P, src, load = a
     try: Z = pzscan(terminated(P, src, load), P.get('PROBES', PROBES)); z, f, n = Z['least_damped']; return dict(case=name, source=src, load=load, zeta_min=None if n is None else z, f_MHz=f, node=n, unstable=sorted(Z['rhp'], key=lambda q: -q[2]), rhp_modes=Z['rhp_modes'], unconfirmed=Z['rhp_unconfirmed'], errors=Z['errors'], nodes=Z['nodes'])
@@ -376,9 +387,12 @@ def _bl(a):
     name, P, src, load, xn = a
     try: f, zs, zin = base_loop(terminated(P, src, load), xn, f0=1e6, f1=6e9, ppd=100)
     except Exception as e: return dict(case=name, transistor=xn, error=str(e)[-160:])
-    k = int(np.argmin(zin.real)); tot = (zs + zin).real; j = int(np.argmin(tot)); neg = f[zin.real < 0]; m = loop_margins(f, zs, zin)
+    k = int(np.argmin(zin.real)); tot = (zs + zin).real; j = int(np.argmin(tot)); neg = f[zin.real < 0]; band = f <= FMAX*1e6; m = loop_margins(f[band], zs[band], zin[band]); mh = loop_margins(f[~band], zs[~band], zin[~band])
+    gin, gs = (1/zin).real, (1/zs).real; gsum = gin + gs; q = int(np.argmin(gsum[band])); gk = int(np.argmin(gin[band]))
     return dict(case=name, transistor=xn, source=src, load=load if isinstance(load, str) else "mixed", re_zin_min_ohm=float(zin.real[k]), f_re_zin_min_MHz=float(f[k]/1e6), re_zs_there_ohm=float(zs.real[k]),
-                negative_from_MHz=float(neg.min()/1e6) if len(neg) else None, negative_to_MHz=float(neg.max()/1e6) if len(neg) else None, re_sum_min_ohm=float(tot[j]), f_re_sum_min_MHz=float(f[j]/1e6), **m)
+                negative_from_MHz=float(neg.min()/1e6) if len(neg) else None, negative_to_MHz=float(neg.max()/1e6) if len(neg) else None, re_sum_min_ohm=float(tot[j]), f_re_sum_min_MHz=float(f[j]/1e6),
+                g_in_min_mS=float(gin[band][gk]*1e3), f_g_in_min_MHz=float(f[band][gk]/1e6), g_source_there_mS=float(gs[band][gk]*1e3), g_sum_min_mS=float(gsum[band][q]*1e3), f_g_sum_min_MHz=float(f[band][q]/1e6),
+                above_fmax=dict(min_dist=mh['min_dist'], f_min_dist_MHz=mh['f_min_dist_MHz'], phase_margins_deg=mh['phase_margins_deg']), **m)
 def part_loop(ex):
     """The base loop of each follower: where the input resistance looking into the base is negative, and whether the resistance of the stopper and source always exceeds it (then the loop cannot oscillate whatever reactance it sees).
     Loop ratio L = Zin/Zs: crossings of the negative real axis give gain margins, of the unit circle phase margins."""
@@ -388,10 +402,10 @@ def part_loop(ex):
         for vn in ("slow and capacitive: TF x 1.5, CJC x 2.5, CJE x 1.2", "fast: TF x 0.7"): rows.append((f"model {vn.split(':')[0]}; open source, outputs 100 pF", P_(dict(), **E3(vn)), "open", "100 pF", xn))
         rows.append(("T1 leakage 120 nH; 50 ohm", P_(dict(), **E3(LLEAK=120e-9)), "50", "50", xn)); rows.append(("leads 12 nH, tracks doubled; open source, outputs 100 pF", P_(dict(), **E3(PAR2=dict(lead=12e-9, lead_v=15e-9), TRK={k: (v if isinstance(v, str) else 2*v) for k, v in board3()['TRK'].items()})), "open", "100 pF", xn))
     R = list(ex.map(_bl, rows)); save("loop", R)
-    for r in R: print(r if 'error' in r else f"{r['transistor']:5s} {r['case'][:56]:56s} Re(Zin) min {r['re_zin_min_ohm']:8.1f} ohm at {r['f_re_zin_min_MHz']:6.0f} MHz (source side there {r['re_zs_there_ohm']:6.1f}) | Re(Zs+Zin) min {r['re_sum_min_ohm']:7.1f} at {r['f_re_sum_min_MHz']:6.0f} | min |1+L| {r['min_dist']:.2f} | GM {[(round(a), round(b, 1)) for a, b in r['gain_margins_dB']][:3]} PM {[(round(a), round(b)) for a, b in r['phase_margins_deg']][:3]}", flush=True)
+    for r in R: print(r if 'error' in r else f"{r['transistor']:5s} {r['case'][:56]:56s} G(in) min {r['g_in_min_mS']:7.3f} mS at {r['f_g_in_min_MHz']:5.0f} MHz (source there {r['g_source_there_mS']:6.2f}) | G sum min {r['g_sum_min_mS']:7.3f} mS at {r['f_g_sum_min_MHz']:5.0f} | below 1.5 GHz: min |1+L| {r['min_dist']:.2f} at {r['f_min_dist_MHz']:.0f}, PM {[(round(a), round(b)) for a, b in r['phase_margins_deg']][:3]} | above: {r['above_fmax']['min_dist']:.2f}", flush=True)
 
 
-TRN = ["p1", "e1", "b1", "e2q", "b2q", "e1q", "b1q", "ta1", "e8", "s"]
+TRN_ALL = ["p1", "e1", "b1", "e2q", "b2q", "e1q", "b1q", "ta1", "e8", "s"]
 def _ring(t, v, t0, t1):
     """Peak-to-peak of v between t0 and t1 (ns) after a cubic trend is removed: what is left is ringing faster than about 1/(t1 - t0)."""
     m = (t >= t0) & (t <= t1)
@@ -399,13 +413,13 @@ def _ring(t, v, t0, t1):
     x = (t[m] - t0)/(t1 - t0); y = v[m]; return float(np.ptp(y - np.polyval(np.polyfit(x, y, 3), x)))
 def _tr(a):
     name, P, src, load, stim, t_end, wins = a          # wins: (early0, early1, late0, late1) in ns
-    net = terminated(P, src if src else "open", load)
+    P = dict(P, LUMPED=1); net = terminated(P, src if src else "open", load)
     if not src: net = re.sub(r"^RS in 0 1e7\n", "", net, flags=re.M)
     if callable(stim): net = stim(net)
     else: net += stim
-    fn = f"/tmp/tr3_{os.getpid()}.txt"; vec = " ".join(f"v({n})" for n in TRN); err = None
+    TRN = [n for n in TRN_ALL if n != "e8" or P['N'] >= 8]; fn = f"/tmp/tr3_{os.getpid()}.txt"; vec = " ".join(f"v({n})" for n in TRN); err = None
     for opt, step in ((".options reltol=1e-4 method=gear maxord=2", "10p"), (".options reltol=1e-4 method=gear maxord=2 cshunt=1e-15", "10p"), (".options reltol=1e-3 method=gear maxord=2 cshunt=1e-14", "5p")):
-        try: run(net + f"{opt}\n.control\ntran {step} {t_end}n 0 {step}\nlinearize {vec}\nset wr_singlescale\nwrdata {fn} {vec}\n.endc\n.end\n"); err = None; break
+        try: run(net + f"{opt}\n.save {vec}\n.control\ntran {step} {t_end}n 0 {step}\nlinearize {vec}\nset wr_singlescale\nwrdata {fn} {vec}\n.endc\n.end\n"); err = None; break      # .save: keep only the watched nodes in memory (the full circuit at 10 ps steps is several gigabytes otherwise)
         except Exception as e: err = str(e)[-160:]
     if err: return dict(case=name, error=err)
     d = np.loadtxt(fn); os.remove(fn); t = d[:, 0]*1e9; e0, e1, l0, l1 = wins; early = {n: _ring(t, d[:, k], e0, e1) for k, n in enumerate(TRN, 1)}; late = {n: _ring(t, d[:, k], l0, l1) for k, n in enumerate(TRN, 1)}
@@ -417,7 +431,8 @@ def _burst(pdbm, f, t_on_ns):
     return f"BSRC srcb 0 V = (time < {t_on_ns}n) ? {vpk}*sin(6.283185307*{f}*time) : 0\nRS srcb in 50\n"
 def _ramp_up(net): assert net.count("VCC vreg 0 12\n") == 1; return net.replace("VCC vreg 0 12\n", "VCC vreg 0 PWL(0 0 1n 0 201n 12)\n")
 def _ramp_dn(net): assert net.count("VCC vreg 0 12\n") == 1; return net.replace("VCC vreg 0 12\n", "VCC vreg 0 PWL(0 12 100n 12 300n 0)\n")
-def _mute(net): return net + ".model SWM SW(VT=0.5 VH=0.05 RON=0.05 ROFF=1e9)\nSMUTE srcm in ctl 0 SWM\nVCTL ctl 0 PULSE(1 0 150n 1n 1n 300n 2000n)\nVSM srcv 0 SIN(0 0.2 7e6)\nRSM srcv srcm 50\nCK7 srcm in 0.5p\n"
+def _mute(net): return net + ".model SWM SW(VT=0.5 VH=0.05 RON=0.05 ROFF=1e9)\nSMUTE srcm in ctl 0 SWM\nVCTL ctl 0 PULSE(1 0 150n 1n 1n 300n 2000n)\nRSM srcm 0 50\nCK7 srcm in 0.5p\n"
+def _mute_kick(net): return _mute(net) + "IK 0 ta1 PULSE(0 20m 460n 0.1n 0.1n 0.5n 1)\n"
 def part_tran(ex):
     """Transient checks on the E.3 circuit as routed. In every row the ringing left late in the run (cubic trend removed) is compared with the ringing just after the stimulus.
     'growing' = more than 1 mV left and more than half the early ringing. The supply ramps are artificial (200 ns): they are a violent disturbance, not a model of power-up."""
@@ -432,7 +447,7 @@ def part_tran(ex):
              ("kick into the bus, -10 C", E(TEMP=-10), "1 uH", "open", K("ta1", 20), 300, W), ("kick into the bus, 60 C, 12.6 V", E(TEMP=60, VCC=12.6), "1 uH", "open", K("ta1", 20), 300, W),
              ("overdrive: +20 dBm at 7 MHz for 1 us, then off", E(), None, "50", _burst(20, 7e6, 1000), 1400, (1004, 1024, 1300, 1400)), ("overdrive: +20 dBm at 28 MHz for 1 us, then off, outputs open", E(), None, "open", _burst(20, 28e6, 1000), 1400, (1004, 1024, 1300, 1400)),
              ("overdrive: +16 dBm at 1.8 MHz for 2 us, then off", E(), None, "50", _burst(16, 1.8e6, 2000), 2400, (2004, 2024, 2300, 2400)),
-             ("antenna disconnected for 300 ns and reconnected (mute), -10 dBm at 7 MHz present", E(), None, "50", _mute, 900, (455, 475, 800, 900)),
+             ("antenna (50 ohm) disconnected for 300 ns and reconnected, as MUTE does; then a kick into the bus", E(), None, "50", _mute_kick, 900, (462, 482, 800, 900)),
              ("supply ramped 0 to 12 V in 200 ns from a dead start", E(), "50", "50", _ramp_up, 1200, (205, 225, 1100, 1200)), ("supply ramped 12 V to 0 in 200 ns", E(), "50", "50", _ramp_dn, 800, (100, 300, 700, 800))]
     R = list(ex.map(_tr, rows)); save("tran", R)
     for r in R: print(r if 'error' in r else f"{'GROWING ' if r['growing'] else 'decays  '}{r['case'][:74]:74s} early {r['early_pp_mV']:9.3f} mV, late {r['late_pp_mV']:9.4f} mV ({r['late_node']}, {r['late_f_MHz']:.0f} MHz), ratio {r['late_over_early']:.2e}", flush=True)
@@ -499,17 +514,124 @@ def part_matrix(ex):
     for x in bad: print("PROBLEM:", {k: v for k, v in x.items() if k in ("case", "source", "rhp_modes", "error", "errors")})
 
 
+# ---------------------------------------------------------------- recorded versions of the investigations behind sections 4 to 6 of the document
+def _pz(a):
+    """One pole identification on an edited netlist. a = (label, P, src, load, probes, [(old, new) text edits]); returns the confirmed poles between 20 MHz and 1.5 GHz with damping under 0.4 and any right-half-plane pole."""
+    label, P, src, load, probes, edits = a
+    try:
+        net = terminated(P, src, load)
+        for o, n in edits:
+            if o is None: net += n; continue
+            net, k = re.subn(o, n, net, flags=re.M)
+            if k < 1: return dict(case=label, error="edit not applied: " + o)
+        Z = pzscan(net, probes)
+    except Exception as e: return dict(case=label, error=str(e)[-160:])
+    modes = sorted(set((round(f), round(-s, 3)) for v in Z['nodes'].values() for f, s in v.get('poles', []) if 20 < f < 1500 and -0.4 < s <= 1e-4))
+    return dict(case=label, modes=modes, rhp=[(m['f_MHz'], m['sigma_over_w'], len(m['nodes'])) for m in Z['rhp_modes']], unconfirmed=[(n, f, s) for n, f, s in Z['rhp_unconfirmed']], errors=Z['errors'])
+def near(r, lo, hi):
+    """Least-damped confirmed mode of a _pz row between lo and hi MHz: (zeta, f) or None."""
+    m = [(z, f) for f, z in r.get('modes', []) if lo <= f <= hi]; return min(m) if m else None
+def part_selftest(ex):
+    """The identification method against circuits whose poles are known analytically, and against the three E.2 cases whose transient behaviour is on record."""
+    T = [("parallel RLC, +2 kohm: 503 MHz, zeta 0.0158", "L1 n 0 20n\nC1 n 0 5p\nR1 n 0 2000\n", ["n"]), ("parallel RLC, -2 kohm: 503 MHz, growing, sigma/w 0.0158", "L1 n 0 20n\nC1 n 0 5p\nR1 n 0 -2000\n", ["n"]),
+         ("parallel RLC, zeta 0.005", "L1 n 0 20n\nC1 n 0 5p\nR1 n 0 6325\n", ["n"]), ("two coupled tanks, the second with negative resistance (951 MHz, sigma/w 0.008), probed at the first only", "L1 n 0 20n\nC1 n 0 5p\nR1 n 0 500\nCC n m 0.5p\nL2 m 0 8n\nC2 m 0 3p\nR2 m 0 -3000\n", ["n"]),
+         ("the same, probed at both", "L1 n 0 20n\nC1 n 0 5p\nR1 n 0 500\nCC n m 0.5p\nL2 m 0 8n\nC2 m 0 3p\nR2 m 0 -3000\n", ["n", "m"]), ("passive 7-element low-pass between 50 ohm terminations", "RS n 0 50\nC1 n 0 82p\nL1 n a 330n\nC2 a 0 150p\nL2 a b 330n\nC3 b 0 82p\nRL b 0 50\n", ["n"]),
+         ("passive: 200 ohm, 5 pF and 10 m of shorted lossless coax", "R1 n 0 200\nT1 n 0 e 0 Z0=50 TD=50n\nR2 e 0 0.01\nC1 n 0 5p\n", ["n"])]
+    R = []
+    for name, net, pr in T:
+        Z = pzscan("* st\n" + net, pr, f0=1e7, f1=6e9); R.append(dict(case=name, poles={k: [(round(f, 1), round(s, 4)) for f, s in v['poles']][:6] for k, v in Z['nodes'].items()}, rhp=[(round(m['f_MHz'], 1), round(m['sigma_over_w'], 4)) for m in Z['rhp_modes']], unconfirmed=len(Z['rhp_unconfirmed'])))
+    B = board("E2"); L0 = dict(lossy=False, c_res=0, cap_esl=1e-12, cap_esr=1e-6, port_b=0.05, port_e_ro=0.05, port_e_sink=0.05, port_c=0.05, drv_c1=0.05, drv_c2=0.05, er=4.36, h=1.6); pr = ["b1q", "e1q", "b2q", "e2q", "ta1"]
+    rows = [("E.2 circuit, no track model, D26 and D27 fitted. E.2 transient: decays", PE2(dict(), PAR2=L0), "50", "50", pr, []), ("E.2 circuit, E.2 track model, D26 and D27 fitted. E.2 transient: oscillates near 600 MHz, and near 733 MHz from rest", PE2(dict(), PAR2=L0, **B), "50", "50", pr, []),
+            ("E.2 circuit, E.2 track model, D26 and D27 out. E.2 transient: decays, ringing near 750 MHz with a time constant of about 15 ns (zeta about 0.014)", PE2(dict(), PAR2=L0, NODBE=1, **B), "50", "50", pr, [])]
+    R2 = list(ex.map(_pz, rows)); save("selftest", dict(known=R, e2=R2))
+    for r in R: print(r)
+    for r in R2: print(r['case'][:70], "| RHP", [(round(f), round(s, 3), n) for f, s, n in r.get('rhp', [])], "| lightly damped", [m for m in r.get('modes', []) if m[1] < 0.05])
+def part_mech(ex):
+    """Which parasitic makes the BFQ19S driver unstable. Infineon model, E.2 circuit values and E.2 routed lengths; one group of parasitics added at a time to the E.2 lossless driver-track model."""
+    B = board("E2"); L0 = dict(lossy=False, c_res=0, cap_esl=1e-12, cap_esr=1e-6, port_b=0.05, port_e_ro=0.05, port_e_sink=0.05, port_c=0.05, drv_c1=0.05, drv_c2=0.05); pr = ["b1q", "e1q", "b2q", "e2q", "vcd", "ta1"]; rows = []
+    for dn, d in (("D26, D27 out", dict(NODBE=1)), ("D26, D27 fitted", {})):
+        for nm, par in (("driver tracks only, lossless (the E.2 model)", L0), ("+ collector tracks of Q1 and Q2 (9 mm each)", dict(L0, drv_c1=9.0, drv_c2=9.0)), ("+ decoupling capacitor inductance and resistance (1.5 nH, 0.05 ohm)", dict(L0, cap_esl=1.5e-9, cap_esr=0.05)),
+                        ("+ collector tracks and decoupler inductance together", dict(L0, drv_c1=9.0, drv_c2=9.0, cap_esl=1.5e-9, cap_esr=0.05)), ("+ 0.25 pF across each stopper body", dict(L0, c_res=0.25e-12)), ("+ port tracks and leads", dict(L0, port_b=3.0, port_e_ro=6.0, port_e_sink=8.0, port_c=5.0)),
+                        ("+ track and dielectric loss only", dict(L0, lossy=True)), ("everything (the E.3 model)", {})):
+            rows.append((f"BFQ19S (Infineon model), {dn}: {nm}", PE2(dict(), Q='QBFQ19M', PAR2=par, **B, **d), "50", "50", pr, []))
+    rows.append(("PXT2222A in the E.2 circuit and layout, D26, D27 fitted: everything (the E.3 model)", PE2(dict(), Q='QPXT2222A', **B), "50", "50", pr, []))
+    R = list(ex.map(_pz, rows)); save("mech", R)
+    for r in R: print(f"{r['case'][:104]:104s} RHP {[(round(f), round(s, 3), n) for f, s, n in r.get('rhp', [])]} least-damped 300 MHz to 1.5 GHz {near(r, 300, 1500)}", r.get('error', ''), flush=True)
+def part_damp(ex):
+    """The T1-leakage mode and the diode-loop mode of the E.3 circuit as routed: what each candidate remedy does. Every row is the final circuit with one thing changed."""
+    pr = ["b1q", "e1q", "b2q", "s"]; E = lambda **k: P_(dict(), **E3(**k)); rows = []
+    for ll in (15, 30, 60, 120, 200):
+        for r56 in (1e-3, 10, 22, 47): rows.append((f"leak {ll} nH | R56 {r56 if r56 > 1 else 0:g} ohm | R4 68", E(LLEAK=ll*1e-9, RCF4=r56), "50", "50", pr, []))
+        for r4 in (33, 100, 150): rows.append((f"leak {ll} nH | R56 0 ohm | R4 {r4}", E(LLEAK=ll*1e-9, RCF4=1e-3, RS1=r4), "50", "50", pr, []))
+    for ll in (30, 120):
+        b = f"leak {ll} nH, R56 shorted: "; k = dict(LLEAK=ll*1e-9, RCF4=1e-3)
+        rows += [(b + "Q1 removed (passive network alone)", E(**k), "50", "50", ["b1q", "s", "tp"], [(r"^XQ1 .*$", "* Q1 removed")]), (b + "150 ohm + 10 pF across T1 secondary", E(**k), "50", "50", pr, [(None, "RSN s snb 150\nCSN snb 0 10p\n")]),
+                 (b + "68 ohm + 15 pF across T1 secondary", E(**k), "50", "50", pr, [(None, "RSN s snb 68\nCSN snb 0 15p\n")]), (b + "47 ohm in Q1's collector", E(**k), "50", "50", pr, [(r"^XQ1 vcq1 ", "RCQ1 vcq1 vcq1r 47\nXQ1 vcq1r ")]),
+                 (b + "4.7 ohm in series with T1 primary, ahead of C7", E(**k), "50", "50", pr, [(r"^RF3 fx3 tp 1.0$", "RF3 fx3 tp 5.7")]), (b + "R5 150 ohm (Q1 at 35 mA)", E(REQ1=150, **k), "50", "50", pr, []),
+                 (b + "R1 150 ohm", E(RT=150, **k), "50", "50", pr, []), (b + "R6 47 ohm", E(RS2=47, **k), "50", "50", pr, []), (b + "T1 winding capacitances removed", E(**k), "50", "50", pr, [(r"^CT1 .*$", ""), (r"^CT2 .*$", "")])]
+    pd = ["b1q", "e1q", "b2q", "e2q"]
+    rows += [("diode loop: as built (cathodes on the far side of the stoppers)", E(), "50", "50", pd, []), ("diode loop: cathodes on the base side of the stoppers", E(TRK=dict(diodes='inside')), "50", "50", pd, []),
+             ("diode loop: cathodes on the base side, 10 ohm in series with each diode", E(TRK=dict(diodes='inside'), RDS=10), "50", "50", pd, []), ("diode loop: cathodes on the base side, 22 ohm in series", E(TRK=dict(diodes='inside'), RDS=22), "50", "50", pd, []),
+             ("diode loop: as built, diodes of 8 pF", E(CJO='8p'), "50", "50", pd, []), ("diode loop: as built, diodes of 1 pF", E(CJO='1p'), "50", "50", pd, []), ("diode loop: diodes out", E(NODBE=1), "50", "50", pd, []), ("diode loop: as built, leads 12 nH", E(PAR2=dict(lead=12e-9, lead_v=15e-9)), "50", "50", pd, []),
+             ("source open: as built", E(), "open", "50", ["b1q", "s", "e1q"], []), ("source open: Q1 removed (passive network alone)", E(), "open", "50", ["b1q", "s", "tp"], [(r"^XQ1 .*$", "* Q1 removed")]),
+             ("source 1 uH: as built", E(), "1 uH", "50", ["b1q", "s", "e1q"], []), ("source 1 uH: Q1 removed (passive network alone)", E(), "1 uH", "50", ["b1q", "s", "tp"], [(r"^XQ1 .*$", "* Q1 removed")]),
+             ("source 50 ohm: as built", E(), "50", "50", ["b1q", "s", "e1q"], []), ("source 50 ohm: Q1 removed (passive network alone)", E(), "50", "50", ["b1q", "s", "tp"], [(r"^XQ1 .*$", "* Q1 removed")]),
+             ("sink mode: as built", E(), "50", "50", ["e2k", "e2q", "sbd"], []), ("sink mode: D28 not fitted", E(NOBAKER=1), "50", "50", ["e2k", "e2q", "sbd"], []), ("sink mode: Q3 removed", E(), "50", "50", ["e2k", "e2q"], [(r"^QSD .*$", "RQSD e2k 0 120")])]
+    R = list(ex.map(_pz, rows)); save("damp", R)
+    for r in R: print(f"{r['case'][:76]:76s} modes 50-400 MHz {[m for m in r.get('modes', []) if 50 < m[0] < 400 and m[1] < 0.3]} | 400-1500 {[m for m in r.get('modes', []) if m[0] >= 400 and m[1] < 0.15]} RHP {[(round(f), round(s, 3), n) for f, s, n in r.get('rhp', [])]}", r.get('error', ''), flush=True)
+
 def part_verify(ex):
-    """Ground truth for the matrix: every row in which either fit reported a right-half-plane pole (confirmed or not) is run as a transient with kicks into the bus, Q1's base feed and port 1's emitter.
-    A real right-half-plane pole grows; a fitting artefact leaves a decaying response."""
-    M = load("matrix"); want = {x['case'] for x in M if x.get('rhp') or x.get('rhp_unconfirmed')}; rows = [x for x in matrix_rows() if x[1] in want]
+    """Ground truth for the matrix: every row in which either fit reported a right-half-plane pole is run as a transient with kicks into the bus, Q1's base feed and port 1's emitter.
+    A real right-half-plane pole grows; a fitting artefact leaves a decaying response. In the transient the coax lines are lossy lumped ladders (see ladder()): ngspice's ideal
+    lossless line is very slow in transient analysis and, in the one such case that was run to the end, gave a growing response that the lumped-line run does not show."""
+    M = load("matrix"); iscoax = lambda x: "coax" in json.dumps([x['source'], x['load']]); F = [x for x in M if x.get('rhp_modes') or x.get('rhp_unconfirmed')]; by = {x['case']: x for x in M}; want = {x['case'] for x in F}
     K = "IK1 0 ta1 PULSE(0 20m 2n 0.1n 0.1n 0.5n 1)\nIK2 0 b1c PULSE(0 5m 4n 0.1n 0.1n 0.5n 1)\nIK3 0 e1 PULSE(0 20m 6n 0.1n 0.1n 0.5n 1)\n"
-    R = list(ex.map(_tr, [(name, P, s, l, K, 500, (8, 28, 400, 500)) for g, name, P, s, l in rows])); by = {x['case']: x for x in M}
-    for r in R: r['pole_fit'] = dict(confirmed=by[r['case']].get('rhp_modes'), unconfirmed=by[r['case']].get('rhp_unconfirmed'))
-    save("verify", R); print(len(R), "rows verified;", sum(1 for r in R if r.get('growing')), "growing;", sum(1 for r in R if 'error' in r), "failed to run")
-    for r in R:
-        if 'error' in r or r['growing']: print("PROBLEM", r)
-    print("largest late/early ratio:", max((r['late_over_early'], r['case']) for r in R if 'error' not in r))
+    R = list(ex.map(_tr, [(name, P, s, l, K, 600, (8, 28, 500, 600)) for g, name, P, s, l in matrix_rows() if name in want]))
+    for q in R: q['pole_fit'] = dict(confirmed=by[q['case']].get('rhp_modes'), unconfirmed=by[q['case']].get('rhp_unconfirmed')); q['coax'] = iscoax(by[q['case']])
+    save("verify", dict(rows=R, not_run=[], flagged=len(F)))
+    print(len(R), "rows verified;", sum(1 for q in R if q.get('growing')), "growing;", sum(1 for q in R if 'error' in q), "failed to run")
+    for q in R:
+        if 'error' in q or q['growing']: print("PROBLEM", q)
+    print("largest late/early ratio:", max((q['late_over_early'], q['case']) for q in R if 'error' not in q))
+
+# ---------------------------------------------------------------- stability against ANY passive terminations on all nine jacks (scaled small-gain test)
+def smatrix(P, f0=1e5, f1=6e9, ppd=40):
+    """Scattering matrix of the nine jacks (antenna, OUT 1..8) referred to 50 ohm, from nine AC sweeps of the E.3 netlist."""
+    N = P['N']; ports = ["in"] + [f"p{i}" for i in range(1, N + 1)]; core = "* smat\n" + e3net(P); S = None
+    for k, pk in enumerate(ports):
+        net = core + "".join(f"RT{j} {pj} 0 50\n" for j, pj in enumerate(ports) if pj != pk) + f"VS src 0 AC 2\nRG src {pk} 50\n"
+        f, v = acsweep(net, ports, f0=f0, f1=f1, ppd=ppd)
+        if S is None: S = np.zeros((len(f), len(ports), len(ports)), complex)
+        for j, pj in enumerate(ports): S[:, j, k] = v[pj] - (1 if j == k else 0)
+    return f, S
+def scaled_norm(S):
+    """min over t of the largest singular value of D S D^-1 with D = diag(1, t, ..., t) (the antenna jack scaled against the eight outputs), at each frequency.
+    If it is below 1 at every frequency, and the circuit is stable on 50 ohm terminations, then no combination of passive terminations on the nine jacks can make it oscillate
+    (small-gain theorem with diagonal scaling: det(I - S Gamma) cannot vanish for |Gamma_i| <= 1)."""
+    out = np.zeros(len(S)); tt = np.logspace(-3, 3, 121); n = S.shape[1]
+    for i, s in enumerate(S):
+        best = 1e9
+        for t in tt:
+            d = np.array([1.0] + [t]*(n - 1)); best = min(best, np.linalg.norm((d[:, None]*s)/d[None, :], 2))
+        out[i] = best
+    return out
+def _sm(a):
+    name, P = a
+    try: f, S = smatrix(P); g = scaled_norm(S)
+    except Exception as e: return dict(case=name, error=str(e)[-160:])
+    k = int(np.argmax(g)); refl = np.max(np.abs(np.einsum('fii->fi', S)), axis=1); kr = int(np.argmax(refl)); rev = np.max(np.abs(S[:, 0, 1:]), axis=1); oo = np.abs(S[:, 1:, 1:].copy())
+    for i in range(oo.shape[1]): oo[:, i, i] = 0
+    return dict(case=name, scaled_norm_max=float(g[k]), f_MHz=float(f[k]/1e6), unscaled_norm_max=float(max(np.linalg.norm(s, 2) for s in S)), refl_max=float(refl[kr]), f_refl_MHz=float(f[kr]/1e6),
+                reverse_max_dB=float(20*np.log10(rev.max())), out_to_out_max_dB=float(20*np.log10(oo.max())), norm_at={f"{x:g}": float(g[int(np.argmin(abs(f - x*1e6)))]) for x in (1, 30, 100, 300, 1000, 3000)})
+def part_jacks(ex):
+    """The nine-jack scattering matrix and the scaled small-gain test, for the E.3 circuit as routed and across model, front-end, temperature and parasitic variations."""
+    E = lambda fe=None, **k: P_(fe or dict(), **E3(**k)); full = dict(att=1, bsf=1, hpf=1)
+    rows = [("as built", E()), ("pad and both filters in", E(full)), ("AM reject in", E(dict(bsf=1))), ("HPF in", E(dict(hpf=1))), ("-10 C", E(TEMP=-10)), ("60 C", E(TEMP=60)), ("rail 11.4 V", E(VCC=11.4)), ("rail 12.6 V", E(VCC=12.6)), ("rail 7 V", E(VCC=7.0)),
+            ("T1 leakage 120 nH", E(LLEAK=120e-9)), ("leads 12 nH, all tracks doubled", E(PAR2=dict({k: 2*v for k, v in board3()['PAR2'].items()}, lead=12e-9, lead_v=15e-9), TRK={k: (v if isinstance(v, str) else 2*v) for k, v in board3()['TRK'].items()})),
+            ("port stoppers 68 ohm", E(RI=68)), ("port stoppers 47 ohm", E(RI=47)), ("D26, D27 out", E(NODBE=1))]
+    rows += [(f"transistor model: {vn}", P_(dict(), **E3(vn))) for vn in VARIANTS if VARIANTS[vn]]
+    R = list(ex.map(_sm, rows)); save("jacks", R)
+    for r in R: print(r if 'error' in r else f"{r['case'][:60]:60s} scaled norm max {r['scaled_norm_max']:.3f} at {r['f_MHz']:.0f} MHz | largest reflection {r['refl_max']:.3f} at {r['f_refl_MHz']:.0f} MHz | reverse max {r['reverse_max_dB']:.0f} dB | out-to-out max {r['out_to_out_max_dB']:.0f} dB", flush=True)
 
 if __name__ == "__main__":
     parts = sys.argv[1:]

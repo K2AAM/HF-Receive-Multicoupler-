@@ -1,0 +1,1419 @@
+{
+ "rows": [
+  {
+   "case": "all outputs on: 3 m open coax; source: 50",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.9387207219877,
+   "late_pp_mV": 1.452897718174917,
+   "late_node": "e8",
+   "late_over_early": 0.005632724369990513,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "vcd",
+      1707.7089355597595,
+      0.3037846513880787
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 10 m coax, shorted; source: 50",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.9444193191466,
+   "late_pp_mV": 3.3339484563812998,
+   "late_node": "p1",
+   "late_over_early": 0.012925065272516358,
+   "late_f_MHz": 79.99200079992,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2q",
+      3747.7890886203118,
+      0.5614999190859056
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 3 m open coax; source: open",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.91820457790504,
+   "late_pp_mV": 1.5488582630771575,
+   "late_node": "e8",
+   "late_over_early": 0.006005230478445424,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "vcd",
+      1707.7089355597595,
+      0.3037846513880787
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 10 m coax, shorted; source: open",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.92300588470187,
+   "late_pp_mV": 3.5932022480266057,
+   "late_node": "p1",
+   "late_over_early": 0.01393129796894837,
+   "late_f_MHz": 79.99200079992,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2q",
+      3747.7890886203118,
+      0.5614999190859056
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 3 m open coax; source: short",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.9614813187169,
+   "late_pp_mV": 1.119336241123754,
+   "late_node": "p1",
+   "late_over_early": 0.004339160387053253,
+   "late_f_MHz": 69.99300069993001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "vcd",
+      1707.7089355597595,
+      0.3037846513880787
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 10 m coax, shorted; source: short",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.9608324714625,
+   "late_pp_mV": 3.1735642885975617,
+   "late_node": "p1",
+   "late_over_early": 0.012302504446866539,
+   "late_f_MHz": 79.99200079992,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2q",
+      3747.7890886203118,
+      0.5614999190859056
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 50; source: 1 uH",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 148.55382305490306,
+   "late_pp_mV": 2.0449597391571928,
+   "late_node": "e8",
+   "late_over_early": 0.013765783317480892,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b8",
+      32.6348667321303,
+      0.49149451407011274
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "all outputs on: 3 m open coax; source: 1 uH",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.91904348539833,
+   "late_pp_mV": 1.7249016215447646,
+   "late_node": "ta1",
+   "late_over_early": 0.006687763719325428,
+   "late_f_MHz": 69.99300069993001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "vcd",
+      1707.7089355597595,
+      0.3037846513880787
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 10 m coax, shorted; source: 1 uH",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.9240596176789,
+   "late_pp_mV": 3.381708724807425,
+   "late_node": "p1",
+   "late_over_early": 0.013111257359317837,
+   "late_f_MHz": 79.99200079992,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2q",
+      3747.7890886203118,
+      0.5614999190859056
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 3 m open coax; source: 100 pF",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.9477137476056,
+   "late_pp_mV": 1.7228254246219876,
+   "late_node": "e8",
+   "late_over_early": 0.006678971484537843,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "vcd",
+      1707.7089355597595,
+      0.3037846513880787
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 10 m coax, shorted; source: 100 pF",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.9477549070231,
+   "late_pp_mV": 3.425407413097048,
+   "late_node": "e8",
+   "late_over_early": 0.0132794620148244,
+   "late_f_MHz": 79.99200079992,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2q",
+      3747.7890886203118,
+      0.5614999190859056
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 3 m open coax; source: 5 m coax, open",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.9375709897297,
+   "late_pp_mV": 2.1521793083939804,
+   "late_node": "ta1",
+   "late_over_early": 0.00834379923845865,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "vcd",
+      1707.7089355597595,
+      0.3037846513880787
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 1 m coax into 1 k || 20 pF; source: 5 m coax, open",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 255.91318860217532,
+   "late_pp_mV": 2.0271777935637534,
+   "late_node": "ta1",
+   "late_over_early": 0.007921349441333646,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b1",
+      128.68237611150653,
+      0.22838715755274966
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "all outputs on: 10 m coax, shorted; source: 5 m coax, open",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 257.937956533893,
+   "late_pp_mV": 3.3263560101395933,
+   "late_node": "p1",
+   "late_over_early": 0.012895953952796824,
+   "late_f_MHz": 79.99200079992,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2q",
+      3747.7890886203118,
+      0.5614999190859056
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "OUT 8 on 3 m of open coax, OUT 1 shorted",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 129.70090934379996,
+   "late_pp_mV": 1.0323995740059873,
+   "late_node": "ta1",
+   "late_over_early": 0.007959848386794203,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b1q",
+      120.74338126967628,
+      0.6319139406818152
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "outputs alternately 100 pF and 10 m shorted coax",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 123.8988987692693,
+   "late_pp_mV": 1.1408897452644013,
+   "late_node": "ta1",
+   "late_over_early": 0.009208231522614444,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2q",
+      3825.2795569371033,
+      0.5723196994405798
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "-10 C, outputs open, source 1 uH",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 239.46518723289444,
+   "late_pp_mV": 1.9368692926855502,
+   "late_node": "e8",
+   "late_over_early": 0.008088312606382434,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "ta1",
+      278.9607680417376,
+      0.48083195536571394
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "transistor model: slow: TF x 1.5 (fT near the 300 MHz minimum)",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 87.24467332045282,
+   "late_pp_mV": 1.2163131901495594,
+   "late_node": "ta1",
+   "late_over_early": 0.0139414034560253,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b1q",
+      56.00467065302269,
+      0.5532721332031864
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "transistor model: Cc at its 8 pF maximum: CJC x 2.5",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 66.46005877470229,
+   "late_pp_mV": 0.8795616860680913,
+   "late_node": "ta1",
+   "late_over_early": 0.013234440388471222,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b1q",
+      51.123607079249545,
+      0.6111120996553402
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "no capacitance across resistor bodies",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 150.10399769264637,
+   "late_pp_mV": 1.0240150445668545,
+   "late_node": "ta1",
+   "late_over_early": 0.006822037122979446,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b2q",
+      135.63416177992977,
+      0.8832259153179561
+     ],
+     [
+      "ta1",
+      1646.6700924024724,
+      0.43753534297535235
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "0.5 pF across resistor bodies",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 147.7964279971191,
+   "late_pp_mV": 1.021158740238075,
+   "late_node": "ta1",
+   "late_over_early": 0.006909224763253276,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b8",
+      3979.606031696017,
+      0.49189059153219844
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "decoupling capacitors 0.5 nH, 0.01 ohm",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 159.16968820938936,
+   "late_pp_mV": 1.0200196279523523,
+   "late_node": "ta1",
+   "late_over_early": 0.006408378626780407,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b2q",
+      5537.400690078227,
+      0.2646410986442951
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "port track lengths doubled",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 211.98915964125308,
+   "late_pp_mV": 1.0337619077778717,
+   "late_node": "ta1",
+   "late_over_early": 0.004876484767085711,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e8",
+      118.9900604971775,
+      0.6438150173494532
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "all track lengths doubled, leads 12 nH",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 225.96612717125808,
+   "late_pp_mV": 1.0451932501403376,
+   "late_node": "ta1",
+   "late_over_early": 0.0046254421546473344,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e8",
+      181.62717545586975,
+      0.6152116027084549
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "diodes D26, D27 2 pF",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 143.52391213967587,
+   "late_pp_mV": 1.0108734386152733,
+   "late_node": "ta1",
+   "late_over_early": 0.007043240555145282,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b2q",
+      926.1812510675503,
+      0.6864767180897448
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "tracks 0.8 mm wide (less inductance); source 1 uH, outputs open",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 211.80048379108473,
+   "late_pp_mV": 1.9532881805774949,
+   "late_node": "e8",
+   "late_over_early": 0.009222302733284475,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "ta1",
+      279.8568408086056,
+      0.7187244152791024
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "driver track lengths halved; source 1 uH, outputs open",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 215.7886022402664,
+   "late_pp_mV": 1.900585002228894,
+   "late_node": "e8",
+   "late_over_early": 0.008807624603419589,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "ta1",
+      198.8372617967751,
+      0.5690862287070815
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "all track lengths doubled, leads 12 nH; source 1 uH, outputs open",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 377.6756504114651,
+   "late_pp_mV": 2.183188163697558,
+   "late_node": "e8",
+   "late_over_early": 0.00578059020039827,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e1q",
+      561.3420708137519,
+      0.5613679090154656
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "T1 leakage 15 nH; source 1 uH, outputs open",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 224.69892806104497,
+   "late_pp_mV": 1.6258575085075222,
+   "late_node": "e8",
+   "late_over_early": 0.0072357154639643775,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e1q",
+      294.19630918773095,
+      0.4574415526439723
+     ],
+     [
+      "ta1",
+      239.86181019189786,
+      0.6149572003503426
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "diodes D26, D27 1 pF; source 1 uH, outputs open",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 210.3893679317208,
+   "late_pp_mV": 1.9459063278830513,
+   "late_node": "e8",
+   "late_over_early": 0.009249071600018165,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b1q",
+      571.586300993531,
+      0.8672414838447379
+     ]
+    ]
+   },
+   "coax": false
+  },
+  {
+   "case": "random case 2: tolerances, model, parasitics, rail, temperature, source 5 m coax, open, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 92.12238477315805,
+   "late_pp_mV": 2.7933559722186967,
+   "late_node": "ta1",
+   "late_over_early": 0.030322228186960752,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "ta1",
+      2016.9639270278474,
+      0.1906276180518841
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 3: tolerances, model, parasitics, rail, temperature, source 1 uH, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 100.51033453637802,
+   "late_pp_mV": 3.056956531186223,
+   "late_node": "ta1",
+   "late_over_early": 0.030414350377868944,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e1q",
+      44.40237128153217,
+      0.5467962068682914
+     ],
+     [
+      "b2q",
+      233.19580544171095,
+      0.5080741719940384
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 6: tolerances, model, parasitics, rail, temperature, source 100 pF, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 113.45436926943897,
+   "late_pp_mV": 1.4772901542841055,
+   "late_node": "e8",
+   "late_over_early": 0.013021007157298092,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2k",
+      106.17275364525902,
+      0.2928287050155124
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 7: tolerances, model, parasitics, rail, temperature, source open, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 134.93922285187932,
+   "late_pp_mV": 2.400546962499368,
+   "late_node": "ta1",
+   "late_over_early": 0.017789838356594145,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "vcd",
+      2788.711568979101,
+      0.5040405383373443
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 8: tolerances, model, parasitics, rail, temperature, source 50, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 249.223555947302,
+   "late_pp_mV": 1.1004369510532186,
+   "late_node": "e8",
+   "late_over_early": 0.004415461238687665,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b2q",
+      1440.5377278899703,
+      0.4762576526101488
+     ],
+     [
+      "b1",
+      177.16370040187482,
+      0.3298743150061081
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 9: tolerances, model, parasitics, rail, temperature, source 5 m coax, open, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 131.67059145421777,
+   "late_pp_mV": 1.8507467604962358,
+   "late_node": "b1",
+   "late_over_early": 0.01405588552505094,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2q",
+      1833.405887486403,
+      0.21273524104821295
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 12: tolerances, model, parasitics, rail, temperature, source short, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 253.90650532130388,
+   "late_pp_mV": 0.31967976995073144,
+   "late_node": "e8",
+   "late_over_early": 0.0012590452125131467,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2k",
+      93.83437741740192,
+      0.30679930750366885
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 13: tolerances, model, parasitics, rail, temperature, source 50, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 253.5786944847168,
+   "late_pp_mV": 0.8909486949599592,
+   "late_node": "p1",
+   "late_over_early": 0.0035134998102676037,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b8",
+      797.5100591545818,
+      0.3184819545868744
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 14: tolerances, model, parasitics, rail, temperature, source open, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 109.61514043614517,
+   "late_pp_mV": 1.4924358959200745,
+   "late_node": "e8",
+   "late_over_early": 0.013615234993832562,
+   "late_f_MHz": 59.99400059994,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b1",
+      884.5372824318127,
+      0.5738477573265381
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 15: tolerances, model, parasitics, rail, temperature, source 1 uH, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 126.18535804408725,
+   "late_pp_mV": 3.118271669423527,
+   "late_node": "ta1",
+   "late_over_early": 0.024711834382037015,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b8",
+      54.2569955901245,
+      0.3427021948707503
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 16: tolerances, model, parasitics, rail, temperature, source open, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 225.28830794088967,
+   "late_pp_mV": 2.9440307819373137,
+   "late_node": "ta1",
+   "late_over_early": 0.013067836537303826,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b8",
+      1610.9868300414462,
+      0.35842648339004995
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 18: tolerances, model, parasitics, rail, temperature, source 100 pF, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 98.09556348655323,
+   "late_pp_mV": 1.2658037205248718,
+   "late_node": "e8",
+   "late_over_early": 0.012903781532366506,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b2q",
+      243.79631198284108,
+      0.4522918864148375
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 22: tolerances, model, parasitics, rail, temperature, source open, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 255.8410009820114,
+   "late_pp_mV": 2.2881898428542913,
+   "late_node": "ta1",
+   "late_over_early": 0.008943796475433495,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e1q",
+      332.3215350251859,
+      0.4058138581680698
+     ],
+     [
+      "b2q",
+      177.18312122013546,
+      0.6594248160660654
+     ],
+     [
+      "e2q",
+      2834.6694000280895,
+      0.2522453621702206
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 27: tolerances, model, parasitics, rail, temperature, source 1 uH, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 88.82835165706737,
+   "late_pp_mV": 2.6910312293821903,
+   "late_node": "e8",
+   "late_over_early": 0.030294733372642588,
+   "late_f_MHz": 59.99400059994,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "e2k",
+      78.68090499935326,
+      0.6612992733248645
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 28: tolerances, model, parasitics, rail, temperature, source 1 uH, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 243.71893420850182,
+   "late_pp_mV": 2.664694681261448,
+   "late_node": "p1",
+   "late_over_early": 0.010933474208375614,
+   "late_f_MHz": 59.99400059994,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b1q",
+      3000.2202437367278,
+      0.5042015725816171
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 29: tolerances, model, parasitics, rail, temperature, source short, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 245.51682265198338,
+   "late_pp_mV": 2.1605912629105717,
+   "late_node": "e8",
+   "late_over_early": 0.008800176051370538,
+   "late_f_MHz": 69.99300069993001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b1",
+      210.20750510469864,
+      0.3048600375480784
+     ],
+     [
+      "b8",
+      103.05548049638978,
+      0.4359066815659957
+     ],
+     [
+      "s",
+      147.67433648445518,
+      0.2986291259664245
+     ]
+    ]
+   },
+   "coax": true
+  },
+  {
+   "case": "random case 30: tolerances, model, parasitics, rail, temperature, source 100 pF, a different load on every output",
+   "solver": "reltol=1e-4 method=gear maxord=2",
+   "early_pp_mV": 155.01801753948197,
+   "late_pp_mV": 1.346318731187464,
+   "late_node": "p1",
+   "late_over_early": 0.008684917744123302,
+   "late_f_MHz": 49.99500049995001,
+   "growing": false,
+   "early_window_ns": [
+    8,
+    28
+   ],
+   "late_window_ns": [
+    500,
+    600
+   ],
+   "pole_fit": {
+    "confirmed": [],
+    "unconfirmed": [
+     [
+      "b1q",
+      1535.5566657491345,
+      0.4994665280609422
+     ],
+     [
+      "b1q",
+      3936.779409343647,
+      0.26184997661648485
+     ],
+     [
+      "e1",
+      61.0131311277042,
+      0.4122506846739694
+     ]
+    ]
+   },
+   "coax": true
+  }
+ ],
+ "not_run": [],
+ "flagged": 47
+}

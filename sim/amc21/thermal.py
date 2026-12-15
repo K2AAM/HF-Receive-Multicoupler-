@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); E = {r['case']: r for r in js
 RTH = dict(sot89=125.0,     # BFQ19S on its footprint with the collector copper as laid out (K/W junction to air). ASSUMED: typical SOT-89 on about 1 cm2 of 2 oz copper
            to92=200.0,      # 2N4401 junction to air, from the onsemi datasheet
            reg_jc=4.0, reg_cs=1.0, hs=14.0)   # LM2940 TO-220 junction to case (ASSUMED 4), compound (ASSUMED 1), Fischer SK 104 25.4 (14 K/W, maker's figure in free air)
+if REV == 'e3': RTH['sot89'] = 250.0     # PXT2222A: Nexperia data sheet 2026-10-20, Rth(j-a) on FR-4 with the standard footprint (156 K/W with 1 cm2 of collector copper). The board has only the collector strip and a 0.8 mm track, so the standard-footprint figure is used
 PATH_R = 0.55               # ohm, jack to regulator input: polyfuse, both chokes, traces (revision D figure)
 I_RELAY, I_LED = 12.0/1028*1e3, 2.9
 I_FIXED = 3*I_RELAY + 4.1 + 1.0 + 0.4 + I_LED      # K5, K6, K7; TL431; LM339; logic dividers and pull-ups; POWER LED (mA)
@@ -27,7 +28,7 @@ def unit(case, vjack, ambient, panel=True):
     return t
 rows = [unit("25 C, 12.0 V", 15.0, 25), unit("25 C, 12.0 V", 18.0, 25), unit("12.6 V", 18.0, 35), unit("60 C", 18.0, 35), unit("25 C, 12.0 V", 14.5, 25)]
 json.dump(dict(assumptions=dict(RTH=RTH, PATH_R=PATH_R, I_FIXED_mA=I_FIXED, I_PANEL_mA=I_PANEL, box_area_m2=A_BOX, h_W_m2K=H_BOX), rows=rows), open(os.path.join(HERE, f"results_{REV}_thermal.json"), "w"), indent=1)
-print("| Case | Jack V | Room C | Total mA | Reg. in V | Headroom V | Reg. W | Unit W | Inside air C | Heatsink C | Reg. Tj C | Port BFQ19S mW / Tj | Q2 mW / Tj | Port sink mW / Tj |")
+print("| Case | Jack V | Room C | Total mA | Reg. in V | Headroom V | Reg. W | Unit W | Inside air C | Heatsink C | Reg. Tj C | Port follower mW / Tj | Q2 mW / Tj | Port sink mW / Tj |")
 print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
 for t in rows:
     print(f"| {t['case']} | {t['v_jack']:.1f} | {t['room_C']} | {t['i_total_mA']:.0f} | {t['regulator_in_V']:.2f} | {t['headroom_V']:.2f} | {t['p_regulator_W']:.2f} | {t['p_total_W']:.1f} | {t['inside_air_C']:.0f} | {t['heatsink_C']:.0f} | {t['tj_regulator_C']:.0f} | "
