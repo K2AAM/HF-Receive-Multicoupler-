@@ -25,7 +25,7 @@ a = D.add
 N3866 = "2N3866A (Microchip / Semicoa / Central; genuine)"; N5160 = "2N5160 (Microchip/Microsemi, or Central CM5160; genuine)"
 ZOR = "Yageo ZOR-25-B-52-0R (0 ohm link)"; X7R100 = "KEMET C320C104K5R5TA"; X7R10 = "KEMET C320C103K5R5TA (10 nF X7R; candidate, confirm stock)"
 C0G10 = "KEMET C320C103J1G5TA (10 nF C0G; candidate, confirm stock)"
-F01 = "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"; F047 = "WIMA MKS2C024701A00 (0.047 uF 63 V PET, 5 mm; candidate, confirm stock)"
+F01 = "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"; F047 = "WIMA MKS2C024701A00 (0.047 uF 63 V PET, 5 mm; candidate, confirm stock)"
 CH220 = "Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)"
 def PR01(code, what): return f"Vishay PR0100010{code}JR500 (PR01 metal film, 1 W, 5 %; {what})"
 def PR02(v): return f"Vishay PR02000202{v}JR500 (PR02 2 W metal film, 5 %; candidate, confirm stock)"
@@ -55,7 +55,7 @@ a("C610", CAP, "100n X7R", FP["CK"], {"1": "PREB", "2": "GND"}, X7R100, "Quiets 
 a("LK8", HDR2, "LK8 PREREG BYPASS", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", {"1": "RNF", "2": "PRE"}, "wire link (AWG 20) - DO NOT FIT (see note)",
   "NOT RECOMMENDED (leave open, keep Q601 in both assemblies). Bypassing Q601 with 24 VAC lets U601 see the full no-load raw voltage when its output is shorted: 38.3 V at +10 % mains and 8 % transformer regulation, 39.5-41 V with 10-15 % regulation, against 37 V recommended and 40 V absolute. NEVER fit with 28 VAC", dnp=True)
 a("C611", CAP, "100n X7R", FP["CK"], {"1": "PRE", "2": "GND"}, X7R100, "At U601's input")
-a("C612", CPOL, "47u 50V", FP["E8"], {"1": "GND", "2": "PRE"}, "Panasonic EEU-FR1H470 (candidate)", "POLARITY: + to GND")
+a("C612", CPOL, "47u 50V", FP["E8"], {"1": "GND", "2": "PRE"}, "Panasonic EEU-FR1H470 (6.3 x 11.2 mm, 2.5 mm leads on the 8 mm / 3.5 mm footprint: form the leads; candidate)", "POLARITY: + to GND")
 a("U601", ("Regulator_Linear", "LM337_TO220"), "LM337", FP["TO220"], {"1": "ADJ", "2": "PRE", "3": "VREG"}, "TI LM337KCS or ST LM337T (chassis-mounted, insulated; about 3.8 W at full load)",
   "Negative RF-rail regulator (replaces TMC A10746 + 2N3055). Tab = input (PRE): mount on the chassis with an insulating pad", gen="VSUP")
 a("R601", RES, "120", FP["R"], {"1": "VREG", "2": "ADJ"}, mfr25("120R"))
@@ -96,7 +96,7 @@ a("T101", ("Device", "Transformer_1P_1S"), "TR10005 equiv 1:3", "amc21:T_Binocul
 a("R101", RES, "510", FP["R"], {"1": "SEC", "2": "GND"}, mfr25("510R"), note("R1 510 2 %", "Transformer termination"), gen="RP1")
 a("R111", RES, "open", FP["R"], {"1": "SEC", "2": "GND"}, "-", "OPTION: second termination position (parallel with R101): not fitted", dnp=True)
 a("C103", CAP, "10n X7R", FP["CK"], {"1": "SEC", "2": "B1"}, X7R10, note("C3 0.01 uF ceramic"), gen="CP3")
-a("C123", CAP, "0.47u film", FP["CF"], {"1": "SEC", "2": "B1"}, "WIMA MKS2C034701A00 (candidate)", "OPTION LF extension (optimized assembly): parallel with C103", dnp=True)
+a("C123", CAP, "0.47u film", FP["CF"], {"1": "SEC", "2": "B1"}, "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)", "OPTION LF extension (optimized assembly): parallel with C103", dnp=True)
 a("R102", RES, "8.2k", FP["R"], {"1": "B1", "2": "VP"}, mfr25("8K2"), note("R2 8.2k 2 %"), gen="RP2")
 a("R103", RES, "3k", FP["R"], {"1": "B1", "2": "GND"}, mfr25("3K"), note("R3 3k 2 %"), gen="RP3")
 a("R112", RES, "220", FP["R"], {"1": "B1", "2": "BS1"}, mfr25("220R"), "Q1 base stopper, FITTED 220 ohm in REF and OPT for construction and commissioning (owner decision 2026-12-16; TMC has none). Change only inside the commissioning stability matrix", gen="RSQ1")
@@ -114,8 +114,8 @@ a("L103", IND, "220u", FP["LCH"], {"1": "E1L", "2": "GND"}, CH220, note("L3 220 
 a("R114", RES, "47", FP["R"], {"1": "E1", "2": "SN"}, mfr25("47R"), "OPTION local compensation at Q1 emitter (R-C): not fitted", gen="RSN1", dnp=True)
 a("C114", CAP, "47p C0G", FP["CK"], {"1": "SN", "2": "GND"}, "KEMET C315C470J1G5TA", "OPTION: not fitted", gen="CSN1", dnp=True)
 a("C104", CAP, "10n X7R", FP["CK"], {"1": "E1", "2": "B2"}, X7R10, note("C4 0.01 uF"), gen="CP4")
-a("C124", CAP, "0.47u film", FP["CF"], {"1": "E1", "2": "B2"}, "WIMA MKS2C034701A00 (candidate)", "OPTION LF extension: parallel with C104", dnp=True)
-a("C125", CAP, "0.47u film", FP["CF"], {"1": "E1", "2": "B3"}, "WIMA MKS2C034701A00 (candidate)", "OPTION LF extension: parallel with C105", dnp=True)
+a("C124", CAP, "0.47u film", FP["CF"], {"1": "E1", "2": "B2"}, "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)", "OPTION LF extension: parallel with C104", dnp=True)
+a("C125", CAP, "0.47u film", FP["CF"], {"1": "E1", "2": "B3"}, "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)", "OPTION LF extension: parallel with C105", dnp=True)
 a("C105", CAP, "10n X7R", FP["CK"], {"1": "E1", "2": "B3"}, X7R10, note("C5 0.01 uF"), gen="CP5")
 a("R105", RES, "2k", FP["R"], {"1": "W5", "2": "VP"}, mfr25("2K"), note("R5 2k 2 %"), gen="RP5")
 a("L104", IND, "220u", FP["LCH"], {"1": "B2", "2": "W5"}, CH220, note("L4 220 uH"), gen="PL4")
@@ -130,7 +130,7 @@ a("Q103", NPN, "2N3866", FP["TO39"], {"1": "E3", "2": "BQ3", "3": "GND"}, N3866,
 a("R108", RES, "7.5", FP["R"], {"1": "E2", "2": "O"}, mfr25("7R5"), note("R8 7.5 comp"), gen="RP8")
 a("R109", RES, "7.5", FP["R"], {"1": "E3", "2": "O"}, mfr25("7R5"), note("R9 7.5 comp"), gen="RP9")
 a("C107", CAP, "100n X7R", FP["CK"], {"1": "O", "2": "O7"}, X7R100, note("C7 0.1 uF ceramic", "", "0.1 uF + 2.2 uF film at C117 for 10 kHz"), gen="CP7")
-a("C117", CAP, "2.2u film", FP["CF7"], {"1": "O", "2": "O7"}, "WIMA MKS2C042201A00 (candidate)", "OPTION LF extension (opt assembly): not fitted in the reference", dnp=True)
+a("C117", CAP, "2.2u film", FP["CF7"], {"1": "O", "2": "O7"}, "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)", "OPTION LF extension (opt assembly): not fitted in the reference", dnp=True)
 a("L106", IND, "0R link (1.5u)", FP["LAX"], {"1": "O7", "2": "POUT"}, ZOR,
   note("L6 1.5 uH 'may not be required'", "Reference fit: 0 ohm link. Simulated: a fitted 1.5 uH with an 8-output PCB line costs ~6 dB at 30 MHz; position kept to try it"), gen="L6")
 a("C101", CAP, "100n X7R", FP["CK"], {"1": "VP", "2": "GND"}, X7R100, note("C1 0.1 uF"), gen="CP1")
@@ -159,7 +159,7 @@ for n in range(1, 5):
         cb, rs, rba, rbb, re_, le, ro, co = (3, 4, 6, 7, 10, 3, 12, 5) if j == 0 else (4, 5, 8, 9, 11, 4, 13, 6)
         e, b, k, oc, p = f"EO{out}", f"BO{out}", f"K{out}", f"OC{out}", f"P{out}"
         a(f"C{h+cb}", CAP, "0.047u film", FP["CF"], {"1": f"BUS{n}", "2": f"RI{out}"}, F047, note(f"C{cb} 0.047 uF foil"), gen=f"CI{out}")
-        a(f"C{h+20+j}", CAP, "0.47u film", FP["CF"], {"1": f"BUS{n}", "2": f"RI{out}"}, "WIMA MKS2C034701A00 (candidate)", "OPTION LF extension: parallel with the 0.047 uF input coupling", dnp=True)
+        a(f"C{h+20+j}", CAP, "0.47u film", FP["CF"], {"1": f"BUS{n}", "2": f"RI{out}"}, "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)", "OPTION LF extension: parallel with the 0.047 uF input coupling", dnp=True)
         a(f"R{h+rs}", RES, "100", FP["R"], {"1": f"RI{out}", "2": f"FBI{out}"}, mfr25("100R"), note(f"R{rs} 100 comp", "Base stopper"), gen=f"RI{out}")
         a(f"L{h+10+rs}", IND, "0R link", FP["R"], {"1": f"FBI{out}", "2": b}, ZOR, "OPTION ferrite bead position, fitted as a link", gen=f"FBO{out}")
         a(f"R{h+rba}", RES, "4.7k", FP["R"], {"1": b, "2": rail}, mfr25("4K7"), note(f"R{rba} 4.7k", "", "3.74k"), gen=f"RBA{out}")
@@ -170,11 +170,11 @@ for n in range(1, 5):
         a(f"L{h+le}", IND, "220u", "Inductor_THT:L_Axial_L9.5mm_D4.0mm_P5.08mm_Vertical_Fastron_SMCC", {"1": k, "2": rail}, CH220, note(f"L{le} 220 uH"), gen=f"LE{out}")
         a(f"R{h+ro}", RES, "47", FP["R"], {"1": e, "2": oc}, mfr25("47R"), note(f"R{ro} 47 comp", "Output matching (try 43 / 51 for S22)"), gen=f"RO{out}")
         a(f"C{h+co}", CAP, "0.1u film", FP["CF"], {"1": oc, "2": p}, F01, note(f"C{co} 0.1 uF foil", "", "2.2 uF film (fit at the C1x7/C1x8 position too)"), gen=f"CO{out}")
-        a(f"C{h+co+2}", CAP, "2.2u film", FP["CF7"], {"1": oc, "2": p}, "WIMA MKS2C042201A00 (candidate)", "OPTION LF extension to 10 kHz: not fitted in the reference", dnp=True)
+        a(f"C{h+co+2}", CAP, "2.2u film", FP["CF7"], {"1": oc, "2": p}, "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)", "OPTION LF extension to 10 kHz: not fitted in the reference", dnp=True)
         a(f"C{h+co+4}", CAP, "open", FP["CK"], {"1": oc, "2": "GND"}, "-", "OPTION output compensation (shunt C at the jack side of R1x): not fitted", dnp=True)
         a(f"J{10*n + j + 1}", COAX, f"OUT {out}", FP["BNC"], {"1": "PJ1" if out == 1 else p, "2": "GND"}, BNC_MPN, "Rear edge" + ("; via K706 (power-off bypass)" if out == 1 else ""))
     a(f"L{h+9}", IND, "0R link", FP["R"], {"1": bus, "2": f"BUS{n}"}, ZOR, f"Pair {n} feed from the distribution line half; OPTION series element / remove to disconnect the pair's RF", gen=f"LBU{n}")
-    a(f"C{h+15}", CAP, "2.2u film", FP["CF7"], {"1": f"BUS{n}", "2": f"DL{n}"}, "WIMA MKS2C042201A00 (candidate)", f"OPTION dummy load for an unpopulated pair {n}: not fitted", dnp=True)
+    a(f"C{h+15}", CAP, "2.2u film", FP["CF7"], {"1": f"BUS{n}", "2": f"DL{n}"}, "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)", f"OPTION dummy load for an unpopulated pair {n}: not fitted", dnp=True)
     a(f"R{h+15}", RES, "698", FP["R"], {"1": f"DL{n}", "2": "GND"}, mfr25("698R"), f"OPTION dummy load for an absent pair: one pair = about 700 ohm || 9 pF, 1-30 MHz (sim/tmc/charb_study.py busz2). Not fitted when pair {n} is built", dnp=True)
     a(f"C{h+16}", CAP, "8.2p C0G", FP["CK"], {"1": f"BUS{n}", "2": "GND"}, "KEMET C315C829D1G5TA (candidate)", f"OPTION dummy load capacitance for an absent pair {n}", dnp=True)
 design_e4_fe.add_frontend(D)

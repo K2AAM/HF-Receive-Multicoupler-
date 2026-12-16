@@ -1,0 +1,521 @@
+{
+ "doc": "E.4 rc2a OPT population (R112 = 220 ohm, R115 / R116 = 22 ohm, reverse-VBE clamps D102-D104 and D201-D502, film LF extensions):\noverload stress and Monte-Carlo tolerance analysis on the E.4 netlist (tmc2.net).  SIMULATION ONLY - estimated parasitics, nothing measured.\n\n  stress : single tone at ANT A (front end in the default state), 2 / 7 / 28 MHz, +20 / +27 / +30 dBm available, for the four transistor\n           model sets plus the follower current -15 %, -> worst reverse base-emitter voltage of Q101, Q102, Q103 and output follower 1, and the\n           clamp-string sense current.  Ratings: 2N3866 VEBO 3.5 V, 2N5160 VEBO 4.0 V (data sheets).  Same method as charb_study.stressq.\n  perf N : Monte Carlo of gain / flatness / match / NF.\n  stab N : Monte Carlo of the nine-jack scaled-norm screen, no-FE basis (design record section 24), 30-300 MHz and 300 MHz-1 GHz.\nTolerance model (uniform, independent; ASSUMED from the BOM classes, not measured):\n  R112 220 +-1 % (MF 1 %), R115/R116 22 +-1 %, output stoppers 100 +-1 %, output resistors 47 +-1 %, split line 12 +-5 % (PR01 5 %),\n  follower current +-10 % (VBE / hFE / divider spread), push-pull current +-15 % (RV106 drift after setting), T1 leakage +-30 %,\n  T1 magnetising L +-25 %, chokes +-20 %, film / ceramic coupling capacitors +-20 %, bus wiring inductance +-30 %,\n  transistor model set drawn from {typical, limits, fast, 2N5160 set B}, temperature 0-60 C.\nUsage: python3 rc2a_e4.py stress | perf N | stab N      -> results_rc2a_<mode>.json",
+ "cases": [
+  {
+   "f_MHz": 2.0,
+   "pin": 20.0,
+   "q1_rev": -0.72350767,
+   "q2_rev": -0.7318060599999994,
+   "q3_rev": -0.6666153000000001,
+   "qo_rev": 0.6636796000000018,
+   "clamp_sense_peak_mA": 7.057294666666666,
+   "clamp_sense_avg_mA": 0.8640876303341242,
+   "case": "typical"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 27.0,
+   "q1_rev": 0.6857442999999996,
+   "q2_rev": 0.5847643799999993,
+   "q3_rev": 0.7772706000000014,
+   "qo_rev": 0.7185173999999996,
+   "clamp_sense_peak_mA": 66.02693,
+   "clamp_sense_avg_mA": 2.6251071784335247,
+   "case": "typical"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 30.0,
+   "q1_rev": 0.7598789999999997,
+   "q2_rev": 0.6695133899999997,
+   "q3_rev": 0.8613433999999991,
+   "qo_rev": 0.7241725000000017,
+   "clamp_sense_peak_mA": 110.99415518518519,
+   "clamp_sense_avg_mA": 5.675443136548556,
+   "case": "typical"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 20.0,
+   "q1_rev": -0.6831681700000001,
+   "q2_rev": -0.6222979999999989,
+   "q3_rev": -0.6656334999999984,
+   "qo_rev": 0.643288799999997,
+   "clamp_sense_peak_mA": 9.624719851851852,
+   "clamp_sense_avg_mA": 1.0298871432143906,
+   "case": "typical"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 27.0,
+   "q1_rev": 0.7362035000000002,
+   "q2_rev": 0.642156599999999,
+   "q3_rev": 0.7661622000000001,
+   "qo_rev": 0.7124597000000001,
+   "clamp_sense_peak_mA": 81.64899074074076,
+   "clamp_sense_avg_mA": 14.783185367561957,
+   "case": "typical"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 30.0,
+   "q1_rev": 0.7756138999999997,
+   "q2_rev": 0.6791984400000004,
+   "q3_rev": 0.8695239000000008,
+   "qo_rev": 0.7190876999999993,
+   "clamp_sense_peak_mA": 124.85110444444445,
+   "clamp_sense_avg_mA": 43.68216108385278,
+   "case": "typical"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 20.0,
+   "q1_rev": -0.08265996999999992,
+   "q2_rev": -0.4687139000000009,
+   "q3_rev": -0.2340611199999998,
+   "qo_rev": 0.5863577000000006,
+   "clamp_sense_peak_mA": 7.6213327407407405,
+   "clamp_sense_avg_mA": -0.4693323235577769,
+   "case": "typical"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 27.0,
+   "q1_rev": 0.68362553,
+   "q2_rev": 0.5728595799999994,
+   "q3_rev": 0.6695663000000032,
+   "qo_rev": 0.6800363000000011,
+   "clamp_sense_peak_mA": 97.82338,
+   "clamp_sense_avg_mA": -1.3904820904279376,
+   "case": "typical"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 30.0,
+   "q1_rev": 0.7394536000000009,
+   "q2_rev": 0.558233089,
+   "q3_rev": 0.7934911999999983,
+   "qo_rev": 0.7034682999999973,
+   "clamp_sense_peak_mA": 147.90392111111112,
+   "clamp_sense_avg_mA": 2.33702453033886,
+   "case": "typical"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 20.0,
+   "q1_rev": -0.7236728000000001,
+   "q2_rev": -0.7311875800000003,
+   "q3_rev": -0.6668579000000001,
+   "qo_rev": 0.6637008000000009,
+   "clamp_sense_peak_mA": 7.056574444444445,
+   "clamp_sense_avg_mA": 0.729597105114115,
+   "case": "limits"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 27.0,
+   "q1_rev": 0.6866927,
+   "q2_rev": 0.5867892999999995,
+   "q3_rev": 0.7775682999999987,
+   "qo_rev": 0.7185464999999986,
+   "clamp_sense_peak_mA": 66.01269703703703,
+   "clamp_sense_avg_mA": 3.284835788082492,
+   "case": "limits"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 30.0,
+   "q1_rev": 0.7601427999999988,
+   "q2_rev": 0.6712254199999999,
+   "q3_rev": 0.8614171999999982,
+   "qo_rev": 0.7242078999999997,
+   "clamp_sense_peak_mA": 111.01939148148148,
+   "clamp_sense_avg_mA": 6.220990701885136,
+   "case": "limits"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 20.0,
+   "q1_rev": -0.6790420299999997,
+   "q2_rev": -0.6151803000000005,
+   "q3_rev": -0.6658758999999996,
+   "qo_rev": 0.6433239999999998,
+   "clamp_sense_peak_mA": 9.699233814814814,
+   "clamp_sense_avg_mA": 1.077440231070456,
+   "case": "limits"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 27.0,
+   "q1_rev": 0.7370099999999997,
+   "q2_rev": 0.6437992599999998,
+   "q3_rev": 0.7681933999999977,
+   "qo_rev": 0.7125574999999991,
+   "clamp_sense_peak_mA": 80.54516481481481,
+   "clamp_sense_avg_mA": 16.577586744737008,
+   "case": "limits"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 30.0,
+   "q1_rev": 0.7759567,
+   "q2_rev": 0.6816216900000001,
+   "q3_rev": 0.8701304000000007,
+   "qo_rev": 0.7190337999999983,
+   "clamp_sense_peak_mA": 124.52598148148148,
+   "clamp_sense_avg_mA": 44.574205726494604,
+   "case": "limits"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 20.0,
+   "q1_rev": 0.08823639000000005,
+   "q2_rev": -0.4284208999999999,
+   "q3_rev": 0.3595971999999996,
+   "qo_rev": 0.596885099999998,
+   "clamp_sense_peak_mA": 9.032401037037037,
+   "clamp_sense_avg_mA": -0.08431234635098468,
+   "case": "limits"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 27.0,
+   "q1_rev": 0.7170565,
+   "q2_rev": 0.5822345700000007,
+   "q3_rev": 0.7211606999999987,
+   "qo_rev": 0.6905062999999991,
+   "clamp_sense_peak_mA": 93.81457925925926,
+   "clamp_sense_avg_mA": 0.6783430417883504,
+   "case": "limits"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 30.0,
+   "q1_rev": 0.7397840999999996,
+   "q2_rev": 0.6026129599999999,
+   "q3_rev": 0.7959466000000006,
+   "qo_rev": 0.7034562999999991,
+   "clamp_sense_peak_mA": 147.3454414814815,
+   "clamp_sense_avg_mA": 2.4448933764199157,
+   "case": "limits"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 20.0,
+   "q1_rev": -0.7232412500000001,
+   "q2_rev": -0.7323238199999995,
+   "q3_rev": -0.666493899999999,
+   "qo_rev": 0.6637275000000002,
+   "clamp_sense_peak_mA": 7.055709518518519,
+   "clamp_sense_avg_mA": 0.8457191454640102,
+   "case": "fast"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 27.0,
+   "q1_rev": 0.6846388999999995,
+   "q2_rev": 0.5830458299999997,
+   "q3_rev": 0.7768394000000001,
+   "qo_rev": 0.7184656999999994,
+   "clamp_sense_peak_mA": 66.0090662962963,
+   "clamp_sense_avg_mA": 1.9905399382809628,
+   "case": "fast"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 30.0,
+   "q1_rev": 0.7596075999999989,
+   "q2_rev": 0.6658715800000001,
+   "q3_rev": 0.8612413000000032,
+   "qo_rev": 0.7241397999999997,
+   "clamp_sense_peak_mA": 110.99031222222223,
+   "clamp_sense_avg_mA": 4.302125415776776,
+   "case": "fast"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 20.0,
+   "q1_rev": -0.6881893699999999,
+   "q2_rev": -0.6320493999999997,
+   "q3_rev": -0.6550221,
+   "qo_rev": 0.6432217999999992,
+   "clamp_sense_peak_mA": 9.616707444444444,
+   "clamp_sense_avg_mA": 1.161239703474619,
+   "case": "fast"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 27.0,
+   "q1_rev": 0.7352789000000008,
+   "q2_rev": 0.6385033199999999,
+   "q3_rev": 0.7637811000000028,
+   "qo_rev": 0.7122055999999972,
+   "clamp_sense_peak_mA": 82.41927666666668,
+   "clamp_sense_avg_mA": 11.973764499248395,
+   "case": "fast"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 30.0,
+   "q1_rev": 0.7751160000000006,
+   "q2_rev": 0.6742864700000002,
+   "q3_rev": 0.8684635000000007,
+   "qo_rev": 0.7191075999999974,
+   "clamp_sense_peak_mA": 125.39917740740741,
+   "clamp_sense_avg_mA": 42.52335204846696,
+   "case": "fast"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 20.0,
+   "q1_rev": -0.25056018999999985,
+   "q2_rev": -0.4556969999999989,
+   "q3_rev": -0.5905343999999992,
+   "qo_rev": 0.5901286999999975,
+   "clamp_sense_peak_mA": 6.931570592592592,
+   "clamp_sense_avg_mA": 0.15616541595943817,
+   "case": "fast"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 27.0,
+   "q1_rev": 0.6306992084,
+   "q2_rev": 0.47382718999999973,
+   "q3_rev": 0.5326196000000003,
+   "qo_rev": 0.6677060000000026,
+   "clamp_sense_peak_mA": 104.27829703703705,
+   "clamp_sense_avg_mA": 4.049935275962193,
+   "case": "fast"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 30.0,
+   "q1_rev": 0.7387560999999998,
+   "q2_rev": 0.40873011500000006,
+   "q3_rev": 0.7881414000000007,
+   "qo_rev": 0.7021425999999984,
+   "clamp_sense_peak_mA": 160.0655462962963,
+   "clamp_sense_avg_mA": 2.4956091304134027,
+   "case": "fast"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 20.0,
+   "q1_rev": -0.7144676700000001,
+   "q2_rev": -0.72404826,
+   "q3_rev": -0.6644560000000013,
+   "qo_rev": 0.6636884999999992,
+   "clamp_sense_peak_mA": 7.084412666666667,
+   "clamp_sense_avg_mA": 0.9446254339215144,
+   "case": "2N5160 set B"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 27.0,
+   "q1_rev": -0.7019088099999999,
+   "q2_rev": -0.19924794,
+   "q3_rev": 0.7582959000000002,
+   "qo_rev": 0.7079196000000003,
+   "clamp_sense_peak_mA": 64.9641137037037,
+   "clamp_sense_avg_mA": 2.473904042500465,
+   "case": "2N5160 set B"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 30.0,
+   "q1_rev": 0.018792669999999845,
+   "q2_rev": 0.6075269350000001,
+   "q3_rev": 0.7960091000000027,
+   "qo_rev": 0.716225399999999,
+   "clamp_sense_peak_mA": 108.18792481481482,
+   "clamp_sense_avg_mA": 11.236536206177375,
+   "case": "2N5160 set B"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 20.0,
+   "q1_rev": -0.7195434699999996,
+   "q2_rev": -0.6951639000000007,
+   "q3_rev": -0.6728181000000006,
+   "qo_rev": 0.6428596999999989,
+   "clamp_sense_peak_mA": 9.531346148148147,
+   "clamp_sense_avg_mA": 1.1210039618812209,
+   "case": "2N5160 set B"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 27.0,
+   "q1_rev": 0.5622856700000001,
+   "q2_rev": 0.5899144700000001,
+   "q3_rev": 0.7346534000000027,
+   "qo_rev": 0.6984323000000003,
+   "clamp_sense_peak_mA": 76.39945814814814,
+   "clamp_sense_avg_mA": 10.994828605165612,
+   "case": "2N5160 set B"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 30.0,
+   "q1_rev": 0.6710796699999999,
+   "q2_rev": 0.6316434500000003,
+   "q3_rev": 0.7874997000000015,
+   "qo_rev": 0.7107126000000008,
+   "clamp_sense_peak_mA": 130.9080285185185,
+   "clamp_sense_avg_mA": 29.05660069349387,
+   "case": "2N5160 set B"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 20.0,
+   "q1_rev": -0.4177352599999997,
+   "q2_rev": -0.5434993100000005,
+   "q3_rev": -0.6822098000000025,
+   "qo_rev": 0.5854016000000009,
+   "clamp_sense_peak_mA": 6.886173222222223,
+   "clamp_sense_avg_mA": 0.8335173199883666,
+   "case": "2N5160 set B"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 27.0,
+   "q1_rev": 0.6310356279999999,
+   "q2_rev": 0.5200997199999993,
+   "q3_rev": 0.5718310999999972,
+   "qo_rev": 0.6515944999999981,
+   "clamp_sense_peak_mA": 101.23038555555556,
+   "clamp_sense_avg_mA": 8.645720469007465,
+   "case": "2N5160 set B"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 30.0,
+   "q1_rev": 0.678503358,
+   "q2_rev": 0.6049398000000004,
+   "q3_rev": 0.6763097999999985,
+   "qo_rev": 0.6628934000000015,
+   "clamp_sense_peak_mA": 169.40715407407404,
+   "clamp_sense_avg_mA": 4.893903344922411,
+   "case": "2N5160 set B"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 20.0,
+   "q1_rev": -0.72346121,
+   "q2_rev": -0.73197972,
+   "q3_rev": -0.5539664000000002,
+   "qo_rev": 0.6802296000000005,
+   "clamp_sense_peak_mA": 7.071206222222221,
+   "clamp_sense_avg_mA": 0.959659852899993,
+   "case": "typical, Io -15 %"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 27.0,
+   "q1_rev": 0.6884731999999989,
+   "q2_rev": 0.6009911100000007,
+   "q3_rev": 0.7824835000000014,
+   "qo_rev": 0.7262912999999998,
+   "clamp_sense_peak_mA": 66.0682411111111,
+   "clamp_sense_avg_mA": 2.155126116164705,
+   "case": "typical, Io -15 %"
+  },
+  {
+   "f_MHz": 2.0,
+   "pin": 30.0,
+   "q1_rev": 0.7601518000000009,
+   "q2_rev": 0.6758937400000002,
+   "q3_rev": 0.8638184999999972,
+   "qo_rev": 0.7311222000000015,
+   "clamp_sense_peak_mA": 111.02317037037038,
+   "clamp_sense_avg_mA": 5.6756531351540795,
+   "case": "typical, Io -15 %"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 20.0,
+   "q1_rev": -0.6839818900000001,
+   "q2_rev": -0.571734600000001,
+   "q3_rev": -0.5479714999999992,
+   "qo_rev": 0.6632402000000006,
+   "clamp_sense_peak_mA": 9.678825703703705,
+   "clamp_sense_avg_mA": 1.3100579617970327,
+   "case": "typical, Io -15 %"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 27.0,
+   "q1_rev": 0.7371222999999993,
+   "q2_rev": 0.6494989699999998,
+   "q3_rev": 0.7722452000000004,
+   "qo_rev": 0.7199841000000013,
+   "clamp_sense_peak_mA": 81.18856148148147,
+   "clamp_sense_avg_mA": 14.98598173445416,
+   "case": "typical, Io -15 %"
+  },
+  {
+   "f_MHz": 7.0,
+   "pin": 30.0,
+   "q1_rev": 0.7755863000000005,
+   "q2_rev": 0.6861709300000003,
+   "q3_rev": 0.8721349000000025,
+   "qo_rev": 0.7251697999999998,
+   "clamp_sense_peak_mA": 124.52842222222222,
+   "clamp_sense_avg_mA": 43.70687640861118,
+   "case": "typical, Io -15 %"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 20.0,
+   "q1_rev": 0.1441916299999999,
+   "q2_rev": -0.36322429999999883,
+   "q3_rev": -0.1464997100000005,
+   "qo_rev": 0.6122826999999997,
+   "clamp_sense_peak_mA": 7.859834851851852,
+   "clamp_sense_avg_mA": -0.4219674859855614,
+   "case": "typical, Io -15 %"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 27.0,
+   "q1_rev": 0.6863732700000003,
+   "q2_rev": 0.5854686200000003,
+   "q3_rev": 0.6803159000000001,
+   "qo_rev": 0.6887298999999985,
+   "clamp_sense_peak_mA": 94.47331814814815,
+   "clamp_sense_avg_mA": -1.954658979546259,
+   "case": "typical, Io -15 %"
+  },
+  {
+   "f_MHz": 28.0,
+   "pin": 30.0,
+   "q1_rev": 0.7399290000000001,
+   "q2_rev": 0.58985382,
+   "q3_rev": 0.7958587000000001,
+   "qo_rev": 0.7111681999999995,
+   "clamp_sense_peak_mA": 147.87306666666666,
+   "clamp_sense_avg_mA": 3.211528467397246,
+   "case": "typical, Io -15 %"
+  }
+ ],
+ "worst": {
+  "20.0": {
+   "q101": 0.1441916299999999,
+   "q102": -0.36322429999999883,
+   "q103": 0.3595971999999996,
+   "follower": 0.6802296000000005
+  },
+  "27.0": {
+   "q101": 0.7371222999999993,
+   "q102": 0.6494989699999998,
+   "q103": 0.7824835000000014,
+   "follower": 0.7262912999999998
+  },
+  "30.0": {
+   "q101": 0.7759567,
+   "q102": 0.6861709300000003,
+   "q103": 0.8721349000000025,
+   "follower": 0.7311222000000015
+  }
+ },
+ "errors": 0
+}

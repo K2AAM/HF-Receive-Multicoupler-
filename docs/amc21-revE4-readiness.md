@@ -42,6 +42,9 @@ measured; every performance figure in the project is a simulation.
 | 19 | The owner's B&K 1652 (series 48 V / 0.5 A) cannot run commissioning step 2.6 or the 8-output stage of either assembly | Those steps need ≥ 0.75 A at 34 V | CC | A floating 0–40 V / ≥ 1.5 A supply (shopping list, optional) or defer those steps |
 | 20 | Bench gaps: no calibrated noise source (NF only as a ±2–3 dB estimate), no generator below 100 kHz (OPT 10 kHz corner), no thermocouple reader listed | Limits what can be measured | CC | Package section 10 |
 | 21 | rc1 release candidate listed R112 as a 0 Ω link in the schematic, PCB value field and BOMs | Would have built Q101 without its stopper | **Closed in rc2** | All artifacts regenerated and checked (package section 2) |
+| 22 | Driver and Q101 heatsinks do not fit as drawn (Q102 / Q103 13 mm apart, cases at VP and GND; Q101 star collides with C104 / TP7 / R104) | Thermal budget and a possible rail short | **BF (part choice)** / CC | `amc21-revE4-rc2a-fab-readiness.md` section 3.2 |
+| 23 | Clamp bar edge within about 0.05 mm of the eight PR02 bodies | Mechanical fit | CC (before assembly) | Trim bar or lean resistors (same section) |
+| 24 | Monte Carlo flatness: 9.7 % of draws above 0.40 dB, all with the alternative 2N5160 model | Flatness gate depends on real 2N5160s | CC | Characterise the 2N5160s; measure |
 | 17 | Freerouting is not deterministic | A rebuild routes the non-RF nets differently | — | Keep the released board file; review the copper, not the script |
 
 ## 3. PCB status

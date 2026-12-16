@@ -4096,7 +4096,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4563,7 +4563,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16218,7 +16218,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -27708,7 +27708,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -29119,7 +29119,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31780,7 +31780,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -32155,7 +32155,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -32563,7 +32563,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35676,7 +35676,7 @@
 				)
 			)
 		)
-		(property "MPN" "Panasonic EEU-FR1H470 (candidate)"
+		(property "MPN" "Panasonic EEU-FR1H470 (6.3 x 11.2 mm, 2.5 mm leads on the 8 mm / 3.5 mm footprint: form the leads; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39822,7 +39822,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -40906,7 +40906,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50794,7 +50794,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51239,7 +51239,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52717,7 +52717,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -59228,7 +59228,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60636,7 +60636,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62054,7 +62054,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62248,7 +62248,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62442,7 +62442,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -65476,7 +65476,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -71315,7 +71315,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -74680,7 +74680,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -75316,7 +75316,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -77194,7 +77194,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -78586,7 +78586,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -78780,7 +78780,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -79196,7 +79196,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -80492,7 +80492,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -82825,7 +82825,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -83654,7 +83654,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -87958,7 +87958,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -91920,7 +91920,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C034701A00 (candidate)"
+		(property "MPN" "WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -94832,7 +94832,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -102139,7 +102139,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -103074,7 +103074,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -104457,7 +104457,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C042201A00 (candidate)"
+		(property "MPN" "WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -104639,7 +104639,7 @@
 				)
 			)
 		)
-		(property "MPN" "WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)"
+		(property "MPN" "WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

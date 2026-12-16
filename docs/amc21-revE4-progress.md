@@ -397,3 +397,12 @@ Sections 1–8 here stay as the history of how E.4 got there.
 - Thermal acceptance on calculated junction temperature (measured P and case temperature; 60 °C/W when the maker's value is unknown).
 - ERC 0 / 0; DRC with schematic parity 0 / 0 / 0; no routing change. Simulations re-run with the prototype population.
 - Details, procedures and the shopping list: `amc21-revE4-prototype-rc2.md`. Nothing built or measured; fabrication not authorised.
+
+## 11. rc2a accepted as the pre-construction baseline; pre-fabrication work (2026-12-16, 15:15 brief)
+
+- Overload stress and Monte Carlo (stability and performance) with the rc2a OPT population: simulation only, details in
+  `amc21-revE4-rc2a-fab-readiness.md`.
+- Bear's old-style schematics: separate REF and OPT sets with rc2a values.
+- Fabrication-readiness audit (13 items), fabrication specification (`amc21-revE4-pcb-fab-spec.md`), cost estimate, transistor
+  quantities, open-bench mounting. No fabrication-blocking error; one BOM part-number error corrected (WIMA 0.1 µF); heatsink and
+  clamp-bar fit items recorded for the owner. Nothing ordered or authorised.

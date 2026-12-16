@@ -1,0 +1,19 @@
+"Item (ESTIMATE - not a quote, nothing ordered)",USD (estimate),Note
+"Bare PCB, JLCPCB, 5 pcs, 4-layer 300 x 218 mm, 1.6 mm, 1 oz, HASL-LF (ESTIMATE, get a quote)",120,range 80-180 + shipping 20-40 + any import duty
+"Bare PCB, PCBWay, 5 pcs (ESTIMATE, get a quote)",180,range 120-260 + shipping
+"Bare PCB, OSH Park 4-layer, 3 pcs: 101.4 sq in x $10/sq in (published rate; check the current price)",1014,"ENIG, FR408, US-made; far more expensive at this size"
+"Two-output OPT prototype: core (front end, preamp, supply, logic, relays) + pair 1 + dummy loads + mechanical",276,excludes PCB
+Four-output OPT prototype: adds pair 3,301,excludes PCB
+"Complete eight-output OPT prototype: adds pairs 2 and 4 (no mains transformer, no enclosure)",346,excludes PCB
+Optional REF comparison board: full REF population on a second bare board,328,PCB already in the 5-pc order
+"Transistor spares and screening stock (6 x 2N5160 + 6 x 2N3866 beyond fitted, see section 6)",138,recommended
+"Required bench accessories: DC blocks x2, 8 x 50 ohm terminations, 100 ohm 25 W load, K-type thermometer + probes, RG-58 stubs",162,estimate
+Optional bench accessories: floating 0-60 V / 3 A supply; LF function generator; calibrated noise source,440,estimate; the noise source varies widely
+
+Breakdown (OPT parts by stage),,
+OPT core,169,
+OPT pair1,25,
+OPT pair3,25,
+OPT pairs24,50,
+REF full board parts,251,
+Mechanical / T1 / heatsinks (per board),77,T1_materials 15; TO39_heatsinks 8; TO220_insulators 2; bracket_and_clamp_bar_stock 20; shunts_hardware 8; standoffs_and_base 25
