@@ -287,7 +287,8 @@ four inconsistencies in the commissioning procedure (the 47 Ω / 50 W supply-tes
 the VNA flatness row starting at 10 kHz, and the transformer steps not marked as unauthorised) and one judgement-sounding sentence in
 section 15 of this document. These were corrected in commits `b9bc888` … `2dd77b2`; no design file, BOM or drawing changed. rc2 is
 kept unaltered, as rc1 is. rc2a's source commit and per-file SHA-256 are in its `MANIFEST.txt`; the archive's own SHA-256 is recorded in
-the commit that follows it.
+the commit that follows it: **rc2a** — source commit `e5fbf85cd80d31546bd558f58248f615850294c8`, archive SHA-256
+`3d167f7ebc19c9aaca1369ac9adadeea529717d16546521605ea1fac39d478c0`.
 
 ## 16. Modular branch (AMC-21M, `amc21-revE4-M`)
 
