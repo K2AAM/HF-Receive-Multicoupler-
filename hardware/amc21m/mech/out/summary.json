@@ -1,0 +1,27 @@
+{
+ "bbox_mm": [
+  0.0,
+  482.6,
+  -42.0,
+  393.0,
+  -1.0,
+  134.35000000000002
+ ],
+ "parts": [
+  "P01_front_panel_3U",
+  "P02_ID_plate",
+  "P03_outputs_plate",
+  "P05_DA02_plugin_panel",
+  "P06_FE01_plugin_panel",
+  "P07_CTRL01_plugin_panel",
+  "P08_TESTIN_plate",
+  "P04_PSU_rear_plate_30HP",
+  "P09_divider_plate",
+  "P10_PSU_tray",
+  "P11_DA02_clamp_block",
+  "P12_bias_guard"
+ ],
+ "y_backplane": 180.0,
+ "x_divider": 180.34,
+ "max_component_height_6HP_EST": 19.259999999999998
+}

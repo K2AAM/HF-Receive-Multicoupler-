@@ -1,5 +1,7 @@
 # AMC-21M (E.4-M) — 2U and 3U mechanical concepts compared
 
+> **2026-12-16 (10:41 brief):** 3U is the primary design and the 2U concept is retained for historical comparison only. The enclosure / card-cage selection for manufacturability (commercial subrack, Hammond, surplus, outsourced) is in `amc21-revE4M-enclosure.md`, which supersedes the Hammond-based enclosure assumption below.
+
 Branch `amc21-revE4-M`. **Concept only.** Enclosure dimensions for the Hammond RM2U1913VBK are from the Hammond listing used in
 revision 1. The RM3U1913 (3U) size is **to be confirmed from the Hammond drawing** before any machining drawing is made. Thermal figures
 are arithmetic from `sim/tmc/thermal_e4m.py` and `sim/tmc/tip127_sink_e4m.py`, using the E.4 heat-transfer coefficient. They are not

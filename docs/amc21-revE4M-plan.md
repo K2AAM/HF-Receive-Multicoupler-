@@ -57,6 +57,7 @@ The tag `amc21-revE4-design-baseline` stays **pending for the owner** (owner's i
 | M5 Mains safety and fault-energy review | Done (analysis; tests listed, not authorised) | `amc21-revE4M-safety.md` |
 | M6 Connector / backplane VNA characterisation fixture and module test fixtures with derived impedances (DA source 15.9 Ω, not 12 Ω) | Done (design description) | `amc21-revE4M-fixtures.md`, `sim/tmc/fixture_z_e4m.py` |
 | Supplemental: bench procedures for the owner's equipment, B&K 1652 limits, transformer-splitter comparison (not adopted: no demonstrated advantage) | Done (procedures / analysis) | `amc21-revE4M-bench-procedures.md` |
+| M2b Enclosure / card-cage selection for manufacturability (europacPRO concept A recommended; Hammond, surplus, ratiopacPRO, Protocase compared), preliminary 3D assembly STEP and custom-part DXF/STEP/PDF | **Done (concept; EST dimensions to verify before outlines are frozen)** | `amc21-revE4M-enclosure.md`, `hardware/amc21m/mech/` |
 | M7 Module schematics (FE-01, DA-02, CTRL-01, PSU-01), BP-01 schematic including PA-01; ERC per sheet | **Not started** | — |
 | M8 BP-01 and module PCB layouts; DRC per PCB; RF layout review | Not started | — |
 | M9 REF / OPT BOMs per module, complete instrument cost, spare DA-02 cost, comparison with E.4 | Not started (connector cost only, in `amc21-revE4M-connectors.md`) | — |
