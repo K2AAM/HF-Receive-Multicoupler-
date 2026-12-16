@@ -37,17 +37,24 @@ def net(P, src="50", load="50"):
     k = np.sqrt(1 - P['TLK']/P['TLP']); VS = P['VS']
     s += ch("PL1", "vm", "vp", P, 33e-6) + "CP1 vp 0 0.1u\nCP6 vp 0 0.1u\nCP8 vp 0 0.01u\nCP9 vp 0 0.01u\n"
     tin = "in"
+    if P.get('FE'):        # E.4 stage-2 front end in its default state (pad, AM reject and high-pass bypassed): clamp strings at FA, fixed low-pass / FM reject, C707 + R756 damper at FEOUT
+        s += "LKR1 in fa 15n\n"                                                                                    # relays K701/K705/K707/K702-K704 contacts and wiring, lumped
+        s += "".join(f"DCA{k} {'fa' if k == 0 else f'pa{k}'} {f'pa{k+1}' if k < 3 else 'cls'} D1N4148\n" for k in range(4)).replace("DCA0 fa pa1", "DCA0 pa1 fa").replace("DCA1 pa1 pa2", "DCA1 pa2 pa1").replace("DCA2 pa2 pa3", "DCA2 pa3 pa2").replace("DCA3 pa3 cls", "DCA3 cls pa3")
+        s += "RCLS cls 0 27\n" + "".join(f"DCB{k} {'fa' if k == 0 else f'pb{k}'} {f'pb{k+1}' if k < 3 else '0'} D1N4148\n" for k in range(4))
+        s += "CF1 fa 0 43p\nLF1 fa f2 220n\nRLF1 fa f2 3k\nCF2 f2 0 100p\nLF2 f2 f3 270n\nRLF2 f2 f3 3k\nCF3 f3 0 100p\nLF3 f3 feout 220n\nRLF3 f3 feout 3k\n"
+        s += f"CF4 feout cfd 43p\nRCF4 cfd 0 {P.get('R756', 22.0)}\nLLK1 feout tfe 10n\n"; tin = "tfe"
     if P.get('CJIN'):      # TMC chassis input: C1A (+ C1B, 50 ohm units) 22 pF mica at J1, A10859 diode strings (3 x 1N914B each way), wiring to the preamp through S1A/S1B
         s += f"CJ1A in 0 {P['CJIN']}\nDPA in dpa1 D1N914\nDPB dpa1 dpa2 D1N914\nDPC dpa2 0 D1N914\nDPD 0 dpb1 D1N914\nDPE dpb1 dpb2 D1N914\nDPF dpb2 in D1N914\n"
         s += f"LWIN in tw {P.get('LWIN', 60e-9)}\nRWIN tw tw2 0.2\n"; tin = "tw2"
-    if P.get('DPX'):      # E.4: constant-resistance diplexer at the T1 primary: low-pass arm to T1, high-pass arm into a 50 ohm absorber, so the jack sees ~50 ohm above fc whatever T1 does
+    if P.get('DPX') and not P.get('FE'):      # E.4: constant-resistance diplexer at the T1 primary: low-pass arm to T1, high-pass arm into a 50 ohm absorber, so the jack sees ~50 ohm above fc whatever T1 does
         wc = 2*np.pi*P['DPX']; L = np.sqrt(2)*50/wc; C = 1/(np.sqrt(2)*50*wc); tin = "tin"
         s += f"LDX1 in dx1 {L:.4g}\nRDX1 dx1 tin 0.3\nCDX1 tin 0 {C:.4g}\nCDX2 in dx2 {C:.4g}\nLDX2 dx2 0 {L:.4g}\nRDX2 dx2 0 50\n"
     s += f"LP1 {tin} 0 {P['TLP']}\nLS1 sec 0 {P['TN']**2*P['TLP']}\nKT LP1 LS1 {k:.9f}\nCT1 sec 0 3p\n"
     s += f"RP1 sec 0 {P['RIN']}\nCP3 sec b1 {P.get('CIN', 0.01e-6)}\nRP2 b1 vp 8.2k\nRP3 b1 0 3k\n"
     if P['DRV'] in ('PP', 'SE'):
         s += f"RSQ1 b1 bq1 {P.get('RSQ1', 0) or 1e-3}\n" + (f"CSQ1 b1 bq1 {P['CSQ1']}\n" if P.get('CSQ1') else "") + (f"LSQ1 b1 lq1 {P['LSQ1']}\nRLQ1 lq1 bq1 {P.get('RLQ1', 0.3)}\nCLQ1 b1 bq1 0.3p\n" if P.get('LSQ1') else "")      # E.4: optional base stopper on Q1 (the TMC has none), optionally bypassed by CSQ1
-        if P.get('CDQ'): s += f"RDQ b1 xdq {P['RDQ']}\nCDQ xdq 0 {P['CDQ']}\n"     # optional shunt R-C damper at the Q1 base node
+        if P.get('CDQ') and P.get('LDQ'): s += f"RDQ b1 xdq {P['RDQ']}\nLDQ xdq xdq2 {P['LDQ']}\nRLDQ xdq xdq2 {P.get('RLQ', 1e5)}\nCDQ xdq2 0 {P['CDQ']}\n"     # series-resonant R-L-C absorber
+        elif P.get('CDQ'): s += f"RDQ b1 xdq {P['RDQ']}\nCDQ xdq 0 {P['CDQ']}\n"     # optional shunt R-C damper at the Q1 base node
         if P.get('SNC'): s += f"RSN1 e1 xsn {P['SNR']}\nCSN1 xsn 0 {P['SNC']}\n"     # optional R-C snubber from the Q1 emitter to ground
         qc = "vp"
         if P.get('LCQ'): s += f"LCQ cq1 cqb {P['LCQ']}\nCCQ cqb cqe {P.get('CCQ', 10e-9)}\nLCQE cqe 0 1n\nRCQ cqb vp {P.get('RCQ', 0) or 1e-3}\n"; qc = "cq1"

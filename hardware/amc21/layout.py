@@ -4,8 +4,8 @@ import sys, importlib, pcbnew
 WHICH = {"fe": ("design_fe", "place_fe"), "card": ("design_card", "place_card"), "single": ("design_single", "place_single"), "charb": ("design_charb", "place_charb")}
 OX, OY = 40.0, 40.0
 LIBROOT = "/usr/share/kicad/footprints"
-SUPPLY = ["VCC", "UIN", "UINA", "UINB", "J6A", "J6B", "VIN", "VF", "VM"]      # 1.5 mm (VIN/VF/VM: characterization board CB1)
-POWER = ["VCD", "URLY", "VP", "VMO"] + [f"VR{i}" for i in range(1, 9)] + [f"VC{i}" for i in range(1, 9)]
+SUPPLY = ["VCC", "UIN", "UINA", "UINB", "J6A", "J6B", "VIN", "VF", "VM", "AC1", "AC2", "ACF", "RNEG", "RNF", "PRE", "VREG"]      # 1.5 mm (VIN/VF/VM: characterization board CB1)
+POWER = ["VCD", "URLY", "VP", "VMO", "VPL", "VLIN", "VLOG", "VLGF"] + [f"VML{i}" for i in range(1, 5)] + [f"VMO{i}" for i in range(1, 5)] + [f"VR{i}" for i in range(1, 9)] + [f"VC{i}" for i in range(1, 9)]
 def V(x, y): return pcbnew.VECTOR2I(pcbnew.FromMM(OX + x), pcbnew.FromMM(OY + y))
 def load(fpid):
     lib, name = fpid.split(":")

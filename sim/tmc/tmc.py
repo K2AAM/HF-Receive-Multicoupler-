@@ -6,7 +6,7 @@ import os, sys, json, subprocess, tempfile, copy
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
-LIB = open(os.path.join(HERE, "tmc_models.lib")).read() + ".model D1N456A D(IS=2n N=1.8 RS=1 CJO=3p BV=30)\n.model D1N914 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=75)\n"
+LIB = open(os.path.join(HERE, "tmc_models.lib")).read() + ".model D1N456A D(IS=2n N=1.8 RS=1 CJO=3p BV=30)\n.model D1N914 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=75)\n.model D1N4148 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=75)\n"
 DEFAULT = dict(
     VS=27.0,            # supply magnitude (manual: -27 V DC, set by R7 on the regulator)
     TN=3.0,             # T1 turns ratio, secondary / primary. NOT GIVEN in the manual: inferred from R1 (510 ohm, 50 ohm units; 910 ohm, 75 ohm units) in parallel with the 2.2 kohm bias divider, which reflects to about 50 / 75 ohm with a 1:3 ratio, and from the stated 8 dB preamplifier voltage gain

@@ -14,12 +14,13 @@ Supply: 28 VAC (reference) or 24 VAC (optimized) from a linear transformer, or a
 The bridge's positive output IS board ground (= chassis = coax shields = 2N3866 cases); LM337 makes the negative RF rail, as the TMC's -27 V.
 TO-39 lead code for 2N3866 and 2N5160: 1 emitter, 2 base, 3 collector = case (Central data sheets; NSN data for 2N5160). KiCad TO-39-3 pad 1 is by the tab."""
 from common import *
+import design_e4_fe
 FP.update(TO39="Package_TO_SOT_THT:TO-39-3", R2W="Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
           TRIM="Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical", LCH="Inductor_THT:L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC",
           E16="Capacitor_THT:CP_Radial_D16.0mm_P7.50mm", TO220="Package_TO_SOT_THT:TO-220-3_Vertical")
 NPN = ("Device", "Q_NPN_EBC"); PNP = ("Device", "Q_PNP_EBC"); TRIM = ("Device", "R_Potentiometer_Trim"); HDR2 = ("Connector_Generic", "Conn_01x02")
-D = Design("amc21_e4", "AMC-21 rev E.4 (TMC baseline) - 8 outputs, stage 1", "TMC AMC-21C RF circuitry: 2N5160 / 2N3866, negative rail")
-D.rev, D.date = "E.4-S1", "2026-12-16"
+D = Design("amc21_e4", "AMC-21 rev E.4 (TMC baseline) - 8 outputs", "TMC AMC-21C RF circuitry: 2N5160 / 2N3866, negative rail")
+D.rev, D.date = "E.4-S2", "2026-12-16"
 a = D.add
 N3866 = "2N3866A (Microchip / Semicoa / Central; genuine)"; N5160 = "2N5160 (Microchip/Microsemi, or Central CM5160; genuine)"
 ZOR = "Yageo ZOR-25-B-52-0R (0 ohm link)"; X7R100 = "KEMET C320C104K5R5TA"; X7R10 = "KEMET C320C103K5R5TA (10 nF X7R; candidate, confirm stock)"
@@ -37,30 +38,43 @@ a("F601", ("Device", "Polyfuse"), "1.1A hold", FP["PTC"], {"1": "AC1", "2": "ACF
 for k, (an, ca) in enumerate((("RNEG", "ACF"), ("RNEG", "AC2"), ("ACF", "GND"), ("AC2", "GND"))):
     a(f"D60{k+1}", DIO, "1N5404", "Diode_THT:D_DO-201AD_P15.24mm_Horizontal", {"1": ca, "2": an}, "onsemi 1N5404 (3 A, 400 V)",
       "Bridge (TMC 1Z1). Positive output = GND, negative output = RNEG")
-a("C601", CPOL, "2200u 50V", FP["E16"], {"1": "GND", "2": "RNEG"}, "Panasonic EEU-FC1H222 (candidate; confirm stock)", "TMC C5 2800 uF 50 V. POLARITY: + to GND")
-a("C602", CPOL, "2200u 50V", FP["E16"], {"1": "GND", "2": "RNEG"}, "Panasonic EEU-FC1H222 (candidate; confirm stock)", "Second bulk capacitor. POLARITY: + to GND")
+a("C601", CPOL, "2200u 63V", "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm", {"1": "GND", "2": "RNEG"}, "Panasonic EEU-FC1J222 (2200 uF 63 V, 18 mm; candidate, confirm stock)", "TMC C5 2800 uF 50 V. 63 V here: a light-load, high-mains 28 VAC secondary can approach 49 V. POLARITY: + to GND")
+a("C602", CPOL, "2200u 63V", "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm", {"1": "GND", "2": "RNEG"}, "Panasonic EEU-FC1J222 (candidate, confirm stock)", "Second bulk capacitor. POLARITY: + to GND")
+a("F602", ("Device", "Fuse"), "T1A", "Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open", {"1": "RNEG", "2": "RNF"}, "Schurter 0031.8201 holder + 5x20 mm T1.0 A slow-blow",
+  "DC fuse after the bulk capacitors: clears a sustained short on the rails (LM337 limit 1.5-2.2 A) within seconds; normal load 0.71 A")
 a("C603", CAP, "100n X7R", FP["CK"], {"1": "RNEG", "2": "GND"}, X7R100)
-a("U601", ("Regulator_Linear", "LM337_TO220"), "LM337", FP["TO220"], {"1": "ADJ", "2": "RNEG", "3": "VREG"}, "TI LM337KCS or ST LM337T",
+a("Q601", ("Transistor_BJT", "TIP127"), "TIP127", FP["TO220"], {"1": "PREB", "2": "RNF", "3": "PRE"}, "onsemi TIP127G (PNP Darlington, 100 V, 5 A)",
+  "Pre-regulator (emitter follower): holds U601's input at about -31.7 V so U601's 40 V input-output limit is never exceeded, even with the output shorted at high mains. Tab = collector = RNEG: insulate on the chassis. Optimized (24 VAC) assembly: fit LK8 and omit Q601")
+a("D608", ("Device", "D_Zener"), "33V 1W", FP["D41"], {"1": "GND", "2": "PREB"}, "onsemi 1N4752A (33 V, 1 W)", "Pre-regulator reference: base held 33 V below GND")
+a("R604", RES, "1k", FP["R"], {"1": "PREB", "2": "RNF"}, "Yageo MFR-50FBF52-1K0 (0.5 W; candidate)", "Zener / base feed: about 9 mA (0.3 W in D608) at high mains; 0.7 V drop at full load, low mains")
+a("C610", CAP, "100n X7R", FP["CK"], {"1": "PREB", "2": "GND"}, X7R100, "Quiets the zener")
+a("LK8", HDR2, "LK8 PREREG BYPASS", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", {"1": "RNF", "2": "PRE"}, "wire link (AWG 20) - optimized assembly only",
+  "Fit ONLY with a 24 VAC transformer and Q601 omitted: then U601 sees at most 36 V. NEVER fit with 28 VAC")
+a("C611", CAP, "100n X7R", FP["CK"], {"1": "PRE", "2": "GND"}, X7R100, "At U601's input")
+a("C612", CPOL, "47u 50V", FP["E8"], {"1": "GND", "2": "PRE"}, "Panasonic EEU-FR1H470 (candidate)", "POLARITY: + to GND")
+a("U601", ("Regulator_Linear", "LM337_TO220"), "LM337", FP["TO220"], {"1": "ADJ", "2": "PRE", "3": "VREG"}, "TI LM337KCS or ST LM337T (chassis-mounted, insulated; about 3.8 W at full load)",
   "Negative RF-rail regulator (replaces TMC A10746 + 2N3055). Tab = input (RNEG): mount on the chassis with an insulating pad", gen="VSUP")
 a("R601", RES, "120", FP["R"], {"1": "VREG", "2": "ADJ"}, mfr25("120R"))
 a("R602", RES, "2.2k", FP["R"], {"1": "ADJ", "2": "ADJT"}, mfr25("2K2"), note("A10746 R7", "With RV601: -24.2 to -29.4 V. Set -27.0 V (ref) or -24.0 V (opt) at TP601"))
 a("RV601", TRIM, "500", FP["TRIM"], {"1": "ADJT", "2": "GND", "3": "GND"}, "Bourns 3296W-1-501LF", "Rail voltage trim")
 a("C604", CPOL, "10u 35V", FP["E5"], {"1": "GND", "2": "ADJ"}, "Panasonic ECA-1VM100 (candidate; confirm stock)", "ADJ bypass. POLARITY: + to GND")
-a("D605", DIO, "1N4002", FP["D41"], {"1": "VREG", "2": "RNEG"}, "onsemi 1N4002", "Protects U601 if RNEG collapses first")
+a("D605", DIO, "1N4002", FP["D41"], {"1": "VREG", "2": "PRE"}, "onsemi 1N4002", "Protects U601 if RNEG collapses first")
 a("D606", DIO, "1N4148", FP["D35"], {"1": "ADJ", "2": "VREG"}, "onsemi 1N4148", "Discharges C604 safely")
 a("C605", CPOL, "100u 35V", FP["E8"], {"1": "GND", "2": "VREG"}, "Panasonic EEU-FR1V101 (candidate; confirm stock)", "POLARITY: + to GND")
 a("L601", IND, "33u", FP["LCH"], {"1": "VREG", "2": "VM"}, "Fastron SMCC-330J-02 (candidate; confirm stock, >= 1 A)", note("chassis L1/C1 filter", "RF rail filter after the regulator"))
 a("C606", CPOL, "100u 35V", FP["E8"], {"1": "GND", "2": "VM"}, "Panasonic EEU-FR1V101 (candidate; confirm stock)", "POLARITY: + to GND")
 a("C607", CAP, "100n X7R", FP["CK"], {"1": "VM", "2": "GND"}, X7R100)
-a("U602", ("Regulator_Linear", "L7912"), "L7912", FP["TO220"], {"1": "GND", "2": "VREG", "3": "VLOG"}, "ST L7912CV",
+a("R605", RES, "56 2W", FP["R2W"], {"1": "VREG", "2": "VLIN"}, "Vishay PR02000205609JR500 (56 ohm 2 W; candidate)", "Shares U602's dissipation: drops about 6 V at 110 mA")
+a("C613", CAP, "100n X7R", FP["CK"], {"1": "VLIN", "2": "GND"}, X7R100, "At U602's input")
+a("U602", ("Regulator_Linear", "L7912"), "L7912", FP["TO220"], {"1": "GND", "2": "VLIN", "3": "VLOG"}, "ST L7912CV",
   "Logic / relay rail -12 V for stage 2 (relays, comparators). Tab = input")
 a("C608", CPOL, "10u 35V", FP["E5"], {"1": "GND", "2": "VLOG"}, "Panasonic ECA-1VM100 (candidate; confirm stock)", "POLARITY: + to GND")
 a("C609", CAP, "100n X7R", FP["CK"], {"1": "VLOG", "2": "GND"}, X7R100)
 a("D607", LED, "POWER", FP["LED"], {"2": "GND", "1": "LEDP"}, "Kingbright WP710A10SGD (green; candidate, confirm stock)", "Rail present")
 a("R603", RES, "3.3k", FP["R"], {"1": "LEDP", "2": "VM"}, mfr25("3K3"))
 # ---------------- RF input and isolation link ----------------
-D.section("RF INPUT (stage 1) AND ISOLATION LINK LK1: front end <-> preamplifier", 9)
-a("J1", COAX, "RF IN", FP["BNC"], {"1": "FEOUT", "2": "GND"}, BNC_MPN, "Stage 1: drives the preamplifier directly. Stage 2: the front end drives FEOUT and J1 becomes ANT A")
+D.section("ANT A AND ISOLATION LINK LK1: front end (FEOUT) <-> preamplifier (PIN)", 9)
+a("J1", COAX, "ANT A", FP["BNC"], {"1": "ANTA", "2": "GND"}, BNC_MPN, "Left edge. Through the stage-2 front end to FEOUT")
 a("LK1", HDR2, "LK1 FE-PRE", FP["HDR2"], {"1": "FEOUT", "2": "PIN"}, "2-pin header + shunt (or a 0 ohm link)", "Remove to drive the preamplifier alone from J2")
 a("J2", COAX, "PRE IN (test)", FP["COAX"], {"1": "PIN", "2": "GND"}, "RG316 pigtail to a BNC, or leave empty", "Test injection straight into T1, front end excluded (remove LK1)")
 # ---------------- preamplifier ----------------
@@ -72,12 +86,14 @@ a("T101", ("Device", "Transformer_1P_1S"), "TR10005 equiv 1:3", FP["T1L"], {"1":
 a("R101", RES, "510", FP["R"], {"1": "SEC", "2": "GND"}, mfr25("510R"), note("R1 510 2 %", "Transformer termination"), gen="RP1")
 a("R111", RES, "open", FP["R"], {"1": "SEC", "2": "GND"}, "-", "OPTION: second termination position (parallel with R101): not fitted", dnp=True)
 a("C103", CAP, "10n X7R", FP["CK"], {"1": "SEC", "2": "B1"}, X7R10, note("C3 0.01 uF ceramic"), gen="CP3")
+a("C123", CAP, "0.47u film", FP["CF"], {"1": "SEC", "2": "B1"}, "WIMA MKS2C034701A00 (candidate)", "OPTION LF extension (optimized assembly): parallel with C103", dnp=True)
 a("R102", RES, "8.2k", FP["R"], {"1": "B1", "2": "VP"}, mfr25("8K2"), note("R2 8.2k 2 %"), gen="RP2")
 a("R103", RES, "3k", FP["R"], {"1": "B1", "2": "GND"}, mfr25("3K"), note("R3 3k 2 %"), gen="RP3")
 a("R112", RES, "0R link", FP["R"], {"1": "B1", "2": "BS1"}, ZOR, "OPTION Q1 base stopper (TMC has none; 220 ohm = conservative stable test value)", gen="RSQ1")
 a("L112", IND, "0R link", FP["R"], {"1": "BS1", "2": "BQ1"}, ZOR, "OPTION ferrite bead position (Fair-Rite bead on lead), fitted as a link", gen="FB1")
 a("R113", RES, "47", FP["R"], {"1": "B1", "2": "DQ"}, mfr25("47R"), "OPTION Q1 base absorber R (with C113): not fitted. Simulated 47R + 22p + 47 ohm stopper: stable in all model cases", gen="RDQ", dnp=True)
-a("C113", CAP, "22p C0G", FP["CK"], {"1": "DQ", "2": "GND"}, "KEMET C315C220J1G5TA", "OPTION Q1 base absorber C: not fitted", gen="CDQ", dnp=True)
+a("L113", IND, "0R link", FP["LAX"], {"1": "DQ", "2": "DQ2"}, ZOR, "OPTION absorber inductor (series-resonant R-L-C); 0 ohm link for the plain R-C", gen="LDQ", dnp=True)
+a("C113", CAP, "22p C0G", FP["CK"], {"1": "DQ2", "2": "GND"}, "KEMET C315C220J1G5TA", "OPTION Q1 base absorber C: not fitted", gen="CDQ", dnp=True)
 a("Q101", PNP, "2N5160", FP["TO39"], {"1": "E1", "2": "BQ1", "3": "VP"}, N5160, note("Q1", "Star push-on heatsink as TMC Fig 7.3. Case = collector = VP (rail): fin must not touch ground"), gen="XQ1")
 a("C109", CAP, "10n X7R", FP["CK"], {"1": "VP", "2": "GND"}, X7R10, note("C9 0.01 uF (Fig 7.2/7.3 table; the parts list's 0.1 uF is taken as an error)", "At the Q1 collector lead"), gen="C9")
 a("R104", RES, "330", FP["R10"], {"1": "E1", "2": "E1L"}, PR01("3300", "330 ohm"), note("R4 330 1/2 W comp", "", "270 ohm"), gen="RP4")
@@ -85,6 +101,8 @@ a("L103", IND, "220u", FP["LCH"], {"1": "E1L", "2": "GND"}, CH220, note("L3 220 
 a("R114", RES, "47", FP["R"], {"1": "E1", "2": "SN"}, mfr25("47R"), "OPTION local compensation at Q1 emitter (R-C): not fitted", gen="RSN1", dnp=True)
 a("C114", CAP, "47p C0G", FP["CK"], {"1": "SN", "2": "GND"}, "KEMET C315C470J1G5TA", "OPTION: not fitted", gen="CSN1", dnp=True)
 a("C104", CAP, "10n X7R", FP["CK"], {"1": "E1", "2": "B2"}, X7R10, note("C4 0.01 uF"), gen="CP4")
+a("C124", CAP, "0.47u film", FP["CF"], {"1": "E1", "2": "B2"}, "WIMA MKS2C034701A00 (candidate)", "OPTION LF extension: parallel with C104", dnp=True)
+a("C125", CAP, "0.47u film", FP["CF"], {"1": "E1", "2": "B3"}, "WIMA MKS2C034701A00 (candidate)", "OPTION LF extension: parallel with C105", dnp=True)
 a("C105", CAP, "10n X7R", FP["CK"], {"1": "E1", "2": "B3"}, X7R10, note("C5 0.01 uF"), gen="CP5")
 a("R105", RES, "2k", FP["R"], {"1": "W5", "2": "VP"}, mfr25("2K"), note("R5 2k 2 %"), gen="RP5")
 a("L104", IND, "220u", FP["LCH"], {"1": "B2", "2": "W5"}, CH220, note("L4 220 uH"), gen="PL4")
@@ -120,7 +138,7 @@ for n in range(1, 5):
     h = 100 * (n + 1); bus = "BUSA" if n <= 2 else "BUSB"; o1, o2 = 2 * n - 1, 2 * n; rail = f"VMO{n}"
     D.section(f"OUTPUT PAIR {n} (OUT {o1}, OUT {o2}) - TMC output module AX10055, faithful; supply link LK{3+n}", 9)
     a(f"LK{3+n}", HDR2, f"LK{3+n} PAIR {n} PWR", FP["HDR2"], {"1": "VM", "2": f"VML{n}"}, "2-pin header + shunt",
-      f"Pair {n} supply: fit the shunt only when pair {n} is populated (staged assembly: pairs 1 / 1-2 / 1-4); ammeter here reads the pair current")
+      f"Pair {n} supply: fit the shunt only when pair {n} is populated. Staged assembly keeps the line symmetric: 2 outputs = pair 1 (+ dummy load at pair 3), 4 outputs = pairs 1 and 3 (one per line half), 8 = all. Ammeter here reads the pair current")
     a(f"L{h+1}", IND, "220u", FP["LCH"], {"1": f"VML{n}", "2": rail}, CH220, note("module L1 220 uH"), gen=f"M{n}L1")
     a(f"C{h+1}", CAP, "100n film", FP["CF"], {"1": rail, "2": "GND"}, F01, note("module C1 0.1 uF foil"), gen=f"CM{n}1")
     a(f"C{h+19}", CAP, "10n X7R", FP["CK"], {"1": rail, "2": "GND"}, X7R10, "Added: local HF bypass at the module rail (not in the TMC module); DNP to stay faithful", dnp=True)
@@ -128,23 +146,26 @@ for n in range(1, 5):
         cb, rs, rba, rbb, re_, le, ro, co = (3, 4, 6, 7, 10, 3, 12, 5) if j == 0 else (4, 5, 8, 9, 11, 4, 13, 6)
         e, b, k, oc, p = f"EO{out}", f"BO{out}", f"K{out}", f"OC{out}", f"P{out}"
         a(f"C{h+cb}", CAP, "0.047u film", FP["CF"], {"1": f"BUS{n}", "2": f"RI{out}"}, F047, note(f"C{cb} 0.047 uF foil"), gen=f"CI{out}")
+        a(f"C{h+20+j}", CAP, "0.47u film", FP["CF"], {"1": f"BUS{n}", "2": f"RI{out}"}, "WIMA MKS2C034701A00 (candidate)", "OPTION LF extension: parallel with the 0.047 uF input coupling", dnp=True)
         a(f"R{h+rs}", RES, "100", FP["R"], {"1": f"RI{out}", "2": f"FBI{out}"}, mfr25("100R"), note(f"R{rs} 100 comp", "Base stopper"), gen=f"RI{out}")
         a(f"L{h+10+rs}", IND, "0R link", FP["R"], {"1": f"FBI{out}", "2": b}, ZOR, "OPTION ferrite bead position, fitted as a link", gen=f"FBO{out}")
         a(f"R{h+rba}", RES, "4.7k", FP["R"], {"1": b, "2": rail}, mfr25("4K7"), note(f"R{rba} 4.7k", "", "3.74k"), gen=f"RBA{out}")
         a(f"R{h+rbb}", RES, "3.3k", FP["R"], {"1": b, "2": "GND"}, mfr25("3K3"), note(f"R{rbb} 3.3k", "", "2.74k"), gen=f"RBB{out}")
         a(f"Q{h+q}", NPN, "2N3866", FP["TO39"], {"1": e, "2": b, "3": "GND"}, N3866, note(f"Q{q}", "Case = collector = GND: clamp bar"), gen=f"XQO{out}")
-        a(f"R{h+re_}", RES, "220 2W", FP["R2W"], {"1": e, "2": k}, PR02("2200"), note(f"R{re_} 220 1 W metal oxide", "Uprated to 2 W (0.84 W in the reference)", "270 ohm"), gen=f"RE{out}")
-        a(f"L{h+le}", IND, "220u", FP["LCH"], {"1": k, "2": rail}, CH220, note(f"L{le} 220 uH"), gen=f"LE{out}")
+        a(f"R{h+re_}", RES, "220 2W", "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical", {"1": e, "2": k}, PR02("2200"), note(f"R{re_} 220 1 W metal oxide", "Uprated to 2 W (0.84 W in the reference)", "270 ohm"), gen=f"RE{out}")
+        a(f"L{h+le}", IND, "220u", "Inductor_THT:L_Axial_L9.5mm_D4.0mm_P5.08mm_Vertical_Fastron_SMCC", {"1": k, "2": rail}, CH220, note(f"L{le} 220 uH"), gen=f"LE{out}")
         a(f"R{h+ro}", RES, "47", FP["R"], {"1": e, "2": oc}, mfr25("47R"), note(f"R{ro} 47 comp", "Output matching (try 43 / 51 for S22)"), gen=f"RO{out}")
         a(f"C{h+co}", CAP, "0.1u film", FP["CF"], {"1": oc, "2": p}, F01, note(f"C{co} 0.1 uF foil", "", "2.2 uF film (fit at the C1x7/C1x8 position too)"), gen=f"CO{out}")
         a(f"C{h+co+2}", CAP, "2.2u film", FP["CF7"], {"1": oc, "2": p}, "WIMA MKS2C042201A00 (candidate)", "OPTION LF extension to 10 kHz: not fitted in the reference", dnp=True)
         a(f"C{h+co+4}", CAP, "open", FP["CK"], {"1": oc, "2": "GND"}, "-", "OPTION output compensation (shunt C at the jack side of R1x): not fitted", dnp=True)
-        a(f"J{10*n + j + 1}", COAX, f"OUT {out}", FP["BNC"], {"1": p, "2": "GND"}, BNC_MPN, "Rear edge")
+        a(f"J{10*n + j + 1}", COAX, f"OUT {out}", FP["BNC"], {"1": "PJ1" if out == 1 else p, "2": "GND"}, BNC_MPN, "Rear edge" + ("; via K706 (power-off bypass)" if out == 1 else ""))
     a(f"L{h+9}", IND, "0R link", FP["R"], {"1": bus, "2": f"BUS{n}"}, ZOR, f"Pair {n} feed from the distribution line half; OPTION series element / remove to disconnect the pair's RF", gen=f"LBU{n}")
     a(f"C{h+15}", CAP, "2.2u film", FP["CF7"], {"1": f"BUS{n}", "2": f"DL{n}"}, "WIMA MKS2C042201A00 (candidate)", f"OPTION dummy load for an unpopulated pair {n}: not fitted", dnp=True)
-    a(f"R{h+15}", RES, "680", FP["R"], {"1": f"DL{n}", "2": "GND"}, mfr25("680R"), f"OPTION dummy load (two followers ~ 680 ohm || 9 pF): not fitted", dnp=True)
+    a(f"R{h+15}", RES, "698", FP["R"], {"1": f"DL{n}", "2": "GND"}, mfr25("698R"), f"OPTION dummy load for an absent pair: one pair = about 700 ohm || 9 pF, 1-30 MHz (sim/tmc/charb_study.py busz2). Not fitted when pair {n} is built", dnp=True)
+    a(f"C{h+16}", CAP, "8.2p C0G", FP["CK"], {"1": f"BUS{n}", "2": "GND"}, "KEMET C315C829D1G5TA (candidate)", f"OPTION dummy load capacitance for an absent pair {n}", dnp=True)
+design_e4_fe.add_frontend(D)
 D.section("TEST POINTS (reference -27.0 V assembly; meter COM on GND)", 9)
-TPL = [("RNEG", "-35V", "Raw rail (28 VAC in, loaded)"), ("VREG", "-27.0V", "Regulator output: set with RV601"), ("VM", "-26.9V", "RF rail"), ("VLOG", "-12V", "Logic rail"),
+TPL = [("RNEG", "-35V", "Raw rail (28 VAC in, loaded)"), ("PRE", "-31.7V", "Pre-regulator output (U601 input)"), ("VREG", "-27.0V", "Regulator output: set with RV601"), ("VM", "-26.9V", "RF rail"), ("VLOG", "-12V", "Logic rail"),
        ("VP", "-26.8V", "Preamplifier rail"), ("E1", "-6.5V", "Q101 emitter: 6.3 V across R104 = 19 mA"), ("O", "-13V", "Push-pull output"),
        ("E2", "-13.6V", "1.17 V between E3 and E2 = 39 mA push-pull standing current"), ("E3", "-12.4V", "Q103 emitter")]
 for n in range(1, 9): TPL += [(f"EO{n}", "-11.8V", f"OUT {n} follower emitter"), (f"K{n}", "-26.8V", f"13.6 V between EO{n} and K{n} = 62 mA in OUT {n} follower")]
@@ -156,12 +177,12 @@ a("HB2", MHS, "CLAMP BAR", FP["MH"], {"1": "GND"}, "-", "Second bar fixing")
 for k in range(3): a(f"FN{k+1}", MHS, "shield fence", FP["FN8"], {"1": "GND"}, "brass or tinplate strip, about 15 mm high", f"OPTION partition between output pair {k+1} and {k+2}")
 a("FN4", MHS, "shield fence", FP["FN8"], {"1": "GND"}, "brass or tinplate strip", "OPTION partition between preamplifier and output pairs")
 for k in range(6): a(f"MH{k+1}", MHS, "M3", FP["MH"], {"1": "GND"}, "-", "Bonds board ground to the chassis")
-D.flags = ["GND", "RNEG"]
+D.flags = ["GND", "RNEG", "PRE", "VLIN", "VLGF"]      # PRE: driven by pre-regulator Q601 (or LK8); VLIN: via R605; VLGF: via R801
 D.paper = ("A1", 841.0, 594.0)
 D.notes = ("AMC-21 rev E.4 stage 1: TMC AMC-21C RF circuitry (A10735-6 preamplifier, chassis R1/R2 distribution, four AX10055 output pairs). Reference assembly: -27 V, TMC values.\\n"
            "GND = bridge + output = chassis = 2N3866 cases. Supply must be floating. Links: LK1 front end-preamp, LK2 preamp supply, LK3 preamp-distribution line, LK4-LK7 pair supplies.\\n"
            "OPTION parts (DNP) are configurable positions, not part of the reference build. Optimized assembly values: see BOM column OPT.\\n"
-           "Stage 2 (front end, protection logic, mute, bypass, LEDs) not yet in this schematic. NOT FOR FABRICATION: reviews outstanding.")
+           "Stage 2 (front end, protection logic, mute, bypass, LEDs) included, re-referenced to the negative rail. NOT FOR FABRICATION: reviews outstanding.")
 D.offboard = [
  (1, "Mains transformer, 28 VAC (ref) or 24 VAC (opt) secondary, >= 1.5 A, floating, fused primary", "e.g. Hammond 186 / 166 series (choose and confirm)", "TMC T1 TF443 is 28 VAC"),
  (8, "TO-39 clamp-bar positions (eight 2N3866)", "6061 aluminium bar, drilled 9.2 mm, slit and clamped", "doc section 7"),

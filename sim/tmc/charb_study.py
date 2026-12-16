@@ -123,6 +123,82 @@ def part_orig(ex):
         if a: s += f" g 0.1/7/30 {a['gain_dB'][0]:+.2f}/{a['gain_dB'][2]:+.2f}/{a['gain_dB'][4]:+.2f} fl1-30 {a['flat_1_30']:.2f} S11 {a['s11_worst']:.1f} S22 {a['s22_worst']:.1f} iso {a['iso_same_module']:.0f}/{a['iso_next_module']:.0f} pk {a['gain_peak_above_band']:+.1f}@{a['f_peak_MHz']:.0f} NF {r['nf'][1]:.2f}/{r['nf'][2]:.2f}"
         s += " | norm " + " ".join(f"{k[5:]} {v[0]:.3f}@{v[1]:.0f}" for k, v in r.items() if k.startswith("norm_"))
         print(s, flush=True)
+# ---------------- E.4 stage: RLC absorber, absent-pair bus load, T1 candidates, current predictions ----------------
+REF = dict(VS=27.0, VCEO=13.5, RDIST=12.0)                                       # E.4 reference assembly RF core (TMC values, 12 ohm split line, L6 = link)
+OPT = dict(VS=24.0, VCEO=12.0, IO=0.045, RDIST=12.0, TLP=1.03e-3, TLK=110e-9, CIN=0.48e-6, CBUS=2.3e-6, CIB=0.517e-6, COUT=2.3e-6)   # optimized: 24 V, 45 mA, film LF extension (film in parallel with the TMC ceramics/foils), T1 candidate C
+def _st2(a):
+    n, k = a; P = dict(D); P.update(k); r = dict(case=n, norms={})
+    for ml, mk in MODELS:
+        Q = dict(P); Q.update(mk); Q = refine(Q); f, S = tmc3.smatrix(Q, f1=500e6); g = tmc3.scaled_norm(S); i = int(np.argmax(g[f <= 450e6])); r['norms'][ml] = (float(g[i]), float(f[i]/1e6))
+    Q = refine(dict(P)); r['nf'] = tmc.noise(Q); a2 = tmc.ac(Q); r['g30'] = a2['gain_dB'][4]; r['flat'] = a2['flat_1_30']; r['s11'] = a2['s11_worst']
+    return r
+def part_rlc(ex):
+    c = []
+    for base_n, base in (("ref 27 V", REF), ("opt 24 V", OPT)):
+        c += [(f"{base_n}: stopper 220 (fallback)", dict(base, RSQ1=220.0)), (f"{base_n}: stopper 47 + R-C 47R/22p", dict(base, RSQ1=47.0, RDQ=47.0, CDQ=22e-12))]
+        for R, L, C in ((47, 330e-9, 5.6e-12), (100, 330e-9, 5.6e-12), (47, 150e-9, 12e-12), (68, 220e-9, 8.2e-12), (33, 100e-9, 15e-12)):
+            for rs in (0.0, 47.0):
+                c.append((f"{base_n}: RLC {R}R {L*1e9:.0f}n {C*1e12:.1f}p (f0 {1/(2*np.pi*np.sqrt(L*C))/1e6:.0f} MHz), stopper {rs:.0f}", dict(base, RSQ1=rs, RDQ=float(R), LDQ=L, CDQ=C)))
+    R = list(ex.map(_st2, c)); save("rlc", R)
+    for r in R: print(f"{r['case'][:70]:70s} norms " + " ".join(f"{v[0]:.3f}" for v in r['norms'].values()) + f" (worst {max(v[0] for v in r['norms'].values()):.3f}) | NF {r['nf'][0]:.2f}/{r['nf'][1]:.2f}/{r['nf'][2]:.2f} | g30 {r['g30']:+.2f} fl {r['flat']:.2f} S11 {r['s11']:.1f}", flush=True)
+def part_busz2(ex):
+    """Input impedance of one complete output pair (TMC module) at the distribution line, reference and optimized values -> the dummy load for an absent pair."""
+    for nm, base in (("reference 27 V", REF), ("optimized 24 V", OPT)):
+        P = dict(D); P.update(base); P = refine(P)
+        full = tmc2.net(dict(P, NMOD=1, RDIST=None)); body = full[full.index("LBU1"):]
+        t = f"* one pair\n{tmc.LIB}\n{P['XLIB']}\nVSUP vm 0 -{P['VS']}\n" + body + "RL1 p1 0 50\nRL2 p2 0 50\nVT bus0 0 DC 0 AC 1\n"
+        a = tmc.run(t, "ac dec 50 1e4 3e8", "i(VT)"); f = a[:, 0]; z = -1/(a[:, 1] + 1j*a[:, 2])
+        print("====", nm)
+        for x in (0.01e6, 0.1e6, 1e6, 7e6, 14e6, 30e6, 50e6, 100e6):
+            k = int(np.argmin(abs(f - x))); y = 1/z[k]; print(f"  {x/1e6:7.2f} MHz  pair Z = {z[k].real:6.0f} {z[k].imag:+6.0f}j  =  Rp {1/y.real:6.0f} ohm || Cp {y.imag/(2*np.pi*x)*1e12:6.2f} pF", flush=True)
+def part_t1(ex):
+    c = []
+    for nm, base in (("ref (TMC couplings)", REF), ("opt (film couplings)", OPT)):
+        for lab, lp, lk in (("A BN-73-202 4:12, ~136 uH", 136e-6, 40e-9), ("B BN-73-202 7:21, ~416 uH", 416e-6, 70e-9), ("C BN-73-202 11:33, ~1.0 mH", 1.03e-3, 110e-9),
+                            ("D BN-43-202 6:18, ~104 uH", 104e-6, 60e-9), ("E BN-43-7051 5:15, ~125 uH", 125e-6, 50e-9)):
+            c.append((f"{nm}: T1 {lab}, leakage {lk*1e9:.0f} nH", dict(base, TLP=lp, TLK=lk, RSQ1=220.0)))
+    R = list(ex.map(_lf, c)); save("t1", R)
+    for r in R: print(f"{r['case'][:76]:76s} " + (r.get('error', '') or "gain 10k/30k/100k/1M/7M/30M/50M " + " ".join(f"{x:+.2f}" for x in r['gain']) + f" | flat 10k-30M {r['flat_10k_30M']:.2f} 0.1-30M n/a | S11 {r['s11_worst_10k_50M']:.1f}"), flush=True)
+def _pf(a):
+    n, k = a; P = dict(D); P.update(k); P = refine(P); r = dict(case=n, dc=P['_dc'], ac=tmc.ac(P), nf=tmc.noise(P))
+    for f in (7e6, 28e6):
+        for pin in (0.0, 5.0): r[f"tt_{f/1e6:g}_{pin:g}"] = tmc.twotone(P, f, pin=pin)
+    return r
+def part_perf(ex):
+    c = [("REF -27 V, TMC values, no Q1 damping (as TMC)", REF), ("REF -27 V + Q1 stopper 220 (fallback)", dict(REF, RSQ1=220.0)),
+         ("OPT -24 V 45 mA, T1 C, films, no Q1 damping", OPT), ("OPT -24 V + Q1 stopper 220 (fallback)", dict(OPT, RSQ1=220.0))]
+    R = list(ex.map(_pf, c)); save("perf", R)
+    for r in R:
+        a = r['ac']; print(f"{r['case'][:50]:50s} I {r['dc']['isup_mA']:.0f} mA | g 0.1/7/30 {a['gain_dB'][0]:+.2f}/{a['gain_dB'][2]:+.2f}/{a['gain_dB'][4]:+.2f} fl1-30 {a['flat_1_30']:.2f} fl0.1-30 {a['flat_0p1_30']:.2f} S11 {a['s11_worst']:.1f} S22 {a['s22_worst']:.1f} iso {a['iso_same_module']:.0f}/{a['iso_next_module']:.0f} out-in {a['iso_out_in']:.0f} | NF {r['nf'][0]:.2f}/{r['nf'][1]:.2f}/{r['nf'][2]:.2f} | IIP3 7: {r['tt_7_0']['iip3']:.1f}/{r['tt_7_5']['iip3']:.1f} 28: {r['tt_28_0']['iip3']:.1f}/{r['tt_28_5']['iip3']:.1f} | IIP2 7: {r['tt_7_0']['iip2']:.0f} 28: {r['tt_28_0']['iip2']:.0f}", flush=True)
+
+def _reg(a):
+    n, k = a; P = dict(D); P.update(k); r = dict(case=n, region={}, edge={})
+    for ml, mk in MODELS:
+        Q = dict(P); Q.update(mk); Q = refine(Q); f, S = tmc3.smatrix(Q, f1=500e6); g = tmc3.scaled_norm(S)
+        m = (f >= 50e6) & (f <= 250e6); i = int(np.argmax(g[m])); r['region'][ml] = (float(g[m][i]), float(f[m][i]/1e6)); r['edge'][ml] = float(g[f > 250e6].max())
+    return r
+def part_region(ex):
+    """Stability margin in the VHF region where the negative resistance appears (50-250 MHz), separated from the passive high-frequency edge."""
+    c = []
+    for bn, base in (("ref 27 V", REF), ("opt 24 V", OPT)):
+        c += [(f"{bn}: no Q1 damping (as TMC)", base), (f"{bn}: stopper 220 (fallback)", dict(base, RSQ1=220.0)), (f"{bn}: stopper 100", dict(base, RSQ1=100.0)),
+              (f"{bn}: RLC 100R 330n 5.6p + stopper 47", dict(base, RSQ1=47.0, RDQ=100.0, LDQ=330e-9, CDQ=5.6e-12))]
+    R = list(ex.map(_reg, c)); save("region", R)
+    for r in R: print(f"{r['case'][:50]:50s} 50-250 MHz: " + " ".join(f"{v[0]:.3f}@{v[1]:.0f}" for v in r['region'].values()) + f" | worst {max(v[0] for v in r['region'].values()):.3f} | above 250 MHz (passive edge) max {max(r['edge'].values()):.3f}", flush=True)
+def part_perf2(ex):
+    """CURRENT predictions for the E.4 schematic: RF core + stage-2 front end (default state), 12 ohm split line, reference and optimized assemblies."""
+    c = [("REF -27 V, as TMC (no Q1 damping)", dict(REF, FE=True)), ("REF -27 V, Q1 stopper 220 (fallback)", dict(REF, FE=True, RSQ1=220.0)),
+         ("OPT -24 V, no Q1 damping", dict(OPT, FE=True)), ("OPT -24 V, Q1 stopper 220 (fallback)", dict(OPT, FE=True, RSQ1=220.0))]
+    R = list(ex.map(_pf, c)); save("perf2", R)
+    for r in R:
+        a = r['ac']; print(f"{r['case'][:40]:40s} I {r['dc']['isup_mA']:.0f} mA | g 0.1/7/30/88 {a['gain_dB'][0]:+.2f}/{a['gain_dB'][2]:+.2f}/{a['gain_dB'][4]:+.2f}/{a['gain_dB'][8]:+.1f} fl1-30 {a['flat_1_30']:.2f} fl0.1-30 {a['flat_0p1_30']:.2f} S11 {a['s11_worst']:.1f} S22 {a['s22_worst']:.1f} iso {a['iso_same_module']:.0f}/{a['iso_next_module']:.0f} out-in {a['iso_out_in']:.0f} | NF {r['nf'][0]:.2f}/{r['nf'][1]:.2f}/{r['nf'][2]:.2f} | IIP3 7 {r['tt_7_0']['iip3']:.1f}/{r['tt_7_5']['iip3']:.1f} 28 {r['tt_28_0']['iip3']:.1f}/{r['tt_28_5']['iip3']:.1f} | IIP2 7 {r['tt_7_0']['iip2']:.0f} 28 {r['tt_28_0']['iip2']:.0f}", flush=True)
+def part_region2(ex):
+    c = []
+    for bn, base in (("ref 27 V + FE", dict(REF, FE=True)), ("opt 24 V + FE", dict(OPT, FE=True))):
+        c += [(f"{bn}: no Q1 damping", base), (f"{bn}: stopper 220", dict(base, RSQ1=220.0)), (f"{bn}: stopper 220, R756 0", dict(base, RSQ1=220.0, R756=1e-3)),
+              (f"{bn}: RLC 100R 330n 5.6p + stopper 47", dict(base, RSQ1=47.0, RDQ=100.0, LDQ=330e-9, CDQ=5.6e-12))]
+    R = list(ex.map(_reg, c)); save("region2", R)
+    for r in R: print(f"{r['case'][:50]:50s} 50-250 MHz: " + " ".join(f"{v[0]:.3f}@{v[1]:.0f}" for v in r['region'].values()) + f" | worst {max(v[0] for v in r['region'].values()):.3f} | >250 MHz {max(r['edge'].values()):.3f}", flush=True)
 if __name__ == "__main__":
     with ProcessPoolExecutor(int(os.environ.get("JOBS", "2"))) as ex:
         for p in sys.argv[1:]: print("====", p, flush=True); globals()["part_" + p](ex)

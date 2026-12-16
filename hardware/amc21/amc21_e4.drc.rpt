@@ -1,0 +1,1619 @@
+** Drc report for amc21_e4.kicad_pcb **
+** Created on 2026-12-16 01:23:54 **
+
+** Found 313 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(114.1200 mm, 109.3750 mm): Reference 'J9'
+    @(112.7900 mm, 109.3700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(112.7900 mm, 94.4200 mm): Line on F.Silkscreen
+    @(114.1200 mm, 95.6750 mm): Reference 'JP801'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(109.7450 mm, 49.9000 mm): Reference 'R756'
+    @(108.7000 mm, 49.9000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(59.1800 mm, 129.0500 mm): Reference 'D708'
+    @(57.7800 mm, 127.9300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(59.1800 mm, 129.0500 mm): Reference 'D708'
+    @(57.9000 mm, 127.9300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(47.8600 mm, 124.9500 mm): Reference 'D702'
+    @(46.4600 mm, 123.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(47.8600 mm, 124.9500 mm): Reference 'D702'
+    @(46.5800 mm, 123.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(59.1800 mm, 124.9500 mm): Reference 'D703'
+    @(57.7800 mm, 123.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(59.1800 mm, 124.9500 mm): Reference 'D703'
+    @(57.9000 mm, 123.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(47.8600 mm, 129.0500 mm): Reference 'D707'
+    @(46.5800 mm, 127.9300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(47.8600 mm, 129.0500 mm): Reference 'D707'
+    @(46.4600 mm, 127.9300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(70.5000 mm, 124.9500 mm): Reference 'D704'
+    @(69.2200 mm, 123.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(70.5000 mm, 124.9500 mm): Reference 'D704'
+    @(69.1000 mm, 123.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(81.8200 mm, 124.9500 mm): Reference 'D705'
+    @(80.4200 mm, 123.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(81.8200 mm, 124.9500 mm): Reference 'D705'
+    @(80.5400 mm, 123.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(81.8200 mm, 129.0500 mm): Reference 'D720'
+    @(80.4200 mm, 127.9300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(81.8200 mm, 129.0500 mm): Reference 'D720'
+    @(80.5400 mm, 127.9300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(140.3350 mm, 73.4100 mm): Reference 'C825'
+    @(140.4600 mm, 70.1820 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(140.3350 mm, 73.4100 mm): Reference 'C825'
+    @(140.5000 mm, 70.1830 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(140.3350 mm, 73.4100 mm): Reference 'C825'
+    @(140.5400 mm, 70.1860 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(140.3350 mm, 73.4100 mm): Reference 'C825'
+    @(140.4200 mm, 70.1800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(140.3350 mm, 73.4100 mm): Reference 'C825'
+    @(140.3800 mm, 70.1800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(89.4400 mm, 120.3500 mm): Reference 'D701'
+    @(88.1600 mm, 119.2300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(89.4400 mm, 120.3500 mm): Reference 'D701'
+    @(88.0400 mm, 119.2300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(101.4700 mm, 117.1200 mm): Line on F.Silkscreen
+    @(102.8000 mm, 117.1250 mm): Reference 'J811'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(93.1400 mm, 124.9500 mm): Reference 'D706'
+    @(91.8600 mm, 123.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(93.1400 mm, 124.9500 mm): Reference 'D706'
+    @(91.7400 mm, 123.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(102.8000 mm, 129.0750 mm): Reference 'J10'
+    @(101.4700 mm, 129.0700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(112.0600 mm, 139.6000 mm): Reference 'D825'
+    @(110.6600 mm, 138.4800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(112.0600 mm, 139.6000 mm): Reference 'D825'
+    @(110.7800 mm, 138.4800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(319.0000 mm, 195.3100 mm): Reference 'R505'
+    @(317.6300 mm, 192.0400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(320.3700 mm, 192.0400 mm): Line on F.Silkscreen
+    @(319.0000 mm, 195.3100 mm): Reference 'R505'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(319.0000 mm, 206.1900 mm): Reference 'L515'
+    @(317.6300 mm, 202.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(282.3000 mm, 159.5750 mm): Reference 'LK7'
+    @(280.9700 mm, 159.5700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(297.0000 mm, 195.3100 mm): Reference 'R504'
+    @(298.3700 mm, 192.0400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(297.0000 mm, 195.3100 mm): Reference 'R504'
+    @(295.6300 mm, 192.0400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(321.5400 mm, 229.8100 mm): Reference 'R513'
+    @(320.1700 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(321.5400 mm, 229.8100 mm): Reference 'R513'
+    @(322.9100 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(325.5400 mm, 226.0000 mm): Circle on F.Silkscreen
+    @(327.5550 mm, 226.0000 mm): Reference 'R511'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(330.6200 mm, 234.1200 mm): Line on F.Silkscreen
+    @(330.6200 mm, 234.0400 mm): Reference 'L504'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(316.8100 mm, 229.0800 mm): Line on F.Silkscreen
+    @(317.5451 mm, 229.0000 mm): Value '-11.8V' of TP25
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(319.0000 mm, 206.1900 mm): Reference 'L515'
+    @(320.3700 mm, 202.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(299.5400 mm, 229.8100 mm): Reference 'R512'
+    @(298.1700 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(299.5400 mm, 229.8100 mm): Reference 'R512'
+    @(300.9100 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(293.5250 mm, 226.0000 mm): Reference 'R510'
+    @(293.1700 mm, 226.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(293.5250 mm, 226.0000 mm): Reference 'R510'
+    @(295.5400 mm, 226.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(290.4600 mm, 234.0400 mm): Reference 'L503'
+    @(290.4600 mm, 232.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(303.5451 mm, 229.0000 mm): Value '-11.8V' of TP23
+    @(304.2700 mm, 229.0800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(327.5550 mm, 226.0000 mm): Reference 'R511'
+    @(327.9100 mm, 226.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(330.6200 mm, 234.0400 mm): Reference 'L504'
+    @(330.6200 mm, 232.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(317.5451 mm, 229.0000 mm): Value '-11.8V' of TP25
+    @(316.8100 mm, 229.7050 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(298.3700 mm, 202.9200 mm): Line on F.Silkscreen
+    @(297.0000 mm, 206.1900 mm): Reference 'L514'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(295.6300 mm, 202.9200 mm): Line on F.Silkscreen
+    @(297.0000 mm, 206.1900 mm): Reference 'L514'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(260.0000 mm, 206.1900 mm): Reference 'L415'
+    @(261.3700 mm, 202.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(258.6300 mm, 202.9200 mm): Line on F.Silkscreen
+    @(260.0000 mm, 206.1900 mm): Reference 'L415'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(240.5400 mm, 229.8100 mm): Reference 'R412'
+    @(239.1700 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(240.5400 mm, 229.8100 mm): Reference 'R412'
+    @(241.9100 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(234.5250 mm, 226.0000 mm): Reference 'R410'
+    @(234.1700 mm, 226.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(234.5250 mm, 226.0000 mm): Reference 'R410'
+    @(236.5400 mm, 226.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(238.0000 mm, 206.1900 mm): Reference 'L414'
+    @(236.6300 mm, 202.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(238.0000 mm, 206.1900 mm): Reference 'L414'
+    @(239.3700 mm, 202.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(238.0000 mm, 195.3100 mm): Reference 'R404'
+    @(236.6300 mm, 192.0400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(238.0000 mm, 195.3100 mm): Reference 'R404'
+    @(239.3700 mm, 192.0400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(260.0000 mm, 195.3100 mm): Reference 'R405'
+    @(261.3700 mm, 192.0400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(260.0000 mm, 195.3100 mm): Reference 'R405'
+    @(258.6300 mm, 192.0400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(231.4600 mm, 234.0400 mm): Reference 'L403'
+    @(231.4600 mm, 232.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(231.4600 mm, 234.1200 mm): Line on F.Silkscreen
+    @(231.4600 mm, 234.0400 mm): Reference 'L403'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(257.8100 mm, 229.7050 mm): Line on F.Silkscreen
+    @(258.5451 mm, 229.0000 mm): Value '-11.8V' of TP21
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(257.8100 mm, 229.0800 mm): Line on F.Silkscreen
+    @(258.5451 mm, 229.0000 mm): Value '-11.8V' of TP21
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(261.1700 mm, 226.5400 mm): Line on F.Silkscreen
+    @(262.5400 mm, 229.8100 mm): Reference 'R413'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(262.5400 mm, 229.8100 mm): Reference 'R413'
+    @(263.9100 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(290.4600 mm, 234.0400 mm): Reference 'L503'
+    @(290.4600 mm, 234.1200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(244.5451 mm, 229.0000 mm): Value '-11.8V' of TP19
+    @(245.2700 mm, 229.0800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(271.6200 mm, 232.0000 mm): Circle on F.Silkscreen
+    @(271.6200 mm, 234.0400 mm): Reference 'L404'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(271.6200 mm, 234.0400 mm): Reference 'L404'
+    @(271.6200 mm, 234.1200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(268.5550 mm, 226.0000 mm): Reference 'R411'
+    @(266.5400 mm, 226.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(268.5550 mm, 226.0000 mm): Reference 'R411'
+    @(268.9100 mm, 226.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(145.6800 mm, 150.2100 mm): Reference 'D813'
+    @(144.4000 mm, 149.0900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(145.6800 mm, 150.2100 mm): Reference 'D813'
+    @(144.2800 mm, 149.0900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(164.3000 mm, 159.5750 mm): Reference 'LK5'
+    @(162.9700 mm, 159.5700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(145.6800 mm, 159.4100 mm): Reference 'D815'
+    @(144.4000 mm, 158.2900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(145.6800 mm, 159.4100 mm): Reference 'D815'
+    @(144.2800 mm, 158.2900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(145.6800 mm, 154.8100 mm): Reference 'D814'
+    @(144.4000 mm, 153.6900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(145.6800 mm, 154.8100 mm): Reference 'D814'
+    @(144.2800 mm, 153.6900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(116.5250 mm, 226.0000 mm): Reference 'R210'
+    @(116.1700 mm, 226.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(116.5250 mm, 226.0000 mm): Reference 'R210'
+    @(118.5400 mm, 226.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(86.7900 mm, 193.4500 mm): Reference 'D717'
+    @(85.3900 mm, 192.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(86.7900 mm, 193.4500 mm): Reference 'D717'
+    @(85.5100 mm, 192.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(120.0000 mm, 195.3100 mm): Reference 'R204'
+    @(121.3700 mm, 192.0400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(118.6300 mm, 192.0400 mm): Line on F.Silkscreen
+    @(120.0000 mm, 195.3100 mm): Reference 'R204'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(45.5450 mm, 193.7000 mm): Reference 'R755'
+    @(44.5000 mm, 193.7000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(47.8600 mm, 210.5500 mm): Reference 'D721'
+    @(46.4600 mm, 209.4300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(47.8600 mm, 210.5500 mm): Reference 'D721'
+    @(46.5800 mm, 209.4300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(64.1500 mm, 193.4500 mm): Reference 'D716'
+    @(62.7500 mm, 192.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(64.1500 mm, 193.4500 mm): Reference 'D716'
+    @(62.8700 mm, 192.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.4700 mm, 193.4500 mm): Reference 'D718'
+    @(74.1900 mm, 192.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(74.0700 mm, 192.3300 mm): Line on F.Silkscreen
+    @(75.4700 mm, 193.4500 mm): Reference 'D718'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(82.1200 mm, 179.4250 mm): Reference 'JP702'
+    @(80.7900 mm, 178.1700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(122.5400 mm, 229.8100 mm): Reference 'R212'
+    @(121.1700 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(123.9100 mm, 226.5400 mm): Line on F.Silkscreen
+    @(122.5400 mm, 229.8100 mm): Reference 'R212'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(126.5451 mm, 229.0000 mm): Value '-11.8V' of TP11
+    @(127.2700 mm, 229.0800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(150.5550 mm, 226.0000 mm): Reference 'R211'
+    @(148.5400 mm, 226.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(150.5550 mm, 226.0000 mm): Reference 'R211'
+    @(150.9100 mm, 226.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(142.0000 mm, 206.1900 mm): Reference 'L215'
+    @(140.6300 mm, 202.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(142.0000 mm, 206.1900 mm): Reference 'L215'
+    @(143.3700 mm, 202.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(113.4600 mm, 234.0400 mm): Reference 'L203'
+    @(113.4600 mm, 232.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(113.4600 mm, 234.1200 mm): Line on F.Silkscreen
+    @(113.4600 mm, 234.0400 mm): Reference 'L203'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(144.5400 mm, 229.8100 mm): Reference 'R213'
+    @(145.9100 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(153.6200 mm, 234.0400 mm): Reference 'L204'
+    @(153.6200 mm, 232.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(153.6200 mm, 234.1200 mm): Line on F.Silkscreen
+    @(153.6200 mm, 234.0400 mm): Reference 'L204'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(144.5400 mm, 229.8100 mm): Reference 'R213'
+    @(143.1700 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(139.8100 mm, 229.0800 mm): Line on F.Silkscreen
+    @(140.5451 mm, 229.0000 mm): Value '-11.8V' of TP13
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(140.5451 mm, 229.0000 mm): Value '-11.8V' of TP13
+    @(139.8100 mm, 229.7050 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(120.0000 mm, 206.1900 mm): Reference 'L214'
+    @(118.6300 mm, 202.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(121.3700 mm, 202.9200 mm): Line on F.Silkscreen
+    @(120.0000 mm, 206.1900 mm): Reference 'L214'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(179.0000 mm, 195.3100 mm): Reference 'R304'
+    @(180.3700 mm, 192.0400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(177.6300 mm, 192.0400 mm): Line on F.Silkscreen
+    @(179.0000 mm, 195.3100 mm): Reference 'R304'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(177.6300 mm, 202.9200 mm): Line on F.Silkscreen
+    @(179.0000 mm, 206.1900 mm): Reference 'L314'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(143.3700 mm, 192.0400 mm): Line on F.Silkscreen
+    @(142.0000 mm, 195.3100 mm): Reference 'R205'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(140.6300 mm, 192.0400 mm): Line on F.Silkscreen
+    @(142.0000 mm, 195.3100 mm): Reference 'R205'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(186.2700 mm, 229.0800 mm): Line on F.Silkscreen
+    @(185.5451 mm, 229.0000 mm): Value '-11.8V' of TP15
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(181.5400 mm, 229.8100 mm): Reference 'R312'
+    @(180.1700 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(181.5400 mm, 229.8100 mm): Reference 'R312'
+    @(182.9100 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(180.3700 mm, 202.9200 mm): Line on F.Silkscreen
+    @(179.0000 mm, 206.1900 mm): Reference 'L314'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(201.0000 mm, 195.3100 mm): Reference 'R305'
+    @(199.6300 mm, 192.0400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(201.0000 mm, 206.1900 mm): Reference 'L315'
+    @(199.6300 mm, 202.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(201.0000 mm, 206.1900 mm): Reference 'L315'
+    @(202.3700 mm, 202.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(202.3700 mm, 192.0400 mm): Line on F.Silkscreen
+    @(201.0000 mm, 195.3100 mm): Reference 'R305'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(212.6200 mm, 234.0400 mm): Reference 'L304'
+    @(212.6200 mm, 232.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(212.6200 mm, 234.0400 mm): Reference 'L304'
+    @(212.6200 mm, 234.1200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(203.5400 mm, 229.8100 mm): Reference 'R313'
+    @(204.9100 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(203.5400 mm, 229.8100 mm): Reference 'R313'
+    @(202.1700 mm, 226.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(207.5400 mm, 226.0000 mm): Circle on F.Silkscreen
+    @(209.5550 mm, 226.0000 mm): Reference 'R311'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(209.5550 mm, 226.0000 mm): Reference 'R311'
+    @(209.9100 mm, 226.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(198.8100 mm, 229.0800 mm): Line on F.Silkscreen
+    @(199.5451 mm, 229.0000 mm): Value '-11.8V' of TP17
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(199.5451 mm, 229.0000 mm): Value '-11.8V' of TP17
+    @(198.8100 mm, 229.7050 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(172.4600 mm, 234.0400 mm): Reference 'L303'
+    @(172.4600 mm, 232.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(172.4600 mm, 234.1200 mm): Line on F.Silkscreen
+    @(172.4600 mm, 234.0400 mm): Reference 'L303'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(177.5400 mm, 226.0000 mm): Circle on F.Silkscreen
+    @(175.5250 mm, 226.0000 mm): Reference 'R310'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(175.5250 mm, 226.0000 mm): Reference 'R310'
+    @(175.1700 mm, 226.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(105.3000 mm, 170.8750 mm): Reference 'LK4'
+    @(103.9700 mm, 170.8700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(223.3000 mm, 159.5750 mm): Reference 'LK6'
+    @(221.9700 mm, 159.5700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.0410 mm, 70.5750 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.0810 mm, 70.5780 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.1210 mm, 70.5820 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.1610 mm, 70.5860 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.2010 mm, 70.5900 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.2410 mm, 70.5940 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.2810 mm, 70.5990 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.3210 mm, 70.6040 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.3610 mm, 70.6090 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.4010 mm, 70.6140 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.4410 mm, 70.6190 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.4810 mm, 70.6240 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.5210 mm, 70.6300 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.5610 mm, 70.6360 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.6010 mm, 70.6410 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.6410 mm, 70.6480 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.6810 mm, 70.6540 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(276.7210 mm, 70.6600 mm): Line on F.Silkscreen
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.5200 mm, 70.5440 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.5600 mm, 70.5450 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.6000 mm, 70.5470 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.6400 mm, 70.5480 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.6800 mm, 70.5500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.7200 mm, 70.5520 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.7600 mm, 70.5540 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.8000 mm, 70.5570 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.8400 mm, 70.5590 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.8800 mm, 70.5620 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.9200 mm, 70.5650 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.3200 mm, 70.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.3600 mm, 70.5400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.4000 mm, 70.5410 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.4400 mm, 70.5420 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.4800 mm, 70.5430 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(275.2450 mm, 79.6200 mm): Reference 'C602'
+    @(275.9610 mm, 70.5680 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(281.6400 mm, 107.8200 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(281.6800 mm, 107.8210 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(281.7200 mm, 107.8230 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(281.7600 mm, 107.8240 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(281.8000 mm, 107.8260 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(281.8400 mm, 107.8290 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(281.8800 mm, 107.8320 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(281.9200 mm, 107.8350 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(281.9600 mm, 107.8390 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(282.0000 mm, 107.8430 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(282.0400 mm, 107.8480 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(282.0800 mm, 107.8520 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(282.1200 mm, 107.8580 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(282.1600 mm, 107.8630 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(282.2000 mm, 107.8700 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(282.2400 mm, 107.8760 mm): Line on F.Silkscreen
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(270.8600 mm, 108.9100 mm): Reference 'D606'
+    @(269.4600 mm, 107.7900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(270.8600 mm, 108.9100 mm): Reference 'D606'
+    @(269.5800 mm, 107.7900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(322.2851 mm, 94.7000 mm): Reference 'C612'
+    @(322.9200 mm, 90.6700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(322.2851 mm, 94.7000 mm): Reference 'C612'
+    @(322.3600 mm, 90.6200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(322.2851 mm, 94.7000 mm): Reference 'C612'
+    @(322.4000 mm, 90.6210 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(322.2851 mm, 94.7000 mm): Reference 'C612'
+    @(322.4400 mm, 90.6230 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(103.3000 mm, 139.9000 mm): Reference 'C833'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(105.3000 mm, 170.8750 mm): Reference 'LK4'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(314.1000 mm, 158.0500 mm): Reference 'C519'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(60.4000 mm, 68.6500 mm): Reference 'C710'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(282.3000 mm, 159.5750 mm): Reference 'LK7'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(116.5250 mm, 226.0000 mm): Reference 'R210'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(315.1850 mm, 103.3000 mm): Reference 'C604'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(271.2500 mm, 102.9950 mm): Reference 'U601'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(114.1200 mm, 109.3750 mm): Reference 'J9'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(314.1400 mm, 92.0100 mm): Reference 'C611'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(164.3000 mm, 159.5750 mm): Reference 'LK5'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(114.1200 mm, 95.6750 mm): Reference 'JP801'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(66.6000 mm, 85.7500 mm): Reference 'C713'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(150.5550 mm, 226.0000 mm): Reference 'R211'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(129.2900 mm, 230.5000 mm): Reference 'C209'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(137.1000 mm, 169.3500 mm): Reference 'C219'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.5000 mm, 127.5500 mm): Reference 'C834'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(86.3200 mm, 210.8500 mm): Reference 'C835'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(189.8500 mm, 99.8000 mm): Reference 'RV106'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(193.3000 mm, 117.1500 mm): Reference 'C108'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(45.5450 mm, 193.7000 mm): Reference 'R755'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(102.4949 mm, 220.5000 mm): Reference 'HB1'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.3000 mm, 51.5500 mm): Reference 'C709'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(103.3000 mm, 49.9500 mm): Reference 'C707'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(134.4500 mm, 136.6800 mm): Reference 'J7'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(147.1600 mm, 79.9600 mm): Reference 'C832'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(308.4551 mm, 111.9000 mm): Reference 'C606'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(281.5651 mm, 111.9000 mm): Reference 'C605'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(275.5451 mm, 234.5000 mm): Value '-26.8V' of TP22
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(327.5550 mm, 226.0000 mm): Reference 'R511'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(206.8500 mm, 129.8500 mm): Reference 'J3'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(114.6200 mm, 103.1500 mm): Reference 'C839'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(137.7900 mm, 230.5000 mm): Reference 'C210'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(255.1000 mm, 158.0500 mm): Reference 'C419'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(335.9949 mm, 220.5000 mm): Reference 'HB2'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(223.3000 mm, 159.5750 mm): Reference 'LK6'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(117.8900 mm, 80.7800 mm): Reference 'U803R'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(247.1400 mm, 80.5500 mm): Reference 'C109'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(70.0000 mm, 51.5500 mm): Reference 'C708'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(305.7900 mm, 103.2400 mm): Reference 'RV601'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(187.1000 mm, 117.1500 mm): Reference 'C106'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(325.1400 mm, 72.8350 mm): Reference 'Q601'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(109.7450 mm, 49.9000 mm): Reference 'R756'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(315.9900 mm, 71.9300 mm): Reference 'C603'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(103.3000 mm, 44.5500 mm): Reference 'C704'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(306.2900 mm, 230.5000 mm): Reference 'C509'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(245.3000 mm, 105.6500 mm): Reference 'C101'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(255.7900 mm, 230.5000 mm): Reference 'C410'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(188.2900 mm, 230.5000 mm): Reference 'C309'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(115.0650 mm, 72.7600 mm): Reference 'C836'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(121.2500 mm, 140.7200 mm): Reference 'Q801'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(116.1900 mm, 49.9500 mm): Reference 'C120'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(247.2900 mm, 230.5000 mm): Reference 'C409'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(239.0000 mm, 44.5500 mm): Reference 'C103'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(196.7900 mm, 230.5000 mm): Reference 'C310'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(293.5250 mm, 226.0000 mm): Reference 'R510'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(297.1900 mm, 120.1950 mm): Reference 'U602'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(143.4200 mm, 44.5500 mm): Reference 'C706'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(216.5451 mm, 234.5000 mm): Value '-26.8V' of TP18
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(102.8000 mm, 117.1250 mm): Reference 'J811'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(45.3000 mm, 85.7500 mm): Reference 'C712'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(140.3350 mm, 73.4100 mm): Reference 'C825'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(122.3900 mm, 49.9500 mm): Reference 'C121'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(126.4200 mm, 177.1000 mm): Reference 'C216'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(243.2800 mm, 92.0500 mm): Reference 'C105'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(313.4300 mm, 119.2900 mm): Reference 'C609'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(185.4200 mm, 165.8000 mm): Reference 'C316'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(57.0500 mm, 211.6700 mm): Reference 'Q805'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(197.8000 mm, 131.0750 mm): Reference 'LK3'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(102.8000 mm, 129.0750 mm): Reference 'J10'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(167.8000 mm, 67.0750 mm): Reference 'LK1'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(314.7900 mm, 230.5000 mm): Reference 'C510'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(121.7100 mm, 71.5500 mm): Reference 'C837'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(322.2851 mm, 94.7000 mm): Reference 'C612'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(104.1800 mm, 80.1600 mm): Reference 'U802'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(303.4200 mm, 165.8000 mm): Reference 'C516'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(319.7550 mm, 119.9900 mm): Reference 'D607'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(123.3600 mm, 44.5500 mm): Reference 'C705'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(147.6400 mm, 71.5500 mm): Reference 'C828'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(176.8500 mm, 65.8500 mm): Reference 'J2'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(218.4800 mm, 92.0500 mm): Reference 'C104'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(157.5451 mm, 234.5000 mm): Value '-26.8V' of TP14
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(229.4400 mm, 80.5500 mm): Reference 'C113'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(209.5550 mm, 226.0000 mm): Reference 'R311'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(45.3000 mm, 133.9500 mm): Reference 'C730'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(219.7500 mm, 129.8500 mm): Reference 'J4'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(199.0000 mm, 118.6750 mm): Reference 'LK2'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(82.1200 mm, 179.4250 mm): Reference 'JP702'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(244.4200 mm, 165.8000 mm): Reference 'C416'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(306.7850 mm, 120.5000 mm): Reference 'C608'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(76.2000 mm, 68.6500 mm): Reference 'C711'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(234.5250 mm, 226.0000 mm): Reference 'R410'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(111.2600 mm, 79.9600 mm): Reference 'C838'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(175.5250 mm, 226.0000 mm): Reference 'R310'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(212.2800 mm, 92.0500 mm): Reference 'C114'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(316.6000 mm, 109.2100 mm): Reference 'C607'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(153.8400 mm, 71.5500 mm): Reference 'C829'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(299.0900 mm, 75.4300 mm): Reference 'F602'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(294.0800 mm, 92.0100 mm): Reference 'C610'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(160.9200 mm, 71.7500 mm): Reference 'U801'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(288.0400 mm, 119.2900 mm): Reference 'C613'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(268.5550 mm, 226.0000 mm): Reference 'R411'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(196.1000 mm, 158.0500 mm): Reference 'C319'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(215.9400 mm, 105.6500 mm): Reference 'C107'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(270.0900 mm, 44.5500 mm): Reference 'J601'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(170.3000 mm, 44.5500 mm): Reference 'C102'
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(40.0000 mm, 40.0000 mm): Zone [GND] on In2.Cu
+    @(114.1200 mm, 93.1500 mm): PTH pad 1 [GND] of JP801
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(40.0000 mm, 40.0000 mm): Zone [GND] on In2.Cu
+    @(74.3500 mm, 162.3500 mm): PTH pad 3 [GND] of GDT702
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(40.0000 mm, 40.0000 mm): Zone [GND] on In2.Cu
+    @(114.0600 mm, 72.7600 mm): PTH pad 1 [GND] of C836
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(192.4000 mm, 99.8000 mm): Footprint RV106
+[lib_footprint_issues]: The current configuration does not include the library 'Potentiometer_THT'.
+    Local override; Severity: warning
+    @(308.3400 mm, 103.2400 mm): Footprint RV601
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(104.1800 mm, 80.1600 mm): Footprint U802
+[lib_footprint_issues]: The current configuration does not include the library 'Fuse'.
+    Local override; Severity: warning
+    @(287.8400 mm, 75.4300 mm): Footprint F602
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(160.9200 mm, 71.7500 mm): Footprint U801
+
+** Found 117 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(267.5500 mm, 44.5500 mm): PTH pad 1 [AC1] of J601
+    @(277.1800 mm, 44.7500 mm): PTH pad 1 [AC1] of F601
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(287.1300 mm, 45.8500 mm): Track [ACF] on F.Cu, length 2.6019 mm
+    @(282.2800 mm, 44.7500 mm): PTH pad 2 [ACF] of F601
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(278.9900 mm, 79.6200 mm): PTH pad 2 [RNEG] of C602
+    @(291.3400 mm, 71.9300 mm): Track [RNEG] on In2.Cu, length 4.9497 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(277.5100 mm, 92.0600 mm): PTH pad 2 [PREB] of D608
+    @(282.8264 mm, 93.2764 mm): Track [PREB] on In2.Cu, length 1.8617 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(309.1900 mm, 91.9600 mm): Track [PRE] on F.Cu, length 1.8019 mm
+    @(312.8900 mm, 92.0100 mm): PTH pad 1 [PRE] of C611
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(286.7700 mm, 102.0400 mm): PTH pad 2 [ADJ] of R601
+    @(290.4700 mm, 102.0400 mm): PTH pad 1 [ADJ] of R602
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(273.7900 mm, 106.2281 mm): Track [VREG] on In2.Cu, length 2.2881 mm
+    @(283.3100 mm, 106.2000 mm): Track [VREG] on In2.Cu, length 5.8831 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(308.2100 mm, 109.9100 mm): Track [VM] on In2.Cu, length 2.8143 mm
+    @(318.4917 mm, 112.4467 mm): Track [VM] on In2.Cu, length 4.4430 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(286.7900 mm, 119.2900 mm): PTH pad 1 [VLIN] of C613
+    @(282.6900 mm, 120.2400 mm): PTH pad 2 [VLIN] of R605
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(306.8911 mm, 119.0481 mm): Track [VLOG] on In2.Cu, length 1.2571 mm
+    @(312.1800 mm, 119.2900 mm): PTH pad 1 [VLOG] of C609
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(253.2500 mm, 44.5000 mm): PTH pad 1 [B1] of R102
+    @(249.2500 mm, 45.5000 mm): PTH pad 2 [B1] of C123
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(240.2500 mm, 44.5500 mm): PTH pad 2 [B1] of C103
+    @(203.0100 mm, 80.5000 mm): Track [B1] on In2.Cu, length 1.8634 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(187.3319 mm, 118.6319 mm): Track [VP] on F.Cu, length 2.0957 mm
+    @(181.9500 mm, 117.8500 mm): Track [VP] on In2.Cu, length 1.6519 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(187.9900 mm, 80.5000 mm): PTH pad 2 [BS1] of R112
+    @(191.6900 mm, 80.5000 mm): PTH pad 1 [BS1] of L112
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(210.6300 mm, 80.5000 mm): PTH pad 2 [DQ] of R113
+    @(214.3300 mm, 80.9000 mm): PTH pad 1 [DQ] of L113
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(224.4900 mm, 80.9000 mm): PTH pad 2 [DQ2] of L113
+    @(228.1900 mm, 80.5500 mm): PTH pad 1 [DQ2] of C113
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(179.2100 mm, 92.0000 mm): PTH pad 2 [E1L] of R104
+    @(183.1100 mm, 92.7500 mm): PTH pad 1 [E1L] of L103
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(207.3300 mm, 92.0000 mm): PTH pad 2 [SN] of R114
+    @(211.0300 mm, 92.0500 mm): PTH pad 1 [SN] of C114
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(191.0653 mm, 101.0053 mm): Track [Z6] on In2.Cu, length 1.7046 mm
+    @(187.3200 mm, 99.8000 mm): PTH pad 3 [Z6] of RV106
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(216.9900 mm, 107.9500 mm): Track [O] on In2.Cu, length 3.2527 mm
+    @(210.9900 mm, 105.6000 mm): Track [O] on F.Cu, length 1.2519 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(223.8900 mm, 105.6500 mm): Track [O7] on B.Cu, length 3.2527 mm
+    @(230.1900 mm, 106.0000 mm): PTH pad 1 [O7] of L106
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(122.6500 mm, 170.0500 mm): Track [VMO1] on In2.Cu, length 1.6519 mm
+    @(128.3060 mm, 168.8440 mm): Track [VMO1] on In2.Cu, length 2.0591 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(108.4500 mm, 183.0000 mm): Track [BUS1] on In2.Cu, length 5.5500 mm
+    @(120.0000 mm, 182.2700 mm): Track [BUS1] on In2.Cu, length 0.7300 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(142.0000 mm, 183.0000 mm): PTH pad 1 [BUS1] of C204
+    @(149.6700 mm, 181.3300 mm): Track [BUS1] on In2.Cu, length 2.3617 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(142.0000 mm, 183.0000 mm): PTH pad 1 [BUS1] of C204
+    @(125.1700 mm, 177.1000 mm): Track [BUS1] on In2.Cu, length 7.3115 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(118.5400 mm, 226.0000 mm): PTH pad 1 [EO1] of R210
+    @(122.5400 mm, 226.0000 mm): PTH pad 1 [EO1] of R212
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(126.5400 mm, 226.5000 mm): PTH pad 1 [EO1] of TP11
+    @(122.5400 mm, 226.0000 mm): PTH pad 1 [EO1] of R212
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(109.5400 mm, 232.0000 mm): PTH pad 1 [K1] of TP12
+    @(113.4600 mm, 226.0000 mm): Track [K1] on In2.Cu, length 6.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(128.0400 mm, 235.5000 mm): Track [OC1] on In2.Cu, length 5.0000 mm
+    @(122.5400 mm, 236.5000 mm): Track [OC1] on In2.Cu, length 2.8800 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(115.7897 mm, 241.5000 mm): Track [P1] on In2.Cu, length 6.7503 mm
+    @(129.0400 mm, 241.5000 mm): PTH pad 2 [P1] of C207
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(144.6000 mm, 208.0000 mm): Track [BO2] on In2.Cu, length 1.9065 mm
+    @(144.6000 mm, 204.0000 mm): PTH pad 1 [BO2] of R209
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(148.5400 mm, 226.0000 mm): PTH pad 1 [EO2] of R211
+    @(144.5400 mm, 218.0000 mm): Track [EO2] on In2.Cu, length 8.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(144.5400 mm, 218.0000 mm): Track [EO2] on In2.Cu, length 8.0000 mm
+    @(140.5400 mm, 226.5000 mm): PTH pad 1 [EO2] of TP13
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(153.6200 mm, 226.0000 mm): Track [K2] on In2.Cu, length 6.0000 mm
+    @(157.5400 mm, 232.0000 mm): PTH pad 1 [K2] of TP14
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(139.0400 mm, 235.5000 mm): Track [OC2] on In2.Cu, length 5.0000 mm
+    @(144.5400 mm, 236.5000 mm): Track [OC2] on In2.Cu, length 2.8800 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(181.6500 mm, 158.7500 mm): PTH pad 2 [VMO2] of L301
+    @(187.3352 mm, 160.4852 mm): Track [VMO2] on In2.Cu, length 2.1004 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(173.0000 mm, 167.0504 mm): Track [BUS2] on In2.Cu, length 15.9496 mm
+    @(179.0000 mm, 183.0000 mm): PTH pad 1 [BUS2] of C303
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(201.0000 mm, 183.0000 mm): PTH pad 1 [BUS2] of C304
+    @(208.6700 mm, 181.3300 mm): Track [BUS2] on In2.Cu, length 2.3617 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(179.0000 mm, 183.0000 mm): PTH pad 1 [BUS2] of C303
+    @(201.0000 mm, 183.0000 mm): PTH pad 1 [BUS2] of C304
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(179.0000 mm, 188.0000 mm): Track [RI3] on In2.Cu, length 3.5000 mm
+    @(173.0000 mm, 188.0000 mm): PTH pad 2 [RI3] of C320
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(177.5400 mm, 226.0000 mm): PTH pad 1 [EO3] of R310
+    @(181.5400 mm, 218.0000 mm): Track [EO3] on In2.Cu, length 8.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(185.5400 mm, 226.5000 mm): PTH pad 1 [EO3] of TP15
+    @(181.5400 mm, 218.0000 mm): Track [EO3] on In2.Cu, length 8.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(168.5400 mm, 232.0000 mm): PTH pad 1 [K3] of TP16
+    @(172.4600 mm, 232.0000 mm): PTH pad 1 [K3] of L303
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(188.0400 mm, 236.5000 mm): Track [OC3] on In2.Cu, length 1.4142 mm
+    @(181.5400 mm, 236.5000 mm): Track [OC3] on In2.Cu, length 2.8800 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(188.0400 mm, 241.5000 mm): PTH pad 2 [P3] of C307
+    @(179.0000 mm, 244.0400 mm): Track [P3] on In2.Cu, length 3.5921 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(207.0000 mm, 188.0000 mm): PTH pad 2 [RI4] of C321
+    @(201.0000 mm, 188.0000 mm): Track [RI4] on In2.Cu, length 3.5000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(207.5400 mm, 226.0000 mm): PTH pad 1 [EO4] of R311
+    @(203.5400 mm, 226.0000 mm): PTH pad 1 [EO4] of R313
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(203.5400 mm, 226.0000 mm): PTH pad 1 [EO4] of R313
+    @(199.5400 mm, 226.5000 mm): PTH pad 1 [EO4] of TP17
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(212.6200 mm, 226.0000 mm): Track [K4] on In2.Cu, length 6.0000 mm
+    @(216.5400 mm, 232.0000 mm): PTH pad 1 [K4] of TP18
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(197.0400 mm, 236.5000 mm): Track [OC4] on In2.Cu, length 1.4142 mm
+    @(203.5400 mm, 236.5000 mm): Track [OC4] on In2.Cu, length 2.8800 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(168.8500 mm, 168.1000 mm): PTH pad 2 [DL2] of C315
+    @(172.8500 mm, 165.7500 mm): PTH pad 1 [DL2] of R315
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(240.6500 mm, 158.7500 mm): Track [VMO3] on In2.Cu, length 1.6519 mm
+    @(246.3054 mm, 157.5446 mm): Track [VMO3] on B.Cu, length 2.0582 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(222.8500 mm, 173.8500 mm): Track [BUS3] on In2.Cu, length 12.9401 mm
+    @(243.1700 mm, 177.8300 mm): Track [BUS3] on In2.Cu, length 7.3115 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(260.0000 mm, 183.0000 mm): PTH pad 1 [BUS3] of C404
+    @(266.0000 mm, 160.9219 mm): Track [BUS3] on In2.Cu, length 22.0781 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(260.0000 mm, 183.0000 mm): PTH pad 1 [BUS3] of C404
+    @(243.1700 mm, 177.8300 mm): Track [BUS3] on In2.Cu, length 7.3115 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(238.0000 mm, 188.0000 mm): Track [RI5] on In2.Cu, length 3.5000 mm
+    @(232.0000 mm, 188.0000 mm): PTH pad 2 [RI5] of C420
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(236.5400 mm, 226.0000 mm): PTH pad 1 [EO5] of R410
+    @(240.5400 mm, 218.0000 mm): Track [EO5] on In2.Cu, length 8.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(244.5400 mm, 226.5000 mm): PTH pad 1 [EO5] of TP19
+    @(240.5400 mm, 218.0000 mm): Track [EO5] on In2.Cu, length 8.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(227.5400 mm, 232.0000 mm): PTH pad 1 [K5] of TP20
+    @(231.4600 mm, 232.0000 mm): PTH pad 1 [K5] of L403
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(246.0400 mm, 235.5000 mm): Track [OC5] on In2.Cu, length 5.0000 mm
+    @(240.5400 mm, 236.5000 mm): Track [OC5] on In2.Cu, length 2.8800 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(247.0400 mm, 241.5000 mm): PTH pad 2 [P5] of C407
+    @(238.0000 mm, 244.0400 mm): Track [P5] on In2.Cu, length 3.5921 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(266.0000 mm, 188.0000 mm): PTH pad 2 [RI6] of C421
+    @(260.0000 mm, 188.0000 mm): Track [RI6] on In2.Cu, length 3.5000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(266.5400 mm, 226.0000 mm): PTH pad 1 [EO6] of R411
+    @(262.5400 mm, 218.0000 mm): Track [EO6] on In2.Cu, length 8.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(258.5400 mm, 226.5000 mm): PTH pad 1 [EO6] of TP21
+    @(262.5400 mm, 226.0000 mm): PTH pad 1 [EO6] of R413
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(271.6200 mm, 232.0000 mm): PTH pad 1 [K6] of L404
+    @(275.5400 mm, 232.0000 mm): PTH pad 1 [K6] of TP22
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(262.5400 mm, 236.5000 mm): PTH pad 1 [OC6] of C406
+    @(256.0400 mm, 236.5000 mm): Track [OC6] on In2.Cu, length 1.4142 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(227.8500 mm, 168.1000 mm): PTH pad 2 [DL3] of C415
+    @(231.8500 mm, 165.7500 mm): PTH pad 1 [DL3] of R415
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(305.3520 mm, 160.5020 mm): Track [VMO4] on In2.Cu, length 2.1241 mm
+    @(299.6500 mm, 158.7500 mm): Track [VMO4] on In2.Cu, length 1.6519 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(319.0000 mm, 183.0000 mm): PTH pad 1 [BUS4] of C504
+    @(326.6700 mm, 181.3300 mm): Track [BUS4] on In2.Cu, length 2.3617 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(281.8500 mm, 173.8500 mm): Track [BUS4] on In2.Cu, length 12.9401 mm
+    @(302.1700 mm, 177.8300 mm): Track [BUS4] on In2.Cu, length 7.3115 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(302.1700 mm, 177.8300 mm): Track [BUS4] on In2.Cu, length 7.3115 mm
+    @(319.0000 mm, 183.0000 mm): PTH pad 1 [BUS4] of C504
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(295.5400 mm, 226.0000 mm): PTH pad 1 [EO7] of R510
+    @(299.5400 mm, 218.0000 mm): Track [EO7] on In2.Cu, length 8.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(303.5400 mm, 226.5000 mm): PTH pad 1 [EO7] of TP23
+    @(299.5400 mm, 218.0000 mm): Track [EO7] on In2.Cu, length 8.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(286.5400 mm, 232.0000 mm): PTH pad 1 [K7] of TP24
+    @(290.4600 mm, 232.0000 mm): PTH pad 1 [K7] of L503
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(306.0400 mm, 236.5000 mm): Track [OC7] on In2.Cu, length 1.4142 mm
+    @(299.5400 mm, 236.5000 mm): PTH pad 1 [OC7] of C505
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(306.0400 mm, 241.5000 mm): PTH pad 2 [P7] of C507
+    @(299.5400 mm, 241.5000 mm): PTH pad 2 [P7] of C505
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(325.5400 mm, 226.0000 mm): PTH pad 1 [EO8] of R511
+    @(321.5400 mm, 226.0000 mm): PTH pad 1 [EO8] of R513
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(321.5400 mm, 226.0000 mm): PTH pad 1 [EO8] of R513
+    @(317.5400 mm, 226.5000 mm): PTH pad 1 [EO8] of TP25
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(330.6200 mm, 226.0000 mm): Track [K8] on In2.Cu, length 6.0000 mm
+    @(334.5400 mm, 232.0000 mm): PTH pad 1 [K8] of TP26
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(316.0400 mm, 235.5000 mm): Track [OC8] on In2.Cu, length 5.0000 mm
+    @(321.5400 mm, 236.5000 mm): Track [OC8] on In2.Cu, length 2.8800 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(286.8500 mm, 168.1000 mm): PTH pad 2 [DL4] of C515
+    @(290.8500 mm, 165.7500 mm): PTH pad 1 [DL4] of R515
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(141.5900 mm, 73.3385 mm): Track [URLY] on In2.Cu, length 0.0715 mm
+    @(147.8793 mm, 70.0607 mm): Track [URLY] on In2.Cu, length 2.1062 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(51.1500 mm, 198.6800 mm): PTH pad 3 [INB] of K707
+    @(51.1500 mm, 201.2200 mm): PTH pad 4 [INB] of K707
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(75.0382 mm, 212.0882 mm): Track [GQ5] on In2.Cu, length 1.8218 mm
+    @(70.0500 mm, 210.8000 mm): Track [GQ5] on In2.Cu, length 1.2519 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(152.3581 mm, 110.6400 mm): Track [G7] on B.Cu, length 38.2381 mm
+    @(102.0675 mm, 79.1850 mm): Pad 1 [G7] of U802 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(44.4600 mm, 108.4800 mm): PTH pad 3 [BYP0] of K702
+    @(49.5400 mm, 108.4800 mm): PTH pad 10 [BYP0] of K702
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(54.2100 mm, 118.2300 mm): Track [AT_OUT] on In2.Cu, length 2.3700 mm
+    @(59.1686 mm, 121.8586 mm): Track [AT_OUT] on In2.Cu, length 1.7799 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(51.6700 mm, 124.9500 mm): PTH pad 2 [PA2] of D702
+    @(55.3700 mm, 124.9500 mm): PTH pad 1 [PA2] of D703
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(62.9900 mm, 124.9500 mm): PTH pad 2 [PA3] of D703
+    @(66.6900 mm, 124.9500 mm): PTH pad 1 [PA3] of D704
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(85.6300 mm, 129.0500 mm): Track [CLS] on In2.Cu, length 1.2519 mm
+    @(89.3300 mm, 129.3000 mm): PTH pad 1 [CLS] of R728
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(44.4600 mm, 56.4800 mm): PTH pad 3 [BYP1] of K703
+    @(49.5400 mm, 56.4800 mm): PTH pad 10 [BYP1] of K703
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(80.6500 mm, 51.5500 mm): PTH pad 1 [S1] of L705
+    @(65.6500 mm, 57.1500 mm): Track [S1] on In2.Cu, length 7.9196 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(65.7600 mm, 73.5800 mm): PTH pad 3 [BYP2] of K704
+    @(70.8400 mm, 73.5800 mm): PTH pad 10 [BYP2] of K704
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(123.3675 mm, 45.8075 mm): Track [F2] on In2.Cu, length 1.7784 mm
+    @(118.4100 mm, 44.9000 mm): PTH pad 2 [F2] of L701
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(138.4700 mm, 44.9000 mm): PTH pad 2 [F3] of L702
+    @(143.4756 mm, 43.2444 mm): Track [F3] on In2.Cu, length 1.8464 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(104.5500 mm, 49.9500 mm): PTH pad 2 [CFD] of C707
+    @(108.7000 mm, 49.9000 mm): PTH pad 1 [CFD] of R756
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(119.9800 mm, 141.0800 mm): PTH pad 1 [VLGF] of Q801
+    @(115.8700 mm, 139.6000 mm): Track [VLGF] on F.Cu, length 1.4519 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(120.4600 mm, 71.5500 mm): PTH pad 1 [VLGF] of C837
+    @(116.0600 mm, 72.1970 mm): Track [VLGF] on In2.Cu, length 0.5630 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(110.0100 mm, 79.9600 mm): Track [VLGF] on F.Cu, length 8.5560 mm
+    @(102.0675 mm, 81.1350 mm): Pad 4 [VLGF] of U802 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(115.8700 mm, 139.6000 mm): Track [VLGF] on F.Cu, length 1.4519 mm
+    @(109.7200 mm, 148.7800 mm): Track [VLGF] on In2.Cu, length 7.3115 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(112.5330 mm, 101.6889 mm): Track [VLGF] on In2.Cu, length 1.8759 mm
+    @(110.0100 mm, 79.9600 mm): Track [VLGF] on F.Cu, length 8.5560 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(130.8900 mm, 79.9100 mm): PTH pad 2 [VLGF] of R842
+    @(158.8075 mm, 72.7250 mm): Pad 4 [VLGF] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(158.8075 mm, 70.7750 mm): Pad 1 [TRIPN] of U801 on F.Cu
+    @(145.3100 mm, 86.0000 mm): PTH pad 1 [TRIPN] of D822
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(155.7040 mm, 82.6841 mm): Track [VTHA] on B.Cu, length 3.9232 mm
+    @(158.8075 mm, 71.4250 mm): Pad 2 [VTHA] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(142.2100 mm, 79.9100 mm): PTH pad 2 [OVSF] of R829
+    @(145.9100 mm, 79.9600 mm): PTH pad 1 [OVSF] of C832
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(145.9100 mm, 79.9600 mm): PTH pad 1 [OVSF] of C832
+    @(158.8075 mm, 72.0750 mm): Pad 3 [OVSF] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(148.8300 mm, 92.8500 mm): Track [BH] on B.Cu, length 1.2519 mm
+    @(163.0325 mm, 71.4250 mm): Pad 7 [BH] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(160.1500 mm, 92.8500 mm): PTH pad 2 [THR] of R844
+    @(163.0325 mm, 72.0750 mm): Pad 6 [THR] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(102.0675 mm, 79.8350 mm): Pad 2 [THR] of U802 on F.Cu
+    @(103.3030 mm, 101.8470 mm): Track [THR] on F.Cu, length 1.7720 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(113.3700 mm, 103.1500 mm): Track [THR] on F.Cu, length 1.8427 mm
+    @(160.1500 mm, 92.8500 mm): PTH pad 2 [THR] of R844
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(137.5100 mm, 92.8500 mm): Track [BP] on F.Cu, length 0.0317 mm
+    @(163.0325 mm, 72.7250 mm): Pad 5 [BP] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(106.2925 mm, 79.8350 mm): Pad 7 [GATE] of U802 on F.Cu
+    @(102.0675 mm, 80.4850 mm): Pad 3 [GATE] of U802 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(106.2925 mm, 79.8350 mm): Pad 7 [GATE] of U802 on F.Cu
+    @(127.1900 mm, 103.1000 mm): Track [GATE] on In2.Cu, length 1.2519 mm
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(131.1635 mm, 106.5265 mm): Track [UVS] on In2.Cu, length 1.8010 mm
+    @(126.1900 mm, 107.8000 mm): PTH pad 2 [UVS] of R848
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(106.2925 mm, 80.4850 mm): Pad 6 [UVS] of U802 on F.Cu
+    @(126.1900 mm, 107.8000 mm): PTH pad 2 [UVS] of R848
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(106.2925 mm, 81.1350 mm): Pad 5 [VUVR] of U802 on F.Cu
+    @(148.8300 mm, 107.8000 mm): PTH pad 2 [VUVR] of R850
+[unconnected_items]: Missing connection between items
+    Local override; Severity: error
+    @(117.9981 mm, 139.8781 mm): Track [MB] on In2.Cu, length 6.5451 mm
+    @(109.6700 mm, 135.2500 mm): Track [MB] on In2.Cu, length 1.2519 mm
+
+** Found 0 Footprint errors **
+
+** End of Report **

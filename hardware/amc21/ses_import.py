@@ -20,7 +20,7 @@ def import_ses(board, path):
         name = net[1].strip('"'); ni = board.FindNet(name)
         for w in find(net, "wire"):
             p = find(w, "path")[0]
-            layer = pcbnew.F_Cu if p[1] == "F.Cu" else pcbnew.B_Cu
+            layer = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu, "In1.Cu": pcbnew.In1_Cu, "In2.Cu": pcbnew.In2_Cu}[p[1]]      # inner layers: 4-layer E.4 board
             width = mm(p[2]); xy = [float(v) for v in p[3:] if not isinstance(v, list)]
             pts = [(xy[i], xy[i + 1]) for i in range(0, len(xy), 2)]
             for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
