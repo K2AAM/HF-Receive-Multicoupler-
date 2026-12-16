@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "amc21")(type "KiCad")(uri "${KIPRJMOD}/../../amc21/amc21.pretty")(options "")(descr "AMC-21 project footprints"))
+)

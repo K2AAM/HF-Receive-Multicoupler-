@@ -1,0 +1,13 @@
+** Drc report for cpn_cal.kicad_pcb **
+** Created on 2026-12-16T13:03:20-0500 **
+
+** Found 1 DRC violations **
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(25.0000 mm, 90.0000 mm): Track [REF1] on F.Cu, length 15.0000 mm
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

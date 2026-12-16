@@ -1,0 +1,385 @@
+{
+ "doc": "Would the 47-ohm push-pull base stoppers (found during E.4-M modular work) benefit the MONOLITHIC E.4 (branch amc21-revE4)?\nSIMULATION ONLY, estimated parasitics; the monolithic branch is NOT modified - this script builds the exact E.4 netlist\n(mod2_e4m.mod_net with _opt=None reproduces tmc2.net, the E.4 basis) and adds RSPP where asked.\n\nFor OPT and REF, with and without RSPP = 47 ohm (and 22 ohm):\n  perf : gain 7 / 30 MHz, flatness 1-30 MHz for typical / limits / fast 2N3866 sets, NF 1 / 7 / 30 MHz (typical)\n  stab : nine-jack scaled-norm screen 30-300 MHz, no-FE basis (as E.4 section 24), slow-corner (limits) transistors, nominal tolerances\n         and the low-tolerance corner (R112 198, stoppers 95, T1 leakage -30 %, chokes -20 %), 25 C and 60 C.\n",
+ "perf": [
+  {
+   "base": "OPT",
+   "RSPP": null,
+   "typical": {
+    "flat": 0.135,
+    "g7": 2.14,
+    "g30": 2.24,
+    "s11": -14.9
+   },
+   "nf": [
+    12.08,
+    12.18,
+    13.79
+   ],
+   "limits": {
+    "flat": 0.231,
+    "g7": 2.15,
+    "g30": 2.34,
+    "s11": -15.0
+   },
+   "fast": {
+    "flat": 0.094,
+    "g7": 2.14,
+    "g30": 2.04,
+    "s11": -14.8
+   }
+  },
+  {
+   "base": "OPT",
+   "RSPP": 22.0,
+   "typical": {
+    "flat": 0.148,
+    "g7": 2.14,
+    "g30": 2.24,
+    "s11": -14.9
+   },
+   "nf": [
+    12.13,
+    12.23,
+    13.85
+   ],
+   "limits": {
+    "flat": 0.264,
+    "g7": 2.14,
+    "g30": 2.36,
+    "s11": -15.0
+   },
+   "fast": {
+    "flat": 0.108,
+    "g7": 2.13,
+    "g30": 2.02,
+    "s11": -14.7
+   }
+  },
+  {
+   "base": "OPT",
+   "RSPP": 47.0,
+   "typical": {
+    "flat": 0.156,
+    "g7": 2.13,
+    "g30": 2.25,
+    "s11": -14.8
+   },
+   "nf": [
+    12.2,
+    12.31,
+    13.92
+   ],
+   "limits": {
+    "flat": 0.296,
+    "g7": 2.14,
+    "g30": 2.39,
+    "s11": -14.9
+   },
+   "fast": {
+    "flat": 0.132,
+    "g7": 2.12,
+    "g30": 1.99,
+    "s11": -14.7
+   }
+  },
+  {
+   "base": "REF",
+   "RSPP": null,
+   "typical": {
+    "flat": 0.04,
+    "g7": 2.2,
+    "g30": 2.17,
+    "s11": -13.5
+   },
+   "nf": [
+    12.23,
+    12.33,
+    13.72
+   ],
+   "limits": {
+    "flat": 0.053,
+    "g7": 2.2,
+    "g30": 2.24,
+    "s11": -13.5
+   },
+   "fast": {
+    "flat": 0.203,
+    "g7": 2.19,
+    "g30": 1.99,
+    "s11": -13.5
+   }
+  },
+  {
+   "base": "REF",
+   "RSPP": 22.0,
+   "typical": {
+    "flat": 0.032,
+    "g7": 2.19,
+    "g30": 2.18,
+    "s11": -13.5
+   },
+   "nf": [
+    12.29,
+    12.38,
+    13.78
+   ],
+   "limits": {
+    "flat": 0.085,
+    "g7": 2.19,
+    "g30": 2.27,
+    "s11": -13.5
+   },
+   "fast": {
+    "flat": 0.217,
+    "g7": 2.19,
+    "g30": 1.97,
+    "s11": -13.5
+   }
+  },
+  {
+   "base": "REF",
+   "RSPP": 47.0,
+   "typical": {
+    "flat": 0.027,
+    "g7": 2.19,
+    "g30": 2.18,
+    "s11": -13.5
+   },
+   "nf": [
+    12.35,
+    12.45,
+    13.87
+   ],
+   "limits": {
+    "flat": 0.116,
+    "g7": 2.19,
+    "g30": 2.29,
+    "s11": -13.5
+   },
+   "fast": {
+    "flat": 0.239,
+    "g7": 2.18,
+    "g30": 1.94,
+    "s11": -13.5
+   }
+  }
+ ],
+ "stab": [
+  {
+   "base": "OPT",
+   "RSPP": null,
+   "corner": "nominal",
+   "temp": 25,
+   "screen": 0.9795,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "OPT",
+   "RSPP": null,
+   "corner": "nominal",
+   "temp": 60,
+   "screen": 0.9795,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "OPT",
+   "RSPP": null,
+   "corner": "low",
+   "temp": 25,
+   "screen": 0.9907,
+   "f_MHz": 89.0,
+   "above1": 0
+  },
+  {
+   "base": "OPT",
+   "RSPP": null,
+   "corner": "low",
+   "temp": 60,
+   "screen": 1.0012,
+   "f_MHz": 88.0,
+   "above1": 4
+  },
+  {
+   "base": "OPT",
+   "RSPP": 22.0,
+   "corner": "nominal",
+   "temp": 25,
+   "screen": 0.9797,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "OPT",
+   "RSPP": 22.0,
+   "corner": "nominal",
+   "temp": 60,
+   "screen": 0.9796,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "OPT",
+   "RSPP": 22.0,
+   "corner": "low",
+   "temp": 25,
+   "screen": 0.9613,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "OPT",
+   "RSPP": 22.0,
+   "corner": "low",
+   "temp": 60,
+   "screen": 0.9679,
+   "f_MHz": 86.0,
+   "above1": 0
+  },
+  {
+   "base": "OPT",
+   "RSPP": 47.0,
+   "corner": "nominal",
+   "temp": 25,
+   "screen": 0.9799,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "OPT",
+   "RSPP": 47.0,
+   "corner": "nominal",
+   "temp": 60,
+   "screen": 0.9798,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "OPT",
+   "RSPP": 47.0,
+   "corner": "low",
+   "temp": 25,
+   "screen": 0.9617,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "OPT",
+   "RSPP": 47.0,
+   "corner": "low",
+   "temp": 60,
+   "screen": 0.9616,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": null,
+   "corner": "nominal",
+   "temp": 25,
+   "screen": 0.9221,
+   "f_MHz": 89.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": null,
+   "corner": "nominal",
+   "temp": 60,
+   "screen": 0.9308,
+   "f_MHz": 87.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": null,
+   "corner": "low",
+   "temp": 25,
+   "screen": 0.9554,
+   "f_MHz": 89.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": null,
+   "corner": "low",
+   "temp": 60,
+   "screen": 0.9651,
+   "f_MHz": 88.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": 22.0,
+   "corner": "nominal",
+   "temp": 25,
+   "screen": 0.9165,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": 22.0,
+   "corner": "nominal",
+   "temp": 60,
+   "screen": 0.9163,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": 22.0,
+   "corner": "low",
+   "temp": 25,
+   "screen": 0.9221,
+   "f_MHz": 88.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": 22.0,
+   "corner": "low",
+   "temp": 60,
+   "screen": 0.9313,
+   "f_MHz": 87.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": 47.0,
+   "corner": "nominal",
+   "temp": 25,
+   "screen": 0.917,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": 47.0,
+   "corner": "nominal",
+   "temp": 60,
+   "screen": 0.9168,
+   "f_MHz": 300.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": 47.0,
+   "corner": "low",
+   "temp": 25,
+   "screen": 0.8863,
+   "f_MHz": 86.0,
+   "above1": 0
+  },
+  {
+   "base": "REF",
+   "RSPP": 47.0,
+   "corner": "low",
+   "temp": 60,
+   "screen": 0.8948,
+   "f_MHz": 84.0,
+   "above1": 0
+  }
+ ]
+}

@@ -55,6 +55,71 @@ generator (50 Ω) ── 6 dB pad ── SMA ──┬── 23.5 Ω (2 × 47 Ω
   transfer at the DA slot, simulation). For two-tone tests, set the fixture so the BUS pin sees the same voltage as 0 dBm tones at the
   instrument input would produce.
 
+### 2a. Optional frequency-dependent source fixture (MF-DA-FD), accepted configuration
+
+Derivation: simulation, `sim/tmc/fixture_fd_e4m.py`, `results_fixture_fd_e4m.json`. Nothing built or measured. The simple resistive
+MF-DA above is kept; this is the optional equivalent requested by the owner.
+
+**Source a DA-02 sees at its connector.** Accepted configuration: 8 HP pitch, 47 Ω push-pull stoppers, type 2C, PA-01 on BP-01,
+other three cards fitted, antenna jack in 50 Ω.
+
+| Slot | Z at 1 MHz | Z at 30 MHz | Z at 50 MHz | Fit: R / series L / series C |
+| --- | --- | --- | --- | --- |
+| OPT outer (1) | 16.2 + j0.1 Ω | 15.8 + j7.1 | 17.5 + j14.9 | 16.2 Ω / 39.9 nH / 2.49 µF |
+| OPT inner (2) | 16.2 + j0.0 | 15.8 + j4.7 | 17.3 + j11.0 | 16.2 / 27.6 nH / 2.49 µF |
+| REF outer (1) | 16.2 − j1.4 | 16.0 + j6.9 | 17.6 + j13.8 | 16.2 / 38.2 nH / 0.127 µF |
+| REF inner (2) | 16.2 − j1.5 | 16.0 + j4.5 | 17.5 + j9.9 | 16.2 / 25.8 nH / 0.127 µF |
+
+At 10 kHz the REF source is 71 − j107 Ω: the TMC 0.1 µF coupling plus the PA's own low-frequency behaviour.
+
+**Network** (all on the fixture PCB of MF-DA, same type 2C female and BUS pin):
+
+```
+generator EMF, 50 Ω ── SMA ──┬── R1 17.4 Ω 1 % 0805 to ground          Thevenin: 50 || 17.4 + 3.3 = 16.2 Ω
+                             └── R2 3.3 Ω ── L1 ── C1 ── BUS pin b4    Voc = −11.8 dB re the generator EMF
+L1 (0 Ω-link-selectable pair):  36 nH Coilcraft 0805CS-360XJLC (outer-slot equivalent)  /  27 nH 0805CS-270XJLC (OPT inner)
+                                22 nH 0805CS-220XJLC (REF inner)
+C1:  2.2 µF film (OPT: WIMA MKS2 class)  /  0.1 µF film (REF)  — the population's own coupling value
+monitor: as MF-DA (high-impedance probe point at b4)
+```
+
+**Agreement with the simulated source** (|Z_fixture − Z_source|, 0.1–50 MHz; fixture strays estimated at 1.5 pF and 3 nH):
+
+| Variant | FD fixture: max error | FD fixture: error at 30 MHz | Resistive MF-DA: max error | Resistive MF-DA: error at 30 MHz |
+| --- | --- | --- | --- | --- |
+| OPT outer (36 nH) | 2.9 Ω | 0.5 Ω | 14.2 Ω | 6.6 Ω |
+| OPT inner (27 nH) | 1.9 | 1.0 | 10.2 | 4.2 |
+| REF outer (36 nH) | 2.1 | 0.5 | 14.8 | 6.4 |
+| REF inner (22 nH) | 2.5 | 0.3 | 14.8 | 4.0 |
+
+Below 100 kHz the REF source is not reproduced (76 Ω error at 10 kHz). Use the MF-BP fixture for REF work under 100 kHz.
+
+**BOM.**
+
+| Ref | Part | Qty |
+| --- | --- | --- |
+| R1 | 17.4 Ω 1 % 0805 thin film (e.g. Yageo RT0805FRE0717R4L; candidate) | 1 |
+| R2 | 3.3 Ω 1 % 0805 | 1 |
+| L1a / L1b / L1c | Coilcraft 0805CS-360XJLC, -270XJLC, -220XJLC (fit one; candidates) | 1 each |
+| C1 | 2.2 µF film (OPT) or 0.1 µF film (REF), 63 V, 5 mm | 1 |
+| Links | 0 Ω 0805, for selecting L1 | 3 |
+
+The connector and SMA are as MF-DA.
+
+**Calibration standards and the expected response of the bare fixture** (before a card is fitted). VNA port 1 at the generator SMA,
+port 2 at b4 through a mating type 2C-to-SMA adapter from CPN-01, calibrated at both SMA planes.
+
+| f | S21, OPT (36 nH) | S11, OPT | S21, REF |
+| --- | --- | --- | --- |
+| 10 kHz | −8.23 dB, +6° | −4.68 dB | −16.5 dB, +67° |
+| 100 kHz | −8.18 dB, +1° | −4.67 dB | −8.43 dB, +14° |
+| 1 / 7 MHz | −8.18 dB, 0 / −2° | −4.67 dB | −8.18 dB |
+| 30 MHz | −8.22 dB, −7° | −4.68 dB | −8.22 dB, −7° |
+| 50 MHz | −8.30 dB, −11° | −4.70 dB | −8.30 dB, −11° |
+
+A difference of more than 0.1 dB or 2° from this (after the CPN-01 adapter is de-embedded) means the fixture strays differ from the
+estimate; measure L1's real value in place.
+
 ## 3. BP-01 + PA-01 fixture (MF-BP)
 
 PA-01 is part of BP-01, so the preamplifier is characterised on the backplane itself, with **dummy load cards** in the DA slots.

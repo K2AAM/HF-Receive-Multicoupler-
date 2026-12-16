@@ -58,11 +58,17 @@ The tag `amc21-revE4-design-baseline` stays **pending for the owner** (owner's i
 | M6 Connector / backplane VNA characterisation fixture and module test fixtures with derived impedances (DA source 15.9 Ω, not 12 Ω) | Done (design description) | `amc21-revE4M-fixtures.md`, `sim/tmc/fixture_z_e4m.py` |
 | Supplemental: bench procedures for the owner's equipment, B&K 1652 limits, transformer-splitter comparison (not adopted: no demonstrated advantage) | Done (procedures / analysis) | `amc21-revE4M-bench-procedures.md` |
 | M2b Enclosure / card-cage selection for manufacturability (europacPRO concept A recommended; Hammond, surplus, ratiopacPRO, Protocase compared), preliminary 3D assembly STEP and custom-part DXF/STEP/PDF | **Done (concept; EST dimensions to verify before outlines are frozen)** | `amc21-revE4M-enclosure.md`, `hardware/amc21m/mech/` |
-| M7 Module schematics (FE-01, DA-02, CTRL-01, PSU-01), BP-01 schematic including PA-01; ERC per sheet | **Not started** | — |
+| M7 Module schematics (FE-01, DA-02, CTRL-01, PSU-01), BP-01 schematic including PA-01; ERC per sheet | **DA-02 stage 1 done (ERC 0 / 0); others not started** | `amc21-revE4M-da02.md`, `hardware/amc21m/da02/` |
 | M8 BP-01 and module PCB layouts; DRC per PCB; RF layout review | Not started | — |
 | M9 REF / OPT BOMs per module, complete instrument cost, spare DA-02 cost, comparison with E.4 | Not started (connector cost only, in `amc21-revE4M-connectors.md`) | — |
-| M10 2- and 4-output modular simulation; full-system evaluation with the as-laid-out geometry | Not started | — |
+| M10 2- and 4-output modular simulation; full-system evaluation with the as-laid-out geometry | **2 / 4 / 8 outputs done at 6 HP and at the accepted 8 HP + 47 Ω configuration; tolerance Monte Carlo done (simulation)**; as-laid-out evaluation waits for layouts | `amc21-revE4M-stability.md` sections 2 and 4 |
 | M11 E.4-M commissioning procedure and readiness assessment | Not started | — |
+
+| Stability campaign, damping options (47 Ω push-pull stoppers), 8 HP accepted (owner 12:40) with tolerance analysis | Done (simulation). OPT flatness objective not supported at limit transistors: owner decision | `amc21-revE4M-stability.md` |
+| Connector coupon CPN-01: three boards, DRC, SV4401A resolution analysis, review-only package | Done (NOT RELEASED, not ordered) | `amc21-revE4M-coupon.md`, `hardware/amc21m/coupon/` |
+| Mechanical cost reduction, two BOMs, TO-39 verification, transformer coupling, drilling templates A4 + Letter | Done (concept / arithmetic) | `amc21-revE4M-mech-costdown.md` |
+| E.4 push-pull stopper comparison (E.4 not modified); E.4 R112 BOM discrepancy found | Done (simulation / review) | `amc21-revE4M-e4-pp-stoppers.md` |
+| **Temporary development hold** (owner, 12:40: build and validate E.4 first) | **In force** | `amc21-revE4M-open-issues-hold.md` |
 
 ## 5. E.4-M documents
 
@@ -75,5 +81,11 @@ The tag `amc21-revE4-design-baseline` stays **pending for the owner** (owner's i
 - `amc21-revE4M-selector.md` (revision 2) — FILTER rotary: exact Grayhill part, transitions with the relay topology.
 - `amc21-revE4M-bench-procedures.md` — two-tone IIP2 / IIP3, residual IM, generator isolation, gain / compression / isolation, module
   characterisation, B&K 1652 consequences, transformer-splitter comparison.
+- `amc21-revE4M-stability.md` — stability campaign, damping, accepted 8 HP configuration, tolerance Monte Carlo.
+- `amc21-revE4M-enclosure.md`, `amc21-revE4M-mech-costdown.md` — card cage selection; cost reduction, BOMs, thermal, coupling.
+- `amc21-revE4M-coupon.md` — CPN-01 connector characterisation coupon.
+- `amc21-revE4M-da02.md` — DA-02 schematic stage 1.
+- `amc21-revE4M-e4-pp-stoppers.md` — stoppers for the monolithic E.4 (comparison only) and the R112 discrepancy.
+- `amc21-revE4M-open-issues-hold.md` — open issues and the development hold.
 - `hardware/amc21m/amc21m_panels_concept.pdf` — 2U and 3U front and rear panel concept drawings (revision 2). The AMC-21B photograph was
   used only as a style reference and is not stored in the repository.

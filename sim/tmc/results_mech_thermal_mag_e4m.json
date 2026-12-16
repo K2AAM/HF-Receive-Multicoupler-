@@ -1,8 +1,15 @@
 {
  "inputs": {
   "2N3866 theta_JC": [
-   35.0,
-   "K/W, arithmetic from the commonly published 5 W at Tc 25 C / Tj 200 C rating - CONFIRM on the chosen maker's data sheet"
+   [
+    35.0,
+    60.0
+   ],
+   "K/W PUB: 35 (Central Semiconductor, Comset); 60 (Microsemi T4-LDS-0175, MIL-PRF-19500/398 class); Philips Rth j-mb 50. Both bounds evaluated"
+  ],
+  "low-temperature-rise correction of catalogue R_sa": [
+   1.3,
+   "EST: catalogue natural-convection figures are quoted at a large rise (Boyd: 75 C for 3230 series); at a 15-30 C rise the effective R_sa is higher, about (75/25)^0.25 = 1.3"
   ],
   "P per device REF / OPT": [
    [
@@ -37,122 +44,220 @@
  "thermal": [
   {
    "slot": "6 HP",
-   "sink": "Boyd 578305B00000G (press fit, 19.05 x 21.08 mm, 10.0 mm fins)",
+   "sink": "Boyd 578305B00000G (snap-on, 19.05 mm tall x 21.08 x 10.03 mm, ID 8.03 mm)",
    "cond": "shaded",
-   "tj_REF": 125,
-   "tj_OPT": 95
+   "tj_REF_jc35_cat": 125,
+   "tj_OPT_jc35_cat": 95,
+   "tj_REF_jc35_lowdT": 136,
+   "tj_OPT_jc35_lowdT": 102,
+   "tj_REF_jc60_cat": 146,
+   "tj_OPT_jc60_cat": 109,
+   "tj_REF_jc60_lowdT": 157,
+   "tj_OPT_jc60_lowdT": 116
   },
   {
    "slot": "6 HP",
-   "sink": "Boyd 578305B00000G (press fit, 19.05 x 21.08 mm, 10.0 mm fins)",
+   "sink": "Boyd 578305B00000G (snap-on, 19.05 mm tall x 21.08 x 10.03 mm, ID 8.03 mm)",
    "cond": "free",
-   "tj_REF": 117,
-   "tj_OPT": 89
+   "tj_REF_jc35_cat": 117,
+   "tj_OPT_jc35_cat": 89,
+   "tj_REF_jc35_lowdT": 128,
+   "tj_OPT_jc35_lowdT": 96,
+   "tj_REF_jc60_cat": 138,
+   "tj_OPT_jc60_cat": 103,
+   "tj_REF_jc60_lowdT": 149,
+   "tj_OPT_jc60_lowdT": 110
   },
   {
    "slot": "6 HP",
    "sink": "Boyd 321527B00000G (threaded coupling, 19.05 mm OD, 7.4 mm)",
    "cond": "shaded",
-   "tj_REF": 125,
-   "tj_OPT": 95
+   "tj_REF_jc35_cat": 125,
+   "tj_OPT_jc35_cat": 95,
+   "tj_REF_jc35_lowdT": 136,
+   "tj_OPT_jc35_lowdT": 102,
+   "tj_REF_jc60_cat": 146,
+   "tj_OPT_jc60_cat": 109,
+   "tj_REF_jc60_lowdT": 157,
+   "tj_OPT_jc60_lowdT": 116
   },
   {
    "slot": "6 HP",
    "sink": "Boyd 321527B00000G (threaded coupling, 19.05 mm OD, 7.4 mm)",
    "cond": "free",
-   "tj_REF": 117,
-   "tj_OPT": 89
+   "tj_REF_jc35_cat": 117,
+   "tj_OPT_jc35_cat": 89,
+   "tj_REF_jc35_lowdT": 128,
+   "tj_OPT_jc35_lowdT": 96,
+   "tj_REF_jc60_cat": 138,
+   "tj_OPT_jc60_cat": 103,
+   "tj_REF_jc60_lowdT": 149,
+   "tj_OPT_jc60_lowdT": 110
   },
   {
    "slot": "6 HP",
    "sink": "Boyd 326005B00000G (press fit, 12.7 mm OD, 9.5 mm)",
    "cond": "shaded",
-   "tj_REF": 148,
-   "tj_OPT": 110
+   "tj_REF_jc35_cat": 148,
+   "tj_OPT_jc35_cat": 110,
+   "tj_REF_jc35_lowdT": 166,
+   "tj_OPT_jc35_lowdT": 121,
+   "tj_REF_jc60_cat": 169,
+   "tj_OPT_jc60_cat": 123,
+   "tj_REF_jc60_lowdT": 187,
+   "tj_OPT_jc60_lowdT": 134
   },
   {
    "slot": "6 HP",
    "sink": "Boyd 326005B00000G (press fit, 12.7 mm OD, 9.5 mm)",
    "cond": "free",
-   "tj_REF": 140,
-   "tj_OPT": 104
+   "tj_REF_jc35_cat": 140,
+   "tj_OPT_jc35_cat": 104,
+   "tj_REF_jc35_lowdT": 158,
+   "tj_OPT_jc35_lowdT": 115,
+   "tj_REF_jc60_cat": 161,
+   "tj_OPT_jc60_cat": 117,
+   "tj_REF_jc60_lowdT": 179,
+   "tj_OPT_jc60_lowdT": 128
   },
   {
    "slot": "6 HP",
    "sink": "Boyd 325705B00000G (push-on, 12.7 mm OD, 6.35 mm)",
    "cond": "shaded",
-   "tj_REF": 151,
-   "tj_OPT": 112
+   "tj_REF_jc35_cat": 151,
+   "tj_OPT_jc35_cat": 112,
+   "tj_REF_jc35_lowdT": 170,
+   "tj_OPT_jc35_lowdT": 124,
+   "tj_REF_jc60_cat": 172,
+   "tj_OPT_jc60_cat": 125,
+   "tj_REF_jc60_lowdT": 191,
+   "tj_OPT_jc60_lowdT": 137
   },
   {
    "slot": "6 HP",
    "sink": "Boyd 325705B00000G (push-on, 12.7 mm OD, 6.35 mm)",
    "cond": "free",
-   "tj_REF": 143,
-   "tj_OPT": 106
+   "tj_REF_jc35_cat": 143,
+   "tj_OPT_jc35_cat": 106,
+   "tj_REF_jc35_lowdT": 162,
+   "tj_OPT_jc35_lowdT": 118,
+   "tj_REF_jc60_cat": 164,
+   "tj_OPT_jc60_cat": 119,
+   "tj_REF_jc60_lowdT": 183,
+   "tj_OPT_jc60_lowdT": 131
   },
   {
    "slot": "8 HP",
-   "sink": "Boyd 578305B00000G (press fit, 19.05 x 21.08 mm, 10.0 mm fins)",
+   "sink": "Boyd 578305B00000G (snap-on, 19.05 mm tall x 21.08 x 10.03 mm, ID 8.03 mm)",
    "cond": "shaded",
-   "tj_REF": 120,
-   "tj_OPT": 93
+   "tj_REF_jc35_cat": 120,
+   "tj_OPT_jc35_cat": 93,
+   "tj_REF_jc35_lowdT": 130,
+   "tj_OPT_jc35_lowdT": 99,
+   "tj_REF_jc60_cat": 141,
+   "tj_OPT_jc60_cat": 106,
+   "tj_REF_jc60_lowdT": 151,
+   "tj_OPT_jc60_lowdT": 112
   },
   {
    "slot": "8 HP",
-   "sink": "Boyd 578305B00000G (press fit, 19.05 x 21.08 mm, 10.0 mm fins)",
+   "sink": "Boyd 578305B00000G (snap-on, 19.05 mm tall x 21.08 x 10.03 mm, ID 8.03 mm)",
    "cond": "free",
-   "tj_REF": 112,
-   "tj_OPT": 87
+   "tj_REF_jc35_cat": 112,
+   "tj_OPT_jc35_cat": 87,
+   "tj_REF_jc35_lowdT": 122,
+   "tj_OPT_jc35_lowdT": 93,
+   "tj_REF_jc60_cat": 133,
+   "tj_OPT_jc60_cat": 100,
+   "tj_REF_jc60_lowdT": 143,
+   "tj_OPT_jc60_lowdT": 106
   },
   {
    "slot": "8 HP",
    "sink": "Boyd 321527B00000G (threaded coupling, 19.05 mm OD, 7.4 mm)",
    "cond": "shaded",
-   "tj_REF": 120,
-   "tj_OPT": 93
+   "tj_REF_jc35_cat": 120,
+   "tj_OPT_jc35_cat": 93,
+   "tj_REF_jc35_lowdT": 130,
+   "tj_OPT_jc35_lowdT": 99,
+   "tj_REF_jc60_cat": 141,
+   "tj_OPT_jc60_cat": 106,
+   "tj_REF_jc60_lowdT": 151,
+   "tj_OPT_jc60_lowdT": 112
   },
   {
    "slot": "8 HP",
    "sink": "Boyd 321527B00000G (threaded coupling, 19.05 mm OD, 7.4 mm)",
    "cond": "free",
-   "tj_REF": 112,
-   "tj_OPT": 87
+   "tj_REF_jc35_cat": 112,
+   "tj_OPT_jc35_cat": 87,
+   "tj_REF_jc35_lowdT": 122,
+   "tj_OPT_jc35_lowdT": 93,
+   "tj_REF_jc60_cat": 133,
+   "tj_OPT_jc60_cat": 100,
+   "tj_REF_jc60_lowdT": 143,
+   "tj_OPT_jc60_lowdT": 106
   },
   {
    "slot": "8 HP",
    "sink": "Boyd 326005B00000G (press fit, 12.7 mm OD, 9.5 mm)",
    "cond": "shaded",
-   "tj_REF": 141,
-   "tj_OPT": 105
+   "tj_REF_jc35_cat": 141,
+   "tj_OPT_jc35_cat": 105,
+   "tj_REF_jc35_lowdT": 156,
+   "tj_OPT_jc35_lowdT": 115,
+   "tj_REF_jc60_cat": 162,
+   "tj_OPT_jc60_cat": 119,
+   "tj_REF_jc60_lowdT": 177,
+   "tj_OPT_jc60_lowdT": 129
   },
   {
    "slot": "8 HP",
    "sink": "Boyd 326005B00000G (press fit, 12.7 mm OD, 9.5 mm)",
    "cond": "free",
-   "tj_REF": 133,
-   "tj_OPT": 99
+   "tj_REF_jc35_cat": 133,
+   "tj_OPT_jc35_cat": 99,
+   "tj_REF_jc35_lowdT": 148,
+   "tj_OPT_jc35_lowdT": 109,
+   "tj_REF_jc60_cat": 154,
+   "tj_OPT_jc60_cat": 113,
+   "tj_REF_jc60_lowdT": 169,
+   "tj_OPT_jc60_lowdT": 123
   },
   {
    "slot": "8 HP",
    "sink": "Boyd 325705B00000G (push-on, 12.7 mm OD, 6.35 mm)",
    "cond": "shaded",
-   "tj_REF": 143,
-   "tj_OPT": 107
+   "tj_REF_jc35_cat": 143,
+   "tj_OPT_jc35_cat": 107,
+   "tj_REF_jc35_lowdT": 160,
+   "tj_OPT_jc35_lowdT": 118,
+   "tj_REF_jc60_cat": 164,
+   "tj_OPT_jc60_cat": 120,
+   "tj_REF_jc60_lowdT": 181,
+   "tj_OPT_jc60_lowdT": 131
   },
   {
    "slot": "8 HP",
    "sink": "Boyd 325705B00000G (push-on, 12.7 mm OD, 6.35 mm)",
    "cond": "free",
-   "tj_REF": 135,
-   "tj_OPT": 101
+   "tj_REF_jc35_cat": 135,
+   "tj_OPT_jc35_cat": 101,
+   "tj_REF_jc35_lowdT": 152,
+   "tj_OPT_jc35_lowdT": 112,
+   "tj_REF_jc60_cat": 156,
+   "tj_OPT_jc60_cat": 114,
+   "tj_REF_jc60_lowdT": 173,
+   "tj_OPT_jc60_lowdT": 125
   },
   {
    "slot": "6/8 HP",
    "sink": "two-can clamp block to the rear plate (thermal_e4m.py)",
    "cond": "shaded",
-   "tj_REF": 94,
-   "tj_OPT": 76
+   "tj_REF_jc35": 94,
+   "tj_OPT_jc35": 76,
+   "tj_REF_jc60": 115,
+   "tj_OPT_jc60": 89
   }
  ],
  "magnetic": {

@@ -219,8 +219,9 @@ def assembly():
         if name.startswith("DA"):
             for zz in (85, 50):
                 A.add(cyl_y((x0 + x1)/2, zz, 9.5, Y_REAR - 22, Y_REAR), name=f"bnc_s{k}_{zz}", color=al)
-            for j, zz in enumerate((40, 75)):     # Boyd 578305B00000G-class push-on TO-39 heatsink envelope: 19.05 x 21.08 x 10.03 mm fin height (PUB)
-                A.add(box(xp - CARD_T - 10.0 - 5.0, xp - CARD_T, Y_REAR - 70, Y_REAR - 70 + 19.05, zz, zz + 21.08), name=f"to39_heatsink_s{k}_{j}", color=blk)
+            for j, zz in enumerate((40, 75)):     # Boyd 578305B00000G snap-on (PUB: 19.05 mm tall along the can axis, 21.08 x 10.03 mm footprint, ID 8.03 mm)
+                # TO-39 standing on the card: seated height ~3 mm (EST) + 19.05 mm sink -> ~22.5 mm from the card surface
+                A.add(box(xp - CARD_T - 22.5, xp - CARD_T - 3.0, Y_REAR - 70, Y_REAR - 70 + 10.03, zz, zz + 21.08), name=f"to39_heatsink_s{k}_{j}", color=blk)
         if name.startswith("FE"):
             for zz in (85, 50): A.add(cyl_y((x0 + x1)/2, zz, 9.5, Y_REAR - 22, Y_REAR), name=f"bnc_fe_{zz}", color=al)
     # PSU column
@@ -269,23 +270,60 @@ def cutaway_views():
 if __name__ == "__main__" and "--views" in sys.argv: cutaway_views()
 
 def drilling_templates():
-    """1:1 drilling templates (A4, print at 100 % / 'actual size'; check the 100 mm scale bar) for home-drilled Schroff panels."""
-    path = os.path.join(OUT, "amc21m_drilling_templates_1to1_A4.pdf")
-    with PdfPages(path) as pdf:
-        for n in [k for k in PARTS if k.startswith(("P05", "P06", "P07", "P08", "P04"))]:
-            p = PARTS[n]
-            fig = plt.figure(figsize=(210/25.4, 297/25.4)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 210); ax.set_ylim(0, 297); ax.axis("off")
-            ox, oy = (210 - p["w"])/2, 297 - 30 - p["h"]
-            ax.add_patch(Rectangle((ox, oy), p["w"], p["h"], fill=False, lw=0.4))
-            for x, y, d, lab in p["holes"]:
-                ax.add_patch(Circle((ox + x, oy + y), d/2, fill=False, lw=0.3)); ax.plot([ox + x - 3, ox + x + 3], [oy + y, oy + y], lw=0.2, color="k"); ax.plot([ox + x, ox + x], [oy + y - 3, oy + y + 3], lw=0.2, color="k")
-                ax.text(ox + p["w"] + 3, oy + y, f"D{d:.1f}  {lab}", fontsize=5, va="center")
-            for xc, yc, w, h, lab in p["rects"]:
-                ax.add_patch(Rectangle((ox + xc - w/2, oy + yc - h/2), w, h, fill=False, lw=0.3)); ax.text(ox + p["w"] + 3, oy + yc, f"{w:.1f} x {h:.1f}  {lab}", fontsize=5, va="center")
-            for xc, yc, L, W, a, lab in p["slots"]:
-                ax.add_patch(Rectangle((ox + xc - L/2, oy + yc - W/2), L, W, fill=False, lw=0.3, ls="--")); ax.text(ox - 3, oy + yc, "existing slot", fontsize=4, ha="right", va="center")
-            ax.plot([20, 120], [12, 12], lw=0.8, color="k"); ax.text(70, 14, "100 mm: check before drilling", ha="center", fontsize=6)
-            ax.text(10, 287, f"{n} - 1:1 DRILLING TEMPLATE (PRELIMINARY; verify panel and part drawings first). Tape to the panel's front face, centre-punch, pilot 2.5 mm, step drill to size.", fontsize=5)
-            pdf.savefig(fig); plt.close(fig)
-    return path
+    """1:1 drilling templates for the home-drilled panels, in A4 and US Letter. Each page: the panel outline at 1:1 with centre crosses and
+    short hole IDs (H1, R1 ...), a hole table (ID, X / Y from the panel's lower-left corner, size, purpose) below it, and 100 mm and 4 in
+    scale bars to check the print scale. All positions are PRELIMINARY: panel fixing positions are estimates until confirmed on the
+    nVent drawing of the panel actually bought."""
+    import textwrap
+    names = [k for k in PARTS if k.startswith(("P04", "P05", "P06", "P07", "P08"))]
+    paths = []
+    for paper, (PW, PH) in (("A4", (210.0, 297.0)), ("Letter", (215.9, 279.4))):
+        path = os.path.join(OUT, f"amc21m_drilling_templates_1to1_{paper}.pdf"); paths.append(path)
+        with PdfPages(path) as pdf:
+            for n in names:
+                p = PARTS[n]
+                fig = plt.figure(figsize=(PW/25.4, PH/25.4)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, PW); ax.set_ylim(0, PH); ax.axis("off")
+                head = (f"{n}  -  1:1 DRILLING TEMPLATE ({paper})  -  PRELIMINARY, NOT RELEASED. Print at 100 % ('actual size', no 'fit to page'); "
+                        "check both scale bars before drilling. Tape to the panel's FRONT face, align the outline, centre-punch each cross, "
+                        "pilot 2.5 mm, open to size with a step drill; deburr. Verify the panel and part drawings first.")
+                for k, line in enumerate(textwrap.wrap(head, 118)):
+                    ax.text(12, PH - 10 - 3.6*k, line, fontsize=6.2, va="top")
+                ox, oy = (PW - p["w"])/2, PH - 30 - p["h"]
+                ax.add_patch(Rectangle((ox, oy), p["w"], p["h"], fill=False, lw=0.5))
+                ax.text(ox, oy - 2.5, "lower-left datum (0, 0)", fontsize=5, va="top")
+                rows = []
+                def label(x, y, txt, below):
+                    ax.text(x, y + (-1 if below else 1), txt, fontsize=5, ha="center", va="top" if below else "bottom", color="#a00")
+                hs = sorted(enumerate(p["holes"]), key=lambda t: (round(t[1][1], 1), t[1][0]))
+                for j, (i, (x, y, d, lab)) in enumerate(hs):
+                    X, Y = ox + x, oy + y
+                    ax.add_patch(Circle((X, Y), d/2, fill=False, lw=0.35)); c = max(1.5, d/2 + 1.0)
+                    ax.plot([X - c, X + c], [Y, Y], lw=0.25, color="k"); ax.plot([X, X], [Y - c, Y + c], lw=0.25, color="k")
+                    crowded = any(abs(q[1][0] - x) < 10 and abs(q[1][1] - y) < 0.5 and q[0] != i for q in hs)
+                    below = crowded and (j % 2 == 1)
+                    label(X, Y + (-(c) if below else c), f"H{i+1}", below)
+                    rows.append((f"H{i+1}", x, y, f"dia {d:.1f}", lab))
+                for i, (xc, yc, w, h, lab) in enumerate(p["rects"]):
+                    ax.add_patch(Rectangle((ox + xc - w/2, oy + yc - h/2), w, h, fill=False, lw=0.35)); ax.text(ox + xc, oy + yc, f"R{i+1}", fontsize=5, ha="center", va="center", color="#a00")
+                    rows.append((f"R{i+1}", xc, yc, f"{w:.1f} x {h:.1f} cut-out (centre)", lab))
+                for i, (xc, yc, L, W, a, lab) in enumerate(p["slots"]):
+                    ax.add_patch(Rectangle((ox + xc - L/2, oy + yc - W/2), L, W, fill=False, lw=0.35, ls="--"))
+                    rows.append((f"S{i+1}", xc, yc, f"{L:.1f} x {W:.1f} slot", "existing fixing slot - do not drill (position EST)"))
+                # hole table
+                ty = oy - 10
+                ax.text(12, ty, "ID", fontsize=5.6, weight="bold"); ax.text(24, ty, "X mm", fontsize=5.6, weight="bold"); ax.text(40, ty, "Y mm", fontsize=5.6, weight="bold")
+                ax.text(56, ty, "size", fontsize=5.6, weight="bold"); ax.text(92, ty, "purpose", fontsize=5.6, weight="bold")
+                for k, (idn, x, y, sz, lab) in enumerate(rows):
+                    yy = ty - 3.6*(k + 1)
+                    if yy < 30: ax.text(12, yy, "(table continues: see DXF)", fontsize=5.4); break
+                    ax.text(12, yy, idn, fontsize=5.4); ax.text(24, yy, f"{x:7.2f}", fontsize=5.4); ax.text(40, yy, f"{y:7.2f}", fontsize=5.4)
+                    ax.text(56, yy, sz, fontsize=5.4); ax.text(92, yy, textwrap.shorten(str(lab), 95), fontsize=5.4)
+                # scale bars
+                ax.plot([12, 112], [16, 16], lw=0.8, color="k"); [ax.plot([12 + 10*q, 12 + 10*q], [15, 17 if q % 5 else 18], lw=0.5, color="k") for q in range(11)]
+                ax.text(62, 19, "100 mm", fontsize=6, ha="center")
+                ax.plot([12, 12 + 101.6], [8, 8], lw=0.8, color="k"); [ax.plot([12 + 25.4*q, 12 + 25.4*q], [7, 10], lw=0.5, color="k") for q in range(5)]
+                ax.text(62, 10.5, "4 in", fontsize=6, ha="center")
+                ax.text(PW - 12, 8, f"AMC-21M  {n}  {paper}", fontsize=5, ha="right")
+                pdf.savefig(fig); plt.close(fig)
+    return paths
 if __name__ == "__main__" and "--templates" in sys.argv: print(drilling_templates())

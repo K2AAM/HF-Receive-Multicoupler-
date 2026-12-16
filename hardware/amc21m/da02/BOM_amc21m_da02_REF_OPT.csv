@@ -1,0 +1,56 @@
+Reference,Schematic value,REF assembly,OPT assembly,Footprint,MPN / candidate,Note
+J1,DIN41612 2C male angled,DIN41612 2C male angled,DIN41612 2C male angled,Connector_DIN:DIN41612_C2_3x16_Male_Horizontal_THT,"Harting 09 23 148 6921 (48-way a-b-c, angled male; candidate) - footprint to verify against the Harting drawing","VMO on a1-c2 (6 contacts); GND a3-c3, a5-c5, a7-c7 and the a/c contacts beside every row-b RF pin; BUS b4 (RF in), BYP1 b6, BYP2 b8 (bypass RF); KBY b9 (relay coil, from URLY); bias sense SEO1 a10, SK1 b10, SEO2 a11, SK2 b11 (through isolation resistors); positions 14-16: coding (Harting coding contacts, part to confirm), else GND"
+L201,220u,220u,220u,Inductor_THT:L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC,"Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)",TMC module L1 220 uH. 
+C201,100n film,100n film,100n film,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,"WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)",TMC module C1 0.1 uF foil. 
+C219,10n X7R,not fitted,not fitted,Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm,"KEMET C320C103K5R5TA (10 nF X7R; candidate, confirm stock)",Added: local HF bypass at the module rail (not in the TMC module); DNP to stay faithful
+C230,100n X7R,100n X7R,100n X7R,Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm,KEMET C320C104K5R5TA,"Added (modular only): decoupling at J1 VMO pins, ahead of L201 - the backplane supply path has about 4 nH per contact (interface rev 2)"
+L209,0R link,0R link,0R link,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo ZOR-25-B-52-0R (0 ohm link),Card input series position (E.4 LBU1): OPTION series element; 0 ohm link
+C203,0.047u film,0.047u film,0.047u film,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,"WIMA MKS2C024701A00 (0.047 uF 63 V PET, 5 mm; candidate, confirm stock)",TMC C3 0.047 uF foil. 
+C220,0.47u film,not fitted,0.47u film (fitted),Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,WIMA MKS2C034701A00 (candidate),OPTION LF extension: parallel with the 0.047 uF input coupling (OPT: fitted)
+R204,100,100,100,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-100R,TMC R4 100 comp. Base stopper
+L214,0R link,0R link,0R link,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo ZOR-25-B-52-0R (0 ohm link),"OPTION ferrite bead position, fitted as a link"
+R206,4.7k,4.7k,3,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-4K7,TMC R6 4.7k.  OPT (24 V assembly): 3.74k
+R207,3.3k,3.3k,2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-3K3,TMC R7 3.3k.  OPT (24 V assembly): 2.74k
+D201,1N4148W,not fitted,not fitted,Diode_SMD:D_SOD-123,Diodes Incorporated 1N4148W-7-F (SOD-123),"OPTION reverse base-emitter clamp for OUT 1 (anode emitter, cathode base). NOT in the TMC. OPT: fitted (E.4 section 33): bottom side across the base and emitter pins"
+Q203,2N3866,2N3866,2N3866,Package_TO_SOT_THT:TO-39-3,2N3866A (Microchip / Semicoa / Central; genuine),TMC Q3. Case = collector = GND. Heatsink: OPT Boyd 578305B00000G snap-on (19.05 mm tall; needs the 8 HP slot); REF: clamp to the rear plate (thermal: docs/amc21-revE4M-mech-costdown.md)
+R210,220 2W,220 2W,270 ohm,Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical,"Vishay PR020002022200JR500 (PR02 2 W metal film, 5 %; candidate, confirm stock)",TMC R10 220 1 W metal oxide. Uprated to 2 W (0.84 W in REF) OPT (24 V assembly): 270 ohm
+L203,220u,220u,220u,Inductor_THT:L_Axial_L9.5mm_D4.0mm_P5.08mm_Vertical_Fastron_SMCC,"Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)",TMC L3 220 uH. 
+R212,47,47,47,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-47R,TMC R12 47 comp. Output matching
+C205,0.1u film,0.1u film,2,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,"WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)",TMC C5 0.1 uF foil.  OPT (24 V assembly): 2.2 uF film at the C207 position too
+C207,2.2u film,not fitted,2.2u film (fitted),Capacitor_THT:C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,WIMA MKS2C042201A00 (candidate),OPTION LF extension to 10 kHz (OPT: fitted)
+C209,open,not fitted,not fitted,Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm,-,OPTION output compensation (shunt C at the jack side): not fitted
+R240,10k,10k,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-10K,"Bias-sense isolation (modular, not TMC): keeps the rear-plate tip-jack wiring and the backplane sense pin off the RF emitter node. A 10 Mohm DMM reads EO1 0.1 % low"
+R241,1k,1k,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-1K,Bias-sense isolation for K1 (RF-cold node)
+J230,EO1 jack,EO1 jack,EO1 jack,TestPoint:TestPoint_Keystone_5000-5004_Miniature,"insulated 2 mm tip jack on the rear plate (Cinch 105 series class; part to confirm), wired to this pad",Rear-plate bias jack EO1
+J231,K1 jack,K1 jack,K1 jack,TestPoint:TestPoint_Keystone_5000-5004_Miniature,"insulated 2 mm tip jack on the rear plate (Cinch 105 series class; part to confirm), wired to this pad",Rear-plate bias jack K1: 13.6 V EO-K = 62 mA (REF); 12.2 V across 270 ohm = 45 mA (OPT)
+C204,0.047u film,0.047u film,0.047u film,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,"WIMA MKS2C024701A00 (0.047 uF 63 V PET, 5 mm; candidate, confirm stock)",TMC C4 0.047 uF foil. 
+C221,0.47u film,not fitted,0.47u film (fitted),Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,WIMA MKS2C034701A00 (candidate),OPTION LF extension: parallel with the 0.047 uF input coupling (OPT: fitted)
+R205,100,100,100,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-100R,TMC R5 100 comp. Base stopper
+L215,0R link,0R link,0R link,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo ZOR-25-B-52-0R (0 ohm link),"OPTION ferrite bead position, fitted as a link"
+R208,4.7k,4.7k,3,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-4K7,TMC R8 4.7k.  OPT (24 V assembly): 3.74k
+R209,3.3k,3.3k,2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-3K3,TMC R9 3.3k.  OPT (24 V assembly): 2.74k
+D202,1N4148W,not fitted,not fitted,Diode_SMD:D_SOD-123,Diodes Incorporated 1N4148W-7-F (SOD-123),"OPTION reverse base-emitter clamp for OUT 2 (anode emitter, cathode base). NOT in the TMC. OPT: fitted (E.4 section 33): bottom side across the base and emitter pins"
+Q204,2N3866,2N3866,2N3866,Package_TO_SOT_THT:TO-39-3,2N3866A (Microchip / Semicoa / Central; genuine),TMC Q4. Case = collector = GND. Heatsink: OPT Boyd 578305B00000G snap-on (19.05 mm tall; needs the 8 HP slot); REF: clamp to the rear plate (thermal: docs/amc21-revE4M-mech-costdown.md)
+R211,220 2W,220 2W,270 ohm,Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical,"Vishay PR020002022200JR500 (PR02 2 W metal film, 5 %; candidate, confirm stock)",TMC R11 220 1 W metal oxide. Uprated to 2 W (0.84 W in REF) OPT (24 V assembly): 270 ohm
+L204,220u,220u,220u,Inductor_THT:L_Axial_L9.5mm_D4.0mm_P5.08mm_Vertical_Fastron_SMCC,"Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)",TMC L4 220 uH. 
+R213,47,47,47,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-47R,TMC R13 47 comp. Output matching
+C206,0.1u film,0.1u film,2,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,"WIMA MKS2C041001A00 (0.1 uF 63 V PET, 5 mm; candidate, confirm stock)",TMC C6 0.1 uF foil.  OPT (24 V assembly): 2.2 uF film at the C208 position too
+C208,2.2u film,not fitted,2.2u film (fitted),Capacitor_THT:C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,WIMA MKS2C042201A00 (candidate),OPTION LF extension to 10 kHz (OPT: fitted)
+C210,open,not fitted,not fitted,Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm,-,OPTION output compensation (shunt C at the jack side): not fitted
+R242,10k,10k,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-10K,"Bias-sense isolation (modular, not TMC): keeps the rear-plate tip-jack wiring and the backplane sense pin off the RF emitter node. A 10 Mohm DMM reads EO2 0.1 % low"
+R243,1k,1k,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-1K,Bias-sense isolation for K2 (RF-cold node)
+J232,EO2 jack,EO2 jack,EO2 jack,TestPoint:TestPoint_Keystone_5000-5004_Miniature,"insulated 2 mm tip jack on the rear plate (Cinch 105 series class; part to confirm), wired to this pad",Rear-plate bias jack EO2
+J233,K2 jack,K2 jack,K2 jack,TestPoint:TestPoint_Keystone_5000-5004_Miniature,"insulated 2 mm tip jack on the rear plate (Cinch 105 series class; part to confirm), wired to this pad",Rear-plate bias jack K2: 13.6 V EO-K = 62 mA (REF); 12.2 V across 270 ohm = 45 mA (OPT)
+K201,EC2-12NU,EC2-12NU,EC2-12NU,amc21:Relay_DPDT_Kemet_EC2,"KEMET EC2-12NU (12 V non-latching, 1028 ohm coil)","Pole 1: COM = OUT 1 jack, NO = amplifier OUT 1, NC = BYP1. Pole 2 likewise for OUT 2. Coil: pin 1 (+) to GND, pin 12 to KBY (-12 V URLY from the backplane) to energise. Energised whenever the instrument is powered; LEDs elsewhere show COMMANDED state, not verified contact state"
+D210,1N4148,1N4148,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,onsemi 1N4148,K201 flyback (cathode GND)
+C231,100n X7R,100n X7R,100n X7R,Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm,KEMET C320C104K5R5TA,KBY decoupling at the coil (keeps relay-line noise off the card)
+J211,OUT 1,OUT 1,OUT 1,amc21:BNC_Amphenol_031-5431-10RFX_Horizontal,Amphenol RF 031-5431-10RFX,Rear plate BNC (isolated-ground types are NOT used: shell = card ground = rear plate)
+J212,OUT 2,OUT 2,OUT 2,amc21:BNC_Amphenol_031-5431-10RFX_Horizontal,Amphenol RF 031-5431-10RFX,Rear plate BNC
+TP201,-26.8V,-26.8V,-26.8V,TestPoint:TestPoint_Keystone_5000-5004_Miniature,"Keystone 5001 (black) for GND, 5000 (red) otherwise",Module rail (OPT about -23.8 V)
+TP202,-11.8V,-11.8V,-11.8V,TestPoint:TestPoint_Keystone_5000-5004_Miniature,"Keystone 5001 (black) for GND, 5000 (red) otherwise",OUT 1 emitter (direct; for bench use with the card in the fixture)
+TP203,-26.8V,-26.8V,-26.8V,TestPoint:TestPoint_Keystone_5000-5004_Miniature,"Keystone 5001 (black) for GND, 5000 (red) otherwise",OUT 1 choke end
+TP204,-11.8V,-11.8V,-11.8V,TestPoint:TestPoint_Keystone_5000-5004_Miniature,"Keystone 5001 (black) for GND, 5000 (red) otherwise",OUT 2 emitter
+TP205,-26.8V,-26.8V,-26.8V,TestPoint:TestPoint_Keystone_5000-5004_Miniature,"Keystone 5001 (black) for GND, 5000 (red) otherwise",OUT 2 choke end
+TP206,0V,0V,0V,TestPoint:TestPoint_Keystone_5000-5004_Miniature,"Keystone 5001 (black) for GND, 5000 (red) otherwise",Ground
+MH201,REAR BOND,REAR BOND,REAR BOND,MountingHole:MountingHole_3.2mm_M3_Pad_Via,-,"Rear-plate bond, M2.5/M3 (position set by the verified rear-plate drawing)"
+MH202,REAR BOND,REAR BOND,REAR BOND,MountingHole:MountingHole_3.2mm_M3_Pad_Via,-,Second rear-plate bond

@@ -148,8 +148,123 @@ So oscillation is **not predicted** for the cases tried. But the guarantee is lo
 4. Hardware: the E.4 R112 stepping and reactive-load search must still be repeated on the assembled unit, including with the push-pull
    stoppers at 0 / 22 / 47 Ω.
 
-## 4. Open items
+## 4. Accepted configuration: 8 HP DA-02 with 47 Ω push-pull stoppers (owner, 2026-12-16 12:40)
 
-- **The OPT FE-open transient with shorted cables aborts numerically** (about 5 ps). It needs a different cable model or solver.
-- **Tolerance corners** were run as two extreme sets, not a Monte-Carlo. A per-component sensitivity sweep is still to do.
-- **Measured connector and ground parasitics** (coupon) must replace the estimates. The screen is then rerun.
+The owner accepted the 8 HP DA-02 with 47 Ω push-pull base stoppers. The acceptance is subject to two conditions:
+- the stability campaign is completed;
+- tolerance analysis supports the 0.25 dB flatness objective.
+
+This section reports both. **Everything here is simulation with estimated parasitics.**
+
+### 4.1 Flatness tolerance analysis: the 0.25 dB objective is NOT supported at data-sheet-limit transistors
+
+**Method.** Monte Carlo, 150 draws per assembly (`sim/tmc/tol_8hp_e4m.py perf`, `results_tol_8hp_e4m_perf.json`). Draws are
+uniform and independent:
+
+| Parameter | Tolerance |
+| --- | --- |
+| R112 | ±5 % |
+| Push-pull stoppers | ±5 % |
+| Output stoppers | ±5 % |
+| RO, RDIST | ±1 % |
+| T1 leakage | ±30 % |
+| T1 magnetising L | ±25 % |
+| Chokes | ±20 % |
+| Coupling capacitors | ±20 % |
+| Interconnect parasitics | ×0.7–1.3 |
+| 2N3866 model set | typical / data-sheet limits / fast |
+| Temperature | 0–60 °C |
+
+**Results: flatness 1–30 MHz.**
+
+| Assembly | Min | Median | 95th percentile | Max | Draws above 0.25 dB |
+| --- | --- | --- | --- | --- | --- |
+| OPT, 8 HP, 47 Ω | 0.03 | 0.20 | 0.34 | 0.37 dB | 27 % |
+| REF, 8 HP, 47 Ω | 0.03 | 0.13 | 0.20 | 0.22 dB | 0 % |
+
+**OPT, split by transistor set.**
+
+| 2N3866 set | Flatness range | Draws above 0.25 dB |
+| --- | --- | --- |
+| Typical | 0.17–0.24 dB | 0 % |
+| Data-sheet limits (fT 500 MHz, Cob 3.5 pF) | 0.25–0.37 dB | **100 %** |
+| Fast | 0.03–0.08 dB | 0 % |
+
+**Deterministic matrix, OPT flatness, nominal parts, ×1.0.**
+
+| 2N3866 set | 6 HP no stoppers | 6 HP 47 Ω | 8 HP no stoppers | 8 HP 22 Ω | 8 HP 47 Ω |
+| --- | --- | --- | --- | --- | --- |
+| Typical | 0.095 | 0.149 | 0.145 | 0.178 | 0.207 |
+| Limits | 0.154 | 0.258 | 0.213 | 0.270 | **0.327** |
+| Fast | 0.076 | 0.089 | 0.040 | 0.038 | 0.046 |
+
+**What drives it.** The excess is a gain rise toward 30 MHz (+2.42 dB at 30 MHz against +2.13 dB at 7 MHz, limits set). Three things
+raise the push-pull output's inductive impedance into the capacitive distribution load:
+- slow transistors;
+- the base stoppers;
+- the longer 8 HP half lines.
+
+**What was tried and failed** (no change to the TMC architecture; all simulation):
+- **A shunt capacitor at each DA-02 input** (10–47 pF): worse, 0.46–1.14 dB.
+- **A series-RC Zobel network at the distribution centre**: it either does nothing or cuts the whole response by 0.3–1.0 dB.
+- **A lower-impedance backplane trace** (18–35 Ω): no help, because the trace inductance is not the driver.
+- **33 Ω stoppers**: 0.30 dB at limits.
+
+**Conclusion.** At 8 HP with 47 Ω stoppers, the 0.25 dB OPT objective:
+- is met with typical 2N3866 parts (≤ 0.24 dB, thin margin);
+- is not met if the parts sit at the data-sheet fT / Cob limits (0.25–0.37 dB).
+
+**REF meets it in every draw** (≤ 0.22 dB).
+
+**Decision for the owner** (no change made):
+- **(a)** Accept about 0.35 dB as the worst-case OPT figure with limit parts. Measure each built instrument at commissioning: real
+  parts are usually near typical.
+- **(b)** Relax the OPT objective to 0.35 dB.
+- **(c)** Return to 6 HP, which gives 0.26 dB at limits with 47 Ω; that also fails, narrowly.
+
+None of these was chosen on the owner's behalf. A passive equaliser that flattens the response across the transistor spread was not
+found: the spread between transistor sets (about ±0.15 dB at 30 MHz) is larger than the tolerance effects.
+
+### 4.2 Stability at the accepted configuration
+
+**Monte Carlo screen** (`tol_8hp_e4m.py stab`, `results_tol_8hp_e4m_stab.json`):
+- 60 draws per assembly with the same tolerances;
+- parasitics ×1.0–1.3 (never below nominal); no-FE basis, nine-jack scaled norm, 30–300 MHz.
+
+| Assembly | Min | Median | 95th percentile | Max | Draws above 1 |
+| --- | --- | --- | --- | --- | --- |
+| OPT | 0.964 | 0.982 | 0.988 | 0.988 | 0 |
+| REF | 0.881 | 0.929 | 0.948 | 0.951 | 0 |
+
+- **Above 300 MHz** the screen stays at 0.999–1.000, which is the known saturation of the lossless model above 300 MHz, as in every
+  earlier run.
+- **Deterministic low-tolerance corner** (section 3, 8 HP, 47 Ω): OPT 0.939, REF 0.908.
+
+**2 / 4 / 8 outputs at 8 HP with 47 Ω** (`pop_8hp_e4m.py`, `results_pop_8hp_e4m.json`; limits set, ×1.3):
+
+| Assembly | Screen, all five populations | Flatness |
+| --- | --- | --- |
+| OPT | 0.981 | 0.06–0.22 dB |
+| REF | 0.926–0.927 | 0.04–0.11 dB |
+
+The five populations are: 8 outputs; 4 outputs with and without dummy loads; 2 outputs with and without a dummy load.
+
+**The formerly aborted transient.** The case is "OPT FE path open + outputs shorted through 0.5–1 m"
+(`fe_open_short_e4m.py`, `fe_open_long_e4m.py`).
+- **Diagnosis:** the abort at about 5 ps is numerical stiffness. The 1 mΩ + 2 nH short sits at the end of a lossless lumped ladder,
+  under the gear integrator.
+- **With either change it runs to completion:** a trapezoidal integrator with rshunt, or a 0.1 Ω short.
+- **Result:** in every completed variant the kick response falls by more than 3000× within 2 µs, from about 6e-5 V to about 1e-8 V.
+- **Long run** (8 HP, 47 Ω, 0.5 m, 24 µs): the residual then stays at 1–2e-8 V. The fitted trend is +2 %/µs, which is not
+  distinguishable from the numerical floor of a lossless shorted-cable resonator.
+- **Status:** the run now completes, but stability for this case is **not established either way**. It remains an open item.
+- **Next check:** a lossy-cable model (RG-58 loss), and on the bench a relay-transfer test with shorted outputs while watching an
+  unshorted output on the TinySA.
+
+## 5. Open items
+
+- **OPT flatness objective at 8 HP with 47 Ω:** owner decision, section 4.1.
+- **FE-open + shorted-output transient:** completes now; indeterminate at the numerical floor (section 4.2).
+- **Measured connector and ground parasitics** (coupon CPN-01) must replace the estimates. The screen and the tolerance runs are then
+  repeated.
+- **Per-component sensitivity ranking:** the Monte Carlo shows the transistor set dominates flatness; a formal ranking is still to do.

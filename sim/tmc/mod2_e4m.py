@@ -136,7 +136,8 @@ def mod_net(P, src="50", load="50"):
             s += _reground_block(blk, g)
             if jj == 2: s += f"CJX{i} p{i-1} p{i} {P['CJACK']}\n"
             if jj == 1 and (m - 1) in pop and m > 1: s += f"CJY{i} p{i-1} p{i} {P['CJACK']}\n"
-    return s
+        if P.get("_extra_card"): s += P["_extra_card"].format(m=m, g=g)     # option footprints on each DA-02 (study hook)
+    return s + P.get("_extra", "")
 def gnd(g, o, sc):
     """Card ground to chassis: connector ground contacts in parallel with the rear-plate bond, as one inductance (+ 2 mohm)."""
     lg = o.get('Lg_' + g[:3], o['Lg']) * sc          # optional per-card override: Lg_gfe, Lg_gpa, Lg_gda

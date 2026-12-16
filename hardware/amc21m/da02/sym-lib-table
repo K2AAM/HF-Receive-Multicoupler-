@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "da02")(type "KiCad")(uri "${KIPRJMOD}/amc21m_da02.kicad_sym")(options "")(descr "Project symbols for amc21m_da02"))
+)

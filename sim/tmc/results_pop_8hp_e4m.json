@@ -1,0 +1,105 @@
+{
+ "doc": "Accepted configuration (8 HP pitch, 47 ohm push-pull stoppers, type 2C, PA-01 on BP-01): 2 / 4 / 8-output populations with and\nwithout the E.4 dummy loads - nine-jack screen (no-FE basis, 'limits' 2N3866, parasitics x1.3) and performance (typical, x1.0).\nSIMULATION, estimated parasitics.",
+ "runs": [
+  {
+   "base": "OPT",
+   "pop": "8 outputs",
+   "screen": 0.9809,
+   "f_MHz": 300.0,
+   "g7": 2.13,
+   "g30": 2.3,
+   "flat": 0.207,
+   "s11": -15.1
+  },
+  {
+   "base": "OPT",
+   "pop": "4 outputs, slots 1+3, no dummies",
+   "screen": 0.9808,
+   "f_MHz": 300.0,
+   "g7": 2.38,
+   "g30": 2.45,
+   "flat": 0.11,
+   "s11": -15.0
+  },
+  {
+   "base": "OPT",
+   "pop": "4 outputs, slots 1+3, dummies 2+4",
+   "screen": 0.9808,
+   "f_MHz": 300.0,
+   "g7": 2.13,
+   "g30": 2.31,
+   "flat": 0.215,
+   "s11": -15.1
+  },
+  {
+   "base": "OPT",
+   "pop": "2 outputs, slot 1, dummy at 3",
+   "screen": 0.9806,
+   "f_MHz": 300.0,
+   "g7": 2.38,
+   "g30": 2.45,
+   "flat": 0.107,
+   "s11": -15.0
+  },
+  {
+   "base": "OPT",
+   "pop": "2 outputs, slot 1, no dummy",
+   "screen": 0.9807,
+   "f_MHz": 300.0,
+   "g7": 2.44,
+   "g30": 2.45,
+   "flat": 0.056,
+   "s11": -15.0
+  },
+  {
+   "base": "REF",
+   "pop": "8 outputs",
+   "screen": 0.9268,
+   "f_MHz": 300.0,
+   "g7": 2.18,
+   "g30": 2.21,
+   "flat": 0.035,
+   "s11": -13.5
+  },
+  {
+   "base": "REF",
+   "pop": "4 outputs, slots 1+3, no dummies",
+   "screen": 0.9266,
+   "f_MHz": 300.0,
+   "g7": 2.42,
+   "g30": 2.37,
+   "flat": 0.06,
+   "s11": -13.5
+  },
+  {
+   "base": "REF",
+   "pop": "4 outputs, slots 1+3, dummies 2+4",
+   "screen": 0.9262,
+   "f_MHz": 300.0,
+   "g7": 2.17,
+   "g30": 2.21,
+   "flat": 0.046,
+   "s11": -13.5
+  },
+  {
+   "base": "REF",
+   "pop": "2 outputs, slot 1, dummy at 3",
+   "screen": 0.9255,
+   "f_MHz": 300.0,
+   "g7": 2.42,
+   "g30": 2.36,
+   "flat": 0.062,
+   "s11": -13.5
+  },
+  {
+   "base": "REF",
+   "pop": "2 outputs, slot 1, no dummy",
+   "screen": 0.9263,
+   "f_MHz": 300.0,
+   "g7": 2.48,
+   "g30": 2.37,
+   "flat": 0.106,
+   "s11": -13.5
+  }
+ ]
+}

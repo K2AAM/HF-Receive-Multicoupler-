@@ -1,0 +1,18 @@
+** Drc report for cpn_c_card.kicad_pcb **
+** Created on 2026-12-16T13:03:18-0500 **
+
+** Found 2 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(0.0000 mm, 100.0000 mm): Segment on Edge.Cuts
+    @(0.0000 mm, 22.7900 mm): Segment of J1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(0.0000 mm, 100.0000 mm): Segment on Edge.Cuts
+    @(0.0000 mm, 77.2100 mm): Segment of J1 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

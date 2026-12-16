@@ -1,0 +1,51 @@
+{
+ "doc": "Can the owner's SV4401A resolve the connector parasitics the E.4-M stability model needs?  MONTE-CARLO ERROR ANALYSIS\n(arithmetic on stated assumptions - not a measurement and not a VNA specification).\n\nPublished SV4401A figures used (from the earlier bench-procedures work): 50 kHz - 4.4 GHz, S21 dynamic range 75 dB, S11 dynamic\nrange 50 dB.  Everything else below is an ASSUMPTION about the residual errors after a careful SOLT calibration at the cable ends\nand a 2X-THRU de-embedding of the CPN-01 launches:\n  ED  residual directivity        -40 dB      (S11 DR 50 dB published; 10 dB allowed for cal-kit / cable effects)\n  ES  residual source match       -35 dB\n  EL  residual load match         -35 dB\n  ER/ET reflection / transmission tracking   +-0.10 dB, +-1.0 deg\n  N21 transmission noise floor    -75 dB re the through (published DR) ; trace noise 0.01 dB / 0.1 deg (averaging / IFBW reduced)\n  DEMB de-embedding residual of each launch (2X-THRU, launch-to-launch spread on the panel)   -35 dB reflection, +-0.5 deg\n  LEAK board / launch leakage between the crosstalk ports      -65 dB (EST; to be measured on CPN-CAL with the ports unmated)\n  MATE connector re-mating spread   +-3 % of the true L / C (three insertions are averaged)\n\nQuantities and the resolution the stability model needs (from the E.4-M sensitivity runs: a factor 1.3 on all connector parasitics\nmoves the screen by < 0.01; the requirement below is a factor ~1.25, tighter than needed):\n  PIN  : series L 6 nH (+-1.5 nH), shunt C 0.8 pF (+-0.25 pF)            method: 2-port Y-parameters, 100-500 MHz\n  GNDL : shared card-ground L 1.5 nH (+-0.4 nH)                          method: TRANSFER IMPEDANCE between b8 and b12, both tied to the\n         card ground at the pins: Z21 = j w L_gnd (+ mutual), Z11 = j w (L_pin + L_gnd); 30-300 MHz.  (A one-port shunt-through\n         at b8 alone would measure L_pin + L_gnd and could not separate them - that is why CPN-01 uses the 2-port.)\n  SUP  : supply-pin group L 4 nH / 6 = 0.7 nH effective (+-0.3 nH)      method: shunt-through, 30-300 MHz\n  XT   : coupling C 0.05 pF between RF pins (+-0.03 pF)                 method: |S31| = w Cm Z0/2 on two through lines, 100-500 MHz\nOutput: results_coupon_resolution_e4m.json - per quantity the 95 % interval of the fitted value and whether it meets the target.\n",
+ "results": {
+  "PIN series L (nH)": {
+   "true": 6.0,
+   "p2_5": 5.423167116341807,
+   "p97_5": 6.584424507376595,
+   "target_tol": 1.5,
+   "resolved": true
+  },
+  "PIN shunt C (pF)": {
+   "true": 0.8,
+   "p2_5": 0.5858207822566212,
+   "p97_5": 1.004489602382132,
+   "target_tol": 0.25,
+   "resolved": true
+  },
+  "GNDL shared card-ground L, transfer method (nH)": {
+   "true": 1.5,
+   "p2_5": 1.4450312676701396,
+   "p97_5": 1.5550173915382342,
+   "target_tol": 0.4,
+   "resolved": true
+  },
+  "GNDL by one-port minus pin L (nH) - NOT used": {
+   "true": 1.5,
+   "p2_5": 0.9991988500543705,
+   "p97_5": 1.9851146284319963,
+   "target_tol": 0.4,
+   "resolved": false
+  },
+  "SUP supply-group effective L (nH)": {
+   "true": 0.7,
+   "p2_5": 0.673661058528611,
+   "p97_5": 0.7254194382322694,
+   "target_tol": 0.3,
+   "resolved": true,
+   "S21_dB_at_30MHz": -45.550816911600066,
+   "S21_dB_at_300MHz": -25.550816911600066
+  },
+  "XT coupling C (pF)": {
+   "true": 0.05,
+   "p2_5": 0.04526131541840981,
+   "p97_5": 0.055769604651477796,
+   "target_tol": 0.03,
+   "resolved": true,
+   "S31_dB_at_100MHz": -62.09820237267657,
+   "S31_dB_at_500MHz": -48.11880228595619
+  }
+ }
+}
