@@ -271,7 +271,7 @@ disagree with the BOMs. Quantities are for one board without spares.
 | BOMs, placement files, population map, shopping list regenerated | done |
 | R112 / R115 / R116 in every artifact | **PASS** (`verify_pop_e4.txt`) |
 | Simulations with the prototype population | section 3 (performance, NF, IM, flatness by model, stability screen ×2 corners ×2 temperatures) and section 12 (thermal) |
-| Overload stress re-run with 22 Ω stoppers | **not performed** (the stoppers sit inside the clamps' protected nodes; rc1's stress results are for 0 Ω) — open, low risk |
+| Overload stress re-run with 22 Ω stoppers | **not performed** — rc1's stress results are for 0 Ω; 22 Ω in series with the driver bases is expected to change the reverse V_BE only slightly, but this is unverified (open) |
 | Monte Carlo tolerance run with 22 Ω stoppers | **not performed** on this branch (the E.4-M branch ran it for 47 Ω in the modular build) |
 | Any physical test | **none performed — nothing is classified as passed** |
 
