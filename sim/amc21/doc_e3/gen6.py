@@ -30,7 +30,7 @@ With D26 and D27 left out:
   ({max(W(ST3, qv('q1'), p) for p in LV):.2f} and {max(W(ST3, qv('q2'), p) for p in LV):.2f} V at most). Without the diodes the 6 V rating
   {"still covers +" + str(L_ND) + " dBm" if L_ND else "is exceeded even at the lowest level run"}; the diodes are fitted anyway.
 - **The port followers have no such diodes**, and at high levels the bus swings faster than their emitters can follow: the third
-  row of the table. This is new information: E.2 did not tabulate it.
+  row of the table, {W(ST3, qv('port1'), 30):.1f} V at +30 dBm against a 6 V rating and {W(ST3, qv('port1'), 37):.1f} V at +37 dBm. E.2 did not tabulate this.
 - **Highest level with every checked stress inside its rating, pad out: {"+" + str(L_OK) + " dBm" if L_OK else "below the lowest level run"}** (E.2: +24 dBm, limited by the BFQ19S base
   current). {"The first ratings passed, at +" + str(L_FIRST) + " dBm: " + "; ".join(EXC[L_FIRST]) + "." if L_FIRST else "No rating is passed at any level run."}
   No transistor's average dissipation in any overload run exceeds {max(pav('q1'), pav('q2'), pav('port1')):.0f} mW.
@@ -151,7 +151,7 @@ prototype on the full board: {c2} USD. The ten PXT2222A cost about 5 USD against
 | 10 | Ferrite beads were not analysed | If the bench finds an oscillation the stoppers do not cure, the bead option is untested | Measurement |
 | 11 | **The band edge, 50 to 65 MHz, is the least-damped part of the design**: modes of damping {Z_LOW[0]:.3f} to 0.02 when the antenna jack is open or reactive, base-loop phase margins down to {LOOP_PM_LOW[0]:.0f} degrees, and a gain peak that grows as the transistors get slower. With 220 ohm port stoppers the nine-jack bound holds for every data-sheet corner; it fails for transistors slower than the data sheet allows | A peak in the response near 60 MHz; with out-of-specification parts and unlucky cable lengths, an oscillation there | Commissioning 5.7a and 6.4b measure the peak. If it exceeds +3 dB, raise the port stoppers (270 to 330 ohm) before going on |
 | 12 | Noise figure {E3['nf_lo']:.1f} to {E3['nf_hi']:.1f} dB, over the 12 dB maximum at the top of HF, because of the 220 ohm port stoppers | Sensitivity with a passive antenna on the higher bands | Not measurable on this bench alone (commissioning, first table). A bead on a smaller stopper might recover some of it; not analysed |
-| 13 | An ideal-lossless-cable transient grew during this work (7.2), {'and still does on the final circuit' if ID_FINAL_GROWS else 'on the circuit with 100 ohm port stoppers; the final circuit does not show it'}. Its cause was not established | If real, an oscillation with long unterminated cables on every jack | 4.6f and 6.4b with real cables |
+| 13 | An ideal-lossless-cable transient grew during this work (7.2), {'and still does on the final circuit' if ID_FINAL_GROWS else ('on the circuit with 100 ohm port stoppers; the repeat on the final circuit did not complete (the simulator failed), and the same case with lossy cables decays' if ID_FINAL_RAN == 0 else 'on the circuit with 100 ohm port stoppers; the final circuit does not show it')}. Its cause was not established | If real, an oscillation with long unterminated cables on every jack | 4.6f and 6.4b with real cables |
 | 14 to 32 | Everything in E.2's register that the transistor change does not touch: regulator stability, relay timing, single faults that defeat K7, the latch in a deep brownout, bypass unprotected when enabled, LM2940 stock, T1 core loss, enclosure details, estimated prices, bias-tee hazards | As E.2 | As E.2 (section 13 there) |
 
 Closed since E.2: the BFQ19S last-time-buy; the conflict between the two BFQ19S data-sheet editions; Q1 base current over its
@@ -167,8 +167,9 @@ Why not GO. The default assembly shows no growing mode in any condition analysed
 and transients that decay; it keeps D26, D27 and D28; DRC, connectivity, the netlist checks and the mechanical checks pass.
 But: a required electrical check, ERC, has not been run because the tool was not available; the stability case rests on a
 transistor model whose provenance I could not tie to the maker's current file, with no S-parameter cross-check; the brief's
-45 degree phase-margin aim is not met at the band edge (7.4); and three performance objectives are missed (noise figure over
-its maximum, gain under its preference, 28 MHz intercept at its minimum and below it at the model's worst corner).
+45 degree phase-margin aim is not met at the band edge (7.4); and performance objectives are missed (noise figure over its
+maximum; gain and output return loss under their preferences; 28 MHz intercept at its minimum and below it at the model's
+worst corner).
 
 Why not NO-GO. No known simulated instability remains, protection is retained and improved, and every remaining uncertainty
 is named, bounded and of the kind a prototype settles:

@@ -1,0 +1,32 @@
+[
+ {
+  "case": "ideal lossless lines, Gear order 2, 10 ps",
+  "error": "timestep = 1.25e-23: trouble with mpzt2222a-instance q.xqp3.q1\n\n\ntran simulation(s) aborted\nNote: No \".plot\", \".print\", or \".fourier\" lines; no simulations run\n"
+ },
+ {
+  "case": "ideal lossless lines, trapezoidal, 5 ps",
+  "error": "= 3.87517e-11, timestep = 6.25e-24: trouble with node \"xq2.bi\"\n\n\ntran simulation(s) aborted\nNote: No \".plot\", \".print\", or \".fourier\" lines; no simulations run\n"
+ },
+ {
+  "case": "lossy lumped ladders (as in every other transient), Gear order 2, 10 ps",
+  "solver": "reltol=1e-4 method=gear maxord=2, step 10p",
+  "early_pp_mV": 247.27176605887482,
+  "late_pp_mV": 3.7383334093535354,
+  "late_node": "ta1",
+  "late_over_early": 0.015118318880221233,
+  "late_f_MHz": 59.988002399520084,
+  "growing": false,
+  "early_window_ns": [
+   8,
+   28
+  ],
+  "late_window_ns": [
+   250,
+   300
+  ]
+ },
+ {
+  "case": "ideal lossless lines, port stoppers 100 ohm (the circuit in which the growth was first seen), Gear order 2, 10 ps",
+  "error": "timestep = 1.25e-23: trouble with mpzt2222a-instance q.xqp4.q1\n\n\ntran simulation(s) aborted\nNote: No \".plot\", \".print\", or \".fourier\" lines; no simulations run\n"
+ }
+]

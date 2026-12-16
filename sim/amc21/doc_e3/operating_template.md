@@ -1,6 +1,5 @@
 # Revision E.3: operating instructions
 
-
 For the design and its analysis see [amc21-revE3.md](amc21-revE3.md); for building and testing,
 [amc21-revE3-commissioning.md](amc21-revE3-commissioning.md). This replaces the E.2 instructions. What is different for the user:
 the input limits (below), slightly more loss and noise, and a note on cables. **The unit has not been built. Every figure here is
@@ -94,8 +93,8 @@ D26 and D27 are fitted in every E.3 unit.
 | Unit switched off, JP2 OFF | ANT A +40 dBm; ANT B +30 dBm | ANT A is open-circuited; ANT B is on its termination |
 | Unit switched off, JP2 ON | **whatever the OUT 1 receiver can take** | The antenna goes straight to that receiver |
 
-If D26 or D27 was lifted during commissioning (the record will say so), the limit with the pad out is @LND@ dBm and there is
-no higher outside target.
+If D26 or D27 was lifted during commissioning (the record will say so), the limits above still apply: in simulation the
+PXT2222A's 6 V reverse rating covers Q1 and Q2 without them up to @LND@ dBm. Refit them when you can.
 
 ## Cables and unused outputs
 

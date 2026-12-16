@@ -8,7 +8,9 @@ revision E.2 manual. What is different from E.2:
 - R4, R5, R6 and the new R56 stand on end. C7 is 27 pF and returns to ground through R56 (22 ohm).
 - D26 and D27 are fitted with the rest of stage 4. The simulated oscillation that made them conditional in E.2 belongs to the BFQ19S; with the PXT2222A the model is stable with them in place.
 - T1's leakage inductance is measured before T1 is fitted (step 3.9), because the stability analysis depends on it.
+- **The eight port base stoppers (R110, R120 ... R180) are 220 ohm, not 100 ohm.** They damp a gain peak just above the passband. Never fit less than 180 ohm.
 - Stage 4 has a full RF stability procedure (steps 4.6a to 4.6k), repeated in part at stages 5 and 6.
+- The response just above the passband is measured at stages 5 and 6 (steps 5.7a and 6.4b). In the analysis this is where the design has least margin.
 
 **Expected readings are simulated or calculated, not measured; write down what you actually see.** If a reading is well outside
 the range given, stop and use the troubleshooting section.
@@ -33,7 +35,7 @@ the range given, stop and use the troubleshooting section.
 | --- | --- | --- |
 | RF overload trip with the pad **in** (about +31 dBm) | No generator here delivers 1 W | A linear amplifier of 2 W or more for HF, a 5 W 20 or 30 dB power attenuator, and a way to read power (a QRP wattmeter is enough) |
 | RF overload trip with the pad **out** (about +20.5 to +22.5 dBm) | The SMG stops below this. The 8601A may reach it on its highest range; do not assume so | The same amplifier, or confirm the 8601A's level on the scope into 50 ohm first (+21 dBm is 7.1 V peak to peak) |
-| Third-order intercept near the +39 dBm the model predicts | Needs two tones of about +10 dBm each at the input, isolated from each other, and an analyser that does not make its own products | A hybrid combiner (not a resistive tee), a 6 dB pad on each generator, a low-pass filter on each, and about +17 dBm from each generator. The TinySA can read the products only with 30 dB of attenuation ahead of it and 1 kHz resolution; treat any figure above +30 dBm as a lower bound |
+| Third-order intercept near the +38 dBm the model predicts at 7 MHz | Needs two tones of about +10 dBm each at the input, isolated from each other, and an analyser that does not make its own products | A hybrid combiner (not a resistive tee), a 6 dB pad on each generator, a low-pass filter on each, and about +17 dBm from each generator. The TinySA can read the products only with 30 dB of attenuation ahead of it and 1 kHz resolution; treat any figure above +30 dBm as a lower bound |
 | Noise figure | No calibrated noise source | A noise source of known ENR and a low-noise preamplifier ahead of the analyser (Y-factor), or a gain method: terminated input, measure the output noise density with a preamplifier of known gain and noise figure |
 | Second-order intercept | Generator harmonics mask it | Low-pass filter on each generator, cutting off below the sum frequency |
 
@@ -200,7 +202,7 @@ every toggle and termination, and the DC readings. Do not go on to fit the ports
 
 ## Stage 5: two output channels
 
-**Fit ports 1 and 5** (one on each half of the bus): for each, Cx0, Rx0 to Rx3, Cx1, link at Rx4, Qx0, Qx1, Rx5, Rx6, Rx8, Cx3, Rx9, TPx0, and J150.
+**Fit ports 1 and 5** (one on each half of the bus): for each, Cx0, Rx0 (the base stopper, **220 ohm**) to Rx3, Cx1, link at Rx4, Qx0, Qx1, Rx5, Rx6, Rx8, Cx3, Rx9, TPx0, and J150.
 With only two ports fitted the reference LED carries more current than it will with eight, so TP2 and the port currents read slightly high:
 
 | | Two ports | Eight ports |
@@ -212,10 +214,10 @@ With only two ports fitted the reference LED carries more current than it will w
 | Step | Do | Expect |
 | --- | --- | --- |
 | 5.1 | Power up, limit 400 mA. TP110 and TP150 | As in the table. Port emitters about 6.1 V |
-| 5.2 | Terminate OUT 5 in 50 ohm. VNA port 1 to ANT A, port 2 to OUT 1, -10 dBm | Gain -0.5 to -1.3 dB from 100 kHz to 30 MHz, flat within 0.5 dB from 1 to 30 MHz |
+| 5.2 | Terminate OUT 5 in 50 ohm. VNA port 1 to ANT A, port 2 to OUT 1, -10 dBm | Gain -0.8 to -1.7 dB from 100 kHz to 30 MHz (model: -1.25 dB with eight ports fitted, a little higher with two), flat within 0.5 dB from 1 to 30 MHz |
 | 5.3 | VNA port 2 to OUT 5, OUT 1 terminated | The same within 0.2 dB |
 | 5.4 | VNA port 1 to OUT 1, port 2 to OUT 5, ANT A terminated | Isolation. The model says about 70 dB; anything over 40 dB meets the target. Record it across the band |
-| 5.5 | VNA S11 at OUT 1 with everything else terminated | Return loss better than 15 dB (model: better than 30 dB) |
+| 5.5 | VNA S11 at OUT 1 with everything else terminated | Return loss better than 15 dB (model: 17 dB at 30 MHz, better lower down) |
 | 5.6 | VNA S11 at ANT A | Better than 15 dB to 30 MHz (model: 17 dB at 30 MHz). If it is poor only above 20 MHz, C7 is the trimmer: 22 to 33 pF |
 | 5.7 | **Output stage stability.** Repeat 4.6c to 4.6f with the near-field loop over Q110 and then Q150, and conducted from OUT 1 (through the DC block and 20 dB), with OUT 5 open, shorted, on 100 pF, on 1 m and on a few metres of open-ended coax; then the other way round. Scope on OUT 1 as well | No carrier in any state. TP110 and TP150 steady within 5 mV. The level on the port being watched changes by less than 0.1 dB |
 | 5.7a | **Band-edge response.** VNA port 1 to ANT A, port 2 to OUT 1, -10 dBm, OUT 5 terminated, sweep 20 to 150 MHz (the response falls steeply above 60 MHz). Note the highest gain between 40 and 70 MHz and its frequency. Repeat with the board warmed as in 4.6h. If the VNA does not reach 150 MHz, use the SMG and the TinySA through 20 dB, stepping 2 MHz from 40 to 80 MHz | **No more than +1.5 dB above the 7 MHz gain** (model: about 0 dB at 54 MHz with typical transistors, +1.7 dB with the slowest the data sheet allows; with only two ports fitted expect less). **More than +3 dB: stop.** The transistors are slower than the model assumes: raise every port stopper to 270 or 330 ohm before fitting more ports, and repeat. Record the figure either way |
@@ -252,12 +254,12 @@ Fit the remaining six ports **one at a time**. After each: its TPx0 reads 0.92 t
 
 | Parameter | Target | How it is measured here |
 | --- | --- | --- |
-| Gain per port | about -1 dB | 5.2, 6.5 |
+| Gain per port | about -1.2 dB | 5.2, 6.5 |
 | Flatness, 1 to 30 MHz | within 0.5 dB | 5.2 |
 | Input and output return loss | 15 dB or better | 5.5, 5.6 |
 | Port isolation | 40 dB or better | 6.6 |
-| Input third-order intercept | +30 dBm or better (model: +38 dBm at 7 MHz, about +31 dBm at 28 MHz) | 6.8, lower bound only with this bench |
-| Noise figure | 12 dB or less | not measurable with this bench alone |
+| Input third-order intercept | +30 dBm or better (model: +38 dBm at 7 MHz, +30 dBm at 28 MHz, so no margin there) | 6.8, lower bound only with this bench |
+| Noise figure | 12 dB or less was the objective; the model gives 12.1 dB at 7 MHz and 13.5 dB at 30 MHz with the 220 ohm port stoppers | not measurable with this bench alone |
 | Bypass loss | 1 dB or less | 3.7 |
 | Pad | 10 dB within 0.5 dB | 3.2 |
 | Stability | no oscillation with any load, source, rail voltage or temperature tried; band-edge peak under +2 dB | 4.6a to 4.6k, 5.7, 5.7a, 6.4a, 6.4b |

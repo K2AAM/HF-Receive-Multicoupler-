@@ -210,8 +210,8 @@ My reading of the cause: three followers in cascade. Above about 40 MHz the curr
 and lags by nearly 90 degrees. The output impedance of a follower fed from a resistance is then inductive, and a follower fed
 from an inductive source has an output resistance that is negative. Q2, fed from Q1, presents that to the bus, where it meets the
 input capacitance of eight port followers. The resistance in that loop is the port stoppers and the two small bus resistors.
-The table is the evidence; the explanation is consistent with it (a larger R4 or R6 makes it worse, resistance at the bus or
-the ports cures it) but was not proved separately.
+The table is the evidence; the explanation is consistent with it (a smaller R4 helps, a larger R6 raises the peak, resistance
+at the bus or the ports cures it) but was not proved separately.
 
 ![Gain and nine-jack norm near the band edge for 100 and 220 ohm port stoppers](../sim/amc21/plots_e3/band_edge.png)
 
@@ -231,7 +231,7 @@ section 2; `reve3.py vals`):
   between neighbours falls to {VB22['iso_adj_min']:.0f} dB with 22 ohm: under the 40 dB minimum.
 - **A series RC from Q2's base to ground** works and costs the 28 MHz intercept ({VZ['tt_28']['iip3']:.0f} dBm with 47 ohm and
   47 pF): Q1, at 14 mA, cannot drive it.
-- A smaller R4 helps a little. A larger R6, or an RC from the bus to ground, makes it much worse.
+- A smaller R4 helps a little. A larger R6 raises the peak. An RC from the bus to ground makes it much worse.
 
 **Adopted: port stoppers R110 to R180 raised from 100 to 220 ohm.** With them the nine-jack test passes for every corner the
 data sheet allows, and the worst peak among those is {JPK['s21_peak_dB']:+.1f} dB ("{JPK['case']}"). The cost is
