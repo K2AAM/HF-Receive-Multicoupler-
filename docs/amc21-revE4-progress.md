@@ -388,3 +388,12 @@ Sections 1–8 here stay as the history of how E.4 got there.
 - **ERC:** first real run (KiCad 9.0.3) on the E.3 schematic gave 0 errors and 164 warnings. All warnings are library-table issues: symbol mismatches, a missing Q_NPN_ECB symbol and a missing relay footprint. None has been suppressed. They are to be resolved in E.4.
 - **DRC:** not yet run in KiCad 9 for E.4.
 - **Measurements:** none. Every figure in this document is a simulation prediction, or a data-sheet or manual value where so marked.
+
+## 10. Prototype release candidate 2 (2026-12-16, owner's prototype-preparation brief)
+
+- R112 = 220 Ω in both assemblies, corrected in every artifact (rc1's schematic / PCB value field / BOMs had a 0 Ω link).
+- R115 / R116: OPT 22 Ω, REF 0 Ω links; 0 / 22 / 47 Ω kept as stability-matrix options.
+- OPT flatness: 0.25 dB objective retained; 0.40 dB provisional prototype acceptance; REF 0.25 dB.
+- Thermal acceptance on calculated junction temperature (measured P and case temperature; 60 °C/W when the maker's value is unknown).
+- ERC 0 / 0; DRC with schematic parity 0 / 0 / 0; no routing change. Simulations re-run with the prototype population.
+- Details, procedures and the shopping list: `amc21-revE4-prototype-rc2.md`. Nothing built or measured; fabrication not authorised.

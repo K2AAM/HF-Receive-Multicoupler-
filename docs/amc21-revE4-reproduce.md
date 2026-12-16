@@ -58,3 +58,24 @@ python3 psu_e4.py ; python3 thermal_e4.py ; python3 t1_fill_e4.py ; python3 logi
 ```
 
 Results are written to `results_*.json` next to the scripts; the design record quotes them.
+
+## rc2 (2026-12-16): value-only update, no re-routing
+
+rc2 changed component values only (R112; R115 / R116 in OPT), so the routing scripts and `post_e4.sh` were **not** re-run. From
+`hardware/amc21`:
+
+```sh
+python3 make_sch.py design_e4 ; python3 localize_sym.py amc21_e4 e4
+# KiCad 9 (chroot /opt/q): ERC, netlist as above
+python3 -c "import json, design_e4 as d; json.dump({p['ref']: {'value': p['value'], 'mpn': p['mpn'], 'dnp': p['dnp']} for p in d.D.P}, open('/opt/q/work/e4/vals.json', 'w'))"
+chroot /opt/q bash -c "cd /work/e4 && python3 setvals.py amc21_e4.kicad_pcb vals.json"     # value / MPN fields only, copper untouched
+chroot /opt/q kicad-cli pcb drc --severity-all --schematic-parity -o /work/e4/drc9.rpt /work/e4/amc21_e4.kicad_pcb
+sh drawings_e4.sh
+chroot /opt/q kicad-cli pcb export pos --format csv --units mm --side both -o /work/e4/amc21_e4_placement.csv /work/e4/amc21_e4.kicad_pcb
+python3 make_bom_e4.py ; python3 placement_e4.py ; python3 population_e4.py ; python3 shopping_e4.py ; python3 review_plots_e4.py
+python3 verify_pop_e4.py > verify_pop_e4.txt        # R112 / R115 / R116 in every artifact; exits non-zero on a mismatch
+sh release_e4.sh amc21-revE4-prototype-rc2         # refuses to overwrite an existing archive
+```
+
+Simulations for rc2 (`sim/tmc`): `python3 charb_study.py proto` (prototype population: performance, flatness by model, stability screen;
+about 10 minutes on 2 cores) and `python3 thermal_e4.py` (now with R_thJC 35 and 60 °C/W).

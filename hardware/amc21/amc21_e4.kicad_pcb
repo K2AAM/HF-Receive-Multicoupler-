@@ -79564,7 +79564,7 @@
 				)
 			)
 		)
-		(property "Value" "0R link"
+		(property "Value" "220"
 			(at 3.81 2.37 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -79600,7 +79600,7 @@
 				)
 			)
 		)
-		(property "MPN" "Yageo ZOR-25-B-52-0R (0 ohm link)"
+		(property "MPN" "Yageo MFR-25FBF52-220R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

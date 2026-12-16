@@ -10,6 +10,7 @@ def opt_changes(p):
     r, v, mpn, dnp, note = p["ref"], p["value"], p["mpn"], p["dnp"], p.get("note") or ""
     n = int(re.sub(r"\D", "", r) or 0)
     m = re.search(r"OPT \(24 V assembly\): (.*)", note)
+    if r in ("R115", "R116"): return True, "22", "Yageo MFR-25FBF52-22R", "OPT initial push-pull base stopper (stability at the adverse corner); matrix options 0 / 22 / 47 ohm"
     if r == "R104": return True, "270", "Vishay PR01000102700JR500 (candidate)", "OPT value"
     if re.fullmatch(r"R[2-5]0[6-9]", r): return True, {"6": "3.74k", "7": "2.74k", "8": "3.74k", "9": "2.74k"}[r[-1]], "Yageo MFR-25FBF52-" + ("3K74" if r[-1] in "68" else "2K74"), "OPT bias divider (45 mA)"
     if re.fullmatch(r"R[2-5]1[01]", r): return True, "270 2W", "Vishay PR02000202700JR500 (candidate)", "OPT emitter resistor (45 mA)"
@@ -46,6 +47,6 @@ if __name__ == "__main__":
         w = csv.writer(f); w.writerow(["Reference", "Schematic value", "REF assembly", "OPT assembly", "Purpose"])
         for p in sorted(P, key=lambda p: natural(p["ref"])):
             fr, vr, _, _ = ref_state(p); fo, vo, _, no = opt_changes(p)
-            if p["dnp"] or vr != vo or fr != fo:
+            if p["dnp"] or vr != vo or fr != fo or p["ref"] == "R112":
                 w.writerow([p["ref"], p["value"], vr if fr else "not fitted", vo if fo else "not fitted", (no or (p.get("note") or ""))[:200]])
     print("REF parts fitted", a, "| OPT parts fitted", b)

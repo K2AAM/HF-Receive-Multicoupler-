@@ -1012,3 +1012,18 @@ KEMET EC2-12NU, DigiKey **399-11029-5-ND**:
 - A cached DigiKey US page (retrieved 2026-09-27) showed 20,732 in stock at $2.80 each (1 off) and a 29-week factory lead time.
 - Other DigiKey regional pages showed lead times of 16–99 weeks and, on one, backorder.
 - The owner reports substantial DigiKey US stock. Readiness item 4 is downgraded from a blocking risk to "confirm at order".
+
+## 36. Prototype release candidate 2 (owner's brief, 2026-12-16)
+
+- **R112.** The design intent since section 24 was 220 Ω for first power-up in both assemblies; the schematic source still carried the
+  stage-1 "0R link" value, so the rc1 schematic, PCB value field and BOMs disagreed with the as-built table. Corrected at the source
+  (`design_e4.py`) and regenerated; checked in every artifact (`hardware/amc21/verify_pop_e4.py`).
+- **R115 / R116.** OPT fits 22 Ω (owner's decision, justified by the stability screen at the adverse corner: 0.997 → 0.964, with
+  +0.01–0.03 dB flatness spread and +0.05 dB NF). REF keeps the TMC's links. Engineering justification for the change to the original RF
+  circuit: the TMC drivers have no base stoppers; at the slow-transistor, low-tolerance, 60 °C corner the screen of the OPT build without
+  them is within 0.3 % of 1, which leaves no margin for the model's parasitic uncertainty. The change is a population option on existing
+  footprints, reversible on the bench, and REF preserves the original.
+- **Flatness, thermal, bench supply, stability matrix:** `amc21-revE4-prototype-rc2.md` sections 4, 7, 11, 12.
+- **New finding (no change made):** with the conservative TO-39 R_thJC of 60 °C/W, the estimated junctions of Q102 / Q103 exceed the
+  100 °C design target in a sealed enclosure at 40 °C ambient (REF 120 °C, OPT 115 °C), and the REF followers reach 104 °C. The bench
+  prototype runs open; the measurement decides.

@@ -1,6 +1,6 @@
 # AMC-21 rev E.4 — prototype readiness assessment
 
-Date 2026-12-16 (updated the same afternoon: items 1, 4, 7 after the onsemi and KEMET data sheets; D611 changed to 14 V). Scope: one controlled engineering prototype board, assembled as OPT (operating configuration) and/or REF (engineering control).
+Date 2026-12-16 (updated the same afternoon: items 1, 4, 7 after the onsemi and KEMET data sheets; D611 changed to 14 V; **rc2 update**: R112 / R115 / R116 population, items 8, 12, 18–21 — see `amc21-revE4-prototype-rc2.md`). Scope: one controlled engineering prototype board, assembled as OPT (operating configuration) and/or REF (engineering control).
 **Fabrication is not authorised by this document.** It lists what is done, what remains, and whether each remaining item must be closed
 **before fabrication (BF)** or can be closed **during controlled characterization (CC)** on the prototype. Nothing has been built or
 measured; every performance figure in the project is a simulation.
@@ -29,22 +29,27 @@ measured; every performance figure in the project is a simulation.
 | 5 | Human review of the copper, assembly drawings and RF review plots | Software checks pass; a person has not yet looked at the copper | **BF** | `amc21_e4_rf_review.pdf`, `amc21_e4_copper.pdf`, `amc21_e4_assembly_*.pdf` |
 | 6 | SCR (2N6505) surge / I²t against the bulk-capacitor discharge; F602 I²t | Crowbar coordination in the double fault | CC (bench test with a charged capacitor bank, board unpowered) | Section 31 |
 | 7 | ~~EC2 coil maximum voltage~~ **Closed (data sheet, section 35.2):** D611 changed to 14 V; coils at ≤ 125 % in a U602 short, allowed to 62.7 °C relay ambient (3.7 K margin sealed REF at 40 °C room, 12.7 K vented) | Residual: relay ambient is an estimate | CC | Measure relay ambient in commissioning step 9 |
-| 8 | Q1 stability: not proven | Simulation criterion not met without damping; 220 Ω passes with 8 % margin | CC | Stability matrix, R112 stepping (design record section 24) |
+| 8 | Stability: not proven | Simulation criterion not met without damping. With R112 = 220 Ω the screen is below 1 for REF (≤ 0.961 at the low-tolerance corner) and, with R115 / R116 = 22 Ω, for OPT (≤ 0.979); OPT without the 22 Ω stoppers reaches 0.997 at the slow, low-tolerance, 60 °C corner. A screen below 1 is a model result, not proof | CC | Stability matrix with R112 and R115 / R116 options (prototype package section 11) |
 | 9 | Noise figure (9–14 dB predicted, model-dependent) | Performance only | CC | Calibrated noise source |
 | 10 | IIP2 at 28 MHz below the additional objective (+38 to +44 dBm predicted) | Performance only | CC | Measure; the 7 MHz criterion (+60 dBm) is met in simulation with R112 = 220 Ω |
 | 11 | Overload thresholds and protection levels | Simulation only | CC (step 3.5) | Do not exceed the simulated limits |
-| 12 | Thermal: can-to-bar resistance, box temperatures | Junction estimates rest on assumptions | CC | Commissioning step 9 |
+| 12 | Thermal: can-to-bar resistance, box temperatures. **With the conservative R_thJC = 60 °C/W the estimated Q102 / Q103 junctions exceed the 100 °C target in a closed box at 40 °C room (114–120 °C) and reach 93–97 °C vented at 25 °C; the followers reach 103–104 °C (REF, sealed, 40 °C)** | Junction estimates rest on assumptions; the bench prototype runs open | CC | Commissioning step 9 with calculated T_J; driver heatsink choice and enclosure venting to be decided from the measurement (no change now) |
 | 13 | Transformer regulation (unknown until measured) | U601 headroom at low mains, OPT especially (2.7 V vs 2.5 V needed at 108 V with a 5 % transformer) | CC (first commissioning step) | Measure before connecting the board |
 | 14 | Mechanical drawings not test-fitted | Clamp bar fit, panel cut-outs | CC (before final assembly) | Trial fit |
 | 15 | Mains wiring / safety review of the enclosure (primary fuse, earthing, switch) | Personal safety | **BF for powering from mains** | A qualified review; the board itself runs from a bench supply first |
 | 16 | Isolation 43–45 dB (meets the 40 dB minimum, not the 50 dB preference) | Inherent in the TMC 12 Ω split line | CC | Measure; accept or study fences |
+| 18 | Flatness: OPT simulated 0.148 dB typical, **0.264 dB with slow (limits) 2N3866s**, 0.39 dB with the alternative 2N5160 model set | Above the 0.25 dB objective in two model cases | CC | Measure; OPT provisional acceptance 0.40 dB; REF objective 0.25 dB (package section 4) |
+| 19 | The owner's B&K 1652 (series 48 V / 0.5 A) cannot run commissioning step 2.6 or the 8-output stage of either assembly | Those steps need ≥ 0.75 A at 34 V | CC | A floating 0–40 V / ≥ 1.5 A supply (shopping list, optional) or defer those steps |
+| 20 | Bench gaps: no calibrated noise source (NF only as a ±2–3 dB estimate), no generator below 100 kHz (OPT 10 kHz corner), no thermocouple reader listed | Limits what can be measured | CC | Package section 10 |
+| 21 | rc1 release candidate listed R112 as a 0 Ω link in the schematic, PCB value field and BOMs | Would have built Q101 without its stopper | **Closed in rc2** | All artifacts regenerated and checked (package section 2) |
 | 17 | Freerouting is not deterministic | A rebuild routes the non-RF nets differently | — | Keep the released board file; review the copper, not the script |
 
 ## 3. PCB status
 
 - **Routing complete:** 0 unconnected items. KiCad 9.0.3 DRC, all severities, with schematic parity: 0 violations, 0 unconnected pads,
   0 footprint errors (`drc_e4_kicad9.rpt`). With KiCad's five default-ignored checks raised to warnings: only 32
-  `footprint_filters_mismatch` notes, no courtyard problems (`drc_e4_kicad9_alltests.rpt`). No exclusions, no rule relaxed.
+  `footprint_filters_mismatch` notes, no courtyard problems (`drc_e4_kicad9_alltests.rpt`, **from rc1; not re-run for rc2**, whose only
+  board change is the R112 value and part-number fields). No exclusions, no rule relaxed. rc2: DRC with schematic parity re-run, 0 / 0 / 0.
 - **ERC:** 0 errors, 0 warnings (`erc_e4_kicad9.rpt`).
 - **RF layout review** (design record section 33): two layout defects found and corrected (follower clamp diodes and preamplifier test
   points far from their nodes); everything else assessed and recorded there.

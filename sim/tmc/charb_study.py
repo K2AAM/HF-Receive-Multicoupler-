@@ -255,6 +255,46 @@ def part_perfq(ex):
     R = list(ex.map(_pf, c)); save("perfq", R)
     for r in R:
         a = r['ac']; print(f"{r['case'][:40]:40s} I {r['dc']['isup_mA']:.0f} mA | g 7/30 {a['gain_dB'][2]:+.2f}/{a['gain_dB'][4]:+.2f} fl1-30 {a['flat_1_30']:.2f} S11 {a['s11_worst']:.1f} S22 {a['s22_worst']:.1f} | NF {r['nf'][0]:.2f}/{r['nf'][1]:.2f}/{r['nf'][2]:.2f} | IIP3 7 {r['tt_7_0']['iip3']:.1f}/{r['tt_7_5']['iip3']:.1f} 28 {r['tt_28_0']['iip3']:.1f}/{r['tt_28_5']['iip3']:.1f} | IIP2 7 {r['tt_7_0']['iip2']:.0f} 28 {r['tt_28_0']['iip2']:.0f}", flush=True)
+# ---------- E.4 prototype population (owner's decision 2026-12-16 14:48) ----------
+# R112 (RSQ1) = 220 ohm in BOTH assemblies for construction and commissioning.  R115 / R116 (RSPP): OPT 22 ohm, REF 0 ohm link.
+# OPT also fits D102-D104 and D201-D502 (reverse base-emitter clamps) and the film LF extensions (BOM_amc21_e4_OPT.csv).
+PROTO_REF = dict(REF, FE=True, RSQ1=220.0)
+PROTO_OPT = dict(OPT, FE=True, RSQ1=220.0, RSPP=22.0, DBE=1, DQ1=1, DQ23=1)
+LOWCORNER = dict(RSQ1=198.0, RSTOP=95.0, TLK_SCALE=0.7, LCH=176e-6)
+def _corner(k):
+    k = dict(k); s = k.pop("TLK_SCALE", None)
+    if s: k["TLK"] = k.get("TLK", D["TLK"]) * s
+    return k
+def _proto_reg(a):
+    """Nine-jack scaled-norm screen, no-FE basis (as design record section 24 and the E.4-M comparison), 20 MHz - 1 GHz, band of interest 30-300 MHz."""
+    n, k, mk = a; P = dict(D); P.update(_corner(k)); P.update(mk); P["FE"] = False; T = P.pop("_temp", None)
+    if T is not None: P["XLIB"] = P.get("XLIB", "") + f"\n.temp {T}\n"
+    P = refine(P); f, S = tmc3.smatrix(P, f0=20e6, f1=1e9, ppd=80); g = tmc3.scaled_norm(S); m = (f >= 30e6) & (f <= 300e6); i = int(np.argmax(g[m]))
+    return dict(case=n, screen=float(g[m][i]), f_MHz=float(f[m][i]/1e6), above1=int((g[m] > 1).sum()), edge_300_1000=float(g[f > 300e6].max()))
+def _proto_flat(a):
+    n, k = a; out = dict(case=n)
+    for ml, mk in MODELS:
+        P = dict(D); P.update(_corner(k)); P.update(mk); P = refine(P); r = tmc.ac(P); out[ml] = dict(flat_1_30=r['flat_1_30'], g7=r['gain_dB'][2], g30=r['gain_dB'][4])
+    return out
+def part_proto(ex):
+    """E.4 prototype population: performance (REF, OPT with R115/R116 = 0 / 22 / 47), flatness for every 2N3866 model set, VHF screen (50-250 MHz,
+    FE in, E.4 basis) nominal and at the low-tolerance corner, 25 and 60 C.  SIMULATION."""
+    pp = [("PROTO REF (R112 220, R115/R116 0R)", PROTO_REF), ("PROTO OPT (R112 220, R115/R116 22R)", PROTO_OPT),
+          ("OPT experiment R115/R116 0R", dict(PROTO_OPT, RSPP=0.0)), ("OPT experiment R115/R116 47R", dict(PROTO_OPT, RSPP=47.0))]
+    R = dict(perf=list(ex.map(_pf, pp)))
+    R["flat"] = list(ex.map(_proto_flat, pp))
+    reg = []
+    for n, k in pp:
+        for cn, ck in (("nominal", {}), ("low corner", LOWCORNER)):
+            for T in (25, 60):
+                for ml in ("typical", "limits"): reg.append((f"{n} | {cn} | {ml} | {T} C", dict(k, _temp=T, **ck), dict(MODELS)[ml]))
+    R["region"] = list(ex.map(_proto_reg, reg))
+    save("proto", R)
+    for r in R["perf"]:
+        a = r['ac']; print(f"{r['case'][:40]:40s} I {r['dc']['isup_mA']:.0f} mA | g 0.1/7/30 {a['gain_dB'][0]:+.2f}/{a['gain_dB'][2]:+.2f}/{a['gain_dB'][4]:+.2f} fl1-30 {a['flat_1_30']:.3f} S11 {a['s11_worst']:.1f} S22 {a['s22_worst']:.1f} | NF {r['nf'][0]:.2f}/{r['nf'][1]:.2f}/{r['nf'][2]:.2f} | IIP3 7 {r['tt_7_0']['iip3']:.1f} 28 {r['tt_28_0']['iip3']:.1f} | IIP2 7 {r['tt_7_0']['iip2']:.0f} 28 {r['tt_28_0']['iip2']:.0f}", flush=True)
+    for r in R["flat"]: print(f"{r['case'][:40]:40s} flatness 1-30 MHz by model: " + " ".join(f"{m} {v['flat_1_30']:.3f}" for m, v in r.items() if m != 'case'), flush=True)
+    for r in R["region"]: print(f"{r['case'][:72]:72s} screen 30-300 MHz {r['screen']:.3f} at {r['f_MHz']:.0f} MHz, points > 1: {r['above1']} | 300 MHz-1 GHz max {r['edge_300_1000']:.3f}", flush=True)
+
 if __name__ == "__main__":
     with ProcessPoolExecutor(int(os.environ.get("JOBS", "2"))) as ex:
         for p in sys.argv[1:]: print("====", p, flush=True); globals()["part_" + p](ex)

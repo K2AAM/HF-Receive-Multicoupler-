@@ -4,6 +4,11 @@
 earlier documents; the design record (`amc21-revE4-tmc-baseline.md`) keeps the history and the reasons. Status: **controlled engineering
 prototype candidate; fabrication not authorised; nothing built or measured.** Both assemblies use the same PCB.
 
+**Revision rc2, 2026-12-16 (owner's prototype-preparation brief).** R112 is a **220 Ω metal-film resistor in both assemblies** for
+construction and commissioning (rc1's schematic value, PCB value field and BOMs wrongly listed it among the 0 Ω links; only this document
+had it right). R115 / R116 are **22 Ω metal film in OPT** and **0 Ω links in REF**. No copper changed. Package index and change record:
+`amc21-revE4-prototype-rc2.md`.
+
 - **OPT** (−24 V, 45 mA per follower) is the intended operating configuration.
 - **REF** (faithful TMC, −27 V) is the engineering control: it exists to show what the TMC circuit does, so it keeps the TMC values even where OPT is better.
 
@@ -27,13 +32,14 @@ The machine-readable versions are `hardware/amc21/BOM_amc21_e4_REF.csv`, `BOM_am
 | D102 (Q101 reverse-VBE clamp) | not fitted | 1N4148 | Overload protection (+27 dBm class) |
 | D201/D202 … D501/D502 (follower reverse-VBE clamps) | not fitted | **1N4148W (SOD-123), bottom side**, directly across each 2N3866's base and emitter pins | Overload protection (section 4) |
 | D103/D104 (driver reverse-VBE clamps) | not fitted | **1N4148** | Overload margin of Q103 (section 4) |
+| **R115 / R116 (Q102 / Q103 push-pull base stoppers)** | **0 Ω link** (TMC has none) | **22 Ω metal film, 1 %, 0.25 W (Yageo MFR-25FBF52-22R)** | Owner decision: simulated nine-jack screen at the slow-transistor, low-tolerance, 60 °C corner improves from 0.997 to 0.964 for 0.01 dB more flatness spread and 0.05 dB more NF (prototype package section 3). 0 / 22 / 47 Ω remain stability-matrix options |
 
 ## 2. Parts and settings common to both
 
 | Position | Fit | Note |
 | --- | --- | --- |
-| **R112 (Q1 base stopper)** | **220 Ω — first power-up and until the stability matrix is complete** | Do not reduce for noise figure without the measured stability margin |
-| L112, L106, L102, R115, R116, the L2x9 feed links | 0 Ω links | Footprints for later experiments |
+| **R112 (Q1 base stopper)** | **220 Ω metal film, 1 %, 0.25 W (Yageo MFR-25FBF52-220R), both assemblies — never a 0 Ω link at construction** | Changed only inside the stability matrix; do not reduce for noise figure without the measured stability margin |
+| L112, L106, L102, the L2x9 / L2x14 / L2x15 feed links, R865 | 0 Ω links | Footprints for later experiments (R115 / R116: see section 1) |
 | R113 / L113 / C113 (Q1 RLC absorber), R114 / C114 (Q1 snubber), R111, C102, C120, C121, C114 | not fitted | Experiment positions (section 7) |
 | Q601 (TIP127 pre-regulator) + D608 (33 V) + **D610 (1N4148 in series)** | fitted | Both assemblies |
 | **LK8** | **open — never fit** | Bypassing Q601 can exceed U601's limits |
@@ -92,10 +98,13 @@ models them as lumped parts without layout parasitics, so the short placement is
 | EO*n* − K*n* | 13.6 V on 220 Ω = 62 mA | about 12.2 V on 270 Ω = 45 mA | Each follower |
 | Supply current (RF section) | about 590 mA | about 453 mA | Plus about 110 mA logic and relays |
 
+Acceptable ranges, the staged currents and the bench-supply limits are in the prototype package (`amc21-revE4-prototype-rc2.md`, sections 6 and 7).
+
 ## 7. What the builder may change, and what counts as an experiment
 
 **Authorised configuration experiments** (record each one as an experiment, with before and after measurements):
 - stepping R112 (220 → 150 → 100 → 47 Ω) inside the stability matrix;
+- R115 / R116 at 0, 22 or 47 Ω (both the same value) inside the stability matrix;
 - fitting the Q1 absorber or snubber options;
 - fitting L106 1.5 µH; C120 / C121;
 - the shield fences;

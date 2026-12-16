@@ -21,7 +21,7 @@ VIEWS = {   # name: ((x0, y0, x1, y1) board mm, title, [(anchor, text, dx, dy)])
         ((6, 202), "In1.Cu under the whole chain is the unbroken GND plane (not drawn)", -4, 8)]),
     "preamp": ((124, 22, 226, 100), "Preamplifier (TMC A10735-6): T1, Q101 follower, Q102/Q103 push-pull, output to LK3", [
         ("LK1", "LK1: front end -> preamplifier link", -4, -14), ("J2", "J2 test injection pigtail", -8, 12),
-        ("T101", "T101: no tracks inside the core outline (GND pour only)", 4, -10), ("R112", "R112 220 ohm (first power-up)", -14, 9),
+        ("T101", "T101: no tracks inside the core outline (GND pour only)", 4, -10), ("R112", "R112 220 ohm, REF and OPT (construction and commissioning)", -14, 9), ("R115", "R115/R116: REF 0R link, OPT 22 ohm", -10, 14),
         ("Q101:2", "Q101 base", -14, -16), ("Q101", "Q101 2N5160", 6, -12),
         ("D101", "D101 between the driver cans", -6, -14), ("D103", "D103 (OPT)", -12, -6), ("D104", "D104 (OPT)", 3, -6),
         ("R108", "R108 / R109 7.5 ohm meet at O", -24, 7), ("LK3", "LK3 on the centre line x = 179.5 mm", -30, 4)]),

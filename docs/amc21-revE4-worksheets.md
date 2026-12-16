@@ -5,9 +5,9 @@ must never be copied into a measured column. Commissioning step numbers refer to
 
 ## Header
 
-| Board serial | Assembly (REF / OPT) | T101 candidate | R112 value | D103 / D104 fitted? | Date | Ambient °C | Mains V | Operator |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | | |
+| Board serial | Assembly (REF / OPT) | T101 candidate | R112 value (220 Ω as built) | R115 / R116 value (REF 0 Ω, OPT 22 Ω as built) | D103 / D104 fitted? | Date | Ambient °C | Supply (bench model / transformer) | Operator |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | | | |
 
 Equipment (model, serial, calibration date): VNA ______ · SMG ______ / ______ · Analyser ______ · DMM ______ · Scope ______ · Noise source ______ (ENR table date ______)
 
@@ -54,9 +54,9 @@ Equipment (model, serial, calibration date): VNA ______ · SMG ______ / ______ �
 
 ## W5 Stability (step 4 and section 24 of the design record)
 
-| R112 | Output loading | Source | Filter state | Supply | Spur found? (freq / level) | Worst J2 \|S11\| 50–300 MHz | Worst S22 | Pass? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 220 Ω | all 50 Ω | 50 Ω | all bypassed | nominal | | | | |
+| Cell ID (package section 11) | R112 | R115 / R116 | Outputs fitted | Output loading | Source | Filter state | Supply | Temperature | Spur found? (freq / level) | Worst J2 \|S11\| 50–300 MHz | Worst S22 | Pass? |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S1 | 220 Ω | as built | 2 | all 50 Ω | 50 Ω | all bypassed | nominal | cold start | | | | |
 | | | | | | | | | |
 
 ## W6 RF results (step 8)
@@ -71,16 +71,24 @@ Equipment (model, serial, calibration date): VNA ______ · SMG ______ / ______ �
 | IIP3 (7.0 + 7.5 MHz; 28.0 + 28.5 MHz), tones 0 and +5 dBm | | | | |
 | IIP2 (sum product 14.5 / 56.5 MHz; and 3 + 4 → 7 MHz) | | | | |
 
-## W7 Thermal (step 9)
+## W7 Thermal (step 9) — measured and calculated kept apart
 
-| Location | Predicted °C (sealed / vented, ambient as recorded) | Measured °C |
+R_thJC: the transistor maker's figure if the maker is known (write it and the source), otherwise **60 °C/W** (conservative TO-39).
+**Design target: T_J(calc) ≤ 100 °C.** Columns M are measured, C are calculated; a calculated value is never entered as a measurement.
+
+| Device | M: V_CE (V) | M: I_C (mA) — from V across the emitter resistor ÷ its measured R | C: P = V_CE × I_C (W) | M: T_C case (°C) | R_thJC used (°C/W, source) | C: T_J = T_C + P × R_thJC (°C) | ≤ 100 °C? |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Q301 follower (OUT 1) … one row per fitted follower | | | | | | | |
+| Q101 2N5160 | | | | | | | |
+| Q102 2N5160 | | | | | | | |
+| Q103 2N3866 | | | | | | | |
+
+| Other location | Predicted °C (`sim/tmc/thermal_e4.py`, state ambient and lid) | M: measured °C |
 | --- | --- | --- |
-| Follower cap, pair 1 / 2 / 3 / 4 | | |
 | Clamp bar centre / ends | | |
-| Q101 / Q102 / Q103 | | |
-| Q601 / U601 / U602 | | |
+| Q601 / U601 / U602 case | | |
 | 2 W emitter resistor body | | |
-| Internal air | | |
+| Internal air (or bench ambient if lid off) | | |
 
 ## W8 Experiments and unexpected results
 

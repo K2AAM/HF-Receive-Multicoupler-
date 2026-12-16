@@ -77,6 +77,15 @@ instead: **the DC conditions are the same.** Q101's base bias (R102 / R103) is u
 Equipment: VNA (confirm its lowest frequency), R&S SMG, Tek 2465A, HP 34401A. Calibrate the VNA at the fixture's connector (SOLT). Port power
 −10 dBm or lower.
 
+**Review against the owner's bench (rc2, 2026-12-16).** The SV4401A starts at 50 kHz and the R&S SMG at 100 kHz, so **the 10 kHz and
+30 kHz rows below need a separate audio / function generator** (not in the owner's equipment list; shopping list, optional). Without one:
+measure Lp at 50 and 100 kHz on the SV4401A and record Lp(10 kHz) as an **extrapolation, not a measurement** (73 material's permeability
+is nearly flat below 1 MHz, so the error is expected to be small but is unverified); and mark the low-frequency saturation row "not
+performed". The 7.000 / 7.010 MHz two-tone test uses the SMG and the HP 8601A (record the 8601A's frequency drift over the reading time:
+a 10 kHz spacing needs both tones steady within about 1 kHz) combined in the ZSC-2-1, read on the TinySA Ultra; the system-floor
+measurement in the same row is mandatory. The HP 34401A's AC ranges (to 300 kHz) can replace the scope for the Vp / Vr ratio where a
+generator is available.
+
 ### 4.1 AL test (one per core lot)
 
 Wind 5 turns of spare wire. Measure the inductance at 100 kHz (VNA S11 reactance, or the SMG + 100 Ω method of step 4.2).

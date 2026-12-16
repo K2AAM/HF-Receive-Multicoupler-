@@ -50,16 +50,17 @@ def budget(build):
         surf = tot / (H * A_BOX); sealed = 1.8 * surf; vent = vent_air_rise(tot)
         out[mn] = dict(items=d, total_W=tot, chassis_W=chassis_parts, surface_rise=surf, air_rise_sealed=sealed, air_rise_vented=vent)
     return out
-def junctions(b, amb, air_rise, surf_rise):
-    """Junction temperatures, worst mains case of the build. Rth values: 2N3866 / 2N5160 RthJC 35 C/W (5 W at TC 25 C); clamp-bar sleeve with
+def junctions(b, amb, air_rise, surf_rise, rjc=35.0):
+    """Junction temperatures, worst mains case of the build. Rth values: 2N3866 / 2N5160 RthJC 35 C/W (5 W at TC 25 C) AND the conservative 60 C/W
+    (Microsemi / MIL 2N3866 figure; used for acceptance when the actual maker's value is not established); design target Tj <= 100 C; clamp-bar sleeve with
     compound 5 C/W; bar to chassis 1.0 C/W (two bolted joints); push-on star 45 C/W, disc 60 C/W; TIP127 RthJC 1.92 + pad 0.6 C/W; LM337 RthJC 3 + pad 0.6
     (TI KCS; check the chosen maker); L7912 RthJC 5 + 0.6; chassis-wall spreading 1.5 C/W per mount for the regulator cluster."""
     it = b["items"]; ch = amb + surf_rise; air = amb + air_rise
     pf = it["8 output followers (clamp bar)"] / 8; bar = ch + it["8 output followers (clamp bar)"] * 1.0
     wall = ch + 1.5 * (it["Q601 TIP127 pre-regulator (chassis)"] + it["U601 LM337 (chassis)"] + it["L601 + R605 + U602 L7912 (chassis)"])
-    return {"chassis": ch, "internal air": air, "clamp bar": bar, "2N3866 follower Tj (200 max)": bar + pf * (35 + 5),
-            "Q101 2N5160 Tj (200 max)": air + it["Q101 (star heatsink)"] * (35 + 45),
-            "Q102/Q103 Tj (200 max)": air + 0.51 * (35 + 60), "regulator wall": wall,
+    return {"chassis": ch, "internal air": air, "clamp bar": bar, "2N3866 follower Tj (200 max)": bar + pf * (rjc + 5), "2N3866 follower case (sleeve)": bar + pf * 5,
+            "Q101 2N5160 Tj (200 max)": air + it["Q101 (star heatsink)"] * (rjc + 45),
+            "Q102/Q103 Tj (200 max)": air + 0.51 * (rjc + 60), "regulator wall": wall,
             "Q601 Tj (150 max)": wall + it["Q601 TIP127 pre-regulator (chassis)"] * 2.5, "U601 Tj (125 max, LM337C)": wall + it["U601 LM337 (chassis)"] * 3.6,
             "U602 Tj (125 max)": wall + 1.0 * 5.6, "220/270 ohm 2 W resistor body (hot spot)": air + 70 * (it["8 emitter resistors R1x0/R1x1"] / 8) / 0.84}
 if __name__ == "__main__":
@@ -71,6 +72,7 @@ if __name__ == "__main__":
             for k, v in r['items'].items(): print(f"   {k:42s} {v:5.2f} W")
             for amb in (25, 40):
                 for mode, ar in (("vented", r['air_rise_vented']), ("sealed", r['air_rise_sealed'])):
-                    j = junctions(r, amb, ar, r['surface_rise']); r.setdefault("tj", {})[f"{amb} C {mode}"] = j
-                    print(f"   ambient {amb} C {mode}: " + ", ".join(f"{k} {v:.0f}" for k, v in j.items()))
+                    for rjc in (35.0, 60.0):
+                        j = junctions(r, amb, ar, r['surface_rise'], rjc); r.setdefault("tj", {})[f"{amb} C {mode} RthJC {rjc:.0f}"] = j
+                        print(f"   ambient {amb} C {mode}, TO-39 RthJC {rjc:.0f} C/W: " + ", ".join(f"{k} {v:.0f}" for k, v in j.items()))
     json.dump(R, open(os.path.join(os.path.dirname(__file__), "results_thermal_e4.json"), "w"), indent=1)
