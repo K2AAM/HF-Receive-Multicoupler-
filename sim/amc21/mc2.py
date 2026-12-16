@@ -165,6 +165,24 @@ def driver_tracks(P, drv):
     return "".join(out)
 
 E3LIB = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models_e3.lib')).read() + '\n' if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models_e3.lib')) else ''
+def pnet(P, i, tap):
+    """Coupling capacitor of port i and, from rev E.4, an optional frequency-selective damping network in series with the base stopper (between the capacitor and the stopper).
+    P['PNET'] = None (E.3: nothing), or a dict: kind 'RL' (resistor R in parallel with inductor L), 'RLC' (R, L and C in parallel: a damped trap), or 'LAD' (a ladder of parallel R-L sections in series,
+    the form used for a ferrite bead fitted to its maker's impedance data: sections=[(R, L), ...], with cp across the whole bead). Parasitics included here because they belong to the parts:
+    rl = series resistance of the inductor, cl = its self-capacitance, lr / lc = lead inductance of the resistor and of the capacitor."""
+    N = P.get('PNET')
+    if not N: return f"CI{i} {tap} pi{i} 220n\n"
+    s = f"CI{i} {tap} pd{i} 220n\n"; k = N['kind']
+    if k in ('RL', 'RLC'):
+        s += f"RPD{i} pd{i} pdr{i} {N['R']}\nLPDR{i} pdr{i} pi{i} {N.get('lr', 6e-9)}\nLPD{i} pd{i} pdl{i} {N['L']}\nRPDL{i} pdl{i} pi{i} {N.get('rl', 0.5)}\nCPDL{i} pd{i} pi{i} {N.get('cl', 0.6e-12)}\n"
+        if k == 'RLC': s += f"CPD{i} pd{i} pdc{i} {N['C']}\nLPDC{i} pdc{i} pi{i} {N.get('lc', 4e-9)}\n"
+    elif k == 'LAD':
+        a = f"pd{i}"
+        for j, (r, l) in enumerate(N['sections']):
+            b = f"pi{i}" if j == len(N['sections']) - 1 else f"pdx{i}_{j}"; s += f"RPD{i}_{j} {a} {b} {r}\nLPD{i}_{j} {a} {b} {l}\n"; a = b
+        s += f"CPDL{i} pd{i} pi{i} {N.get('cp', 0.3e-12)}\n" + (f"RPDS{i} pd{i} pi{i} {N['rdc']}\n" if False else "")
+    else: raise ValueError(k)
+    return s
 def build(P):
     s = _build(P)
     if not P.get('TRK'): return s
@@ -212,8 +230,7 @@ LCB jb tb0 {P.get('LCARD', 1e-12)}
             s += f"RBS{i} {prev} {tap} 1m\n"
         col = f"vc{i}"
         s += f"""
-CI{i} {tap} pi{i} 220n
-RI{i} pi{i} b{i} {P['RI']}
+""" + pnet(P, i, tap) + f"""RI{i} pi{i} b{i} {P['RI']}
 RBA{i} b{i} {vtap[i]} {P['RBA']}
 RBB{i} b{i} 0 {P['RBB']}
 RV{i} {vtap[i]} vr{i} {P['RV']}

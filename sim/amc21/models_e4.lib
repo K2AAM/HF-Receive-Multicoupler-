@@ -1,0 +1,20 @@
+* Models added in revision E.4. See docs/amc21-revE4.md, model provenance.
+*
+* PXT2222A: Nexperia's own SPICE model, file PXT2222A.txt at assets.nexperia.com/documents/spice-model/ (header: extraction date week 25 of 2014,
+* "Spice model includes temperature dependency"; package pinning 1 = emitter, 2 = collector, 3 = base). The parameter values below were read from that file
+* through a web-reading tool on 2026-12-15 as a table of names and values and typed into this form; COMPARE WITH THE ORIGINAL FILE before relying on them.
+* Nexperia's subcircuit is "Q1 1 2 3 MAIN" plus "D1 2 1 DIODE" (base to collector; Nexperia says the diode is not a physical device and improves reverse operation).
+.model MPXTN NPN(IS=1.718E-14 NF=0.9872 ISE=5.598E-15 NE=1.415 BF=231 IKF=0.774 VAF=47.16 NR=0.985 ISC=1.754E-16 NC=1.182 BR=4.5 IKR=0.01941 VAR=11.97
++ RB=120 IRB=0.001 RBM=6.2 RE=0.04575 RC=0.3532 XTB=1.679 EG=1.11 XTI=5.305 CJE=3.431E-11 VJE=0.6681 MJE=0.2959 TF=3.7E-10 XTF=25 VTF=2 ITF=0.18 PTF=0
++ CJC=1.046E-11 VJC=0.4009 MJC=0.3151 XCJC=1 TR=8.5E-8 CJS=0 VJS=0.75 MJS=0.333 FC=0.78)
+.model DPXTN D(IS=2.018E-12 N=1.111 BV=1000 IBV=0.001 RS=341.5 CJO=0 VJ=1 M=0.5 FC=0 TT=0 EG=1.11 XTI=3)
+* wrapper in the order used by mc2.py (c b e), with the same ESTIMATED SOT-89 package parasitics as the E.3 wrapper
+.subckt QPXTN c b e
+LB b bi 1.5n
+LE e ei 1.5n
+LC c ci 0.6n
+CPBE bi ei 0.1p
+CPBC ci bi 0.1p
+Q1 ci bi ei MPXTN
+D1 bi ci DPXTN
+.ends
