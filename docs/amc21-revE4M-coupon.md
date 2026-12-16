@@ -156,5 +156,5 @@ directivity with a good load.
 1. Set the track width and gap from the fabricator's impedance calculator for the chosen stackup; regenerate.
 2. Check both connector footprints and the CPN-C board-edge position against the Harting drawings.
 3. Set THRU-REF to the final mated GCPW length of CPN-C + CPN-B (now 90 mm, EST).
-4. Decide on the XT-REF structure (section 2).
+4. **Add the XT-REF structure to CPN-CAL (owner decision, 2026-12-16: required before release; section 2).**
 5. Re-run DRC; regenerate the package; change NOT RELEASED to a release mark only with the owner's approval.

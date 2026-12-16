@@ -1,7 +1,16 @@
 # AMC-21M (E.4-M) — open issues and TEMPORARY DEVELOPMENT HOLD (2026-12-16)
 
 **The modular branch `amc21-revE4-M` is placed on a temporary development hold** at the owner's direction. The owner will build and
-validate the monolithic E.4 (branch `amc21-revE4`, unchanged) before investing in the modular enclosure.
+validate the monolithic E.4 (branch `amc21-revE4`) before investing in the modular enclosure.
+
+**Hold accepted by the owner, 2026-12-16 (14:48 brief).** Decisions recorded for resumption — **do not resume development now**:
+- Retained AMC-21M decisions: Schroff 3U 84 HP; 8 HP DA-02 cards; 47 Ω push-pull base stoppers; PA-01 directly on BP-01; four
+  interchangeable DA-02 cards; professionally finished front panel; the existing engineering and finished-instrument mechanical BOMs.
+- **OPT flatness:** the 0.25 dB objective over 1–30 MHz is retained; a **provisional prototype acceptance limit of 0.40 dB** over 1–30 MHz
+  applies to OPT, subject to measured performance (REF objective 0.25 dB). This answers open issue 1 for the prototype stage.
+- **CPN-01:** when modular development resumes, **add the XT-REF coupling-reference structure to CPN-01 before its release.**
+- The monolithic E.4 branch has moved on to prototype release candidate 2 (`amc21-revE4` commit `c206e2c`, then `b9bc888`): R112 = 220 Ω
+  in both assemblies (issue 2 closed there) and R115 / R116 = 22 Ω in OPT (issue 3 decided there).
 - No fabrication, purchasing or mains operation has been authorised.
 - No mechanical dimension has been frozen.
 - Nothing in this branch is released.
@@ -28,14 +37,16 @@ To resume:
 ## 2. Open issues (none closed by assumption)
 
 ### Owner decisions
-1. **OPT flatness at 8 HP + 47 Ω** with limit transistors, 0.25–0.37 dB. Options (stability doc section 4.1):
+1. **OPT flatness at 8 HP + 47 Ω** with limit transistors, 0.25–0.37 dB. **Owner, 2026-12-16: provisional prototype acceptance 0.40 dB;
+   objective 0.25 dB retained; measure each build.** Original options (stability doc section 4.1):
    - accept and measure each build;
    - relax the objective;
    - return to 6 HP.
 2. **E.4 R112 discrepancy:** the as-built document says 220 Ω, but the E.4 schematic value and the E.4 REF / OPT BOMs say a 0 Ω link.
-   Correct before the E.4 build (`amc21-revE4M-e4-pp-stoppers.md`). **Relevant to the E.4 build now.**
-3. **E.4 push-pull stoppers:** optional 22 Ω at R115 / R116 as a stability-matrix step (same document).
-4. **Coupon CPN-01 release.** Separate approval, after the release checks in `amc21-revE4M-coupon.md` section 7.
+   Correct before the E.4 build (`amc21-revE4M-e4-pp-stoppers.md`). **Closed on `amc21-revE4` in rc2 (2026-12-16).**
+3. **E.4 push-pull stoppers:** **decided on `amc21-revE4` rc2: OPT 22 Ω, REF 0 Ω links**, 0 / 22 / 47 Ω kept in the stability matrix.
+4. **Coupon CPN-01 release.** Separate approval, after the release checks in `amc21-revE4M-coupon.md` section 7. **Before release, add
+   the XT-REF coupling-reference structure (owner, 2026-12-16).**
 5. **The pending Git tag issue**, as before; not revisited.
 
 ### Engineering — electrical
@@ -84,7 +95,7 @@ To resume:
    - the R112 / stopper stepping results;
    - flatness and part-to-part spread, which settles open issue 1;
    - the case temperature, which settles 13.
-2. If approved, release and measure CPN-01; update `mod2_e4m.OPTIONS` with the measured values; re-run the stability and tolerance
+2. Add the XT-REF coupling-reference structure to CPN-01; then, if approved, release and measure CPN-01; update `mod2_e4m.OPTIONS` with the measured values; re-run the stability and tolerance
    scripts.
 3. Obtain the nVent STEP models; replace the envelope parts in `hardware/amc21m/mech`; then freeze outlines.
 4. Continue with the BP-01 (+ PA-01) schematic, then FE-01, CTRL-01 and PSU-01.

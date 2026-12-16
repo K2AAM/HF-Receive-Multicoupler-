@@ -68,7 +68,7 @@ The tag `amc21-revE4-design-baseline` stays **pending for the owner** (owner's i
 | Connector coupon CPN-01: three boards, DRC, SV4401A resolution analysis, review-only package | Done (NOT RELEASED, not ordered) | `amc21-revE4M-coupon.md`, `hardware/amc21m/coupon/` |
 | Mechanical cost reduction, two BOMs, TO-39 verification, transformer coupling, drilling templates A4 + Letter | Done (concept / arithmetic) | `amc21-revE4M-mech-costdown.md` |
 | E.4 push-pull stopper comparison (E.4 not modified); E.4 R112 BOM discrepancy found | Done (simulation / review) | `amc21-revE4M-e4-pp-stoppers.md` |
-| **Temporary development hold** (owner, 12:40: build and validate E.4 first) | **In force** | `amc21-revE4M-open-issues-hold.md` |
+| **Temporary development hold** (owner, 12:40: build and validate E.4 first; accepted 14:48 with OPT 0.40 dB provisional acceptance and XT-REF on CPN-01 before release) | **In force** | `amc21-revE4M-open-issues-hold.md` |
 
 ## 5. E.4-M documents
 
