@@ -418,18 +418,18 @@ def _ring(t, v, t0, t1):
     x = (t[m] - t0)/(t1 - t0); y = v[m]; return float(np.ptp(y - np.polyval(np.polyfit(x, y, 3), x)))
 def _tr(a):
     name, P, src, load, stim, t_end, wins = a          # wins: (early0, early1, late0, late1) in ns
-    P = dict(P, LUMPED=1); net = terminated(P, src if src else "open", load)
+    P = dict(P, LUMPED=0 if P.get('IDEAL') else 1); net = terminated(P, src if src else "open", load)
     if not src: net = re.sub(r"^RS in 0 1e7\n", "", net, flags=re.M)
     if callable(stim): net = stim(net)
     else: net += stim
     TRN = [n for n in TRN_ALL if n != "e8" or P['N'] >= 8]; fn = f"/tmp/tr3_{os.getpid()}.txt"; vec = " ".join(f"v({n})" for n in TRN); err = None
-    for opt, step in ((".options reltol=1e-4 method=gear maxord=2", "10p"), (".options reltol=1e-4 method=gear maxord=2 cshunt=1e-15", "10p"), (".options reltol=1e-3 method=gear maxord=2 cshunt=1e-14", "5p")):
+    for opt, step in P.get('SOLVERS') or ((".options reltol=1e-4 method=gear maxord=2", "10p"), (".options reltol=1e-4 method=gear maxord=2 cshunt=1e-15", "10p"), (".options reltol=1e-3 method=gear maxord=2 cshunt=1e-14", "5p")):
         try: run(net + f"{opt}\n.save {vec}\n.control\ntran {step} {t_end}n 0 {step}\nlinearize {vec}\nset wr_singlescale\nwrdata {fn} {vec}\n.endc\n.end\n"); err = None; break      # .save: keep only the watched nodes in memory (the full circuit at 10 ps steps is several gigabytes otherwise)
         except Exception as e: err = str(e)[-160:]
     if err: return dict(case=name, error=err)
     d = np.loadtxt(fn); os.remove(fn); t = d[:, 0]*1e9; e0, e1, l0, l1 = wins; early = {n: _ring(t, d[:, k], e0, e1) for k, n in enumerate(TRN, 1)}; late = {n: _ring(t, d[:, k], l0, l1) for k, n in enumerate(TRN, 1)}
     w = max(late, key=late.get); k = TRN.index(w) + 1; m = (t >= l0) & (t <= l1); y = d[m, k]; y = y - np.polyval(np.polyfit(t[m], y, 3), t[m]); sp = abs(np.fft.rfft(y*np.hanning(len(y)))); fr = np.fft.rfftfreq(len(y), (t[1] - t[0])*1e-9)
-    return dict(case=name, solver=opt.replace(".options ", ""), early_pp_mV=float(max(early.values())*1e3), late_pp_mV=float(late[w]*1e3), late_node=w, late_over_early=float(late[w]/max(max(early.values()), 1e-12)),
+    return dict(case=name, solver=opt.replace(".options ", "") + ", step " + step, early_pp_mV=float(max(early.values())*1e3), late_pp_mV=float(late[w]*1e3), late_node=w, late_over_early=float(late[w]/max(max(early.values()), 1e-12)),
                 late_f_MHz=float(fr[np.argmax(sp[1:]) + 1]/1e6), growing=bool(late[w] > 1.0e-3 and late[w] > 0.5*max(early.values())), early_window_ns=(e0, e1), late_window_ns=(l0, l1))
 def _burst(pdbm, f, t_on_ns):
     vpk = np.sqrt(2*50*1e-3*10**(pdbm/10))*2
@@ -599,6 +599,15 @@ def part_verify(ex):
         if 'error' in q or q['growing']: print("PROBLEM", q)
     print("largest late/early ratio:", max((q['late_over_early'], q['case']) for q in R if 'error' not in q))
 
+def part_ideal(ex):
+    """The one case in which an ideal-line transient grew during this work (open-ended lossless cable on every output and on the antenna jack), run again on the final circuit three ways:
+    ngspice's ideal lossless line with two integration methods, and the lossy lumped ladder used everywhere else. 300 ns; kicks as in part "verify"."""
+    K = "IK1 0 ta1 PULSE(0 20m 2n 0.1n 0.1n 0.5n 1)\nIK2 0 b1c PULSE(0 5m 4n 0.1n 0.1n 0.5n 1)\nIK3 0 e1 PULSE(0 20m 6n 0.1n 0.1n 0.5n 1)\n"; E = lambda **k: P_(dict(), **E3(**k)); s, l = "5 m coax, open", "3 m open coax"; w = (8, 28, 250, 300)
+    rows = [("ideal lossless lines, Gear order 2, 10 ps", E(IDEAL=1, SOLVERS=((".options reltol=1e-4 method=gear maxord=2", "10p"),)), s, l, K, 300, w), ("ideal lossless lines, trapezoidal, 5 ps", E(IDEAL=1, SOLVERS=((".options reltol=1e-4 method=trap", "5p"),)), s, l, K, 300, w),
+            ("lossy lumped ladders (as in every other transient), Gear order 2, 10 ps", E(), s, l, K, 300, w), ("ideal lossless lines, port stoppers 100 ohm (the circuit in which the growth was first seen), Gear order 2, 10 ps", E(IDEAL=1, RI=100, SOLVERS=((".options reltol=1e-4 method=gear maxord=2", "10p"),)), s, l, K, 300, w)]
+    R = list(ex.map(_tr, rows)); save("ideal", R)
+    for q in R: print(q if 'error' in q else f"{'GROWS ' if q['growing'] else 'decays'} {q['case'][:90]:90s} early {q['early_pp_mV']:8.2f} mV late {q['late_pp_mV']:9.3f} mV at {q['late_node']} ({q['late_f_MHz']:.0f} MHz) ratio {q['late_over_early']:.2e}", flush=True)
+
 # ---------------------------------------------------------------- stability against ANY passive terminations on all nine jacks (scaled small-gain test)
 def smatrix(P, f0=1e5, f1=6e9, ppd=40):
     """Scattering matrix of the nine jacks (antenna, OUT 1..8) referred to 50 ohm, from nine AC sweeps of the E.3 netlist."""
@@ -630,6 +639,66 @@ def _sm(a):
                 norm_20_300=float(g[(f >= 20e6) & (f <= 300e6)].max()), f_norm_20_300_MHz=float(f[(f >= 20e6) & (f <= 300e6)][int(np.argmax(g[(f >= 20e6) & (f <= 300e6)]))]/1e6),
                 s21_peak_dB=float(20*np.log10(abs(S[:, 1, 0]).max())), f_s21_peak_MHz=float(f[int(np.argmax(abs(S[:, 1, 0])))]/1e6), s21_30MHz_dB=float(20*np.log10(abs(S[int(np.argmin(abs(f - 30e6))), 1, 0]))),
                 reverse_max_dB=float(20*np.log10(rev.max())), out_to_out_max_dB=float(20*np.log10(oo.max())), norm_at={f"{x:g}": float(g[int(np.argmin(abs(f - x*1e6)))]) for x in (1, 30, 100, 300, 1000, 3000)})
+def rho_max(s, tries=4, seed=1):
+    """Largest spectral radius of s @ diag(exp(j theta)) over the nine angles theta (lossless terminations of any phase on every jack), by coordinate ascent from several starts. A lower bound on what terminations can do."""
+    rng = np.random.default_rng(seed); n = s.shape[0]; best = 0.0; cand = np.linspace(0, 2*np.pi, 24, endpoint=False)
+    for t in range(tries):
+        th = rng.uniform(0, 2*np.pi, n) if t else np.zeros(n); cur = max(abs(np.linalg.eigvals(s*np.exp(1j*th)[None, :])))
+        for sweep in range(6):
+            for i in range(n):
+                vals = []
+                for c in cand: th2 = th.copy(); th2[i] = c; vals.append(max(abs(np.linalg.eigvals(s*np.exp(1j*th2)[None, :]))))
+                k = int(np.argmax(vals))
+                if vals[k] > cur: cur = vals[k]; th[i] = cand[k]
+        best = max(best, float(cur))
+    return best
+def _worst(a):
+    name, P = a
+    try: f, S = smatrix(P, f0=20e6, f1=200e6, ppd=60); g = scaled_norm(S); rho = np.array([rho_max(s) for s in S])
+    except Exception as e: return dict(case=name, error=str(e)[-160:])
+    k = int(np.argmax(g)); j = int(np.argmax(rho))
+    return dict(case=name, f_MHz=[float(x/1e6) for x in f], scaled_norm=[float(x) for x in g], search=[float(x) for x in rho], s21_dB=[float(20*np.log10(abs(x))) for x in S[:, 1, 0]], norm_max=float(g[k]), f_norm_max_MHz=float(f[k]/1e6), search_max=float(rho[j]), f_search_max_MHz=float(f[j]/1e6),
+                largest_gap=float(np.max(g - rho)))
+def part_worst(ex):
+    """Is the nine-jack bound tight? At each frequency from 20 to 200 MHz, search over the phases of lossless terminations on all nine jacks for the largest spectral radius of S Gamma, and compare with the scaled norm (an upper bound).
+    Where the search exceeds 1, a set of passive terminations exists that puts a pole on the axis at that frequency."""
+    SL = [v for v in VARIANTS if v.startswith("slow: TF")][0]; VARIANTS[VSLOW] = dict(TF=2.0)
+    rows = [("as built (220 ohm port stoppers), nominal transistors", P_(dict(), **E3())), ("as built, slow transistors", P_(dict(), **E3(SL))), ("as built, transistors beyond the data sheet (TF x 2)", P_(dict(), **E3(VSLOW))),
+            ("port stoppers 100 ohm, nominal transistors", P_(dict(), **E3(RI=100))), ("port stoppers 100 ohm, slow transistors", P_(dict(), **E3(SL, RI=100)))]
+    R = list(ex.map(_worst, rows)); save("worst", R)
+    for r in R: print(r if 'error' in r else f"{r['case'][:58]:58s} scaled norm max {r['norm_max']:.3f} at {r['f_norm_max_MHz']:.0f} MHz | search max {r['search_max']:.3f} at {r['f_search_max_MHz']:.0f} MHz | largest gap {r['largest_gap']:.3f}", flush=True)
+def part_plots(ex):
+    """Figures for the stability sections, drawn from the result files: plots_e3/band_edge.png (gain and nine-jack norm near the band edge) and plots_e3/matrix_damping.png."""
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    INK, INK2, GRID, BLUE, ORANGE = "#191919", "#666666", "#e3e3e3", "#257de0", "#f47230"       # text inks, grid, categorical slots 1 and 2 of the default palette (validated on white)
+    plt.rcParams.update({"font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.spines.top": False, "axes.spines.right": False, "font.family": "DejaVu Sans"})
+    W = {r['case']: r for r in load("worst")}; os.makedirs(PLOTS, exist_ok=True)
+    S = [("port stoppers 100 ohm, nominal transistors", ORANGE, "-", "100 ohm, typical transistors"), ("port stoppers 100 ohm, slow transistors", ORANGE, "--", "100 ohm, slowest the data sheet allows"),
+         ("as built (220 ohm port stoppers), nominal transistors", BLUE, "-", "220 ohm (fitted), typical"), ("as built, slow transistors", BLUE, "--", "220 ohm (fitted), slowest allowed")]
+    fig, ax = plt.subplots(2, 1, figsize=(7.2, 6.4), sharex=True, gridspec_kw=dict(hspace=0.12))
+    for key, col, ls, lab in S:
+        w = W[key]; f = np.array(w['f_MHz']); ax[0].plot(f, w['s21_dB'], color=col, ls=ls, lw=2, label=lab); ax[1].plot(f, w['scaled_norm'], color=col, ls=ls, lw=2, label=lab)
+    ax[1].axhline(1.0, color=INK2, lw=1); ax[1].text(196, 1.03, "above this line some set of passive terminations oscillates", ha="right", va="bottom", color=INK2, fontsize=8)
+    ax[0].set_ylim(-30, 10); ax[0].set_ylabel("Gain, antenna jack to OUT 1, dB"); ax[1].set_ylabel("Nine-jack scaled norm"); ax[1].set_xlabel("Frequency, MHz"); ax[1].set_ylim(0, 1.9); ax[1].set_xscale("log"); ax[1].set_xlim(20, 200)
+    ax[1].set_xticks([20, 30, 40, 60, 80, 100, 150, 200]); ax[1].set_xticklabels(["20", "30", "40", "60", "80", "100", "150", "200"]); ax[1].minorticks_off()
+    for a in ax: a.grid(True, color=GRID, lw=0.6); a.set_axisbelow(True)
+    k = W["port stoppers 100 ohm, slow transistors"]; i = int(np.argmax(k['s21_dB'])); ax[0].annotate(f"{k['s21_dB'][i]:+.1f} dB at {k['f_MHz'][i]:.0f} MHz", (k['f_MHz'][i], k['s21_dB'][i]), xytext=(8, 2), textcoords="offset points", fontsize=8, color=INK)
+    k = W["as built, slow transistors"]; i = int(np.argmax(k['s21_dB'])); ax[0].annotate(f"{k['s21_dB'][i]:+.1f} dB", (k['f_MHz'][i], k['s21_dB'][i]), xytext=(-6, 26), textcoords="offset points", fontsize=8, color=INK, ha="right", arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
+    ax[0].legend(title="Port base stoppers (simulated)", frameon=False, loc="lower left", fontsize=8, title_fontsize=8, labelcolor=INK)
+    ax[0].set_title("Band edge: what the port stoppers do (ngspice, E.3 as routed; nothing measured)", loc="left", fontsize=10, color=INK)
+    fig.savefig(os.path.join(PLOTS, "band_edge.png"), dpi=150, bbox_inches="tight", facecolor="white"); plt.close(fig)
+    M = load("matrix"); iscoax = lambda x: "coax" in json.dumps([x['source'], x['load']]); fig, ax = plt.subplots(figsize=(7.2, 4.6))
+    isfault = lambda x: x['case'].startswith("R56 shorted")
+    for sel, col, lab, mk in ((lambda x: not iscoax(x) and not isfault(x), BLUE, "rows without coax", "o"), (iscoax, ORANGE, "rows with lossless coax on a jack (the cable's own resonances included)", "s")):
+        pts = [(x[k][1], x[k][0]) for x in M if sel(x) for k in ("least_below_fmax", "least_above_fmax") if x.get(k)]
+        ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=34, color=col, marker=mk, edgecolors="white", linewidths=0.8, label=f"{lab}", zorder=3, alpha=0.9)
+    pts = [(x["least_below_fmax"][1], x["least_below_fmax"][0]) for x in M if isfault(x)]; ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=40, facecolors="none", edgecolors=BLUE, linewidths=1.4, marker="o", zorder=3, label="two deliberate fault rows: R56 shorted")
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(20, 6000); ax.set_ylim(0.002, 1); ax.axvspan(FMAX, 6000, color="#f1f1f1", zorder=0); ax.text(FMAX*1.08, 0.6, "above 1.5 GHz: passive network only\n(no transistor on the board has gain;\nmodel not valid)", fontsize=8, color=INK2, va="top")
+    ax.plot([100, FMAX], [0.05, 0.05], color=INK2, lw=1); ax.text(104, 0.046, "criterion 4: 0.05 or more from 100 MHz to 1.5 GHz,\nin rows without coax", fontsize=8, color=INK2, va="top")
+    ax.set_xticks([20, 50, 100, 200, 500, 1000, 2000, 5000]); ax.set_xticklabels(["20", "50", "100", "200", "500", "1000", "2000", "5000"]); ax.set_yticks([0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1]); ax.set_yticklabels(["0.002", "0.005", "0.01", "0.02", "0.05", "0.1", "0.2", "0.5", "1"]); ax.minorticks_off()
+    ax.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True); ax.set_xlabel("Frequency of the mode, MHz"); ax.set_ylabel("Damping ratio (0 = sustained oscillation)")
+    ax.legend(frameon=False, loc="upper left", fontsize=8, labelcolor=INK); ax.set_title(f"Least-damped mode in each of {len(M)} simulated conditions (none grows)", loc="left", fontsize=10, color=INK)
+    fig.savefig(os.path.join(PLOTS, "matrix_damping.png"), dpi=150, bbox_inches="tight", facecolor="white"); plt.close(fig); print("plots written to", PLOTS)
 def part_jacks(ex):
     """The nine-jack scattering matrix and the scaled small-gain test, for the E.3 circuit as routed and across model, front-end, temperature and parasitic variations."""
     E = lambda fe=None, **k: P_(fe or dict(), **E3(**k)); full = dict(att=1, bsf=1, hpf=1)

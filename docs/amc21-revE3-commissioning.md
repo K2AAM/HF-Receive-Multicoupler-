@@ -140,7 +140,8 @@ Q1, Q2 (PXT2222A), Q3, R10, R11, TP3, TP4. D28 (the Schottky) stands below C16 t
 
 **What the analysis says, so that you know what you are looking for** (design document, sections 5 to 8). With the PXT2222A no
 unstable mode was found in any of the simulated conditions. The least-damped modes inside the range where these transistors have gain
-are near 60 MHz (the input low-pass filter's own band-edge resonance, passive), 90 to 300 MHz if T1's leakage is high or R56 is
+are at 50 to 65 MHz (the band edge: the input low-pass filter's own resonance, and a gain peak of the follower chain that the 220 ohm
+port stoppers keep down; **this is the least-damped part of the design** and is measured in steps 5.7a and 6.4b), 90 to 300 MHz if T1's leakage is high or R56 is
 missing, 450 to 900 MHz (stopper, lead and track resonances) and about 1.15 GHz (the sink Q3 and D28). **An oscillation, if there is
 one, is most likely between 50 MHz and 1.2 GHz.** The models are approximate; the bench decides.
 
@@ -188,7 +189,7 @@ added to the board. Permitted ranges are the ranges that were simulated.
 | R56 (in series with C7) | 22 ohm | 10 to 47 ohm | Damps the resonance of T1's leakage with C7 (90 to 220 MHz). Without it the damping of that mode falls to a few per cent of critical, and to nothing for a leakage of 120 nH. Larger values damp more and cost nothing in band |
 | R4 (Q1 base stopper) | 68 ohm | 47 to 100 ohm | More resistance: more damping of the same mode; noise figure rises about 0.2 to 0.4 dB per step (47, 68, 100) |
 | R6 (Q2 base stopper) | 22 ohm | 15 to 33 ohm | Little effect on stability in the model. Larger values make Q2's output more inductive |
-| R110 to R180 (port stoppers) | 100 ohm | 68 to 150 ohm | 68 ohm: 0.15 dB more gain and 0.5 dB lower noise figure, with less margin on the port's own base loop. 150 ohm: the opposite |
+| R110 to R180 (port stoppers) | **220 ohm** | **180 to 330 ohm. Never less than 180 ohm** | They damp a gain peak near 55 to 60 MHz (design document 6.8). With 100 ohm and transistors at the slow end of the data sheet the model peaks by 7 dB there and can be made to oscillate by reactive terminations. 270 or 330 ohm: more damping, about 0.5 and 1 dB more noise figure and loss. Decide from step 5.7a, not from a quiet analyser |
 | Ferrite bead on the folded lead of R4 or R6 | none | one bead, material 43 or 31, if an oscillation above 300 MHz is found there | **Not simulated**: the maker's impedance curves were not read in this work, and a material 43 bead already adds some tens of ohms at 30 MHz. A last resort, to be judged by measuring gain and noise as well as stability |
 | D26, D27 | 1N4148 | any small-signal silicon switching diode of 4 pF or less (1N4448, 1N914); not a Schottky | 1 to 8 pF simulated: no unstable mode. If one is suspected, lift one lead: the unit then runs to the lower "diodes not fitted" overload limit |
 | C7 | 27 pF | 22 to 33 pF | Input match above 20 MHz only |
@@ -217,6 +218,7 @@ With only two ports fitted the reference LED carries more current than it will w
 | 5.5 | VNA S11 at OUT 1 with everything else terminated | Return loss better than 15 dB (model: better than 30 dB) |
 | 5.6 | VNA S11 at ANT A | Better than 15 dB to 30 MHz (model: 17 dB at 30 MHz). If it is poor only above 20 MHz, C7 is the trimmer: 22 to 33 pF |
 | 5.7 | **Output stage stability.** Repeat 4.6c to 4.6f with the near-field loop over Q110 and then Q150, and conducted from OUT 1 (through the DC block and 20 dB), with OUT 5 open, shorted, on 100 pF, on 1 m and on a few metres of open-ended coax; then the other way round. Scope on OUT 1 as well | No carrier in any state. TP110 and TP150 steady within 5 mV. The level on the port being watched changes by less than 0.1 dB |
+| 5.7a | **Band-edge response.** VNA port 1 to ANT A, port 2 to OUT 1, -10 dBm, OUT 5 terminated, sweep 20 to 150 MHz (the response falls steeply above 60 MHz). Note the highest gain between 40 and 70 MHz and its frequency. Repeat with the board warmed as in 4.6h. If the VNA does not reach 150 MHz, use the SMG and the TinySA through 20 dB, stepping 2 MHz from 40 to 80 MHz | **No more than +1.5 dB above the 7 MHz gain** (model: about 0 dB at 54 MHz with typical transistors, +1.7 dB with the slowest the data sheet allows; with only two ports fitted expect less). **More than +3 dB: stop.** The transistors are slower than the model assumes: raise every port stopper to 270 or 330 ohm before fitting more ports, and repeat. Record the figure either way |
 | 5.8 | SMG at 7 MHz into ANT A, TinySA on OUT 1 through 30 dB. Raise the level from -10 dBm | Gain stays within 0.1 dB to at least +10 dBm. Second and third harmonics more than 60 dB down at 0 dBm (generator harmonics permitting) |
 | 5.9 | Power off, VNA ANT A to OUT 1 | The bypass path as in 3.7: the port 1 amplifier is disconnected by K6 |
 
@@ -231,6 +233,7 @@ Fit the remaining six ports **one at a time**. After each: its TPx0 reads 0.92 t
 | 6.3 | TP1 and TP8 | Within 40 mV of each other |
 | 6.4 | Scope on TP1 | No oscillation at full load. Repeat 1.7 |
 | 6.4a | **Full stability run with eight ports**: repeat 4.6c to 4.6k complete | As stage 4. Record the result of each step |
+| 6.4b | **Band-edge response with eight ports**: repeat 5.7a, to OUT 1 and to OUT 8, the other outputs terminated. Then, **scope on TP3** (x10, ground spring; 60 MHz is well inside the 2465A's range), with ANT A open, then on 1 m and on 5 m of open-ended coax, and every output in turn left open, on open-ended coax, and all eight open together | Peak no more than +2 dB above the 7 MHz gain (model: -0.5 dB typical, +1.0 dB slow transistors, +2.7 dB slow transistors with every stray doubled). More than +3 dB: raise the port stoppers as in 5.7a. On the scope: no sustained signal near 50 to 65 MHz in any combination |
 | 6.5 | Gain to each output in turn, others terminated | All eight within 0.2 dB of each other |
 | 6.6 | Isolation, adjacent pairs and OUT 1 to OUT 8 | Over 40 dB everywhere. Note the worst pair and frequency |
 | 6.7 | Heatsink after 30 minutes at your wall supply's real voltage | Hot but touchable at 15 V (about 55 C); at 18 V it will be too hot to hold (about 75 C) and that is still inside ratings |
@@ -257,7 +260,7 @@ Fit the remaining six ports **one at a time**. After each: its TPx0 reads 0.92 t
 | Noise figure | 12 dB or less | not measurable with this bench alone |
 | Bypass loss | 1 dB or less | 3.7 |
 | Pad | 10 dB within 0.5 dB | 3.2 |
-| Stability | no oscillation with any load, source, rail voltage or temperature tried | 4.6a to 4.6k, 5.7, 6.4a |
+| Stability | no oscillation with any load, source, rail voltage or temperature tried; band-edge peak under +2 dB | 4.6a to 4.6k, 5.7, 5.7a, 6.4a, 6.4b |
 | Thermal | within ratings | 6.7 |
 | T1 leakage inductance | under 45 nH | 3.9 |
 | Mute: antenna disconnected within | 5 ms of the mute edge | 2.19 |

@@ -18,6 +18,12 @@ T_VAR = md(HDR[:1] + HDR[1:8], [prow(r)[:8] for r in VR])
 T_VALS = md(["Stoppers"] + HDR[1:8], [prow(r)[:8] for r in VL])
 def orow(k): r = OP[k]; return (k, f"{r['gain']['7']:.2f} / {r['gain']['30']:.2f}", f"{-r['s11_worst']:.1f}", (f"{r['tt_7']['iip3']:.1f} / " if 'tt_7' in r and 'iip3' in r['tt_7'] else "not run / ") + f"{r['tt_28']['iip3']:.1f}", f"{r['nf']['7']:.2f}", f"{r['i_total_mA']:.0f}")
 T_OPT = md(["Change from the E.2 values (PXT2222A throughout)", "Gain 7 / 30 MHz, dB", "Input return loss, worst to 30 MHz, dB", "IIP3 7 / 28 MHz, dBm", "NF 7 MHz, dB", "Amplifier mA"], [orow(k) for k in OP])
+vl = {r['case']: r for r in VL}; V100 = vl["RS1 68, RI 100"]; V220 = vl["RS1 68, RI 220"]; VB22 = vl["RS1 68, RI 100, bus resistors 22"]; VZ = vl["RS1 68, RI 100, 47 ohm + 47 pF from Q2 base to ground"]
+def vrow(k, nm): r = vl[k]; return (nm, f"{r['gain']['7']:.2f} / {r['gain']['30']:.2f}", f"{r['nf']['1']:.1f} / {r['nf']['7']:.1f} / {r['nf']['30']:.1f}", f"{r['tt_7']['iip3']:.1f} / {r['tt_28']['iip3']:.1f}", f"{r['iso_adj_min']:.0f}", f"{-r['s22_worst']:.0f}")
+T_VALS2 = md(["R4 68 ohm and", "Gain 7 / 30 MHz, dB", "Noise figure 1 / 7 / 30 MHz, dB", "IIP3 7 / 28 MHz, dBm", "Isolation, adjacent outputs, dB", "Output return loss, worst to 30 MHz, dB"],
+             [vrow("RS1 68, RI 100", "port stoppers 100 ohm (E.2's value)"), vrow("RS1 68, RI 150", "port stoppers 150 ohm"), vrow("RS1 68, RI 180", "port stoppers 180 ohm"), vrow("RS1 68, RI 220", "**port stoppers 220 ohm (fitted)**"),
+              vrow("RS1 47, RI 220", "port stoppers 220 ohm with R4 47 ohm"), vrow("RS1 68, RI 100, bus resistors 22", "port stoppers 100 ohm, bus resistors 22 ohm"), vrow("RS1 68, RI 150, bus resistors 10", "port stoppers 150 ohm, bus resistors 10 ohm"),
+              vrow("RS1 68, RI 100, 47 ohm + 47 pF from Q2 base to ground", "port stoppers 100 ohm, 47 ohm + 47 pF from Q2's base to ground"), vrow("RS1 68, RI 100, 68 ohm + 33 pF from Q2 base to ground", "port stoppers 100 ohm, 68 ohm + 33 pF from Q2's base to ground")])
 d28 = pxt['tt_28']['iip3'] - bfq['tt_28']['iip3']; d7 = pxt['tt_7']['iip3'] - bfq['tt_7']['iip3']
 slow = [r for r in VR if r['case'].startswith("slow and capacitive")][0]; cc = [r for r in VR if r['case'].startswith("Cc at its 8 pF")][0]
 S1 = f"""# AMC-21-architecture multicoupler: revision E.3 (transistor change and RF stability)
@@ -29,19 +35,24 @@ command-line ERC. Section 12 lists every check with its status.
 
 **Fabrication readiness: {DECISION}** (section 14).
 
-What this revision found and did, in four lines:
+What this revision found and did, in five lines:
 
 1. **There is no currently manufactured replacement for the BFQ19S of the same kind.** Every medium-power RF transistor of several
    gigahertz that I checked is discontinued at its maker. The best part in production is the **Nexperia PXT2222A** (a 2222A in
-   SOT-89), and E.3 uses it for all ten followers. It costs about {abs(d28):.0f} dB of third-order intercept at 28 MHz
-   ({pxt['tt_28']['iip3']:.1f} against {bfq['tt_28']['iip3']:.1f} dBm in simulation) and about {abs(d7):.0f} dB at 7 MHz.
+   SOT-89), and E.3 uses it for all ten followers. It costs about {E2['ip3'][28.0] - E3['ip3'][28.0]:.0f} dB of third-order intercept at 28 MHz
+   ({E3['ip3'][28.0]:.1f} dBm for E.3 as built against {E2['ip3'][28.0]:.1f} dBm for E.2, in simulation) and about {E2['ip3'][7.0] - E3['ip3'][7.0]:.0f} dB at 7 MHz.
 2. **The E.2 oscillation was real in the model, and worse than E.2 reported.** Reproduced by an independent method, it appears with
    Infineon's own BFQ19S model as well as with my approximate one, and with a fuller parasitic model the BFQ19S version is
    unstable even with D26 and D27 left out.
 3. **With the PXT2222A no unstable mode was found** in {N_ROWS} simulated conditions, with D26 and D27 fitted. One new
    lightly damped resonance (T1's leakage inductance against the low-pass filter's end capacitor) was found and damped with one
    resistor, R56.
-4. **Gain stays at about {G7:.1f} dB.** Raising it costs intercept decibel for decibel, and intercept ranks higher.
+4. **A second weakness turned up at the band edge and was removed.** With transistors at the slow end of the data sheet and
+   E.2's 100 ohm port stoppers, the gain peaked by {J100S['s21_peak_dB']:.0f} dB near 60 MHz and an unlucky set of reactive
+   terminations could make the model oscillate there. The eight port stoppers are now 220 ohm. That passes for every transistor
+   the data sheet allows, and costs {V220['nf']['7'] - V100['nf']['7']:.1f} dB of noise figure: {E3['nf_lo']:.1f} to
+   {E3['nf_hi']:.1f} dB, **over the 12 dB maximum** at the top of the band.
+5. **Gain is about {G7:.1f} dB.** Raising it costs intercept decibel for decibel, and intercept ranks higher.
 
 Revision E.3 supersedes E.2 ([amc21-revE2.md](amc21-revE2.md), kept). To build it: [amc21-revE3-commissioning.md](amc21-revE3-commissioning.md).
 To use it: [amc21-revE3-operating.md](amc21-revE3-operating.md).
@@ -55,13 +66,15 @@ input replaces a transmit/receive switch rated for the transmitter.**
 | --- | --- | --- | --- | --- |
 | 1 | Ten BFQ19S followers (Infineon, discontinued) | Ten **PXT2222A** (Nexperia, in production). Same SOT-89 footprint, **pin order reversed** (1 emitter, 2 collector, 3 base) | Availability; stability; robustness (VEBO 6 V against 3 V, IC 600 mA against 210 mA) | Section 2. Simulated |
 | 2 | D26, D27 fitted only after a bench oscillation check | **Fitted by default.** Cathodes on the far side of the stoppers, as in E.2 | The model is stable with them | Section 7 |
-| 3 | C7 43 pF to ground | **C7 27 pF in series with R56, 22 ohm** | 27 pF restores the input match (the PXT2222A has more input capacitance); R56 damps the resonance of T1's leakage inductance with C7 | Sections 6.3 and 9 |
+| 3 | C7 43 pF to ground | **C7 27 pF in series with R56, 22 ohm** | 27 pF restores the input match (the PXT2222A has more input capacitance); R56 damps the resonance of T1's leakage inductance with C7 | Sections 6.1 and 10 |
 | 4 | R4 (Q1 base stopper) 33 ohm, lying flat | **68 ohm**, standing on end beside the base pad. R5, R6 also on end | More damping of the same resonance; shorter loops | Section 6 |
-| 5 | Driver laid out for the BFQ19S pin order | **New driver layout** in one line: R4, Q1, R6, Q2, C16. Stopper to base 2.8 mm; emitter to diode 3.0 mm; diode to stopper 3.0 mm; Q2 emitter to the sink 6.5 mm (25 mm in E.2) | The mirrored pin order forced it | Section 10. Lengths measured on the routed board |
-| 6 | Port strips laid out for the BFQ19S | Port transistor turned a quarter turn, base on the same pad as before; emitter track runs round the body | Same | Section 10 |
+| 5 | Driver laid out for the BFQ19S pin order | **New driver layout** in one line: R4, Q1, R6, Q2, C16. Stopper to base 2.8 mm; emitter to diode 3.0 mm; diode to stopper 3.0 mm; Q2 emitter to the sink 6.5 mm (25 mm in E.2) | The mirrored pin order forced it | Section 11. Lengths measured on the routed board |
+| 6 | Port strips laid out for the BFQ19S | Port transistor turned a quarter turn, base on the same pad as before; emitter track runs round the body | Same | Section 11 |
 | 7 | Stability judged by kick transients and a connector-impedance screen | **Pole-zero identification** of the whole circuit from small-signal responses at twelve internal nodes, checked against circuits with known poles and against E.2's transients; then transients, two-port factors and base-loop margins | The E.2 screen could not see an internal oscillation | Section 5 |
 | 8 | Lossless single-section track model round Q1 and Q2 only | Lossy multi-section tracks round the driver **and every port**, lead and body parasitics of resistors, capacitor ESL and ESR, collector feeds | Section 4 of the brief | Section 5.2 |
-| 9 | "No maker's SPICE model exists for the BFQ19S" | **That was wrong.** Infineon's RF transistor library (version 2.1, 2016) contains one, with package parasitics. It is used here as the reference | Corrected | Section 2.4 |
+| 9 | Port base stoppers R110 to R180: 100 ohm | **220 ohm** | Damps a gain peak near 60 MHz that, with slow transistors, could be made to oscillate by reactive terminations. Costs noise figure | Sections 6.8 and 7.6 |
+| 10 | Stability with arbitrary terminations judged from samples | **Nine-jack test**: a bound that covers every passive termination of all nine connectors at once | It is what found item 9 | Section 7.6 |
+| 11 | "No maker's SPICE model exists for the BFQ19S" | **That was wrong.** Infineon's RF transistor library (version 2.1, 2016) contains one, with package parasitics. It is used here as the reference | Corrected | Section 2.4 |
 
 Not changed: eight outputs, two antenna inputs, K1 to K7 and their contact assignments, pad, clamp, switched filters, the detector
 (LM339 and TL431), latch, mute, undervoltage lockout, power-off bypass, D28, the supply, enclosure, panels, board outline, two
@@ -103,8 +116,8 @@ empty among the parts I could verify.
 
 ### 2.2 Whole-multicoupler comparison
 
-Each row is the complete E.2 circuit with only the transistors changed (E.2 component values, no track model, eight outputs on
-50 ohm). Two-tone tests at 0 dBm per tone, 200 kHz apart. `reve3.py cand`, `results_e3_cand.json`.
+Each row is the complete E.2 circuit with only the transistors changed (E.2 component values, 100 ohm port stoppers included, no
+track model, eight outputs on 50 ohm). Two-tone tests at 0 dBm per tone, 200 kHz apart. `reve3.py cand`, `results_e3_cand.json`.
 
 {T_CAND}
 
@@ -115,7 +128,9 @@ What it shows:
   too slow and too capacitive (about 6 pF collector capacitance and a transit time near 0.7 ns): at 28 MHz it has a current gain of
   about 6 and cannot hold a follower linear. Its higher current and voltage ratings do not help.
 - **PXT2222A throughout: the only candidate in production that meets the minimum.** {pxt['tt_7']['iip3']:.1f} dBm at 7 MHz and
-  {pxt['tt_28']['iip3']:.1f} dBm at 28 MHz, noise figure {pxt['nf']['7']:.1f} dB, isolation {pxt['iso_adj_min']:.0f} dB.
+  {pxt['tt_28']['iip3']:.1f} dBm at 28 MHz, noise figure {pxt['nf']['7']:.1f} dB, isolation {pxt['iso_adj_min']:.0f} dB in this like-for-like comparison. E.3 as
+  built differs from this row in its input filter and its port stoppers; its own figures are in section 10
+  ({E3['ip3'][7.0]:.1f} and {E3['ip3'][28.0]:.1f} dBm, noise figure {E3['nf_lo']:.1f} to {E3['nf_hi']:.1f} dB).
 - **Configuration B does not rescue 28 MHz.** With gigahertz drivers and PXT2222A ports the 28 MHz intercept is 31.5 dBm: the
   output stages set it. And no gigahertz driver is in production anyway.
 - **The discontinued RF parts are all equivalent to the BFQ19S** within a decibel. Choosing among them buys nothing.
@@ -179,7 +194,7 @@ PXT2222A for all ten followers (configuration A). Against the brief's order of p
 | 1. RF stability | Unstable in the model with realistic parasitics, with or without D26 and D27 (section 5.1) | No unstable mode found (sections 6 to 8) |
 | 2. Protection and reliability | VEBO 3 V; needs D26, D27; base-current rating exceeded above +24 dBm | VEBO 6 V, 600 mA; D26, D27 fitted as well |
 | 3. Availability | Discontinued | In production; one distributor reports constrained supply |
-| 4. Dynamic range | IIP3 +39.9 / +36.5 dBm (7 / 28 MHz) | +{pxt['tt_7']['iip3']:.1f} / +{pxt['tt_28']['iip3']:.1f} dBm nominal; 28 MHz figure uncertain by several dB (2.5) |
+| 4. Dynamic range | IIP3 +39.9 / +36.5 dBm (7 / 28 MHz) | +{pxt['tt_7']['iip3']:.1f} / +{pxt['tt_28']['iip3']:.1f} dBm nominal in the like-for-like comparison, +{E3['ip3'][7.0]:.1f} / +{E3['ip3'][28.0]:.1f} dBm as built; the 28 MHz figure is uncertain by several dB (2.5) |
 
 The BFQ19S remains the better transistor for linearity at the top of HF. It is rejected because it is discontinued and because,
 with these models, it is the cause of the instability. If you hold a stock of BFQ19S and value 28 MHz linearity above everything
@@ -189,7 +204,7 @@ else, E.2's board is the one that takes it, with the stability caveats of sectio
 
 The original target was about +2.4 dB per output; E.2 gave -0.84 dB. Where the decibels go, at 7 MHz: the 1:2 step-up gives
 +6.0 dB; the 47 ohm output resistor working into 50 ohm takes 6.0 dB; three followers, the bus resistors and the termination
-account for the remaining 0.7 to 0.8 dB. With a follower architecture and a matched 50 ohm output the only large lever is the
+account for the remaining 0.7 to 0.8 dB, and E.3's larger port stoppers for half a decibel more. With a follower architecture and a matched 50 ohm output the only large lever is the
 transformer ratio.
 
 {T_OPT}
@@ -200,11 +215,13 @@ transformer ratio.
   3.5 dB earlier for the same level at the jack.
 - **Bias current.** 45 or 60 mA per port changes the 28 MHz intercept by half a decibel for 100 to 200 mA more supply current.
   Not worth it. Driver current likewise.
-- **Stoppers.** Lower port stoppers recover up to 0.3 dB and a decibel of noise figure (section 6.5), at some cost in margin.
+- **Stoppers.** Lower port stoppers would recover gain and noise figure, but they are what damps the band-edge peak (6.8).
+  They went up, not down, and the gain is {V100['gain']['7'] - V220['gain']['7']:.1f} dB lower for it. The rows of this table
+  were run with the 100 ohm value.
 - **A voltage-gain stage** was not designed: the simpler levers were enough to show the trade, and the brief asks that such a
   stage be a separately evaluated candidate. None is proposed.
 
-**Decision: T1 stays 1:2 and the gain stays at about {G7:.1f} dB.** The 0 to +3 dB preference is not met. With the PXT2222A the
+**Decision: T1 stays 1:2 and the gain is about {G7:.1f} dB.** The 0 to +3 dB preference is not met. With the PXT2222A the
 28 MHz intercept is already at the +30 dBm minimum, so there is nothing to trade. Winding T1 as 4 + 5 turns (1:2.25) gives +0.2 dB
 at the cost of 1 dB of intercept and is a builder's option, not the default.
 """

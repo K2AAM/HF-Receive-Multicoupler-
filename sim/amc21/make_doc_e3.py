@@ -15,9 +15,16 @@ for n in ("gen2.py", "gen3.py", "gen4.py"): load(n)          # tables and figure
 DECISION = "CONDITIONAL GO: experimental fabrication only"
 assert N_RHP == 0 and N_GROW == 0 and not any(r['growing'] for r in TRAN), "the selected design shows a growing mode: the readiness text does not apply"
 assert Z_AMP[0] >= 0.05, Z_AMP
-assert N_NOTRUN == 0 and JN_MAX < 1, (N_NOTRUN, JN_MAX)
+assert N_NOTRUN == 0 and JN_MAX < 1 and JN_BAND < 1, (N_NOTRUN, JN_MAX, JN_BAND)
 load("gen6.py"); load("gen1.py"); load("gen5.py")
 txt = S1 + S2 + S3
 out = "/tmp/amc21-revE3.draft.md" if os.environ.get("DRY") else os.path.join(HERE, "..", "..", "docs", "amc21-revE3.md")
 open(out, "w").write(txt); print(out, "written:", len(txt.splitlines()), "lines")
+# the operating instructions take their limits from the same results
+w = lambda p: f"{10**(p/10)/1000:.2g} W"
+op = open(os.path.join(HERE, "doc_e3", "operating_template.md")).read(); assert L_OK and L_ND
+for k, v in (("@LOK@", f"+{L_OK}"), ("@LOKW@", w(L_OK)), ("@LOKP@", f"+{L_OK + 10}"), ("@LND@", f"+{L_ND}"), ("@EXC30@", "; ".join(EXC[30]) if EXC.get(30) else "no checked rating passed")):
+    assert k in op, k; op = op.replace(k, v)
+assert "@" not in op.replace("@ ", ""), [l for l in op.splitlines() if "@" in l]
+opout = "/tmp/amc21-revE3-operating.draft.md" if os.environ.get("DRY") else os.path.join(HERE, "..", "..", "docs", "amc21-revE3-operating.md"); open(opout, "w").write(op); print(opout, "written")
 print("decision:", DECISION, "| rows", N_ROWS, "| least-damped 100 MHz to 1.5 GHz", Z_AMP, "| within ratings to", L_OK, "dBm | loop min", LOOP_SUM_MIN, "| K", K_MIN, "mu", MU_MIN)

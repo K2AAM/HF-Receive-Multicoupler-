@@ -26,18 +26,22 @@ With D26 and D27 left out:
 
 {T_ND}
 
-- **Reverse base-emitter voltage is no longer the limit.** With the diodes fitted Q1 and Q2 see about a diode drop at every
-  level. Without them the PXT2222A's 6 V rating {"still covers +" + str(L_ND) + " dBm" if L_ND else "is exceeded even at the lowest level run"}; the diodes are fitted anyway.
-- **The clamp diodes are now the first part to reach a rating**: their repetitive peak current passes 450 mA at about +30 dBm,
-  as in E.2. That is in the input network, not the followers.
+- **Q1 and Q2:** with D26 and D27 fitted their reverse base-emitter voltage stays at about a diode drop at every level
+  ({max(W(ST3, qv('q1'), p) for p in LV):.2f} and {max(W(ST3, qv('q2'), p) for p in LV):.2f} V at most). Without the diodes the 6 V rating
+  {"still covers +" + str(L_ND) + " dBm" if L_ND else "is exceeded even at the lowest level run"}; the diodes are fitted anyway.
+- **The port followers have no such diodes**, and at high levels the bus swings faster than their emitters can follow: the third
+  row of the table. This is new information: E.2 did not tabulate it.
 - **Highest level with every checked stress inside its rating, pad out: {"+" + str(L_OK) + " dBm" if L_OK else "below the lowest level run"}** (E.2: +24 dBm, limited by the BFQ19S base
-  current). No transistor's average dissipation in any overload run exceeds {max(pav('q1'), pav('q2'), pav('port1')):.0f} mW.
+  current). {"The first ratings passed, at +" + str(L_FIRST) + " dBm: " + "; ".join(EXC[L_FIRST]) + "." if L_FIRST else "No rating is passed at any level run."}
+  No transistor's average dissipation in any overload run exceeds {max(pav('q1'), pav('q2'), pav('port1')):.0f} mW.
+- No base-current rating is published for the PXT2222A, so the base currents in the table cannot be judged against one. They are
+  far below the 600 mA collector rating and last milliseconds. That is an argument, not a rating.
 - D28 still does its job: the sink's peak current stays at {st_lv(lambda r: r['sink_q3_Ic_pk_mA'] or 0, 30):.0f} mA at +30 dBm.
 
-**Input limits claimed for E.3** (selected jack, 50 ohm source, pad out; engineering targets from simulation and data-sheet
-arithmetic, none tested): every part inside its rating up to **{"+" + str(L_OK) if L_OK else "?"} dBm**; **+30 dBm (1 W) remains the outside target and
-nothing higher is claimed for any duration**, because above it the clamp diodes exceed their repetitive rating and the port
-followers' reverse voltage approaches 6 V. With the pad in, 10 dB more. Unselected jack, muted, and unpowered limits are
+**Input limits claimed for E.3** (selected jack, 50 ohm source, pad out; from simulation and data-sheet arithmetic, **none
+tested**): every checked part inside its rating up to **{"+" + str(L_OK) if L_OK else "?"} dBm**. **+30 dBm (1 W) is kept as the outside engineering
+target for the few milliseconds before K7 opens, and it needs physical validation**: {"in simulation it passes these ratings: " + "; ".join(EXC[30]) + "." if EXC.get(30) else "in simulation no checked rating is passed there."}
+Nothing higher is claimed for any duration. With the pad in, 10 dB more. Unselected jack, muted, and unpowered limits are
 unchanged from E.2 (+30 dBm, +40 dBm, and +40 / +30 dBm with JP2 off). The trip thresholds are unchanged: the detector is ahead
 of the amplifier. R56 does not alter them: C7 follows the clamp and the sense network.
 
@@ -57,12 +61,13 @@ Operating point against temperature and rail:
 
 {T_ENV}
 
-What the change cost and bought: third-order intercept {E2['ip3'][7.0] - E3['ip3'][7.0]:.1f} dB lower at 7 MHz and
-{E2['ip3'][28.0] - E3['ip3'][28.0]:.1f} dB lower at 28 MHz; second-order products of 28 MHz signals 20 dB higher (they fall at
-56 MHz); output return loss and isolation lower but inside their minima; noise figure {E2['nf_hi'] - E3['nf_hi']:.1f} dB better
-at the top of the band; gain {E3['g7'] - E2['g7']:+.2f} dB. The filter's stopband with R56: C7 no longer shunts to ground
-directly, so attenuation above about 100 MHz is a few decibels less than E.2's; at 88 MHz the gain is
-{mc2.ac(Pn, [88e6])['gain_dB'][0]:.0f} dB (E.2: -35 dB).
+What E.3 cost and bought against E.2, in the model: third-order intercept {E2['ip3'][7.0] - E3['ip3'][7.0]:.1f} dB lower at 7 MHz
+and {E2['ip3'][28.0] - E3['ip3'][28.0]:.1f} dB lower at 28 MHz (the transistor); second-order products of 28 MHz signals about
+20 dB higher (they fall at 56 MHz); noise figure {E3['nf_hi'] - E2['nf_hi']:+.1f} dB at the top of the band and gain
+{E3['g7'] - E2['g7']:+.2f} dB (the 220 ohm port stoppers of 6.8: with 100 ohm the noise figure was slightly better than E.2's);
+output return loss {s22_3:.0f} dB against {s22_2:.0f}; isolation {iso3:.0f} dB against {iso2:.0f}. The filter's stopband with
+R56: C7 no longer shunts to ground directly, so attenuation above about 100 MHz is a few decibels less than E.2's; at 88 MHz
+the gain is {mc2.ac(Pn, [88e6])['gain_dB'][0]:.0f} dB (E.2: -35 dB).
 
 Thermal (Nexperia's 250 K/W for the standard SOT-89 footprint; E.2 assumed 125 K/W for the BFQ19S; other thermal resistances
 assumed as in E.2):
@@ -100,7 +105,7 @@ length. Each port: stopper to base {pp['port_b']} mm (unchanged); emitter to the
 The stability analysis of sections 7 and 8 uses these routed lengths, not E.2's.
 
 Tuning provisions: no new footprints. Every tuning element uses a populated position (R56, R4, R6, the port stoppers, D26,
-D27, C7); the stoppers stand on end so that a bead can be added to a lead. Snubber positions were not added because the snubbers
+D27, C7); the driver's stoppers stand on end so that a bead can be added to a lead. Snubber positions were not added because the snubbers
 tried made things worse (6.1): an empty footprint for a part the analysis advises against would be a stub with no purpose.
 Defaults, ranges and expected effects are tabulated in the commissioning manual, stage 4. Do-not-populate parts are unchanged
 from E.2 (the push-pull option, Cx2 and Rx7 in each port).
@@ -122,7 +127,7 @@ Board: 212 x 141.6 mm, two layers, 2 oz, outline and mounting unchanged. Routed 
 | Footprint and pin order of the PXT2222A | By data sheet (2026-10-20, supplied by you): 1 emitter, 2 collector, 3 base, tab = collector | **Not confirmed on a physical part.** Diode-check one before soldering (commissioning, general rules) |
 | BOM consistency | Performed | BOM, costed BOM and order files generated from the design table |
 | Semiconductor models against maker's S-parameters | **Not performed**: no S-parameter data obtained | Section 2.4 |
-| Stability | Simulated: pole identification ({N_ROWS} conditions), transients, base loops, two-port factors | Sections 7 and 8 |
+| Stability | Simulated: pole identification ({N_ROWS} conditions), transients, base loops, two-port factors, nine-jack bound | Sections 7 and 8. **The brief's phase-margin aim is not met** (7.4) |
 | RF performance | Simulated | Section 10 |
 | Overload stress | Simulated; protection logic and timing carried from E.2 unchanged | Section 9 |
 | Anything measured on hardware | **Nothing** | |
@@ -144,8 +149,10 @@ prototype on the full board: {c2} USD. The ten PXT2222A cost about 5 USD against
 | 8 | The mirrored pin order | A BFQ19S fitted from old stock, or a PXT2222A fitted by habit the old way, does not work | Silkscreen, design-table notes, commissioning rules; mutation test proves the checker would catch it in the schematic |
 | 9 | Isolation {iso3:.0f} dB in the model, set partly by the followers' feedback capacitance and partly by assumed strays | Could fall towards the 40 dB minimum | Commissioning 5.4, 6.6 |
 | 10 | Ferrite beads were not analysed | If the bench finds an oscillation the stoppers do not cure, the bead option is untested | Measurement |
-| 11 | Passive resonances of the input filters near 50 to 65 MHz are lightly damped when the antenna port is open or reactive (damping 0.012 to 0.016) | Gain peaks out of band with a reactive antenna; no instability found | 4.6f |
-| 12 to 30 | Everything in E.2's register that the transistor change does not touch: regulator stability, relay timing, single faults that defeat K7, the latch in a deep brownout, bypass unprotected when enabled, LM2940 stock, T1 core loss, enclosure details, estimated prices, bias-tee hazards | As E.2 | As E.2 (section 13 there) |
+| 11 | **The band edge, 50 to 65 MHz, is the least-damped part of the design**: modes of damping {Z_LOW[0]:.3f} to 0.02 when the antenna jack is open or reactive, base-loop phase margins down to {LOOP_PM_LOW[0]:.0f} degrees, and a gain peak that grows as the transistors get slower. With 220 ohm port stoppers the nine-jack bound holds for every data-sheet corner; it fails for transistors slower than the data sheet allows | A peak in the response near 60 MHz; with out-of-specification parts and unlucky cable lengths, an oscillation there | Commissioning 5.7a and 6.4b measure the peak. If it exceeds +3 dB, raise the port stoppers (270 to 330 ohm) before going on |
+| 12 | Noise figure {E3['nf_lo']:.1f} to {E3['nf_hi']:.1f} dB, over the 12 dB maximum at the top of HF, because of the 220 ohm port stoppers | Sensitivity with a passive antenna on the higher bands | Not measurable on this bench alone (commissioning, first table). A bead on a smaller stopper might recover some of it; not analysed |
+| 13 | An ideal-lossless-cable transient grew during this work (7.2), {'and still does on the final circuit' if ID_FINAL_GROWS else 'on the circuit with 100 ohm port stoppers; the final circuit does not show it'}. Its cause was not established | If real, an oscillation with long unterminated cables on every jack | 4.6f and 6.4b with real cables |
+| 14 to 32 | Everything in E.2's register that the transistor change does not touch: regulator stability, relay timing, single faults that defeat K7, the latch in a deep brownout, bypass unprotected when enabled, LM2940 stock, T1 core loss, enclosure details, estimated prices, bias-tee hazards | As E.2 | As E.2 (section 13 there) |
 
 Closed since E.2: the BFQ19S last-time-buy; the conflict between the two BFQ19S data-sheet editions; Q1 base current over its
 rating; the conditional fitting of D26 and D27. E.2's risk 1 (the simulated oscillation) is closed for this revision by the
@@ -155,11 +162,13 @@ change of transistor, and replaced by risk 1 above.
 
 **{DECISION}**
 
-Why not GO. The default assembly shows no growing mode in any condition analysed, damping of 0.05 or better where the
-transistors have gain, base loops that cannot oscillate, and transients that decay; it keeps D26, D27 and D28; DRC, connectivity,
-the netlist checks and the mechanical checks pass. But a required electrical check, ERC, has not been run because the tool was
-not available, and the brief's GO needs the relevant checks satisfied. And the stability case rests on a transistor model whose
-provenance I could not tie to the maker's current file.
+Why not GO. The default assembly shows no growing mode in any condition analysed, damping of 0.05 or better between 100 MHz and
+1.5 GHz, a nine-jack bound that excludes oscillation with any passive terminations for every transistor the data sheet allows,
+and transients that decay; it keeps D26, D27 and D28; DRC, connectivity, the netlist checks and the mechanical checks pass.
+But: a required electrical check, ERC, has not been run because the tool was not available; the stability case rests on a
+transistor model whose provenance I could not tie to the maker's current file, with no S-parameter cross-check; the brief's
+45 degree phase-margin aim is not met at the band edge (7.4); and three performance objectives are missed (noise figure over
+its maximum, gain under its preference, 28 MHz intercept at its minimum and below it at the model's worst corner).
 
 Why not NO-GO. No known simulated instability remains, protection is retained and improved, and every remaining uncertainty
 is named, bounded and of the kind a prototype settles:
@@ -169,15 +178,16 @@ is named, bounded and of the kind a prototype settles:
 | Transistor model | Stable from 0.7 to 1.5 times the transit time, 1 to 2.5 times the collector capacitance, 0.45 to 1.35 times the gain, 3 times the base resistance, and in thirty random combinations | 4.6a to 4.6k |
 | Parasitics | Stable with leads of 3 to 12 nH, tracks halved and doubled, three evaluations of loss and none | The same |
 | T1 leakage | 15 to 200 nH with R56 | 3.9 |
+| Band-edge peak near 60 MHz | {JPK['s21_peak_dB']:+.1f} dB at worst inside the data sheet; nine-jack bound fails at twice the nominal transit time | 5.7a, 6.4b |
 | 28 MHz linearity | {slow['tt_28']['iip3']:.0f} to {max(r['tt_28']['iip3'] for r in VR):.0f} dBm across the model range | 6.8 |
 | ERC | - | Ten minutes in the KiCad GUI, **before ordering** |
 
 Before ordering boards: run ERC; if you can, download Nexperia's PXT2222A SPICE model and compare its capacitances and transit
 time with section 2.4; find an LM2940CT-12 in stock (E.2's note stands). Build the two-port prototype first.
 
-What you give up by building E.3 instead of E.2: 5 to 6 dB of third-order intercept at 28 MHz and 1 dB at 7 MHz. What you
-get: a transistor you can buy, a driver that is stable in the model with its protection diodes fitted, and three times the
-input level inside ratings.
+What you give up by building E.3 instead of E.2: {E2['ip3'][28.0] - E3['ip3'][28.0]:.0f} dB of third-order intercept at 28 MHz and {E2['ip3'][7.0] - E3['ip3'][7.0]:.0f} dB at 7 MHz, and
+{E3['nf_hi'] - E2['nf_hi']:.1f} dB of noise figure. What you get: a transistor you can buy, an amplifier that is stable in the model with its
+protection diodes fitted and with any passive terminations, and {('+' + str(L_OK) + ' dBm') if L_OK else 'a level still to be established'} inside ratings where E.2 had +24 dBm.
 
 **It has never been built. This is not a production design and nothing here should be read as one.**
 
@@ -193,9 +203,10 @@ Changelog, E.2 to E.3:
 
 - Q1, Q2 and the eight port followers: BFQ19S to PXT2222A; schematic symbol, pin assignment and layout to match.
 - R4 33 to 68 ohm, on end. R5 and R6 on end. C7 43 to 27 pF. R56 22 ohm added in series with C7.
+- Port base stoppers R110 to R180: 100 to 220 ohm.
 - D26, D27: fitted by default; connection unchanged.
 - Driver re-laid in a line; port strips re-templated; fixed copper for every diode and stopper connection.
-- Simulation: maker's BFQ19S model added and used as reference; pole-zero identification; lossy parasitic model for the whole amplifier; stability matrix.
+- Simulation: maker's BFQ19S model added and used as reference; pole-zero identification; lossy parasitic model for the whole amplifier; stability matrix; nine-jack bound.
 - Checker: PXT2222A pin order; five new mutations.
 - Documents: this one; commissioning manual with an RF stability procedure and a T1 leakage measurement; operating instructions with the new limits.
 """
