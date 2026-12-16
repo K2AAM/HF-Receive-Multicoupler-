@@ -26,10 +26,13 @@ Parts, values and jumper settings come from `amc21-revE4-as-built.md`; blank rec
 | TinySA Ultra | Input maximum +10 dBm; its own IMD limits two-tone tests (step 8) | Spectrum checks | Always 30 dB of attenuation in front on amplifier outputs during overload tests |
 | **DC blocks** | **Inner and outer, ≥ 50 V DC, and a passband that covers the test.** Typical commercial blocks start near 100 kHz: for 10–100 kHz tests build one (two 4.7 µF 63 V film capacitors in parallel, inner conductor, in a small metal box) and measure its S21 from 10 kHz before use | All VNA / analyser connections | Check continuity and insulation with the ohmmeter before connecting |
 | Attenuators 10 / 20 / 30 dB, ≥ 2 W | Same frequency range as the test | Analyser inputs, overload tests | – |
-| **Load resistor for the supply test: 47 Ω, 50 W aluminium-housed (e.g. Arcol HS50 47R), bolted to a heatsink with compound.** A 25 W housed part is acceptable only on a heatsink of ≤ 2 °C/W | 15.5 W at 27 V | Step 2 | Never in free air: a housed resistor's rating assumes its heatsink |
+| **Load resistor for the supply test: 100 Ω, ≥ 25 W aluminium-housed (e.g. Arcol HS25 100R), bolted to a heatsink with compound** (with the 1652; the 47 Ω, 50 W part only with a supply of ≥ 1 A) | 7.3 W at 27 V (100 Ω) | Step 2 | Never in free air: a housed resistor's rating assumes its heatsink |
 | 50 Ω terminations ×8, ≥ 1 W | – | Every RF step | All outputs terminated unless the step says otherwise |
 
 ## 1. Transformer (before it is connected to the board)
+
+**Mains operation is not authorised (rc2).** This step and step 7 are kept for when the owner authorises them after the mains safety
+review; skip them until then.
 
 1. Primary through its fuse; secondary open. Measure the no-load secondary RMS voltage and the mains voltage at the same time.
 2. Load the secondary with a resistor at its rated current: 28 V / 2 A → 14 Ω, ≥ 60 W, mounted on a heatsink. Measure it again.
@@ -102,7 +105,7 @@ Bench supply 32 V, **current limit 250 mA** (relays and logic about 110 mA).
 
 At each stage, repeat 5.1–5.3 for the new pairs.
 
-## 7. Transformer operation
+## 7. Transformer operation (not authorised — see step 1)
 
 1. Disconnect the bench supply; connect the transformer to J601 (primary fused).
 2. Record the raw rail (TP RNEG), PRE, VREG and VLOG at nominal mains.
@@ -113,11 +116,11 @@ At each stage, repeat 5.1–5.3 for the new pairs.
 
 | Quantity | Method | Accuracy statement |
 | --- | --- | --- |
-| Gain and flatness, 10 kHz–50 MHz | VNA S21 through DC blocks, through-calibrated **with the blocks in place** | About ±0.1 dB within the VNA's range |
+| Gain and flatness, 50 kHz–50 MHz (VNA); 10–50 kHz for OPT with a generator and the scope or 34401A AC (relative level) | VNA S21 through DC blocks, through-calibrated **with the blocks in place**. Acceptance 1–30 MHz: REF 0.25 dB; OPT 0.40 dB provisional (objective 0.25 dB) — prototype package section 4 | About ±0.1 dB within the VNA's range |
 | S11 at ANT A / ANT B, S22 at each output | One-port SOLT at the cable end | At the jack; no de-embedding |
 | Isolation: same pair, next pair, opposite half | VNA S21 between outputs | Below about −60 dB the VNA's own leakage sets the floor: measure and quote it |
 | **Noise figure, 1 / 7 / 30 MHz** | Y-factor with a **calibrated** noise source (ENR known within ±0.2 dB) into an analyser with a preamplifier, second-stage correction applied | **About ±0.5 to ±1 dB** at the expected 9–14 dB. Without a calibrated noise source (gain method with a generator) expect **±2 to ±3 dB**: then report it as an estimate. These two statements replace revision 1's conflicting ones |
-| **IIP3** | Two SMGs, each with a 6 dB pad, into a hybrid combiner; **7.000 and 7.500 MHz**, then **28.000 and 28.500 MHz** (the same spacing as the simulation); tone levels 0 dBm and +5 dBm each at ANT A. Read the tones and the third-order products at **6.500 / 8.000 MHz** (and 27.500 / 29.000 MHz) at OUT 1 through 20 dB | First measure the combiner + pads + analyser **without the amplifier** (a 0 dB through): the system's own IIP3 must be at least 10 dB above the value claimed. If it is not, report "≥ system limit" |
+| **IIP3** | SMG and HP 8601A (the owner has one SMG), each with a 6 dB pad, into the ZSC-2-1; **7.000 and 7.500 MHz**, then **28.000 and 28.500 MHz** (the same spacing as the simulation); tone levels 0 dBm and +5 dBm each at ANT A. Read the tones and the third-order products at **6.500 / 8.000 MHz** (and 27.500 / 29.000 MHz) at OUT 1 through 20 dB | First measure the combiner + pads + analyser **without the amplifier** (a 0 dB through): the system's own IIP3 must be at least 10 dB above the value claimed. If it is not, report "≥ system limit" |
 | **IIP2** | Same tones; the second-order sum products at **14.500 MHz** (7 MHz test) and **56.500 MHz** (28 MHz test) — the products the simulation uses. As a check, also tones at 3.000 and 4.000 MHz with the sum product at 7.000 MHz | Same rule; IIP2 above about +60 dBm usually needs a low-pass filter on each generator and a high-dynamic-range analyser |
 | Overload | As step 3.5 with the amplifier connected; S21 before and after | Limits as step 3.5 |
 
