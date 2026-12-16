@@ -275,6 +275,13 @@ disagree with the BOMs. Quantities are for one board without spares.
 | Monte Carlo tolerance run with 22 Ω stoppers | **not performed** on this branch (the E.4-M branch ran it for 47 Ω in the modular build) |
 | Any physical test | **none performed — nothing is classified as passed** |
 
+## 15a. Release archive
+
+`amc21-revE4-prototype-rc2.zip` (not stored in the repository; kept beside rc1, which was not overwritten): built by
+`release_e4.sh` from commit `c206e2c73b6207f43327b861e0274994eb7c7e92`, 241 files, SHA-256 of the archive
+`085b1b41c3b9a08a2269487fdef6639e28ea53faed2854487d15863b0debdf16`. Its `MANIFEST.txt` lists the SHA-256 of every file. rc1 archive
+SHA-256 for reference: `5677067a51b56fb0fe39cad7249f77cbbb82cd18d6a2dfdc4bf0b47fdbacfd49`.
+
 ## 16. Modular branch (AMC-21M, `amc21-revE4-M`)
 
 Remains on temporary development hold. The hold document on that branch records the owner's relaxed OPT flatness acceptance (0.40 dB,
