@@ -6,7 +6,7 @@ import os, sys, json, subprocess, tempfile, copy
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
-LIB = open(os.path.join(HERE, "tmc_models.lib")).read() + ".model D1N456A D(IS=2n N=1.8 RS=1 CJO=3p BV=30)\n"
+LIB = open(os.path.join(HERE, "tmc_models.lib")).read() + ".model D1N456A D(IS=2n N=1.8 RS=1 CJO=3p BV=30)\n.model D1N914 D(IS=2.52n RS=0.568 N=1.752 CJO=4p M=0.4 TT=20n BV=75)\n"
 DEFAULT = dict(
     VS=27.0,            # supply magnitude (manual: -27 V DC, set by R7 on the regulator)
     TN=3.0,             # T1 turns ratio, secondary / primary. NOT GIVEN in the manual: inferred from R1 (510 ohm, 50 ohm units; 910 ohm, 75 ohm units) in parallel with the 2.2 kohm bias divider, which reflects to about 50 / 75 ohm with a 1:3 ratio, and from the stated 8 dB preamplifier voltage gain
@@ -70,8 +70,9 @@ def ac(P, F=(0.1e6, 1e6, 7e6, 14e6, 30e6, 40e6, 50e6, 60e6, 88e6)):
 def noise(P, F=(1e6, 7e6, 30e6)):
     out = []
     for f0 in F:
-        d = run(net(P) + terms(P) + "VS src 0 DC 0 AC 1\nRS src in 50\n", f"noise v(p1) VS lin 3 {f0*0.99:g} {f0*1.01:g}\nsetplot noise1", "inoise_spectrum")
-        out.append(float(10*np.log10(1 + d[1, 1]**2/(4*1.380649e-23*300.15*50) - 1 + 1)) if False else float(10*np.log10(d[1, 1]**2/(4*1.380649e-23*300.15*50))))
+        tl = terms(P).replace("RL1 p1 0 50\n", "RL1 p1 0 50 noisy=0\n")      # standard convention (see mc2.noise): T0 = 290 K, measured-output load noiseless
+        d = run(net(P) + tl + "VS src 0 DC 0 AC 1\nRS src in 50\n.options temp=16.85\n", f"noise v(p1) VS lin 3 {f0*0.99:g} {f0*1.01:g}\nsetplot noise1", "inoise_spectrum")
+        out.append(float(10*np.log10(d[1, 1]**2/(4*1.380649e-23*290.0*50))))
     return out
 def twotone(P, f1, pin=0.0, df=0.5e6, dt=0.25e-9):
     vpk = np.sqrt(2*50*1e-3*10**(pin/10))*2; T = 1/df

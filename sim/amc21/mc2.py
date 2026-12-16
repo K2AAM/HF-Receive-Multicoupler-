@@ -283,9 +283,13 @@ def ac(P, freqs):
     return r
 
 def noise(P, freqs):
+    """Noise figure, standard convention from revision E.4 on (also tmc.noise): device and resistor noise at T0 = 290 K (.options temp=16.85),
+    the measured output's 50 ohm load noiseless (it belongs to the measuring receiver, not the DUT), every other port's load noisy,
+    F = input-referred noise / (4 k T0 R_source). Results before 2026-12-16 used a noisy load and, here, devices at 300 K over 4kT0R."""
     nf = []
     for f in freqs:
-        out = run("* noise\n" + build(P) + "VS src 0 AC 1\nRS src in 50\n" + terms(P['N']) +
+        tl = terms(P['N']).replace("RL1 p1 0 50\n", "RL1 p1 0 50 noisy=0\n")
+        out = run("* noise\n" + build(P) + "VS src 0 AC 1\nRS src in 50\n" + tl + ".options temp=16.85\n" +
                   f".control\nnoise v(p1) VS dec 1 {f:g} {f*10:g}\nsetplot noise1\nprint inoise_spectrum\n.endc\n.end\n")
         m = re.search(r"^0\s+[-+0-9.eE]+\s+([-+0-9.eE]+)", out, re.M)
         nf.append(10*np.log10(float(m.group(1))**2/(4*1.380649e-23*290*50)))

@@ -3,7 +3,7 @@ exported from the schematic, every schematic pin must have a pad, and nothing ma
 Usage: /usr/bin/python3 check_pcb.py"""
 import re, sys, pcbnew
 bad = 0
-for n in ("amc21_single",):
+for n in (sys.argv[1] if len(sys.argv) > 1 else "amc21_single",):
     txt = open(n + ".net").read(); pin_net = {}
     for m in re.finditer(r'\(net \(code "\d+"\) \(name "([^"]+)"\)(.*?)(?=\(net \(code|\Z)', txt, re.S):
         for ref, pin in re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)', m.group(2)): pin_net[(ref, pin)] = m.group(1).lstrip("/")

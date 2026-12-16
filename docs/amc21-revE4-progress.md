@@ -315,7 +315,7 @@ These are proposals, not yet designed or simulated together:
   - Stage test points at Q1, the bus and each emitter.
   - No transistor sockets, because of the lead inductance they add.
 
-### 7.9 Characterization PCB (revised plan, not yet drawn)
+### 7.9 Characterization PCB (revised plan; superseded 2026-12-16, see section 10)
 
 The board is small and cheap, built on a −24 V bench supply (the rail and its polarity are labelled on the board).
 
@@ -367,6 +367,21 @@ The candidate: 24 V, Io 45 mA, Vce ½·V, Q1 stopper 220 Ω, 2N3866 at typical.
 5. Rerun candidate 4 at the intended 45–62 mA (by changing the sink emitter resistors).
 6. Obtain maker models (Central 2N3866.LIB, a 2N5160 model) and rerun the corners.
 7. Run the four-way PXT2222A model swap and the Nexperia stability reruns (queued since earlier; not run this session).
+
+## 10. Strategy change (2026-12-16): the TMC circuit becomes the E.4 baseline
+
+The owner has decided that E.4 is built directly on the original TMC AMC-21C RF circuitry: one eight-output board that is both the characterization platform and the prototype. The separate characterization board (CB1; schematic drawn, ERC clean, never routed) is superseded.
+
+The design record from here on is **`docs/amc21-revE4-tmc-baseline.md`**. It contains:
+- the manual re-read, including the 12 Ω split distribution line and the input network that the first reconstruction missed;
+- the deviation list;
+- the stage-1 schematic (ERC clean in KiCad 9);
+- the negative-rail audit;
+- the PCB plan;
+- Q1 stability and noise-figure status, including the new Q1 base R-C absorber result;
+- the reviews required before fabrication.
+
+Sections 1–8 here stay as the history of how E.4 got there.
 
 ## 9. Verification status
 

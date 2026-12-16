@@ -37,33 +37,44 @@ def net(P, src="50", load="50"):
     k = np.sqrt(1 - P['TLK']/P['TLP']); VS = P['VS']
     s += ch("PL1", "vm", "vp", P, 33e-6) + "CP1 vp 0 0.1u\nCP6 vp 0 0.1u\nCP8 vp 0 0.01u\nCP9 vp 0 0.01u\n"
     tin = "in"
+    if P.get('CJIN'):      # TMC chassis input: C1A (+ C1B, 50 ohm units) 22 pF mica at J1, A10859 diode strings (3 x 1N914B each way), wiring to the preamp through S1A/S1B
+        s += f"CJ1A in 0 {P['CJIN']}\nDPA in dpa1 D1N914\nDPB dpa1 dpa2 D1N914\nDPC dpa2 0 D1N914\nDPD 0 dpb1 D1N914\nDPE dpb1 dpb2 D1N914\nDPF dpb2 in D1N914\n"
+        s += f"LWIN in tw {P.get('LWIN', 60e-9)}\nRWIN tw tw2 0.2\n"; tin = "tw2"
     if P.get('DPX'):      # E.4: constant-resistance diplexer at the T1 primary: low-pass arm to T1, high-pass arm into a 50 ohm absorber, so the jack sees ~50 ohm above fc whatever T1 does
         wc = 2*np.pi*P['DPX']; L = np.sqrt(2)*50/wc; C = 1/(np.sqrt(2)*50*wc); tin = "tin"
         s += f"LDX1 in dx1 {L:.4g}\nRDX1 dx1 tin 0.3\nCDX1 tin 0 {C:.4g}\nCDX2 in dx2 {C:.4g}\nLDX2 dx2 0 {L:.4g}\nRDX2 dx2 0 50\n"
     s += f"LP1 {tin} 0 {P['TLP']}\nLS1 sec 0 {P['TN']**2*P['TLP']}\nKT LP1 LS1 {k:.9f}\nCT1 sec 0 3p\n"
-    s += f"RP1 sec 0 {P['RIN']}\nCP3 sec b1 0.01u\nRP2 b1 vp 8.2k\nRP3 b1 0 3k\n"
+    s += f"RP1 sec 0 {P['RIN']}\nCP3 sec b1 {P.get('CIN', 0.01e-6)}\nRP2 b1 vp 8.2k\nRP3 b1 0 3k\n"
     if P['DRV'] in ('PP', 'SE'):
         s += f"RSQ1 b1 bq1 {P.get('RSQ1', 0) or 1e-3}\n" + (f"CSQ1 b1 bq1 {P['CSQ1']}\n" if P.get('CSQ1') else "") + (f"LSQ1 b1 lq1 {P['LSQ1']}\nRLQ1 lq1 bq1 {P.get('RLQ1', 0.3)}\nCLQ1 b1 bq1 0.3p\n" if P.get('LSQ1') else "")      # E.4: optional base stopper on Q1 (the TMC has none), optionally bypassed by CSQ1
         if P.get('CDQ'): s += f"RDQ b1 xdq {P['RDQ']}\nCDQ xdq 0 {P['CDQ']}\n"     # optional shunt R-C damper at the Q1 base node
         if P.get('SNC'): s += f"RSN1 e1 xsn {P['SNR']}\nCSN1 xsn 0 {P['SNC']}\n"     # optional R-C snubber from the Q1 emitter to ground
-        s += f"XQ1 vp bq1 e1 {P['Q1']}\nRP4 e1 x4 {P['R4']}\n" + ch("PL3", "x4", "0", P); drv_in = "e1"
+        qc = "vp"
+        if P.get('LCQ'): s += f"LCQ cq1 cqb {P['LCQ']}\nCCQ cqb cqe {P.get('CCQ', 10e-9)}\nLCQE cqe 0 1n\nRCQ cqb vp {P.get('RCQ', 0) or 1e-3}\n"; qc = "cq1"
+        s += f"XQ1 {qc} bq1 e1 {P['Q1']}\nRP4 e1 x4 {P['R4']}\n" + ch("PL3", "x4", "0", P); drv_in = "e1"
     else: drv_in = "b1"
     if P['DRV'] == 'PP':
-        s += f"CP4 {drv_in} b2 0.01u\nCP5 {drv_in} b3 0.01u\n"
+        s += f"CP4 {drv_in} b2 {P.get('CIN', 0.01e-6)}\nCP5 {drv_in} b3 {P.get('CIN', 0.01e-6)}\n"
         s += "RP7 0 y7 2k\n" + ch("PL5", "y7", "b3", P) + f"RP6 b3 z6 {P['R6']}\nDCR1 z6 b2 D1N456A\n" + ch("PL4", "b2", "w5", P) + "RP5 w5 vp 2k\n"
         rs = P.get('RSPP', 0) or 1e-3; s += f"RSB2 b2 bq2 {rs}\nRSB3 b3 bq3 {rs}\n"
         s += f"XQ2 vp bq2 e2 {P['Q2']}\nXQ3 0 bq3 e3 {P['Q3']}\nRP8 e2 o {P['REPP']}\nRP9 e3 o {P['REPP']}\n"
     else:   # class-A NPN follower: base at about half the supply, emitter load = resistor + choke to the negative rail
-        s += f"CP5 {drv_in} b3 0.01u\nRP7 0 y7 {P.get('RSA', 2e3)}\n" + ch("PL5", "y7", "b3", P) + ch("PL4", "b3", "w5", P) + f"RP5 w5 vp {P.get('RSB', 2e3)}\n"
+        s += f"CP5 {drv_in} b3 {P.get('CIN', 0.01e-6)}\nRP7 0 y7 {P.get('RSA', 2e3)}\n" + ch("PL5", "y7", "b3", P) + ch("PL4", "b3", "w5", P) + f"RP5 w5 vp {P.get('RSB', 2e3)}\n"
         s += f"XQ3 0 b3 e3 {P['Q3']}\nRP9 e3 o {P['REPP']}\nRSE e3 xse {P['RSE']}\n" + ch("PL6", "xse", "vp", P)
-    s += "CP7 o bus0 0.1u\nRBLD bus0 0 1Meg\n"
+    if P.get('L6'): s += f"CP7 o o6 {P.get('CBUS', 0.1e-6)}\nL6 o6 bus0 {P['L6']}\nRL6P o6 bus0 20k\nRBLD bus0 0 1Meg\n"        # TMC L6 1.5 uH in series with the preamp output (A10735-6 parts list; 'may not be required')
+    else: s += f"CP7 o bus0 {P.get('CBUS', 0.1e-6)}\nRBLD bus0 0 1Meg\n" + (f"RCORE {tin} 0 {P['RCORE']}\n" if P.get('RCORE') else "")
     for m in range(1, P['NMOD'] + 1):
-        s += f"LBU{m} bus0 bus{m} {P['LBUS']}\n" + ch(f"M{m}L1", "vm", f"vm{m}", P) + f"CM{m}1 vm{m} 0 0.1u\n"
+        if P.get('RDIST'):      # TMC main chassis R1 / R2 (12 ohm): preamp output feeds two halves of the distribution line through its own resistor each
+            half = "dA" if m <= P['NMOD']//2 else "dB"
+            if m in (1, P['NMOD']//2 + 1): s += f"RD{half} bus0 {half} {P['RDIST']}\nLW{half} {half} {half}w {P.get('LDW', 30e-9)}\n"
+            s += f"LBU{m} {half}w bus{m} {P['LBUS']}\n"
+        else: s += f"LBU{m} bus0 bus{m} {P['LBUS']}\n"
+        s += "" + ch(f"M{m}L1", "vm", f"vm{m}", P) + f"CM{m}1 vm{m} 0 0.1u\n"
         for j in (1, 2):
             i = 2*(m - 1) + j; b, e = f"bo{i}", f"eo{i}"
             st = f"RI{i} ri{i} {b} {P['RSTOP']}\n" if not P.get('FB') else f"RI{i} ri{i} fb{i} {P['RSTOP']}\n" + bead(f"FB{i}", f"fb{i}", b, P['FB'])
-            s += f"CI{i} bus{m} ri{i} 0.047u\n" + st + f"RBA{i} {b} vm{m} {P['RBA']:.1f}\nRBB{i} {b} 0 {P['RBB']:.1f}\nXQO{i} 0 {b} {e} {P['QO']}\n"
-            s += f"RE{i} {e} k{i} {P['RE']:.2f}\n" + ch(f"LE{i}", f"k{i}", f"vm{m}", P) + f"RO{i} {e} oo{i} {P['RO']}\nCO{i} oo{i} p{i} 0.1u\nCJ{i} p{i} 0 2p\n"
+            s += f"CI{i} bus{m} ri{i} {P.get('CIB', 0.047e-6)}\n" + st + f"RBA{i} {b} vm{m} {P['RBA']:.1f}\nRBB{i} {b} 0 {P['RBB']:.1f}\nXQO{i} 0 {b} {e} {P['QO']}\n"
+            s += f"RE{i} {e} k{i} {P['RE']:.2f}\n" + ch(f"LE{i}", f"k{i}", f"vm{m}", P, P.get('LEM', P['LCH'])) + f"RO{i} {e} oo{i} {P['RO']}\nCO{i} oo{i} p{i} {P.get('COUT', 0.1e-6)}\nCJ{i} p{i} 0 2p\n"
             if i > 1: s += f"CJX{i} p{i-1} p{i} {P['CJACK']}\n"
     return s
 def bead(n, a, b, fb):
