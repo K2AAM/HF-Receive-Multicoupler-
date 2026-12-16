@@ -1,0 +1,94 @@
+{
+ "note": "E.4-M (AMC-21M) PSU-01 regulator heatsinking options for Q601 (TIP127) and U601 (LM337), compared with the E.4 shared side wall.",
+ "ambient_room_C": 40,
+ "options": [
+  {
+   "option": "E.4 shared side wall, 0.6 K/W pads (reference; soa_e4 gives 138 C with its box model)",
+   "air_at_sink_C": 49.839999999999996,
+   "short_u601_avg_W": 19.2,
+   "short_q601_avg_W": 8.3,
+   "short_q601_case_C": 96.0,
+   "short_q601_tj_peak_C": 136.3,
+   "short_inside_soa": true,
+   "normal_q601_case_C": 73.7,
+   "normal_q601_tj_C": 92.8
+  },
+  {
+   "option": "2U: shared internal sink, Sil-Pad class 0.6 K/W",
+   "air_at_sink_C": 57,
+   "short_u601_avg_W": 17.9,
+   "short_q601_avg_W": 7.7,
+   "short_q601_case_C": 100.1,
+   "short_q601_tj_peak_C": 140.5,
+   "short_inside_soa": true,
+   "normal_q601_case_C": 80.9,
+   "normal_q601_tj_C": 100.0
+  },
+  {
+   "option": "2U: separate internal sinks 2.5 K/W each, mica+grease 0.3 K/W",
+   "air_at_sink_C": 57,
+   "short_u601_avg_W": 17.8,
+   "short_q601_avg_W": 7.7,
+   "short_q601_case_C": 78.5,
+   "short_q601_tj_peak_C": 118.8,
+   "short_inside_soa": true,
+   "normal_q601_case_C": 84.8,
+   "normal_q601_tj_C": 103.9
+  },
+  {
+   "option": "2U/3U: Q601 on its own EXTERNAL rear-panel finned sink 1.5 K/W (room air), U601 on internal wall 1.5 K/W, 0.3 K/W pads",
+   "air_at_sink_C": 40,
+   "short_u601_avg_W": 25.0,
+   "short_q601_avg_W": 10.8,
+   "short_q601_case_C": 59.4,
+   "short_q601_tj_peak_C": 99.8,
+   "short_inside_soa": true,
+   "normal_q601_case_C": 57.9,
+   "normal_q601_tj_C": 77.0
+  },
+  {
+   "option": "3U: Q601 and U601 on separate EXTERNAL rear-panel finned sinks 1.0 K/W each, 0.3 K/W pads",
+   "air_at_sink_C": 40,
+   "short_u601_avg_W": 27.9,
+   "short_q601_avg_W": 12.1,
+   "short_q601_case_C": 55.7,
+   "short_q601_tj_peak_C": 96.0,
+   "short_inside_soa": true,
+   "normal_q601_case_C": 52.9,
+   "normal_q601_tj_C": 72.0
+  },
+  {
+   "option": "3U: one EXTERNAL rear-panel sink 0.7 K/W shared, 0.3 K/W pads",
+   "air_at_sink_C": 40,
+   "short_u601_avg_W": 27.9,
+   "short_q601_avg_W": 12.1,
+   "short_q601_case_C": 71.6,
+   "short_q601_tj_peak_C": 111.9,
+   "short_inside_soa": true,
+   "normal_q601_case_C": 51.3,
+   "normal_q601_tj_C": 70.4
+  },
+  {
+   "option": "SENSITIVITY: external Q601 sink 1.5 K/W, insulator 1.0 K/W, U601 internal wall 1.5 K/W",
+   "air_at_sink_C": 40,
+   "short_u601_avg_W": 21.8,
+   "short_q601_avg_W": 9.4,
+   "short_q601_case_C": 63.6,
+   "short_q601_tj_peak_C": 103.9,
+   "short_inside_soa": true,
+   "normal_q601_case_C": 64.8,
+   "normal_q601_tj_C": 83.9
+  },
+  {
+   "option": "SENSITIVITY: external Q601 sink 2.5 K/W, insulator 1.0 K/W",
+   "air_at_sink_C": 40,
+   "short_u601_avg_W": 21.8,
+   "short_q601_avg_W": 9.4,
+   "short_q601_case_C": 73.0,
+   "short_q601_tj_peak_C": 113.3,
+   "short_inside_soa": true,
+   "normal_q601_case_C": 74.8,
+   "normal_q601_tj_C": 93.9
+  }
+ ]
+}

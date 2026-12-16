@@ -1,0 +1,354 @@
+[
+ {
+  "case": "OPT | E.4 monolithic | typical",
+  "kick": {
+   "early_V": 0.0027944711156569803,
+   "late_V": 5.043988110094019e-09,
+   "ratio": 1.8049884580425076e-06
+  }
+ },
+ {
+  "case": "OPT | E.4 monolithic | limits",
+  "kick": {
+   "early_V": 0.0028237988163200335,
+   "late_V": 4.859387753643149e-09,
+   "ratio": 1.7208689675618923e-06
+  }
+ },
+ {
+  "case": "OPT | 0  ideal connectors (backplane, relays, card grounds only) | typical",
+  "kick": {
+   "early_V": 0.00441765521829783,
+   "late_V": 9.179508802396583e-09,
+   "ratio": 2.0779142664586547e-06
+  }
+ },
+ {
+  "case": "OPT | 0  ideal connectors (backplane, relays, card grounds only) | limits",
+  "kick": {
+   "early_V": 0.00280603880471615,
+   "late_V": 5.0388620560589685e-09,
+   "ratio": 1.7957207318694526e-06
+  }
+ },
+ {
+  "case": "OPT | C  DIN 41612 type C/2, G-S-G | typical",
+  "kick": {
+   "early_V": 0.004526714164302694,
+   "late_V": 8.375836697868125e-09,
+   "ratio": 1.8503126978768183e-06
+  }
+ },
+ {
+  "case": "OPT | C  DIN 41612 type C/2, G-S-G | limits",
+  "kick": {
+   "early_V": 0.004528418738124544,
+   "late_V": 8.336916546396513e-09,
+   "ratio": 1.8410215637101766e-06
+  }
+ },
+ {
+  "case": "OPT | M  DIN 41612 type M, 50 ohm coax | typical",
+  "kick": {
+   "early_V": 0.004544071090245035,
+   "late_V": 8.489868736280309e-09,
+   "ratio": 1.86833977014706e-06
+  }
+ },
+ {
+  "case": "OPT | M  DIN 41612 type M, 50 ohm coax | limits",
+  "kick": {
+   "early_V": 0.0045833207536256455,
+   "late_V": 8.382719057025106e-09,
+   "ratio": 1.8289619050540896e-06
+  }
+ },
+ {
+  "case": "OPT | H  power/control connector + SMP blind-mate RF | typical",
+  "kick": {
+   "early_V": 0.0044668009876990536,
+   "late_V": 8.735449652259117e-09,
+   "ratio": 1.9556388736179036e-06
+  }
+ },
+ {
+  "case": "OPT | H  power/control connector + SMP blind-mate RF | limits",
+  "kick": {
+   "early_V": 0.004505640544100401,
+   "late_V": 8.374805485402158e-09,
+   "ratio": 1.8587380425560062e-06
+  }
+ },
+ {
+  "case": "OPT | C, PA-01 on BP-01 | limits",
+  "kick": {
+   "early_V": 0.0028885135770662976,
+   "late_V": 4.960490215581734e-09,
+   "ratio": 1.7173158731072428e-06
+  }
+ },
+ {
+  "case": "OPT no-FE | E.4 monolithic | typical",
+  "kick": {
+   "early_V": 0.000232357165305,
+   "late_V": 4.92252535202702e-09,
+   "ratio": 2.1185167005999336e-05
+  }
+ },
+ {
+  "case": "OPT no-FE | E.4 monolithic | limits",
+  "kick": {
+   "early_V": 0.0004926426090292712,
+   "late_V": 4.708094250151264e-09,
+   "ratio": 9.556814948321948e-06
+  }
+ },
+ {
+  "case": "OPT no-FE | 0  ideal connectors (backplane, relays, card grounds only) | typical",
+  "kick": {
+   "early_V": 0.0010548190861971664,
+   "late_V": 8.198743502325716e-09,
+   "ratio": 7.772653727648999e-06
+  }
+ },
+ {
+  "case": "OPT no-FE | 0  ideal connectors (backplane, relays, card grounds only) | limits",
+  "kick": {
+   "early_V": 0.0013461462758944443,
+   "late_V": 8.21037238903378e-09,
+   "ratio": 6.0991680741221184e-06
+  }
+ },
+ {
+  "case": "OPT no-FE | C  DIN 41612 type C/2, G-S-G | typical",
+  "kick": {
+   "early_V": 0.0004674863167096223,
+   "late_V": 4.859522969982683e-09,
+   "ratio": 1.0395005792225489e-05
+  }
+ },
+ {
+  "case": "OPT no-FE | C  DIN 41612 type C/2, G-S-G | limits",
+  "kick": {
+   "early_V": 0.0008564810219294925,
+   "late_V": 4.767618250480478e-09,
+   "ratio": 5.5665194305647545e-06
+  }
+ },
+ {
+  "case": "OPT no-FE | M  DIN 41612 type M, 50 ohm coax | typical",
+  "kick": {
+   "early_V": 0.0017762580920728404,
+   "late_V": 8.388624210747114e-09,
+   "ratio": 4.722638139234506e-06
+  }
+ },
+ {
+  "case": "OPT no-FE | M  DIN 41612 type M, 50 ohm coax | limits",
+  "kick": {
+   "early_V": 0.0012708341450475423,
+   "late_V": 4.829713667421797e-09,
+   "ratio": 3.8004279993917816e-06
+  }
+ },
+ {
+  "case": "OPT no-FE | H  power/control connector + SMP blind-mate RF | typical",
+  "kick": {
+   "early_V": 0.0014500003100954976,
+   "late_V": 8.164378578737578e-09,
+   "ratio": 5.630604712215454e-06
+  }
+ },
+ {
+  "case": "OPT no-FE | H  power/control connector + SMP blind-mate RF | limits",
+  "kick": {
+   "early_V": 0.0017322418996039966,
+   "late_V": 8.076437950907029e-09,
+   "ratio": 4.662419234145856e-06
+  }
+ },
+ {
+  "case": "OPT no-FE | C, PA-01 on BP-01 | limits",
+  "kick": {
+   "early_V": 0.0007267746148116772,
+   "late_V": 4.7788003175467575e-09,
+   "ratio": 6.5753539270012155e-06
+  }
+ },
+ {
+  "case": "REF | E.4 monolithic | typical",
+  "kick": {
+   "early_V": 0.0028188813914514976,
+   "late_V": 1.6736801542829712e-08,
+   "ratio": 5.93739119126669e-06
+  }
+ },
+ {
+  "case": "REF | E.4 monolithic | limits",
+  "kick": {
+   "early_V": 0.0028363077033591515,
+   "late_V": 1.675371524512447e-08,
+   "ratio": 5.9068750634081e-06
+  }
+ },
+ {
+  "case": "REF | 0  ideal connectors (backplane, relays, card grounds only) | typical",
+  "kick": {
+   "early_V": 0.0027943718858602497,
+   "late_V": 1.675558954562277e-08,
+   "ratio": 5.996191713210194e-06
+  }
+ },
+ {
+  "case": "REF | 0  ideal connectors (backplane, relays, card grounds only) | limits",
+  "kick": {
+   "early_V": 0.002804600900394709,
+   "late_V": 1.6731921122696797e-08,
+   "ratio": 5.965883103133144e-06
+  }
+ },
+ {
+  "case": "REF | C  DIN 41612 type C/2, G-S-G | typical",
+  "kick": {
+   "early_V": 0.002884661325453394,
+   "late_V": 1.677280212566222e-08,
+   "ratio": 5.8144788012596135e-06
+  }
+ },
+ {
+  "case": "REF | C  DIN 41612 type C/2, G-S-G | limits",
+  "kick": {
+   "early_V": 0.002900623029052246,
+   "late_V": 1.6734577666092467e-08,
+   "ratio": 5.7693045592209715e-06
+  }
+ },
+ {
+  "case": "REF | M  DIN 41612 type M, 50 ohm coax | typical",
+  "kick": {
+   "early_V": 0.0029117667159335773,
+   "late_V": 1.675259394944926e-08,
+   "ratio": 5.753412132152216e-06
+  }
+ },
+ {
+  "case": "REF | M  DIN 41612 type M, 50 ohm coax | limits",
+  "kick": {
+   "early_V": 0.002925698666524443,
+   "late_V": 1.674683423431604e-08,
+   "ratio": 5.7240461657694534e-06
+  }
+ },
+ {
+  "case": "REF | H  power/control connector + SMP blind-mate RF | typical",
+  "kick": {
+   "early_V": 0.002859764365724842,
+   "late_V": 1.6777957631183087e-08,
+   "ratio": 5.866902123920448e-06
+  }
+ },
+ {
+  "case": "REF | H  power/control connector + SMP blind-mate RF | limits",
+  "kick": {
+   "early_V": 0.002872085919859118,
+   "late_V": 1.673851089186293e-08,
+   "ratio": 5.827997963474572e-06
+  }
+ },
+ {
+  "case": "REF | C, PA-01 on BP-01 | limits",
+  "kick": {
+   "early_V": 0.002892135652918669,
+   "late_V": 1.6712135127585037e-08,
+   "ratio": 5.778475539596346e-06
+  }
+ },
+ {
+  "case": "REF no-FE | E.4 monolithic | typical",
+  "kick": {
+   "early_V": 0.0002628476483681531,
+   "late_V": 1.6664478915686962e-08,
+   "ratio": 6.339976415671083e-05
+  }
+ },
+ {
+  "case": "REF no-FE | E.4 monolithic | limits",
+  "kick": {
+   "early_V": 0.0003969917292285191,
+   "late_V": 1.6645312327785255e-08,
+   "ratio": 4.192861236714522e-05
+  }
+ },
+ {
+  "case": "REF no-FE | 0  ideal connectors (backplane, relays, card grounds only) | typical",
+  "kick": {
+   "early_V": 0.0002775778825333777,
+   "late_V": 1.663182628397967e-08,
+   "ratio": 5.991769276494771e-05
+  }
+ },
+ {
+  "case": "REF no-FE | 0  ideal connectors (backplane, relays, card grounds only) | limits",
+  "kick": {
+   "early_V": 0.0004023368214101331,
+   "late_V": 1.6630508326162848e-08,
+   "ratio": 4.1334790755355904e-05
+  }
+ },
+ {
+  "case": "REF no-FE | C  DIN 41612 type C/2, G-S-G | typical",
+  "kick": {
+   "early_V": 0.0005306408750873544,
+   "late_V": 1.661905498682034e-08,
+   "ratio": 3.131883683872732e-05
+  }
+ },
+ {
+  "case": "REF no-FE | C  DIN 41612 type C/2, G-S-G | limits",
+  "kick": {
+   "early_V": 0.0006475113256452247,
+   "late_V": 1.6653339387832692e-08,
+   "ratio": 2.5718993210254912e-05
+  }
+ },
+ {
+  "case": "REF no-FE | M  DIN 41612 type M, 50 ohm coax | typical",
+  "kick": {
+   "early_V": 0.0006818531364508819,
+   "late_V": 1.6634483324208022e-08,
+   "ratio": 2.439599150455225e-05
+  }
+ },
+ {
+  "case": "REF no-FE | M  DIN 41612 type M, 50 ohm coax | limits",
+  "kick": {
+   "early_V": 0.0007666827419412979,
+   "late_V": 4.826204333704212e-08,
+   "ratio": 6.294917140672689e-05
+  }
+ },
+ {
+  "case": "REF no-FE | H  power/control connector + SMP blind-mate RF | typical",
+  "kick": {
+   "early_V": 0.0004938255412247256,
+   "late_V": 1.6637657715537534e-08,
+   "ratio": 3.369136734862854e-05
+  }
+ },
+ {
+  "case": "REF no-FE | H  power/control connector + SMP blind-mate RF | limits",
+  "kick": {
+   "early_V": 0.000614063350640732,
+   "late_V": 1.6635684357916137e-08,
+   "ratio": 2.7091153283383492e-05
+  }
+ },
+ {
+  "case": "REF no-FE | C, PA-01 on BP-01 | limits",
+  "kick": {
+   "early_V": 0.0005822926069603994,
+   "late_V": 1.6622169020374775e-08,
+   "ratio": 2.8546076013472756e-05
+  }
+ }
+]

@@ -1,200 +1,293 @@
-# AMC-21M (E.4-M) — module interface specification, connector selection and enclosure concept
+# AMC-21M (E.4-M) — module interface specification, revision 2
 
-Branch `amc21-revE4-M`. Status: **concept and interface study, before any PCB dimension or connector footprint is committed.**
-Everything here is either published data (named), geometry estimates (marked *est.*), arithmetic, or simulation
-(`sim/tmc/mod_e4m.py`, `thermal_e4m.py`). Nothing has been built or measured. The TMC AMC-21C RF circuit, as used in E.4, stays
-authoritative; no RF architecture change is proposed.
+Branch `amc21-revE4-M`. **Status: interface and concept study before any module schematic, PCB outline or connector footprint is
+committed.** Nothing here has been built or measured. Every number is labelled as one of:
+- **published** — a maker's data sheet or distributor listing, named;
+- **estimate** — engineering estimate from geometry;
+- **simulation** — ngspice with the stated models;
+- **arithmetic**.
+
+The TMC-derived RF circuit as used in E.4 is retained unchanged:
+- the complementary preamplifier and the 2N5160 / 2N3866 devices;
+- the 12 Ω split distribution;
+- eight 2N3866 emitter-follower outputs;
+- the internal mains linear supply;
+- the modern protection;
+- passive relay control.
+
+Revision 1 of this document (commit `88c073d`) is superseded where it differs; its history stays in Git.
+
+**What changed from revision 1**
+
+| Area | Revision 1 | Revision 2 | Reason |
+| --- | --- | --- | --- |
+| PA-01 | Rear-loading card | **Part of the BP-01 assembly** (preamplifier on the backplane board, or a mezzanine bonded to it at ≤ 0.1 nH) | Section 3.3 |
+| Connector choice | DIN 41612 type C chosen | Type C confirmed by a three-way comparison with exact parts (section 2) | — |
+| Power-off bypass | Fitted on slot 1 only | **Identical DA-02 cards**, each with the bypass relay; BP-01 decides which slot gets the bypass line | Section 4 |
+| Enclosure | 2U | **3U recommended**, 2U still feasible | `amc21-revE4M-mechanical.md` |
+| Test fixture source | 12 Ω assumed | **Derived from the network** | Section 6, `amc21-revE4M-fixtures.md` |
 
 ## 1. Assemblies
 
-| Assembly | Function | Carries | Form |
+| Assembly | Function | Form |
+| --- | --- | --- |
+| **PSU-01** | 120 VAC linear supply. Transformer, bridge, C601/C602, F602, Q601 / U601 / U602, crowbar Q602, D611 clamp; all E.4 section 35 values | PSU zone, segregated by an earthed partition. Q601 on its own external finned heatsink (`amc21-revE4M-safety.md`) |
+| **FE-01** | Front end, carried over from E.4: <br>• ANT A / B select (K701) <br>• power-off bypass source (K705) <br>• disconnect (K707) <br>• 10 dB pad (K702) <br>• clamps <br>• AM band-stop (K703) <br>• 2 MHz high-pass (K704) <br>• fixed FM-reject low-pass <br>• overload sense | Rear-loading card. ANT A / ANT B BNCs on its rear plate |
+| **BP-01** | Backplane: <br>• the PA-01 preamplifier circuit (T1, Q101–Q103, R112 220 Ω, D102–D104, all T1 footprints) <br>• DIST node, R190 / R191 12 Ω, half lines A / B <br>• bypass routing <br>• absent-slot terminations <br>• supply and control buses | Fixed vertical board, mid-chassis. TEST IN from a fixed rear BNC by a short coax pigtail |
+| **DA-02 ×4** | Identical dual-output 2N3866 amplifier: <br>• one E.4 output pair <br>• bias network, emitter loads, 47 Ω outputs <br>• bottom-side reverse-VBE clamps <br>• one EC2 bypass changeover relay (section 4) <br>• two BNCs and bias jacks on the rear plate <br>• two-can clamp heatsink | Rear-loading card |
+| **CTRL-01** | E.4 stage-2 logic, unchanged: relay drive, overload latch, mute, undervoltage gate. Adds the PROTECT / MUTE LED drivers | Rear-loading card. MUTE jack on its plate |
+| **FP-01** | Panel controls and LEDs, harness to BP-01 (DC only) | Panel-mounted parts, no board |
+
+**Card format.**
+- **3U (recommended):** standard 100 × 160 mm Eurocards.
+- **2U:** 70 × 160 mm.
+- **Both:** 1.6 mm FR-4, four layers for DA-02 (the E.4 follower layout transfers unchanged); 6 HP (30.48 mm) pitch; rear loading in card guides.
+
+## 2. Connector families: detailed comparison
+
+The comparison covers exact parts, the simulated effect on performance (section 3) and cost. Prices are distributor listings seen on
+2026-12-16 at small quantity; they must be rechecked when ordering. The full per-instrument BOM and cost is in
+`amc21-revE4M-connectors.md`.
+
+| | **C: DIN 41612 type 2C, 48-way a-b-c, RF on row b with ground contacts round it** | **M: DIN 41612 type M (24 + 8 coax), 50 Ω coax contacts** | **H: type 2C for DC / control + Amphenol SMP blind-mate RF** |
 | --- | --- | --- | --- |
-| **PSU-01** | Internal 120 VAC 60 Hz linear supply | Transformer, bridge, bulk capacitors, F602, Q601 / U601 / U602, crowbar, D611 clamp (E.4 section 35 values) | Board on the left side wall, regulators bolted to the wall; mains compartment segregated by an earthed partition |
-| **FE-01** | Antenna A/B, power-off bypass, disconnect, 10 dB pad, clamps, AM band-stop, 2 MHz high-pass, fixed FM-reject low-pass | E.4 stage-2 front end (K701–K707), overload sense | Rear-loading card, ANT A / ANT B BNCs on its rear plate |
-| **PA-01** | TMC complementary preamplifier (T1, Q101 2N5160, Q102 / Q103) | E.4 preamplifier incl. R112 220 Ω, Q1 damping options, D102–D104, T1 footprint for all candidates | Rear-loading card; TEST IN (J2 equivalent) on its rear plate |
-| **BP-01** | Symmetric distribution backplane | DIST node, R190 / R191 12 Ω, half lines A / B, pair feed links, absent-pair dummy-load positions, supply bus, control bus | Vertical board across the chassis, about 60 mm behind the front panel |
-| **DA-02** ×4 | Identical dual-output 2N3866 amplifier | One E.4 output pair: two followers, bias, emitter loads, 47 Ω outputs, couplings, bottom-side reverse-VBE clamps, two BNCs, bias test jacks | Rear-loading card, BNCs on its rear plate |
-| **CTRL-01** | Relay drive, overload, mute, undervoltage | E.4 stage-2 logic (U801 / U802, TL431, timing), MUTE input | Rear-loading card (MUTE jack on its plate) |
-| **FP-01** | Front-panel controls and indicators | Toggles, RESET, FILTER rotary, LEDs, harness to BP-01 | Panel-mounted parts, wired harness (no board needed) |
+| Card side (published) | Harting **09 23 148 6921** male, angled, a-b-c 48-way, 2.54 mm, coding with loss of contacts | Harting **09 03 124 6901** male angled (24 signal + 8 coax cavities) + coax contacts (angled PCB type) **09 03 000 6262** | 09 23 148 6921 + Amphenol RF **SMP-MSLD-PCE-5T** edge-launch jack per RF path |
+| Backplane side (published) | Harting **09 23 248 6824** female straight (or 09 23 248 2825, RS 740-6837) | Harting **09 03 224 6805** female straight + coax contacts (straight PCB) **09 03 000 6165** | 09 23 248 6824 + **SMP-MSLD-PCS18T** straight PCB jack + bullet **SMP-FS2A-696** (or SMP-FSBA-645) |
+| Coding | Coding pins in the female, with loss of contacts (Harting coding system; exact coding-pin part to confirm with Harting) | As C | As C |
+| Contact rating (published) | 2 A per contact; ≤ 20 mΩ (RS listing for 09 23 248 2825); performance level 2, IEC 60603-2 | Coax: 50 Ω, ≤ 1.4–1.5 A, ≤ 10 mΩ inner / ≤ 3 mΩ outer, return loss > 19–25 dB at 1 GHz | C for DC; SMP per Amphenol |
+| Misalignment tolerance | Standard DIN 41612 lead-in | As C | SMP bullets accept radial misalignment (Amphenol: up to about 4°); needs datum control of 3 parts |
+| Small-quantity price, one mated RF interface (published listings) | ≈ €10 for a mated 48-way pair (Bürklin €4.59 male; RS €5.36 female) | ≈ £14 housings per pair + ≈ £24 per coax path (RS £11.97 for 09 03 000 6262; 09 03 000 6165 discontinued at RS, price assumed similar) | ≈ €10 for the 2C pair + ≈ US$24–30 per SMP path (jack + jack + bullet) |
+| Availability | Many sources, stocked | Fewer sources; one coax contact type not stocked at RS | Amphenol RF stocked at the major US distributors |
+| Simulated OPT 1–30 MHz flatness, x0.7 / x1.0 / x1.3 tolerance, PA-01 on BP-01 | **0.08 / 0.10 / 0.11 dB** | 0.10 / 0.12 / 0.14 dB | 0.08 / 0.09 / 0.10 dB |
+| Simulated worst screen, no-FE, 'limits' 2N3866, x1.3, PA-01 on BP-01 (OPT / REF) | **0.989 / 0.947** | 1.000 / 0.959 | 0.990 / 0.949 |
+| Mechanical complexity | Lowest | Moderate (contact insertion tooling, cavity coding) | Highest (three-part RF float plus a separate connector; datum stack-up) |
 
-**Card format (proposed):** 160 mm deep × 70 mm tall, 1.6 mm FR-4 (the DA-02 four-layer like E.4, so the follower layout transfers
-unchanged), rear-loading into card guides, 6 HP (30.48 mm) pitch. 9 slot positions are available behind a 126 mm PSU zone: FE, PA,
-4 × DA, CTRL and two spares (room for the optional 12-output study, section 9).
+**Recommendation: C, DIN 41612 type 2C (Harting 09 23 148 6921 / 09 23 248 6824 or equivalent) for FE-01, DA-02 and CTRL-01, with
+PA-01 on BP-01.**
 
-## 2. Connector families compared
+The decision rests on simulated performance and stability, not on cost. Every option meets the 0.25 dB flatness objective once PA-01
+is on BP-01:
+- H is 0.01 dB flatter than C at the x1.3 tolerance;
+- C has the best stability screen;
+- M's 24 mm coax path is the worst in both measures. It is a longer series line, and it is not the transparent interconnect that the
+  first-pass lumped model suggested (revision 1, now superseded).
 
-| | **A. 0.156 in (3.96 mm) card edge** (EDAC 305/306, Vishay EBT156, Sullins) | **B. DIN 41612 type C** (Harting 09 03, TE, ERNI), half size, 2.54 mm | **C. DIN 41612 type M (mixed)** with 50 Ω coax contacts (Harting 09 03 000 6160 / 6260) |
+Coax, the type M fall-back, therefore has no demonstrated advantage. The hybrid H is kept as the alternative if the connector
+characterisation (section 5) finds the type 2C RF pin worse than estimated.
+
+### Pin allocation (type 2C, 48-way, positions 1–16, rows a / b / c)
+
+| Positions | DA-02 (all four identical) | FE-01 | CTRL-01 |
 | --- | --- | --- | --- |
-| Availability / cost | Many sources, a few US$ per connector; card needs no mating part (gold edge fingers) | Many sources; 32- to 96-way, a few to ~US$15 each half | Housings plus coax contacts at roughly £9–10 each per gender (RS, 100-pack pricing); fewer sources |
-| Contact resistance | 10 mΩ max (EDAC 305/306) ; 30 mΩ at rated current (Sullins, Vishay) | ≤ 15–20 mΩ (Harting, class C2) | ≤ 10 mΩ inner, ≤ 3 mΩ outer (coax contact) |
-| Current | 5 A per contact (EDAC, Vishay) ; Sullins 3 A one contact energised | 2 A per contact | 1.4–1.5 A per coax contact; signal contacts as type C |
-| Loop inductance / capacitance, RF pin between grounds (*est.*) | ~12 nH / ~1.2 pF (long bellows contact plus edge finger) | ~8 nH / ~0.8 pF (G-S-G, about 12 mm path) | ~1–2 nH / ~0.3 pF (coaxial, 50 Ω; return loss > 19–25 dB at 1 GHz per Harting) |
-| Ground allocation | Every other finger can be ground; both sides of the card | Rows a and c as ground beside a row-b signal, or a full ground row | Coax shell is the RF ground; plus signal contacts for supply |
-| Retention | Friction only; needs card retainers or rear-plate screws | Two-part connector, insertion ≤ 90 N, withdrawal ≤ 60 N (Harting, 96-way); rear-plate screws hold it | As B |
-| Keying | Polarising keys between or on contacts | Coding pins in the female (loss of a contact) or side coding (no loss) | As B |
-| PCB thickness | Fixed: 1.37–1.78 mm card (edge fingers); hard gold edge plating | Any (male connector soldered to the card) | Any |
-| Serviceability | Edge fingers wear; ≥ hundreds of cycles; no part to replace on the card | ≥ 400 mating cycles (performance level 2, IEC 60603-2); replaceable connector halves | As B; coax contacts replaceable |
-| RF ≤ 50 MHz, stability to UHF | Usable in band; the highest parasitic (section 3) | Good (section 3) | Best; effectively transparent |
+| 1–2 | VMO −24 / −27 V on a1 b1 c1 a2 b2 c2 (6 contacts, 2 A each; about 0.12 A used) | URLY (relay rail) | VLOG, URLY |
+| 3 | GND a3 b3 c3 | GND | GND |
+| 4 | GND a4 c4, **BUS (RF in) b4** | GND a4 c4, **FE OUT b4** (to PA-01 on BP-01) | — |
+| 5 | GND a5 b5 c5 | GND | GND |
+| 6 | GND a6 c6, **BYP1 (bypass RF to OUT 1 changeover) b6** | GND a6 c6, **BYPASS RF b6** | — |
+| 7 | GND a7 b7 c7 | GND | — |
+| 8 | GND a8 c8, **BYP2 (to OUT 2 changeover) b8** | GND | Relay drive KC1–KC7 |
+| 9–13 | KBY (bypass relay coil, from URLY), bias sense EO1 / K1 / EO2 / K2 for a remote meter, GND | Relay coils KC1–KC7, CLS, OVS | OVS, MUTE, GATE, RESET, LED drivers |
+| 14–16 | Coding (slot-type coding), GND | Coding | Coding |
 
-**Recommendation: B, DIN 41612 type C, half size (16 positions × 3 rows = 48 contacts), Harting 09 03 or equivalent,** with every RF
-signal on row b between ground contacts on rows a and c at the same and the two neighbouring positions (5 grounds around each RF pin),
-supply pins grouped at one end, the control bus at the other. **Option C (type M with coax contacts) is kept as the fall-back** for the
-DIST and BUS paths if measurement shows the flatness or isolation degrading more than predicted. A is rejected: it is the most
-parasitic, its card thickness is fixed, and retention and wear are worse.
+- Every RF pin (row b) has ground contacts at the same position in rows a and c and at both neighbouring positions.
+- DC supply and the control bus sit at the two ends.
+- Coding keys a slot to a card **type**. All four DA slots share one code, so DA-02 cards are interchangeable among them. A DA-02 cannot
+  enter the FE or CTRL slots.
 
-### Pin allocation (all cards, 48-way C/2, positions 1–16, rows a b c)
+## 3. Interconnect model, revision 2 (simulation, `sim/tmc/mod2_e4m.py`)
 
-| Positions | DA-02 | PA-01 | FE-01 | CTRL-01 |
-| --- | --- | --- | --- | --- |
-| 1–2 | VMO (−24 / −27 V) on a1 b1 c1 a2 b2 c2 (6 contacts, 2 A each, 0.12 A used) | VP (preamp rail) | URLY (relay rail −12 V) | VLOG, URLY |
-| 3 | GND a3 b3 c3 | GND | GND | GND |
-| 4 | GND a4 c4, **BUS (RF in) b4** | GND a4 c4, **PA IN (from FE) b4** | GND a4 c4, **FE OUT b4** | — |
-| 5 | GND a5 b5 c5 | GND a5 b5 c5 | GND | GND |
-| 6–7 | GND, b6 / b7 reserved | GND a6 c6, **PA OUT → DIST b6**, GND a7 b7 c7 | GND a6 c6, **BYPASS RF (to DA #1, OUT 1 power-off bypass) b6** | — |
-| 8–13 | Bias sense (EO1, K1, EO2, K2) for a remote bias meter, BYP RF in (slot 1 only) with grounds | VP, Q1 test points | Relay coils KC1–KC7, clamp sense CLS, OVS | Relay drive, KC1–KC7, OVS, MUTE, GATE, RESET |
-| 14–16 | Coding pins (slot-unique), GND | Coding | Coding | Coding |
+### 3.1 What is modelled
 
-Coding pins make each slot accept only its card type (DA-02 cards are interchangeable among the four DA slots, but cannot enter the PA,
-FE or CTRL slots). The power-off bypass (E.4 K705 / K706) keeps its function: FE-01 sends the bypassed antenna on backplane line BYP to
-DA-02 slot 1, whose K706 position is populated only in slot 1 (same PCB; option fitted per slot, written on the card's rear plate).
+**Card grounds.** Each card has its own ground node, joined to the chassis through two paths in parallel:
+- the connector ground contacts (estimate: type 2C 1.5 nH, type M 0.8 nH, SMP 1.0 nH);
+- the rear-plate bond (estimate 3 nH).
 
-## 3. Interconnect parasitics, simulated before layout
+**Signal path through each connector:**
+- **Type 2C:** pin L 6 nH and C 0.8 pF, plus mutual coupling k = 0.03 / 0.05 pF between RF pins in the same connector.
+- **Type M:** a 24 mm 50 Ω line with 0.5 nH launches.
+- **SMP:** a 12 mm line with 0.4 nH launches.
 
-`sim/tmc/mod_e4m.py` inserts the connector (loop L, half the pin C each side) at FE→PA, PA→DIST and DIST-half-line→each DA card
-(plus a backplane trace at 0.30 nH/mm), then runs the E.4 metrics. OPT = 24 V / 45 mA, R112 220 Ω, all reverse-VBE clamps; REF = TMC
-values, R112 220 Ω. Backplane trace 40 mm unless stated. **Simulation only; connector values are estimates.**
+**Supply pins:** 4 nH each.
 
-| Assembly / interconnect | Gain 7 / 30 MHz | Flatness 1–30 MHz | S11 / S22 | Isolation same / next card | Peak above band | NF 1 / 7 / 30 MHz |
+**Backplane geometry:**
+- DIST at the centre; R190 / R191 12 Ω;
+- half lines modelled as 5 mm LC sections (0.30 nH and 0.12 pF per mm);
+- slots at the real 6 HP pitch;
+- an 8 HP pitch case for comparison.
+
+**Bypass relay:** an EC2 relay contact (estimate 4 nH / 0.8 pF) in every output of every DA card.
+
+**Tolerance:** every connector parasitic at x0.7, x1.0 and x1.3.
+
+**Stability screen:** nine-jack scaled norm, 20 MHz–2 GHz, four transistor model sets (typical, slow 'limits' 2N3866, fast 2N3866,
+2N5160 set B). Run with the front end in, and also without it (the E.4 section 24 basis, the one that discriminates).
+
+**Kick test:** a transient check that the 50 Ω-terminated network decays.
+
+**Caveats:**
+- All parasitics are estimates, not maker data and not measured.
+- A screen value below 1 is a sufficient condition under these models only, not proof of unconditional stability.
+- A value above 1 is not proof of oscillation either.
+
+### 3.2 Performance
+
+OPT unless marked. Gain at 7 / 30 MHz; flatness 1–30 MHz; NF at 1 / 7 / 30 MHz. All simulation.
+
+| Arrangement | Gain 7 / 30 | Flatness | S11 / S22 | Isolation same / next card | Peak above band | NF |
 | --- | --- | --- | --- | --- | --- | --- |
-| OPT, E.4 monolithic | +2.14 / +2.24 dB | 0.14 dB | −14.9 / −27.6 dB | 43 / 45 dB | +2.2 dB @ 33 MHz | 12.1 / 12.2 / 13.8 |
-| OPT, type M coax | +2.14 / +2.24 | 0.14 | −14.8 / −27.7 | 44 / 45 | +2.3 @ 33 | 12.1 / 12.2 / 13.7 |
-| **OPT, type C G-S-G** | +2.15 / +2.35 | **0.25** | −14.9 / −27.5 | 43 / 44 | +2.4 @ 35 | 12.1 / 12.2 / 13.8 |
-| OPT, 0.156 in card edge | +2.15 / +2.43 | 0.32 | −15.0 / −27.5 | 42 / 44 | +2.5 @ 36 | 12.1 / 12.2 / 13.8 |
-| OPT, pessimistic 25 nH / 2 pF | +2.16 / +2.67 | 0.56 | −15.1 / −27.2 | 41 / 43 | +3.1 @ 50 | 12.1 / 12.2 / 13.8 |
+| E.4 monolithic | +2.14 / +2.24 dB | 0.14 dB | −14.9 / −27.6 dB | 43 / 45 dB | +2.2 dB @ 33 MHz | 12.1 / 12.2 / 13.8 dB |
+| Ideal connectors (backplane, relays, card grounds only) | +2.14 / +2.16 | 0.06 | −14.9 / −27.1 | 45 / 45 | +2.2 @ 32 | 12.1 / 12.2 / 13.7 |
+| C, PA as plug-in card, x1.0 (x0.7 / x1.3) | +2.15 / +2.30 | 0.19 (0.15 / 0.24) | −15.2 / −27.0 | 44 / 45 | +2.3 @ 35 | unchanged |
+| M, PA as plug-in card, x1.0 (x0.7 / x1.3) | +2.15 / +2.35 | 0.24 (0.18 / 0.31) | −15.1 / −27.0 | 44 / 45 | +2.5 @ 50 | unchanged |
+| H, PA as plug-in card, x1.0 (x0.7 / x1.3) | +2.14 / +2.26 | 0.15 (0.12 / 0.18) | −15.1 / −27.1 | 44 / 45 | +2.3 @ 34 | unchanged |
+| **C, PA-01 on BP-01, x1.0 (x0.7 / x1.3)** | **+2.14 / +2.20** | **0.10 (0.08 / 0.11)** | −15.1 / −27.1 | 44 / 45 | +2.2 @ 32 | 12.1 / 12.2 / 13.8 |
+| H, PA-01 on BP-01, x1.0 | +2.14 / +2.20 | 0.09 | −15.1 / −27.1 | 45 / 45 | +2.2 @ 33 | unchanged |
+| M, PA-01 on BP-01, x1.0 | +2.14 / +2.22 | 0.12 | −15.1 / −27.1 | 45 / 45 | +2.2 @ 34 | unchanged |
 | REF, E.4 monolithic | +2.20 / +2.17 | 0.04 | −13.5 / −15.7 | 43 / 44 | +2.2 @ 34 | 12.2 / 12.3 / 13.7 |
-| REF, type C G-S-G | +2.20 / +2.28 | 0.08 | −13.4 / −15.7 | 42 / 43 | +2.3 @ 36 | 12.2 / 12.3 / 13.7 |
-| REF, 0.156 in card edge | +2.21 / +2.36 | 0.17 | −13.5 / −15.7 | 42 / 43 | +2.6 @ 52 | 12.2 / 12.3 / 13.7 |
+| **REF, C, PA-01 on BP-01, x1.0** | +2.19 / +2.11 | 0.08 | −13.6 / −15.7 | 44 / 44 | +2.1 @ 33 | 12.2 / 12.3 / 13.7 |
 
-**Degradation caused by modularisation (type C):** a 30 MHz gain rise of 0.1 dB (series L resonating with the card-side capacitance
-near 50 MHz), OPT flatness 0.14 → 0.25 dB (exactly at the ≤ 0.25 dB objective, so no margin left), isolation −1 dB. S11, S22 and NF
-unchanged. Card edge would break the flatness objective (0.32 dB). Type M coax removes the degradation entirely.
+With PA-01 on BP-01, the modular arrangement is predicted to be as flat as E.4, or flatter. The reason: the PA → DIST connector, which
+dominated the revision-1 degradation, no longer exists. The 8 HP pitch case (type 2C, PA as a card) gives 0.25 dB, so the 6 HP pitch is
+kept.
 
-**Stability (nine-jack scaled-norm screen, 20–600 MHz, four transistor model cases; < 1 = pass):**
+### 3.3 Stability: the OPT 0.980 result revisited, and why PA-01 moved to BP-01
 
-- With the front end in place the norm sits at 0.998–0.999 above about 300 MHz in **every** case, monolithic included. The cause is the
-  front end's lossless stopband, which reflects almost totally. No case has a point above 1. The screen cannot show margin here.
-- Without the front end (antenna jack straight into T1, the E.4 section 24 basis), the screen does discriminate, and every case still
-  passes. The worst case is the slow ('limits') 2N3866 near 74–90 MHz:
+**With the front end in place,** every case, monolithic included, saturates at 0.997 (30–300 MHz) and ≈ 1.000 above 300 MHz. The
+lossless front-end stopband reflects almost totally, so this screen cannot show margin. No case has a point above 1.
 
-  | Assembly | Monolithic | Coax (type M) | Type C | Card edge | Pessimistic |
-  | --- | --- | --- | --- | --- | --- |
-  | REF, worst norm 30–300 MHz | 0.922 | 0.926 | 0.942 | 0.950 | 0.960 |
-  | OPT, worst norm 30–300 MHz | 0.979 | 0.979 | 0.980 | 0.984 | 0.988 |
+**Without the front end** (the discriminating basis), the typical, fast and 2N5160-set-B models stay at the E.4 levels:
+- OPT 0.977–0.981;
+- REF 0.91–0.93.
 
-  Longer backplane runs (80 / 160 mm, card edge, OPT) give 0.985 / 0.984: trace length is not the driver.
-- **Conclusion:** connector inductance spends some of the stability margin at 74–90 MHz but does not remove it in any modelled case.
-  This is not proof of stability. The E.4 R112 stepping matrix must be repeated on E.4-M hardware (section 10), and the E.4 stability
-  result does not carry over by itself.
+**The slow ('limits') 2N3866 model** with x1.3 parasitics and PA-01 as a plug-in card **exceeds 1 near 80–83 MHz for every connector
+family:**
 
-**Not modelled yet:** ground-contact sharing between RF and supply return (each RF pin has its own grounds by the pin allocation above),
-card-to-card radiated coupling, supply-pin inductance (each card keeps its local decoupling, as in E.4), the bypass line. To do before
-layout: a 3-D estimate of the chosen connector's loop L from the Harting drawing, and a check that the DIST node's two 12 Ω feeds see
-equal backplane lengths (symmetry rule, section 4).
+| Connector | OPT | REF |
+| --- | --- | --- |
+| C | 1.039 | 1.023 |
+| M | 1.056 | 1.040 |
+| H | 1.041 | 1.022 |
 
-## 4. Backplane symmetry rules (BP-01)
+Even at nominal (x1.0) and best-case (x0.7) parasitics, type 2C reaches OPT 1.029 / 1.016.
 
-- DIST (PA OUT) enters at the backplane centre; R190 and R191 sit within 5 mm of it, mirror-imaged.
-- Half line A feeds DA slots 1 and 2, half line B slots 3 and 4. Each half is a 50 Ω microstrip over a solid ground plane, **equal
-  length to within 1 mm**, slots placed symmetrically about the DIST point. (E.4 board: 77.9 / 78.1 mm.)
-- Pair feed links (E.4 L2x9) and the absent-pair dummy-load positions sit on the backplane at each DA connector, so a slot can be left
-  empty with a defined load (E.4 staging rule: populate 1 and 3 for four outputs).
-- Ground: one continuous plane, connector ground pins straight into it, stitching vias between every RF connector position.
+The revision-1 figure of 0.980 did not include separate card grounds. It is therefore **withdrawn as optimistic**.
 
-## 5. Front-panel selector (FP-01)
+**Cause (`sim/tmc/ground_study_e4m.py`):** the PA-01 card's own ground inductance to the chassis.
 
-See `amc21-revE4M-selector.md`: a 2-pole 4-position break-before-make rotary switch (Grayhill 71-series class, 250 mA, 30 VDC) drives
-the existing K703 (AM) and K704 (HP) coils through DC only. No diodes are needed, and no RF goes to the panel.
+| Case (OPT, 'limits', x1.3) | Screen |
+| --- | --- |
+| Only the PA card ground real | 1.036 |
+| Only the FE card ground real | 0.986 |
+| Only the DA card grounds real | 0.988 |
+| Connector signal-pin L / C alone | 0.998 |
+| Supply-pin inductance alone | 0.979 |
 
-## 6. Enclosure
+The preamplifier's input return and its output current share that inductance. The result is a common-ground feedback path at the
+frequency where the slow 2N3866 corner has the least margin.
 
-**Candidate:** Hammond RM2U1913VBK. It is 2U, 88.9 × 421.6 × 330.2 mm, extruded aluminium with 3.2 mm front and rear panels and
-vented top and bottom; it is stocked by distributors. A 19-inch, 2U, 3 mm black overlay front panel carries the handles and engraving.
-The supplied rear panel is machined into the card frame.
+**Mitigations tried** (OPT / REF, 'limits', x1.3):
 
-**2U is feasible.** All of the following fit inside the 2U height:
-- cards 70 mm tall in Vector / Bivar-type cut-to-length card guides;
-- half-size DIN 41612 connectors (41 mm long on a 70 mm card edge);
-- a 56 VA toroidal transformer (about 80 mm diameter × 40 mm) in the PSU zone;
-- 2N3866 cans with clamp blocks, 15–20 mm above the card.
+| Mitigation | Screen OPT / REF |
+| --- | --- |
+| FE and PA on one card, 0.3 nH bond | 1.004 / 0.972 — not enough |
+| PA card with a bolted ground bar of 0.1 nH | 0.992 / 0.955 |
+| **PA-01 on BP-01 (preamplifier ground is the backplane plane; PA OUT to DIST is a board trace)** | **0.989 / 0.947** (type 2C) |
 
-**Thermal** (`thermal_e4m.py`, arithmetic with the E.4 heat-transfer coefficient, not measured):
+So **PA-01 becomes part of BP-01.** The PA circuit is either laid out on the backplane board itself (preferred), or built as a
+mezzanine whose ground bond is shown by measurement (section 5) to be ≤ 0.1 nH.
 
-| 40 °C room | Chassis / internal air | 2N3866 Tj, TMC-style star fin per can | 2N3866 Tj, two-can clamp block per card to its rear plate |
-| --- | --- | --- | --- |
-| 2U, top / bottom free (or 1U vent gap above and below in the rack) | REF 48 °C, OPT 46 °C | REF 113 °C, OPT 88 °C | REF 85 °C, OPT 70 °C |
-| 2U, top / bottom shaded by neighbouring units | REF 64 °C, OPT 57 °C | REF 130 °C, OPT 100 °C | REF 102 °C, OPT 82 °C |
-| 3U, shaded | REF 56 °C, OPT 52 °C | REF 122 °C, OPT 94 °C | REF 94 °C, OPT 76 °C |
+The preamplifier is not replicated, so card interchangeability is unaffected. It is serviced with the top cover off, like the backplane.
 
-**Heatsinks:** the original TMC-style individual star fins are adequate for OPT (88–100 °C) but too hot for REF (113–130 °C, against the
-project's 100 °C design target; rating 200 °C). **Recommended:** a two-can aluminium clamp block per DA-02 card, bolted to the card's
-rear plate. The cans are at ground, so no insulators are needed. This keeps every case at or below about 100 °C and makes each card a
-self-contained thermal unit, which the shared monolithic clamp bar could not be on a removable card.
+**Kick test** (`results_mod2_e4m_kick.json`): with every port terminated in 50 Ω, the response decays by at least 1.5 × 10⁴ by 2–3 µs
+in every case. That includes the 'limits' no-FE cases whose screen exceeds 1. This is consistent with the screen being a sufficient
+test over all passive terminations, not a prediction of oscillation with 50 Ω loads.
 
-**Rack rule:** leave 1U of space (or a vent panel) above and below the unit. In the shaded REF case at a 40 °C room temperature, the
-relay ambient (64 °C) is above the 62.7 °C limit that the E.4 section 35.2 coil check allows during a U602 short.
+**Still not proof.** The hardware R112 stepping and reactive-load search of E.4 must be repeated on the assembled E.4-M (commissioning
+and readiness documents). The 'limits' corner margin is thin (0.989 OPT, against 0.977 monolithic).
 
-**Mains:**
-- IEC C14 inlet with a fuse drawer at the rear (primary fuse), and an M5 protective-earth stud bonded to the chassis.
-- The front POWER toggle switches the primary, as on the AMC-21B. Use a mains-rated metal toggle with an insulating boot, and run its
-  wiring in the PSU zone only.
-- An earthed partition separates the PSU zone from the card cage.
-- The front FUSE holder carries the secondary DC fuse (F602 function), so that the AMC-21B FUSE / SPARE look is kept without bringing
-  the mains fuse to the front.
-- Strain relief on every mains lead; insulated terminals throughout.
-- A qualified mains-safety review is required before connection to mains (as E.4 readiness item 15).
+### 3.4 Sensitivity results that were *not* drivers
 
-**Removal from the rear:** each card's 3 mm rear plate is held by two M2.5 screws into the frame. Unscrew it and the card slides out
-of the DIN 41612 on the backplane, with no need to take the instrument out of the rack if the rear of the rack is reachable. No hot
-swapping: switch off first. This is engraved on the rear panel.
+- **Supply-pin inductance (4 nH x1.3):** negligible (0.979).
+- **Relays in all outputs:** included in every modular case. Flatness and isolation are no worse than E.4.
+- **The bypass relay in all outputs:** accepted (section 4).
 
-**Drawings:** `hardware/amc21m/amc21m_panels_concept.pdf` (front and rear panel concepts, dimensioned).
+## 4. Interchangeable DA-02 cards and the power-off bypass
 
-## 7. Test points and independent characterisation
+- **Every DA-02 carries one KEMET EC2-12NU (DPDT).**
+  - Pole 1 changes OUT 1 between its amplifier output and pin BYP1.
+  - Pole 2 changes OUT 2 between its amplifier output and pin BYP2.
+  - The coil is fed from URLY through pin KBY: energised whenever the instrument is powered, released when it is off.
+- **BP-01 is the slot-specific part.** Slot 1's BYP1 is routed to FE-01's BYPASS RF output (the E.4 K705 / JP702 path). Every other
+  BYP1 and every BYP2 is terminated on BP-01 in 51 Ω, so a powered-off unit presents 50 Ω on those outputs.
+- **Which output is bypassed** is decided by one BP-01 trace (OUT 1, as in E.4). Any DA-02 can go in slot 1.
+- **Cost:** three relays more than strictly needed, at about US$2.80 each (published DigiKey listing, E.4 sourcing).
+- **Benefit:** all eight outputs have the same RF path, including the relay contact, which the simulation shows does not degrade
+  flatness or isolation.
 
-- **DA-02:** EO / K bias tip jacks for both followers on the rear plate (read with the 34401A while the unit is in the rack).
-- **All cards:** the E.4 test points kept on the card.
-- **Test fixture (to design):** a short backplane section with one DIN 41612 female connector. It provides:
-  - an SMA/BNC input into the BUS pin through a 12 Ω resistor (the same source impedance the DA card sees in the instrument), plus the
-    absent-pair dummy loads for the other half;
-  - a current-limited −24 / −27 V feed with an ammeter link;
-  - a ground block.
-- **PA-01 fixture:** the same backplane section. It feeds PA IN from 50 Ω, loads PA OUT with the 12 Ω / 6 Ω-equivalent distribution
-  network (R190 / R191 into four DA-equivalent loads, 700 Ω ‖ 9 pF each per the E.4 busz2 study), and gives the VP rail through an
-  ammeter link.
+**Retention, guides and extraction:**
 
-## 8. Transfer from E.4
+| Feature | Detail |
+| --- | --- |
+| Card guides | Standard Eurocard guides (3U), or cut-to-length guides (2U), top and bottom |
+| Positive retention | The 3 mm rear plate is held by 2 captive M2.5 screws into the frame |
+| Extraction (3U) | A pull handle on each plate |
+| Coding | DIN coding pins, plus a mechanical coding tab on the rear plate that matches a notch in the frame for the card type |
+| Hot swapping | **None.** Rear-panel engraving: switch off before inserting or removing cards |
 
-The E.4 safety corrections (D611 14 V, R609 / Q603 not fitted, crowbar, D610, F601 / F602, LK8 never fitted) were transferred to this
-branch by cherry-pick of `5dfbdac` (recorded as `6ad40f8`) and apply to PSU-01 / CTRL-01 unchanged.
+## 5. Connector and backplane characterisation fixture (VNA)
 
-## 9. Optional future study (not designed): 12 or 16 outputs
+Specified in `amc21-revE4M-fixtures.md` (section 1). It measures, on the actual parts and with the owner's VNA:
+- the type 2C RF-pin series L and shunt C (TRL-style through / line / reflect coupons);
+- **the card-ground-to-backplane inductance** (shunt-through method). This is now the decisive quantity;
+- coupling between adjacent RF pins;
+- the bond inductance of a PA mezzanine, if that variant is ever built.
 
-The rear frame has two spare 6 HP slots, so six DA-02 cards (12 outputs) fit mechanically. The distribution then needs:
-- each 12 Ω half line driving three cards, so the drive impedance and isolation change;
-- PA output current about 50 % higher;
-- supply current about +0.2 A (OPT);
+The measured values replace the estimates in `mod2_e4m.py` (`OPTIONS`, `REAR_PLATE_L`), and the screen is rerun before layout is
+frozen.
+
+## 6. Module test fixtures (derived impedances)
+
+From the assembled network (`sim/tmc/fixture_z_e4m.py`; simulation, OPT and REF agree within 1 Ω in band):
+
+| Quantity | Value | Note |
+| --- | --- | --- |
+| Source impedance a DA-02 sees at its BUS pin (PA running, other three cards fitted) | **15.9 Ω** resistive from 0.1 to 14 MHz. Becomes inductive above: 14.9 + j5.9 Ω at 30 MHz, 14.8 + j13.8 Ω at 50 MHz | Not 12 Ω: the PA output impedance (about 4.4 Ω) adds to R190 / R191 |
+| One DA-02's input impedance | About 690 Ω in parallel with 9.7 pF across 1–30 MHz | — |
+| Load presented to PA-01 (distribution + four DA-02) | 179 Ω at 1 MHz, falling to 50 − j69 Ω at 30 MHz (two half lines, each 12 Ω + 345 Ω in parallel with 19.4 pF) | — |
+| PA-01 output impedance | 4.4 Ω in band | — |
+
+The fixture circuits built from these values (DA-02 source network, BP-01 dummy DA load cards with monitor ports) are in
+`amc21-revE4M-fixtures.md`.
+
+## 7. Backplane symmetry rules (BP-01)
+
+- DIST at the board centre; R190 / R191 within 5 mm of it, mirror-imaged.
+- Half lines A (slots 1–2) and B (slots 3–4): 50 Ω microstrip over a solid plane, equal length within 1 mm, slots symmetric about DIST.
+- PA-01 circuit on the backplane with its own solid ground region, continuous with the plane. T1 and Q101 as close to the FE-01
+  connector as the layout allows. TEST IN pigtail landing beside T1 (E.4 J2 function).
+- Bypass trace from the FE-01 BYPASS pin to slot-1 BYP1. 51 Ω terminations at all other BYP pins.
+- Absent-slot dummy-load positions at each DA connector (E.4 staging rule: populate slots 1 and 3 for four outputs).
+- Stitching vias between every RF connector position. No slots or splits in the ground plane under RF.
+
+## 8. 2-, 4-, 8-output configurations and 12 / 16-output expansion
+
+**Two, four and eight outputs.** The E.4 staging (slots 1 and 3 populated for four outputs, with dummy loads in the absent slots) is
+unchanged. The modular simulation was run with all four cards fitted. The 2- and 4-output modular cases are **still to be simulated**
+before layout (open item 4).
+
+**Expansion.** The 3U and 2U frames both have two spare 6 HP slots, so 12 outputs would fit mechanically. This would need:
+- a third card on each half line;
 - a new thermal budget;
+- about 50 % more PA current;
 - its own stability screen.
 
-Sixteen outputs would need a third half line, or 3U. None of this is evaluated here, and the eight-output design is not compromised
-for it.
+Sixteen outputs need a frame wider than one 19-inch rack row. None of this is designed, and nothing in the eight-output design is
+compromised for it.
 
-## 10. Open before E.4-M layout
+## 9. Open items before module schematics and layout
 
-1. Pick the exact DIN 41612 C/2 parts (male right-angle on the card, female straight on the backplane) and model their loop L from the
-   drawing.
-2. Card and backplane schematics: split the E.4 schematic along the interfaces above, with ERC per assembly.
-3. Card outline, guide and rear-plate drawings; transformer and PSU layout; mains-segregation drawing.
-4. The selector circuit on FP-01 / CTRL-01 (section 5).
-5. Repeat the E.4 stability matrix on hardware (R112 stepping, reactive-load search) per card and assembled.
-6. BOMs (REF / OPT), sourcing, cost comparison with E.4, commissioning procedure for the modular build.
+1. Build the section 5 fixture and measure the type 2C pin and card-ground inductances. Rerun `mod2_e4m.py` with them.
+2. Confirm with Harting the coding-pin part numbers for the 09 23 type 2C series, and the female tail length for a 1.6 mm backplane.
+3. Decide PA-01 *on* BP-01 (preferred) or as a mezzanine (only if the fixture shows a bond ≤ 0.1 nH).
+4. Simulate the 2- and 4-output staged configurations with the modular model.
+5. Module schematics, then the backplane schematic and layout, then module PCB layouts, with ERC / DRC per PCB (`amc21-revE4M-plan.md`).
