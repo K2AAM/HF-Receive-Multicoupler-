@@ -282,6 +282,13 @@ disagree with the BOMs. Quantities are for one board without spares.
 `085b1b41c3b9a08a2269487fdef6639e28ea53faed2854487d15863b0debdf16`. Its `MANIFEST.txt` lists the SHA-256 of every file. rc1 archive
 SHA-256 for reference: `5677067a51b56fb0fe39cad7249f77cbbb82cd18d6a2dfdc4bf0b47fdbacfd49`.
 
+**Superseded the same day by `amc21-revE4-prototype-rc2a.zip`, which is the package to use.** A final review after packaging rc2 found
+four inconsistencies in the commissioning procedure (the 47 Ω / 50 W supply-test load in the equipment table, "two SMGs" in the IIP3 row,
+the VNA flatness row starting at 10 kHz, and the transformer steps not marked as unauthorised) and one judgement-sounding sentence in
+section 15 of this document. These were corrected in commits `b9bc888` … `2dd77b2`; no design file, BOM or drawing changed. rc2 is
+kept unaltered, as rc1 is. rc2a's source commit and per-file SHA-256 are in its `MANIFEST.txt`; the archive's own SHA-256 is recorded in
+the commit that follows it.
+
 ## 16. Modular branch (AMC-21M, `amc21-revE4-M`)
 
 Remains on temporary development hold. The hold document on that branch records the owner's relaxed OPT flatness acceptance (0.40 dB,
