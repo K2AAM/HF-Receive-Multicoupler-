@@ -765,7 +765,7 @@ R112 = 220 Ω for first power-up. As before, nothing has been built or measured.
 
 ## 29. TIP127 safe operating area (finding 3)
 
-**The manufacturer's SOA graph has not been read.** The onsemi TIP120-series data sheet gives the forward-bias safe operating area only as
+*(Closed in section 35.1 from the onsemi data sheet: R609 / Q603 not fitted.)* **At the time of this section the manufacturer's SOA graph had not been read.** The onsemi TIP120-series data sheet gives the forward-bias safe operating area only as
 a graph (Figure 6, "Active-Region Safe Operating Area"), whose text is not machine-readable. The onsemi site is blocked from this
 workspace's network, and the owner's Chrome was not reachable to view the PDF. **This check stays open and is listed as a pre-fabrication
 item (section 34).** Package power is not used as a substitute.
@@ -857,7 +857,7 @@ If U602 fails short, VLOG takes VLIN: VREG − 56 Ω × load. With seven relays 
 | C608 10 µF 35 V | 35 V | Inside | Inside |
 | PC817 option, Q801 | 35 V / 40 V | Inside | Inside |
 
-**Added:** D611 1N5352B (15 V 5 W zener) across VLOG and **R605 uprated to 5 W**. With D611 conducting:
+**Added:** D611 1N5352B (15 V 5 W zener) across VLOG and **R605 uprated to 5 W**. *(Superseded by section 35.2: D611 is now 1N5351B, 14 V, after the KEMET coil-voltage graph was read.)* With D611 conducting:
 
 - R605: (27 − 15.5) / 56 = 205 mA, 2.4 W (beyond the old 2 W part);
 - D611: about 70 mA, 1.1 W.
@@ -927,3 +927,88 @@ items 8, 9, 16).
 characterization (CC). Summary at this revision: the design files are complete and pass KiCad 9 ERC / DRC / parity with nothing excluded.
 Open before fabrication: the TIP127 SOA graph (section 29), T1 winding and measurement, 2N5160 and EC2-12NU sourcing, and the owner's human
 review of the copper and drawings. **Fabrication is not authorised.**
+
+---
+
+# Part 5 — closing the data-sheet checks, 2026-12-16 afternoon (section 35)
+
+Changes since the E.4 design baseline commit `26fa8aa` (tag `amc21-revE4-design-baseline`, which is **not** moved): D611 value
+(1N5352B 15 V → 1N5351B 14 V, same footprint, no copper change) and the decision to leave R609 / Q603 unfitted. Everything else in this
+section is data-sheet reading and arithmetic (`sim/tmc/soa_e4.py`, `results_soa_e4.json`). Nothing has been measured.
+
+## 35. TIP127 safe operating area and the EC2-12NU coil limit (closes readiness items 1 and 7)
+
+### 35.1 TIP127 (Q601), from the onsemi data sheet TIP120/D Rev. 10 (June 2024)
+
+Ratings used: VCEO 100 V, IC 5 A continuous, 65 W at TC 25 °C derated 0.52 W/°C, RθJC 1.92 °C/W max, TJ 150 °C max.
+**Figure 6 (active-region SOA, TC 25 °C), TIP127 dc curve, read by pixel measurement of the 300 dpi page** (reading accuracy about ±10 %):
+
+| VCE | dc limit at TC 25 °C | Limited by |
+| --- | --- | --- |
+| ≤ 12.3 V | 5 A | bonding wire |
+| 12.3–20 V | 65 W / VCE (5.3 → 3.05 A) | thermal |
+| 20–100 V | 3.05 A × (VCE / 20 V)^−1.54 (3.05 A → 0.26 A) | **second breakdown** |
+
+onsemi states that the second-breakdown pulse limits hold for duty cycles to 10 % with TJ(pk) < 150 °C, and that at high case temperature
+the thermal limit reduces the power below the second-breakdown limit. The check below **also** derates the second-breakdown current by
+(150 − TC)/125, the conservative reading.
+
+| Point | VCE | IC | Duration | Case | dc limit at that case | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| A normal, REF, worst mains, 40 °C ambient, sealed box | ≤ 14 V | 0.71 A | dc | 64 °C | 3.2 A | **Inside** (thermal region; no second-breakdown exposure below 20 V) |
+| C startup | ≤ 14 V | ≤ 2.2 A | ≤ 5 ms | 60 °C | far inside the 5 ms line | **Inside** |
+| B sustained regulated-output short (VREG to GND), U601 current taken pessimistically as 1.5 A at 31–34 V across it | ≤ 14 V | ≤ 1.5 A peak | U601 cycles in thermal shutdown indefinitely | 90 °C (25 °C ambient) / 98 °C (40 °C) | 2.2 / 1.9 A | **Inside**; peak TJ 130 / 138 °C (dc RθJC, no credit for Figure 5's transient response) |
+| D U601 short, crowbar fired, **with** R609 / Q603 limiting to 0.9–1.25 A | 33–47 V | ≤ 1.25 A | until something opens | ≥ 60 °C | 1.0 / 0.6 A | **Outside** (second breakdown); F602 (T 1 A) would not clear at ≤ 1.25 A |
+| D without R609 / Q603 (as built) | up to 47 V | several A | until F602 opens | — | — | Outside, briefly: Q601 is sacrificial here (section 31), the current is several amperes so F602 clears in 0.15–3 s, the crowbar holds the rail |
+
+How point B was obtained: in a dead short U601 limits its own current and cycles in thermal shutdown. Its average dissipation is then
+set by (TSD − Twall)/(RθJC + pad) = about 18–21 W. Q601 carries the same average current at VCE ≤ 14 V (8–9 W average), and the
+shared regulator wall reaches 85 °C (25 °C ambient) / 93 °C (40 °C ambient). Wall-spreading, pad and box values are those of section 25
+(`thermal_e4.py`); the U601 shutdown temperature is taken as 160 °C. Repeated thermal-limit cycling therefore keeps Q601 inside its dc
+SOA, with 12 K of junction margin at 40 °C ambient, at the cost of a hot regulator bracket.
+
+**Decision: R609 stays a 0 Ω link and Q603 is not fitted, in both assemblies.** A current limit would add nothing at points A–C, which are
+already inside the curve. At point D it would do harm: it would hold Q601 at 33–47 V and about 1 A, outside the second-breakdown limit,
+and stop F602 from clearing, so the fault would end only by Q601 failing. Without the limit, the fuse clears. This is the robust choice
+the owner asked for, and it does not rely on an optimistic transistor limit: the only transistor stress accepted is in a fault that the
+fuse ends within seconds. The footprints stay on the board. U601 headroom is unchanged (no 0.4 V penalty).
+
+**Recommended, not required for the bench prototype:** a TO-220 bimetal thermostat on the regulator bracket as a back-stop against a
+sustained output short at high ambient. A candidate is a Sensata-Airpax 67L090 normally-closed thermostat. Its listing says it
+opens at 90 °C, resets at 60 °C, has a ±5 °C tolerance, and is rated 1 A at 120 VAC. Its distributor ratings disagree (DigiKey lists only
+0.5 A at 48 VDC), so confirm its AC rating from the Sensata data sheet before it is put in series with the transformer primary. That
+wiring is part of the mains safety review (readiness item 15). Normal wall temperature is at most 68 °C (REF, 40 °C ambient), and
+sustained-short wall temperature is 85–93 °C, so a 90 °C part would trip reliably only in the hotter case.
+
+### 35.2 EC2-12NU coil limit, from the KEMET R7002_EC2_EE2 data sheet (2026-07-15)
+
+The data sheet gives the coil as 12 V nominal and 1 028 Ω ±10 %, with 140 mW nominal power. Recommended drive is the nominal voltage
+±5 % at −40 to +85 °C. **The "Maximum Coil Voltage" graph on page 12** shows 150 % of nominal up to 40 °C ambient, falling linearly to
+100 % at 85 °C.
+
+| Case | Coil voltage | % of nominal | Allowed up to (relay ambient) | Relay ambient expected (REF, 40 °C room) | Margin |
+| --- | --- | --- | --- | --- | --- |
+| Normal (L7912 at its 12.6 V limit) | 12.6 V | 105 % | 80 °C | 59 °C sealed / 50 °C vented | 21 K |
+| U602 short, **old D611 1N5352B (15 V)**, worst zener + 2.5 Ω × 0.1 A | 16.0 V | 133 % | 55 °C | 59 / 50 °C | **−4 K sealed**, +5 K vented |
+| U602 short, **new D611 1N5351B (14 V)** | 15.0 V | 125 % | 62.7 °C | 59 / 50 °C | +3.7 K sealed, +12.7 K vented |
+
+**Change made:** D611 is now 1N5351B (14 V, 5 W, same DO-201AD footprint). It still conducts nothing in normal use: its minimum
+breakdown is 13.3 V, and the L7912's maximum output is 12.6 V.
+
+Fault dissipation with the 14 V clamp in REF: R605 carries (27 − 14.7)²/56 ≈ 2.7 W (5 W part), and D611 about 1.6 W (5 W part).
+
+The other parts on VLOG at 15.0 V are inside their ratings:
+- 2N7000 VGS, ±20 V;
+- TLV1702 supply, 36 V;
+- TL431, LEDs, C608 (35 V), PC817 option.
+
+**Residual:** a sealed REF box in a 40 °C room is still only 3.7 K inside the coil curve during a U602 short. A vented box (as
+recommended in section 25) gives 12.7 K. The relay ambient is an estimate (section 25 model); it is to be measured in commissioning step 9.
+
+### 35.3 Sourcing update
+
+KEMET EC2-12NU, DigiKey **399-11029-5-ND**:
+- Status: Active.
+- A cached DigiKey US page (retrieved 2026-09-27) showed 20,732 in stock at $2.80 each (1 off) and a 29-week factory lead time.
+- Other DigiKey regional pages showed lead times of 16–99 weeks and, on one, backorder.
+- The owner reports substantial DigiKey US stock. Readiness item 4 is downgraded from a blocking risk to "confirm at order".

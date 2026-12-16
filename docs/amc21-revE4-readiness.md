@@ -1,6 +1,6 @@
 # AMC-21 rev E.4 — prototype readiness assessment
 
-Date 2026-12-16. Scope: one controlled engineering prototype board, assembled as OPT (operating configuration) and/or REF (engineering control).
+Date 2026-12-16 (updated the same afternoon: items 1, 4, 7 after the onsemi and KEMET data sheets; D611 changed to 14 V). Scope: one controlled engineering prototype board, assembled as OPT (operating configuration) and/or REF (engineering control).
 **Fabrication is not authorised by this document.** It lists what is done, what remains, and whether each remaining item must be closed
 **before fabrication (BF)** or can be closed **during controlled characterization (CC)** on the prototype. Nothing has been built or
 measured; every performance figure in the project is a simulation.
@@ -22,13 +22,13 @@ measured; every performance figure in the project is a simulation.
 
 | # | Item | Why it matters | Close | How |
 | --- | --- | --- | --- | --- |
-| 1 | **TIP127 safe operating area not read from the maker's graph** | A regulated-output short holds Q601 at up to 14 V and 1.5 A until U601's thermal limit cycles | **BF** | Read onsemi Figure 6 (owner to supply the PDF or allow the site); then fit or omit R609 / Q603 (section 29) |
+| 1 | ~~TIP127 safe operating area not read~~ **Closed (data sheet, section 35.1):** every operating point is inside the onsemi Figure 6 curve; R609 = 0 Ω, Q603 not fitted (a limit would stop F602 clearing a U601 short) | — | — | Optional bracket thermostat as a back-stop (mains safety review, item 15) |
 | 2 | **T1 not wound or measured** | The footprint and the OPT / REF choice depend on it | **BF** (recommended) | T1 worksheet. The footprint takes every candidate, so the board could be ordered first, but a failed winding set could need a new footprint |
 | 3 | **2N5160 sourcing: no franchised source found** | Two per board; counterfeits likely | **BF** (parts in hand and inspected before ordering the board) | Sourcing document, incoming inspection |
-| 4 | **EC2-12NU relay lead times (16–99 weeks quoted)** | Seven per board | **BF** | Confirm stock or find a footprint-compatible part (would need a schematic / footprint review) |
+| 4 | EC2-12NU stock (DigiKey 399-11029-5-ND, Active; 20,732 on a cached US page dated 2026-09-27) | Seven per board | Confirm at order | Owner sourcing |
 | 5 | Human review of the copper, assembly drawings and RF review plots | Software checks pass; a person has not yet looked at the copper | **BF** | `amc21_e4_rf_review.pdf`, `amc21_e4_copper.pdf`, `amc21_e4_assembly_*.pdf` |
 | 6 | SCR (2N6505) surge / I²t against the bulk-capacitor discharge; F602 I²t | Crowbar coordination in the double fault | CC (bench test with a charged capacitor bank, board unpowered) | Section 31 |
-| 7 | EC2 coil maximum voltage (graph not read) | Coils at 129 % if U602 fails short, even with D611 | CC (or BF if the graph shows < 130 %) | KEMET data-sheet graph |
+| 7 | ~~EC2 coil maximum voltage~~ **Closed (data sheet, section 35.2):** D611 changed to 14 V; coils at ≤ 125 % in a U602 short, allowed to 62.7 °C relay ambient (3.7 K margin sealed REF at 40 °C room, 12.7 K vented) | Residual: relay ambient is an estimate | CC | Measure relay ambient in commissioning step 9 |
 | 8 | Q1 stability: not proven | Simulation criterion not met without damping; 220 Ω passes with 8 % margin | CC | Stability matrix, R112 stepping (design record section 24) |
 | 9 | Noise figure (9–14 dB predicted, model-dependent) | Performance only | CC | Calibrated noise source |
 | 10 | IIP2 at 28 MHz below the additional objective (+38 to +44 dBm predicted) | Performance only | CC | Measure; the 7 MHz criterion (+60 dBm) is met in simulation with R112 = 220 Ω |

@@ -1,0 +1,125 @@
+{
+ "source": "onsemi TIP120/D Rev.10 Fig.6 and ratings; KEMET R7002_EC2_EE2 2026-07-15 p.12; arithmetic in this script",
+ "points": [
+  {
+   "point": "A normal, REF, worst mains, 40 C ambient sealed",
+   "vce": 14.0,
+   "ic": 0.71,
+   "P": 9.9,
+   "duration": "dc",
+   "case_C": 63.9,
+   "soa_dc_limit_A": 3.2,
+   "inside": true
+  },
+  {
+   "point": "B regulated-output short, U601 limit taken as 1.5 A (pessimistic for 31-34 V across U601)",
+   "vce": 14.0,
+   "ic": 1.5,
+   "duration": "dc",
+   "note": "see short_thermal"
+  },
+  {
+   "point": "C startup, U601 low-differential limit",
+   "vce": 14.0,
+   "ic": 2.2,
+   "P": 30.8,
+   "duration": "<= 5 ms",
+   "case_C": 60.0,
+   "soa_dc_limit_A": 3.34,
+   "inside": true
+  },
+  {
+   "point": "D U601 short + crowbar fired, with R609/Q603 limit 0.9-1.25 A",
+   "vce": 47.0,
+   "ic": 1.25,
+   "P": 58.8,
+   "duration": "until something opens",
+   "case_C": 60.0,
+   "soa_dc_limit_A": 0.59,
+   "inside": false
+  },
+  {
+   "point": "D' same at the low raw rail",
+   "vce": 33.0,
+   "ic": 1.25,
+   "P": 41.2,
+   "duration": "until something opens",
+   "case_C": 60.0,
+   "soa_dc_limit_A": 1.02,
+   "inside": false
+  }
+ ],
+ "sustained_short": {
+  "25 C, peak 1.5 A": {
+   "ambient": 25,
+   "i_peak": 1.5,
+   "u601_avg_W": 21.0,
+   "q601_avg_W": 9.1,
+   "wall_C": 84.6,
+   "q601_case_C": 90.0,
+   "q601_tj_peak_C": 130.3,
+   "soa_current_at_case": 2.23,
+   "inside_soa": true
+  },
+  "25 C, peak 1.25 A": {
+   "ambient": 25,
+   "i_peak": 1.25,
+   "u601_avg_W": 21.0,
+   "q601_avg_W": 9.1,
+   "wall_C": 84.6,
+   "q601_case_C": 90.0,
+   "q601_tj_peak_C": 123.6,
+   "soa_current_at_case": 2.23,
+   "inside_soa": true
+  },
+  "40 C, peak 1.5 A": {
+   "ambient": 40,
+   "i_peak": 1.5,
+   "u601_avg_W": 18.5,
+   "q601_avg_W": 8.0,
+   "wall_C": 93.3,
+   "q601_case_C": 98.1,
+   "q601_tj_peak_C": 138.4,
+   "soa_current_at_case": 1.93,
+   "inside_soa": true
+  },
+  "40 C, peak 1.25 A": {
+   "ambient": 40,
+   "i_peak": 1.25,
+   "u601_avg_W": 18.5,
+   "q601_avg_W": 8.0,
+   "wall_C": 93.3,
+   "q601_case_C": 98.1,
+   "q601_tj_peak_C": 131.7,
+   "soa_current_at_case": 1.93,
+   "inside_soa": true
+  }
+ },
+ "coil": [
+  {
+   "clamp": "D611 1N5352B (15 V)",
+   "coil_V_max": 16.0,
+   "ratio_pct": 133,
+   "max_ambient_C_allowed": 55.0,
+   "relay_air_REF_sealed_40C": 59,
+   "relay_air_REF_vented_40C": 50,
+   "margin_sealed_K": -4.0,
+   "margin_vented_K": 5.0
+  },
+  {
+   "clamp": "D611 1N5351B (14 V)",
+   "coil_V_max": 14.97,
+   "ratio_pct": 125,
+   "max_ambient_C_allowed": 62.7,
+   "relay_air_REF_sealed_40C": 59,
+   "relay_air_REF_vented_40C": 50,
+   "margin_sealed_K": 3.7,
+   "margin_vented_K": 12.7
+  }
+ ],
+ "coil_normal": {
+  "v": 12.6,
+  "ratio_pct": 105,
+  "max_ambient_C_allowed": 80.5
+ }
+}
