@@ -1,4 +1,3 @@
 (sym_lib_table
-  (lib (name "cb1")(type "KiCad")(uri "${KIPRJMOD}/amc21_charb.kicad_sym")(options "")(descr "Project symbols for amc21_charb (superseded draft)"))
   (lib (name "e4")(type "KiCad")(uri "${KIPRJMOD}/amc21_e4.kicad_sym")(options "")(descr "Project symbols for amc21_e4"))
 )

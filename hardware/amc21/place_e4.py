@@ -38,28 +38,69 @@ for n in range(4):
         xr = xq + 2.54 + sg * 4.0                                     # standing 2 W emitter resistor, pin 1 beside the emitter pad
         PL[f"R{h+re_}"] = (xr, Y + 8.0, 0 if sg > 0 else 180)
         PL[f"L{h+le}"] = (xr + sg * 5.08, Y + 14.0, 270)             # standing emitter choke, pin 1 (K) under the resistor's top lead
-REGIONS = {   # section-title prefix -> (x0, y0, x1, y1)
-    "SUPPLY": (226.0, 3.0, 297.0, 96.0),
-    "ANT A AND": (126.0, 24.0, 148.0, 44.0),
-    "PREAMPLIFIER": (128.0, 3.0, 223.0, 86.0),
-    "DISTRIBUTION": (156.0, 88.0, 203.0, 103.0),
-    "STAGE 2 - ANTENNA": (3.0, 118.0, 59.0, 200.0),
-    "STAGE 2 - 10 dB": (3.0, 62.0, 59.0, 116.0),
-    "STAGE 2 - AM": (3.0, 10.0, 59.0, 60.0),
-    "STAGE 2 - FIXED": (61.0, 3.0, 125.0, 30.0),
-    "STAGE 2 - PROTECTION": (61.0, 30.0, 125.0, 84.0),
-    "STAGE 2 - TRANSMITTER": (61.0, 86.0, 88.0, 126.0),
-    "STAGE 2 - FRONT-PANEL": (89.5, 86.0, 121.0, 126.0),
-    "STAGE 2 - TEST": (128.0, 88.0, 154.0, 104.0),
-    "TEST POINTS": (205.0, 98.0, 297.0, 110.0),
+# ---------------- hand placement of the RF path (E.4 review, docs section 22) ----------------
+# Two-pad parts are placed by pad 1 and the direction of pad 2 (R, L, U, D); axial parts have pad 2 at +x at rotation 0, pin headers and
+# vertical toroids at +y. Relays (EC2) are turned 90 degrees so that the signal enters at pin 4 and leaves at pin 9 directly above it,
+# with the switched network on pins 5 / 8 to the right and the coil on the left (logic side).
+ROT_AX = {"R": 0, "L": 180, "U": 90, "D": 270}; ROT_Y = {"D": 0, "R": 90, "U": 180, "L": 270}
+def two(ref, x, y, d): PL[ref] = (x, y, ROT_AX[d])
+def ydir(ref, x, y, d): PL[ref] = (x, y, ROT_Y[d])
+def relay(ref, ox, oy): PL[ref] = (ox, oy, 90)           # pins: 4 (ox+7.62, oy) in, 9 (ox+7.62, oy-5.08) out, 5 / 8 at ox+10.16, coil at ox
+# Regulators at the right board edge, tabs facing the side wall (rot 270): they bolt to a 3 mm aluminium angle on the chassis (docs section 25)
+PL["Q601"] = (295.5, 20.0, 270); PL["U601"] = (295.5, 40.0, 270); PL["U602"] = (295.5, 60.0, 270)
+# Front end, a column up the left edge in signal order (ANT -> K701 -> K705 -> K707 -> K702 pad/clamp -> K703 AM -> K704 HPF -> LPF -> LK1)
+two("GDT701", 24.0, 203.0, "R"); two("GDT702", 25.0, 194.0, "R")
+relay("K701", 8.0, 192.0); relay("K705", 8.0, 174.0); relay("K707", 8.0, 156.0); relay("K702", 8.0, 138.0)
+relay("K703", 8.0, 104.0); relay("K704", 8.0, 76.0)
+PL["K706"] = (44.0, 200.0, 90)                             # OUT 1 bypass changeover, beside OUT 1
+for k, x in enumerate((20.0, 30.0, 40.0, 50.0)): two(f"D70{k+1}", x, 122.0, "R")            # string A: FA -> PA1 -> PA2 -> PA3 -> CLS
+for k, x in enumerate((27.62, 37.62, 47.62, 57.62)): two(f"D70{k+5}", x, 117.5, "L")       # string B: pad 2 toward FA
+# fixed low-pass / FM reject along y = 50 into LK1; shunt capacitors hang below the line
+two("C704", 20.0, 53.0, "D"); two("L701", 24.0, 50.0, "R"); two("C705", 36.5, 53.0, "D"); two("L702", 39.0, 50.0, "R")
+two("C706", 51.5, 53.0, "D"); two("L703", 54.0, 50.0, "R"); two("C707", 67.0, 53.0, "D"); two("R756", 70.3, 55.5, "R")
+# Preamplifier: input row y = 50, T1 above it, Q1 at the end of the row, drivers below
+ydir("LK1", 131.0, 50.0, "R"); PL["J2"] = (133.54, 58.0, 0)
+two("C120", 137.2, 50.0, "D"); two("C121", 140.4, 50.0, "D"); two("C102", 143.6, 50.0, "D"); two("L102", 146.8, 50.0, "R")
+PL["T101"] = (162.0, 34.5, 0)                               # pads at y 44: TP1 158.19, GND 160.73 / 163.27, SEC 165.81
+two("R101", 165.81, 53.0, "D"); two("R111", 162.5, 54.0, "D")
+two("C103", 167.0, 50.0, "R"); two("C123", 169.0, 56.0, "R")
+two("R112", 172.0, 50.0, "R"); two("L112", 182.0, 50.0, "R")
+PL["Q101"] = (196.0, 47.46, 270)                           # rot 270: E (196, 47.46), B (193.46, 50), C (196, 52.54)
+two("D102", 192.0, 43.0, "L")                               # optional reverse B-E clamp: E1 (192, 43) -> BQ1 (184.38, 43)
+two("R113", 176.0, 46.5, "U"); two("L113", 179.0, 38.0, "R"); two("C113", 192.0, 36.5, "D")
+two("R104", 196.0, 43.0, "U"); two("C109", 196.5, 57.0, "L")
+two("C104", 202.5, 51.0, "D"); two("C124", 207.0, 51.0, "D"); two("C105", 211.5, 51.0, "D"); two("C125", 216.0, 51.0, "D")
+two("R115", 202.5, 59.0, "D"); two("R116", 214.0, 59.0, "D")
+PL["Q102"] = (198.0, 74.0, 0); PL["Q103"] = (211.0, 74.0, 0)   # E at origin, B (+2.54, +2.54), C (+5.08, 0)
+two("D101", 207.0, 66.0, "D")                               # 1N456A standing between the two driver cans (thermal tracking)
+two("R108", 196.5, 82.0, "R"); two("R109", 214.5, 82.0, "L")
+two("C107", 205.5, 85.0, "D"); two("C117", 211.5, 85.5, "D"); two("L106", 203.5, 92.0, "L")
+PL["J3"] = (186.0, 87.5, 0)
+# Distribution line (TMC R1 / R2): LK3 on the centre line, the two 12 ohm halves, line at y = 101, a feed link dropping to each pair
+ydir("LK3", X0, 92.0, "D"); two("R190", X0 - 2.5, 98.0, "L"); two("R191", X0 + 2.5, 98.0, "R"); two("R192", X0, 100.6, "D")
+PL["J4"] = (166.0, 92.0, 0)
+for n in range(4): two(f"L{100 * (n + 2) + 9}", XC[n], 103.5, "D")
+REGIONS = {   # section-title prefix -> region (x0, y0, x1, y1) or a list of regions filled in order
+    "SUPPLY": (227.0, 3.0, 291.5, 98.0),
+    "ANT A AND": (128.0, 62.0, 145.0, 86.0),
+    "PREAMPLIFIER": [(128.0, 63.0, 194.0, 86.0), (172.0, 3.0, 223.0, 34.0), (128.0, 3.0, 149.0, 46.0)],
+    "DISTRIBUTION": (156.0, 104.0, 176.0, 114.0),
+    "STAGE 2 - ANTENNA": [(24.0, 150.0, 58.0, 188.0), (64.0, 168.0, 78.0, 194.0)],
+    "STAGE 2 - 10 dB": (24.0, 125.0, 61.0, 148.0),
+    "STAGE 2 - AM": [(23.5, 92.0, 61.0, 113.0), (23.5, 61.0, 61.0, 90.0)],
+    "STAGE 2 - FIXED": (72.0, 52.0, 126.0, 58.0),
+    "STAGE 2 - PROTECTION": (24.0, 3.0, 126.0, 46.0),
+    "STAGE 2 - TRANSMITTER": (62.0, 61.0, 92.0, 98.0),
+    "STAGE 2 - FRONT-PANEL": [(94.0, 61.0, 126.0, 98.0), (94.0, 104.0, 126.0, 114.0)],
+    "STAGE 2 - TEST": [(128.0, 104.0, 146.0, 114.0), (154.0, 104.0, 176.0, 114.0)],
+    "TEST POINTS": (227.0, 104.0, 262.0, 114.0),
     "MECHANICAL": None,
 }
-for n in range(4): REGIONS[f"OUTPUT PAIR {n+1}"] = (XC[n] - 27.5, 127.8 if n == 0 else 116.5, XC[n] + 27.5, Y_BAR - 39.0)
+for n in range(4): REGIONS[f"OUTPUT PAIR {n+1}"] = (XC[n] - 27.5, 116.5, XC[n] + 27.5, Y_BAR - 39.0)
 MECH = {"HB1": (62.5, Y_BAR + 2.5, 0), "HB2": (296.0, Y_BAR + 2.5, 0), "FN1": ((XC[0] + XC[1]) / 2, Y_BAR - 14.0, 0), "FN2": ((XC[1] + XC[2]) / 2, Y_BAR - 14.0, 0),
-        "FN3": ((XC[2] + XC[3]) / 2, Y_BAR - 14.0, 0), "FN4": (X0 + 17.5, 105.5, 90),
-        "MH1": (5.0, 5.0, 0), "MH2": (295.0, 5.0, 0), "MH3": (27.0, 204.0, 0), "MH4": (295.0, 206.0, 0), "MH5": (X0, 208.0, 0), "MH6": (54.5, 204.0, 0)}
+        "FN3": ((XC[2] + XC[3]) / 2, Y_BAR - 14.0, 0), "FN4": (224.5, 50.0, 0),
+        "MH1": (5.0, 5.0, 0), "MH2": (295.0, 5.0, 0), "MH3": (5.0, 200.0, 0), "MH4": (295.0, 206.0, 0), "MH5": (X0, 208.0, 0), "MH6": (56.0, 206.0, 0)}
 PL.update(MECH)
-PL["R813"] = (130.0, 108.0, 0)          # panel POWER LED feed: does not fit its region
 def tp_place(net):
     """Bias test points beside their follower: EO at the emitter side, K beside the emitter choke."""
     for n in range(1, 9):
@@ -87,10 +128,14 @@ def pack(get_bbox, sections):
             queue.setdefault(k, []).append(r)
     over = []
     for k, refs in queue.items():
-        x0, y0, x1, y1 = REGIONS[k]; cx, cy, shelf = x0, y0, 0.0
+        regs = REGIONS[k] if isinstance(REGIONS[k], list) else [REGIONS[k]]; ri = 0
+        x0, y0, x1, y1 = regs[0]; cx, cy, shelf = x0, y0, 0.0
         for r in refs:
             bx0, bx1, by0, by1 = get_bbox(parts[r]["fp"], 0); w, h = bx1 - bx0, by1 - by0
-            if cx + w > x1: cx, cy, shelf = x0, cy + shelf + 1.6, 0.0
+            while True:
+                if cx + w > x1: cx, cy, shelf = x0, cy + shelf + 1.6, 0.0
+                if cy + h <= y1 or ri == len(regs) - 1: break
+                ri += 1; x0, y0, x1, y1 = regs[ri]; cx, cy, shelf = x0, y0, 0.0
             PL[r] = (round(cx - bx0, 2), round(cy - by0, 2), 0); cx += w + 1.6; shelf = max(shelf, h)
             if cy + h > y1: over.append((k, r))
     return over

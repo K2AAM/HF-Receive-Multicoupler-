@@ -1,0 +1,306 @@
+{
+ "REF": {
+  "nominal 120 V": {
+   "items": {
+    "8 output followers (clamp bar)": 5.8528,
+    "8 emitter resistors R1x0/R1x1": 6.725818181818181,
+    "8 base dividers + module chokes": 0.902752,
+    "Q101 (star heatsink)": 0.3857,
+    "Q102 + Q103 (disc heatsinks)": 0.9984,
+    "Preamp resistors, chokes, bias": 0.37,
+    "Q601 TIP127 pre-regulator (chassis)": 3.920000000000001,
+    "U601 LM337 (chassis)": 3.779999999999999,
+    "L601 + R605 + U602 L7912 (chassis)": 1.7970000000000002,
+    "Relay coils, LEDs, comparators, TL431": 1.52,
+    "Bridge D601-D604": 1.5,
+    "Transformer (56 VA, estimate)": 5.0
+   },
+   "total_W": 32.75247018181818,
+   "chassis_W": 20.349800000000002,
+   "surface_rise": 9.847405346307331,
+   "air_rise_sealed": 17.725329623353197,
+   "air_rise_vented": 9.750000000000009,
+   "tj": {
+    "25 C vented": {
+     "chassis": 34.84740534630733,
+     "internal air": 34.75000000000001,
+     "clamp bar": 40.700205346307335,
+     "2N3866 follower Tj (200 max)": 69.96420534630734,
+     "Q101 2N5160 Tj (200 max)": 65.60600000000001,
+     "Q102/Q103 Tj (200 max)": 83.20000000000002,
+     "regulator wall": 49.09290534630733,
+     "Q601 Tj (150 max)": 58.89290534630734,
+     "U601 Tj (125 max, LM337C)": 62.70090534630733,
+     "U602 Tj (125 max)": 54.692905346307334,
+     "220/270 ohm 2 W resistor body (hot spot)": 104.81060606060606
+    },
+    "25 C sealed": {
+     "chassis": 34.84740534630733,
+     "internal air": 42.7253296233532,
+     "clamp bar": 40.700205346307335,
+     "2N3866 follower Tj (200 max)": 69.96420534630734,
+     "Q101 2N5160 Tj (200 max)": 73.5813296233532,
+     "Q102/Q103 Tj (200 max)": 91.1753296233532,
+     "regulator wall": 49.09290534630733,
+     "Q601 Tj (150 max)": 58.89290534630734,
+     "U601 Tj (125 max, LM337C)": 62.70090534630733,
+     "U602 Tj (125 max)": 54.692905346307334,
+     "220/270 ohm 2 W resistor body (hot spot)": 112.78593568395925
+    },
+    "40 C vented": {
+     "chassis": 49.84740534630733,
+     "internal air": 49.75000000000001,
+     "clamp bar": 55.700205346307335,
+     "2N3866 follower Tj (200 max)": 84.96420534630734,
+     "Q101 2N5160 Tj (200 max)": 80.60600000000001,
+     "Q102/Q103 Tj (200 max)": 98.20000000000002,
+     "regulator wall": 64.09290534630733,
+     "Q601 Tj (150 max)": 73.89290534630733,
+     "U601 Tj (125 max, LM337C)": 77.70090534630734,
+     "U602 Tj (125 max)": 69.69290534630733,
+     "220/270 ohm 2 W resistor body (hot spot)": 119.81060606060606
+    },
+    "40 C sealed": {
+     "chassis": 49.84740534630733,
+     "internal air": 57.7253296233532,
+     "clamp bar": 55.700205346307335,
+     "2N3866 follower Tj (200 max)": 84.96420534630734,
+     "Q101 2N5160 Tj (200 max)": 88.5813296233532,
+     "Q102/Q103 Tj (200 max)": 106.1753296233532,
+     "regulator wall": 64.09290534630733,
+     "Q601 Tj (150 max)": 73.89290534630733,
+     "U601 Tj (125 max, LM337C)": 77.70090534630734,
+     "U602 Tj (125 max)": 69.69290534630733,
+     "220/270 ohm 2 W resistor body (hot spot)": 127.78593568395925
+    }
+   }
+  },
+  "ANSI high 127 V": {
+   "items": {
+    "8 output followers (clamp bar)": 5.8528,
+    "8 emitter resistors R1x0/R1x1": 6.725818181818181,
+    "8 base dividers + module chokes": 0.902752,
+    "Q101 (star heatsink)": 0.3857,
+    "Q102 + Q103 (disc heatsinks)": 0.9984,
+    "Preamp resistors, chokes, bias": 0.37,
+    "Q601 TIP127 pre-regulator (chassis)": 6.0200000000000005,
+    "U601 LM337 (chassis)": 3.779999999999999,
+    "L601 + R605 + U602 L7912 (chassis)": 1.7970000000000002,
+    "Relay coils, LEDs, comparators, TL431": 1.52,
+    "Bridge D601-D604": 1.5,
+    "Transformer (56 VA, estimate)": 5.0
+   },
+   "total_W": 34.852470181818184,
+   "chassis_W": 22.4498,
+   "surface_rise": 10.478794402230362,
+   "air_rise_sealed": 18.86182992401465,
+   "air_rise_vented": 10.300000000000008,
+   "tj": {
+    "25 C vented": {
+     "chassis": 35.47879440223036,
+     "internal air": 35.30000000000001,
+     "clamp bar": 41.331594402230365,
+     "2N3866 follower Tj (200 max)": 70.59559440223038,
+     "Q101 2N5160 Tj (200 max)": 66.156,
+     "Q102/Q103 Tj (200 max)": 83.75000000000001,
+     "regulator wall": 52.87429440223036,
+     "Q601 Tj (150 max)": 67.92429440223036,
+     "U601 Tj (125 max, LM337C)": 66.48229440223037,
+     "U602 Tj (125 max)": 58.47429440223036,
+     "220/270 ohm 2 W resistor body (hot spot)": 105.36060606060607
+    },
+    "25 C sealed": {
+     "chassis": 35.47879440223036,
+     "internal air": 43.86182992401465,
+     "clamp bar": 41.331594402230365,
+     "2N3866 follower Tj (200 max)": 70.59559440223038,
+     "Q101 2N5160 Tj (200 max)": 74.71782992401465,
+     "Q102/Q103 Tj (200 max)": 92.31182992401466,
+     "regulator wall": 52.87429440223036,
+     "Q601 Tj (150 max)": 67.92429440223036,
+     "U601 Tj (125 max, LM337C)": 66.48229440223037,
+     "U602 Tj (125 max)": 58.47429440223036,
+     "220/270 ohm 2 W resistor body (hot spot)": 113.9224359846207
+    },
+    "40 C vented": {
+     "chassis": 50.47879440223036,
+     "internal air": 50.30000000000001,
+     "clamp bar": 56.331594402230365,
+     "2N3866 follower Tj (200 max)": 85.59559440223038,
+     "Q101 2N5160 Tj (200 max)": 81.156,
+     "Q102/Q103 Tj (200 max)": 98.75000000000001,
+     "regulator wall": 67.87429440223036,
+     "Q601 Tj (150 max)": 82.92429440223036,
+     "U601 Tj (125 max, LM337C)": 81.48229440223037,
+     "U602 Tj (125 max)": 73.47429440223036,
+     "220/270 ohm 2 W resistor body (hot spot)": 120.36060606060607
+    },
+    "40 C sealed": {
+     "chassis": 50.47879440223036,
+     "internal air": 58.86182992401465,
+     "clamp bar": 56.331594402230365,
+     "2N3866 follower Tj (200 max)": 85.59559440223038,
+     "Q101 2N5160 Tj (200 max)": 89.71782992401465,
+     "Q102/Q103 Tj (200 max)": 107.31182992401466,
+     "regulator wall": 67.87429440223036,
+     "Q601 Tj (150 max)": 82.92429440223036,
+     "U601 Tj (125 max, LM337C)": 81.48229440223037,
+     "U602 Tj (125 max)": 73.47429440223036,
+     "220/270 ohm 2 W resistor body (hot spot)": 128.9224359846207
+    }
+   }
+  }
+ },
+ "OPT": {
+  "nominal 120 V": {
+   "items": {
+    "8 output followers (clamp bar)": 3.816,
+    "8 emitter resistors R1x0/R1x1": 4.374,
+    "8 base dividers + module chokes": 0.6684099999999998,
+    "Q101 (star heatsink)": 0.3287,
+    "Q102 + Q103 (disc heatsinks)": 0.858,
+    "Preamp resistors, chokes, bias": 0.37,
+    "Q601 TIP127 pre-regulator (chassis)": 1.2385999999999997,
+    "U601 LM337 (chassis)": 3.6032000000000015,
+    "L601 + R605 + U602 L7912 (chassis)": 1.4150907,
+    "Relay coils, LEDs, comparators, TL431": 1.52,
+    "Bridge D601-D604": 1.1,
+    "Transformer (56 VA, estimate)": 4.0
+   },
+   "total_W": 23.2920007,
+   "chassis_W": 14.0728907,
+   "surface_rise": 7.003006825015032,
+   "air_rise_sealed": 12.60541228502706,
+   "air_rise_vented": 7.150000000000006,
+   "tj": {
+    "25 C vented": {
+     "chassis": 32.003006825015035,
+     "internal air": 32.150000000000006,
+     "clamp bar": 35.81900682501504,
+     "2N3866 follower Tj (200 max)": 54.899006825015036,
+     "Q101 2N5160 Tj (200 max)": 58.446000000000005,
+     "Q102/Q103 Tj (200 max)": 80.60000000000001,
+     "regulator wall": 41.38834287501504,
+     "Q601 Tj (150 max)": 44.48484287501504,
+     "U601 Tj (125 max, LM337C)": 54.35986287501505,
+     "U602 Tj (125 max)": 46.98834287501504,
+     "220/270 ohm 2 W resistor body (hot spot)": 77.7125
+    },
+    "25 C sealed": {
+     "chassis": 32.003006825015035,
+     "internal air": 37.60541228502706,
+     "clamp bar": 35.81900682501504,
+     "2N3866 follower Tj (200 max)": 54.899006825015036,
+     "Q101 2N5160 Tj (200 max)": 63.90141228502706,
+     "Q102/Q103 Tj (200 max)": 86.05541228502706,
+     "regulator wall": 41.38834287501504,
+     "Q601 Tj (150 max)": 44.48484287501504,
+     "U601 Tj (125 max, LM337C)": 54.35986287501505,
+     "U602 Tj (125 max)": 46.98834287501504,
+     "220/270 ohm 2 W resistor body (hot spot)": 83.16791228502706
+    },
+    "40 C vented": {
+     "chassis": 47.003006825015035,
+     "internal air": 47.150000000000006,
+     "clamp bar": 50.81900682501504,
+     "2N3866 follower Tj (200 max)": 69.89900682501504,
+     "Q101 2N5160 Tj (200 max)": 73.446,
+     "Q102/Q103 Tj (200 max)": 95.60000000000001,
+     "regulator wall": 56.38834287501504,
+     "Q601 Tj (150 max)": 59.48484287501504,
+     "U601 Tj (125 max, LM337C)": 69.35986287501504,
+     "U602 Tj (125 max)": 61.98834287501504,
+     "220/270 ohm 2 W resistor body (hot spot)": 92.7125
+    },
+    "40 C sealed": {
+     "chassis": 47.003006825015035,
+     "internal air": 52.60541228502706,
+     "clamp bar": 50.81900682501504,
+     "2N3866 follower Tj (200 max)": 69.89900682501504,
+     "Q101 2N5160 Tj (200 max)": 78.90141228502705,
+     "Q102/Q103 Tj (200 max)": 101.05541228502706,
+     "regulator wall": 56.38834287501504,
+     "Q601 Tj (150 max)": 59.48484287501504,
+     "U601 Tj (125 max, LM337C)": 69.35986287501504,
+     "U602 Tj (125 max)": 61.98834287501504,
+     "220/270 ohm 2 W resistor body (hot spot)": 98.16791228502706
+    }
+   }
+  },
+  "ANSI high 127 V": {
+   "items": {
+    "8 output followers (clamp bar)": 3.816,
+    "8 emitter resistors R1x0/R1x1": 4.374,
+    "8 base dividers + module chokes": 0.6684099999999998,
+    "Q101 (star heatsink)": 0.3287,
+    "Q102 + Q103 (disc heatsinks)": 0.858,
+    "Preamp resistors, chokes, bias": 0.37,
+    "Q601 TIP127 pre-regulator (chassis)": 1.2386000000000017,
+    "U601 LM337 (chassis)": 5.123299999999998,
+    "L601 + R605 + U602 L7912 (chassis)": 1.4150907,
+    "Relay coils, LEDs, comparators, TL431": 1.52,
+    "Bridge D601-D604": 1.1,
+    "Transformer (56 VA, estimate)": 4.0
+   },
+   "total_W": 24.8121007,
+   "chassis_W": 15.5929907,
+   "surface_rise": 7.460042303066746,
+   "air_rise_sealed": 13.428076145520144,
+   "air_rise_vented": 7.600000000000007,
+   "tj": {
+    "25 C vented": {
+     "chassis": 32.46004230306674,
+     "internal air": 32.60000000000001,
+     "clamp bar": 36.276042303066745,
+     "2N3866 follower Tj (200 max)": 55.356042303066744,
+     "Q101 2N5160 Tj (200 max)": 58.89600000000001,
+     "Q102/Q103 Tj (200 max)": 81.05000000000001,
+     "regulator wall": 44.12552835306674,
+     "Q601 Tj (150 max)": 47.22202835306675,
+     "U601 Tj (125 max, LM337C)": 62.569408353066734,
+     "U602 Tj (125 max)": 49.72552835306674,
+     "220/270 ohm 2 W resistor body (hot spot)": 78.1625
+    },
+    "25 C sealed": {
+     "chassis": 32.46004230306674,
+     "internal air": 38.428076145520144,
+     "clamp bar": 36.276042303066745,
+     "2N3866 follower Tj (200 max)": 55.356042303066744,
+     "Q101 2N5160 Tj (200 max)": 64.72407614552014,
+     "Q102/Q103 Tj (200 max)": 86.87807614552014,
+     "regulator wall": 44.12552835306674,
+     "Q601 Tj (150 max)": 47.22202835306675,
+     "U601 Tj (125 max, LM337C)": 62.569408353066734,
+     "U602 Tj (125 max)": 49.72552835306674,
+     "220/270 ohm 2 W resistor body (hot spot)": 83.99057614552014
+    },
+    "40 C vented": {
+     "chassis": 47.46004230306674,
+     "internal air": 47.60000000000001,
+     "clamp bar": 51.276042303066745,
+     "2N3866 follower Tj (200 max)": 70.35604230306674,
+     "Q101 2N5160 Tj (200 max)": 73.89600000000002,
+     "Q102/Q103 Tj (200 max)": 96.05000000000001,
+     "regulator wall": 59.12552835306674,
+     "Q601 Tj (150 max)": 62.22202835306675,
+     "U601 Tj (125 max, LM337C)": 77.56940835306673,
+     "U602 Tj (125 max)": 64.72552835306674,
+     "220/270 ohm 2 W resistor body (hot spot)": 93.1625
+    },
+    "40 C sealed": {
+     "chassis": 47.46004230306674,
+     "internal air": 53.428076145520144,
+     "clamp bar": 51.276042303066745,
+     "2N3866 follower Tj (200 max)": 70.35604230306674,
+     "Q101 2N5160 Tj (200 max)": 79.72407614552014,
+     "Q102/Q103 Tj (200 max)": 101.87807614552014,
+     "regulator wall": 59.12552835306674,
+     "Q601 Tj (150 max)": 62.22202835306675,
+     "U601 Tj (125 max, LM337C)": 77.56940835306673,
+     "U602 Tj (125 max)": 64.72552835306674,
+     "220/270 ohm 2 W resistor body (hot spot)": 98.99057614552014
+    }
+   }
+  }
+ }
+}

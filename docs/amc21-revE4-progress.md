@@ -304,7 +304,7 @@ These are proposals, not yet designed or simulated together:
 
 - **Antenna selection:** E.3's A/B relay ahead of T1.
 - **Input filtering:** E.3's pad, AM reject, high-pass and 50 MHz low-pass ahead of T1. Their stopbands reflect almost totally, which is exactly why the Q1 stability fix (section 7.3) is mandatory.
-- **Overload protection:** E.3's clamp, LM339/TL431 detector and auto/latched modes, referenced to the negative rail.
+- **Overload protection:** E.3's clamp, TL431 reference and auto/latched modes, referenced to the negative rail. *(Corrected: the comparators are TI TLV1702, not LM339 — the LM339 input range does not reach its V+ = GND; baseline doc section 6.)*
 - **Transmitter mute and bypass:** as E.3. The unit is still not a T/R switch and must not see transmitter output.
 - **Power management:** fuse, reverse-polarity protection, power-entry filter with common-mode choke, UVLO with RF mute, soft start, and a linear regulator on the chassis.
 - **LED indicators:** power, overload, mute and bypass.

@@ -199,6 +199,46 @@ def part_region2(ex):
               (f"{bn}: RLC 100R 330n 5.6p + stopper 47", dict(base, RSQ1=47.0, RDQ=100.0, LDQ=330e-9, CDQ=5.6e-12))]
     R = list(ex.map(_reg, c)); save("region2", R)
     for r in R: print(f"{r['case'][:50]:50s} 50-250 MHz: " + " ".join(f"{v[0]:.3f}@{v[1]:.0f}" for v in r['region'].values()) + f" | worst {max(v[0] for v in r['region'].values()):.3f} | >250 MHz {max(r['edge'].values()):.3f}", flush=True)
+def overload(P, f, pin, ncyc=60):
+    """Single tone at the antenna jack (50 ohm source, available power pin dBm), front end in the default state. Returns the worst reverse
+    base-emitter voltage of Q101 (PNP), Q102 (PNP), Q103 (NPN) and output follower 1 (NPN), the clamp sense current and the follower peak current."""
+    vpk = 2*np.sqrt(2*50*1e-3*10**(pin/10)); T = 1/f; dt = T/80
+    d = tmc.run(tmc2.net(P) + tmc.terms(P) + f"VA src 0 SIN(0 {vpk} {f})\nRS src in 50\n", f"tran {dt} {ncyc*T} {ncyc*T/2} {dt}",
+                "v(bq1) v(e1) v(bq2) v(e2) v(bq3) v(e3) v(bo1) v(eo1) i(VSUP) v(cls)", opts=".options reltol=1e-4 abstol=1e-11 vntol=1e-7 method=gear maxord=2 cshunt=1e-14")
+    c = lambda k: d[:, 1 + 2*k] if d.shape[1] > 12 else d[:, 1 + k]
+    cols = [d[:, j] for j in range(1, d.shape[1])]
+    v = cols[0::2] if len(cols) >= 20 else cols
+    bq1, e1, bq2, e2, bq3, e3, bo1, eo1, isup, cls = v[:10]
+    return dict(f_MHz=f/1e6, pin=pin, q1_rev=float(np.max(bq1 - e1)), q2_rev=float(np.max(bq2 - e2)), q3_rev=float(np.max(e3 - bq3)), qo_rev=float(np.max(eo1 - bo1)),
+                clamp_sense_peak_mA=float(np.max(-cls)/27*1e3), clamp_sense_avg_mA=float(np.mean(-cls)/27*1e3))
+def _ov(a):
+    n, k, f, pin = a; P = dict(D); P.update(k); P = refine(P)
+    try: r = overload(P, f, pin)
+    except Exception as e: r = dict(error=str(e)[-160:])
+    r['case'] = n; return r
+def part_stress(ex):
+    c = [(nm, k, f, pin) for nm, k in (("REF + 220", dict(REF, FE=True, RSQ1=220.0)), ("OPT + 220", dict(OPT, FE=True, RSQ1=220.0)))
+         for f in (2e6, 7e6, 28e6) for pin in (10.0, 20.0, 24.0, 27.0, 30.0)]
+    R = list(ex.map(_ov, c)); save("stress", R)
+    for r in R: print(f"{r['case']:10s} " + (r['error'] if 'error' in r else f"{r['f_MHz']:4.0f} MHz {r['pin']:+5.1f} dBm | reverse VBE Q101 {r['q1_rev']:+.2f} Q102 {r['q2_rev']:+.2f} Q103 {r['q3_rev']:+.2f} follower {r['qo_rev']:+.2f} V | clamp string A peak {r['clamp_sense_peak_mA']:.0f} mA avg {r['clamp_sense_avg_mA']:.1f} mA"), flush=True)
+def part_stress3(ex):
+    """Same as part_stress with the TMC's own three-diode clamp strings (A10859: 3 x 1N914B each way) instead of E.3's four."""
+    c = [(nm, k, f, pin) for nm, k in (("REF + 220, 3D", dict(REF, FE=True, RSQ1=220.0, NCLAMP=3)), ("OPT + 220, 3D", dict(OPT, FE=True, RSQ1=220.0, NCLAMP=3)))
+         for f in (2e6, 7e6, 28e6) for pin in (20.0, 24.0, 27.0, 30.0)]
+    R = list(ex.map(_ov, c)); save("stress3", R)
+    for r in R: print(f"{r['case']:14s} " + (r['error'] if 'error' in r else f"{r['f_MHz']:4.0f} MHz {r['pin']:+5.1f} dBm | reverse VBE Q101 {r['q1_rev']:+.2f} Q102 {r['q2_rev']:+.2f} Q103 {r['q3_rev']:+.2f} follower {r['qo_rev']:+.2f} V | clamp string A peak {r['clamp_sense_peak_mA']:.0f} mA avg {r['clamp_sense_avg_mA']:.1f} mA"), flush=True)
+def part_stressd(ex):
+    """Overload stress with optional reverse base-emitter diodes (DNP footprints): D on every output follower (anode emitter, cathode base) and on Q1 (anode base, cathode emitter). E.3 four-diode clamp strings."""
+    c = [(nm, k, f, pin) for nm, k in (("REF+220 +D", dict(REF, FE=True, RSQ1=220.0, DBE=1, DQ1=1)), ("OPT+220 +D", dict(OPT, FE=True, RSQ1=220.0, DBE=1, DQ1=1)))
+         for f in (2e6, 7e6, 28e6) for pin in (24.0, 27.0, 30.0)]
+    R = list(ex.map(_ov, c)); save("stressd", R)
+    for r in R: print(f"{r['case']:12s} " + (r['error'] if 'error' in r else f"{r['f_MHz']:4.0f} MHz {r['pin']:+5.1f} dBm | reverse VBE Q101 {r['q1_rev']:+.2f} Q102 {r['q2_rev']:+.2f} Q103 {r['q3_rev']:+.2f} follower {r['qo_rev']:+.2f} V | clamp A peak {r['clamp_sense_peak_mA']:.0f} mA avg {r['clamp_sense_avg_mA']:.1f} mA"), flush=True)
+def part_perfd(ex):
+    c = [("REF 220 + BE diodes", dict(REF, FE=True, RSQ1=220.0, DBE=1, DQ1=1)), ("OPT 220 + BE diodes", dict(OPT, FE=True, RSQ1=220.0, DBE=1, DQ1=1)),
+         ("REF 220, 3-diode clamp", dict(REF, FE=True, RSQ1=220.0, NCLAMP=3)), ("OPT 220, 3-diode clamp", dict(OPT, FE=True, RSQ1=220.0, NCLAMP=3))]
+    R = list(ex.map(_pf, c)); save("perfd", R)
+    for r in R:
+        a = r['ac']; print(f"{r['case'][:40]:40s} I {r['dc']['isup_mA']:.0f} mA | g 7/30 {a['gain_dB'][2]:+.2f}/{a['gain_dB'][4]:+.2f} fl1-30 {a['flat_1_30']:.2f} S11 {a['s11_worst']:.1f} S22 {a['s22_worst']:.1f} iso {a['iso_same_module']:.0f}/{a['iso_next_module']:.0f} | NF {r['nf'][0]:.2f}/{r['nf'][1]:.2f}/{r['nf'][2]:.2f} | IIP3 7 {r['tt_7_0']['iip3']:.1f}/{r['tt_7_5']['iip3']:.1f} 28 {r['tt_28_0']['iip3']:.1f}/{r['tt_28_5']['iip3']:.1f} | IIP2 7 {r['tt_7_0']['iip2']:.0f} 28 {r['tt_28_0']['iip2']:.0f}", flush=True)
 if __name__ == "__main__":
     with ProcessPoolExecutor(int(os.environ.get("JOBS", "2"))) as ex:
         for p in sys.argv[1:]: print("====", p, flush=True); globals()["part_" + p](ex)

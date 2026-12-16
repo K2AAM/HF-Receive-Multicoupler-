@@ -39,8 +39,9 @@ def net(P, src="50", load="50"):
     tin = "in"
     if P.get('FE'):        # E.4 stage-2 front end in its default state (pad, AM reject and high-pass bypassed): clamp strings at FA, fixed low-pass / FM reject, C707 + R756 damper at FEOUT
         s += "LKR1 in fa 15n\n"                                                                                    # relays K701/K705/K707/K702-K704 contacts and wiring, lumped
-        s += "".join(f"DCA{k} {'fa' if k == 0 else f'pa{k}'} {f'pa{k+1}' if k < 3 else 'cls'} D1N4148\n" for k in range(4)).replace("DCA0 fa pa1", "DCA0 pa1 fa").replace("DCA1 pa1 pa2", "DCA1 pa2 pa1").replace("DCA2 pa2 pa3", "DCA2 pa3 pa2").replace("DCA3 pa3 cls", "DCA3 cls pa3")
-        s += "RCLS cls 0 27\n" + "".join(f"DCB{k} {'fa' if k == 0 else f'pb{k}'} {f'pb{k+1}' if k < 3 else '0'} D1N4148\n" for k in range(4))
+        _n = int(P.get('NCLAMP', 4)); _na = ["fa"] + [f"pa{k}" for k in range(1, _n)] + ["cls"]; _nb = ["fa"] + [f"pb{k}" for k in range(1, _n)] + ["0"]
+        s += "".join(f"DCA{k} {_na[k+1]} {_na[k]} D1N4148\n" for k in range(_n))          # string A: anodes toward CLS, conducts on negative peaks into the 27 ohm sense resistor
+        s += "RCLS cls 0 27\n" + "".join(f"DCB{k} {_nb[k]} {_nb[k+1]} D1N4148\n" for k in range(_n))
         s += "CF1 fa 0 43p\nLF1 fa f2 220n\nRLF1 fa f2 3k\nCF2 f2 0 100p\nLF2 f2 f3 270n\nRLF2 f2 f3 3k\nCF3 f3 0 100p\nLF3 f3 feout 220n\nRLF3 f3 feout 3k\n"
         s += f"CF4 feout cfd 43p\nRCF4 cfd 0 {P.get('R756', 22.0)}\nLLK1 feout tfe 10n\n"; tin = "tfe"
     if P.get('CJIN'):      # TMC chassis input: C1A (+ C1B, 50 ohm units) 22 pF mica at J1, A10859 diode strings (3 x 1N914B each way), wiring to the preamp through S1A/S1B
@@ -58,7 +59,7 @@ def net(P, src="50", load="50"):
         if P.get('SNC'): s += f"RSN1 e1 xsn {P['SNR']}\nCSN1 xsn 0 {P['SNC']}\n"     # optional R-C snubber from the Q1 emitter to ground
         qc = "vp"
         if P.get('LCQ'): s += f"LCQ cq1 cqb {P['LCQ']}\nCCQ cqb cqe {P.get('CCQ', 10e-9)}\nLCQE cqe 0 1n\nRCQ cqb vp {P.get('RCQ', 0) or 1e-3}\n"; qc = "cq1"
-        s += f"XQ1 {qc} bq1 e1 {P['Q1']}\nRP4 e1 x4 {P['R4']}\n" + ch("PL3", "x4", "0", P); drv_in = "e1"
+        s += f"XQ1 {qc} bq1 e1 {P['Q1']}\nRP4 e1 x4 {P['R4']}\n" + ("DQ1R bq1 e1 D1N4148\n" if P.get('DQ1') else "") + ch("PL3", "x4", "0", P); drv_in = "e1"
     else: drv_in = "b1"
     if P['DRV'] == 'PP':
         s += f"CP4 {drv_in} b2 {P.get('CIN', 0.01e-6)}\nCP5 {drv_in} b3 {P.get('CIN', 0.01e-6)}\n"
@@ -80,7 +81,7 @@ def net(P, src="50", load="50"):
         for j in (1, 2):
             i = 2*(m - 1) + j; b, e = f"bo{i}", f"eo{i}"
             st = f"RI{i} ri{i} {b} {P['RSTOP']}\n" if not P.get('FB') else f"RI{i} ri{i} fb{i} {P['RSTOP']}\n" + bead(f"FB{i}", f"fb{i}", b, P['FB'])
-            s += f"CI{i} bus{m} ri{i} {P.get('CIB', 0.047e-6)}\n" + st + f"RBA{i} {b} vm{m} {P['RBA']:.1f}\nRBB{i} {b} 0 {P['RBB']:.1f}\nXQO{i} 0 {b} {e} {P['QO']}\n"
+            s += f"CI{i} bus{m} ri{i} {P.get('CIB', 0.047e-6)}\n" + st + f"RBA{i} {b} vm{m} {P['RBA']:.1f}\nRBB{i} {b} 0 {P['RBB']:.1f}\nXQO{i} 0 {b} {e} {P['QO']}\n" + (f"DBE{i} {e} {b} D1N4148\n" if P.get('DBE') else "")
             s += f"RE{i} {e} k{i} {P['RE']:.2f}\n" + ch(f"LE{i}", f"k{i}", f"vm{m}", P, P.get('LEM', P['LCH'])) + f"RO{i} {e} oo{i} {P['RO']}\nCO{i} oo{i} p{i} {P.get('COUT', 0.1e-6)}\nCJ{i} p{i} 0 2p\n"
             if i > 1: s += f"CJX{i} p{i-1} p{i} {P['CJACK']}\n"
     return s

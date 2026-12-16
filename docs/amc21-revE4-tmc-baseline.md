@@ -78,7 +78,7 @@ The manual is a scanned PDF. It was OCR'd page by page and the schematic and ass
   - **LK2:** preamplifier supply.
   - **LK3:** preamplifier to distribution line. J3 is the preamplifier output; J4 drives the line.
   - **LK4–LK7:** one supply link per output pair.
-  - **Staged population:** pair 1 (2 outputs), pairs 1–2 (4), or all four pairs (8). Pairs 1–2 hang on line half A, pairs 3–4 on half B. That follows the manual's symmetry rule as far as 2 and 4 outputs allow. Dummy-load footprints stand in for absent pairs.
+  - **Staged population (corrected in section 12):** 2 outputs = pair 1 plus a dummy load at pair 3; 4 outputs = pairs 1 and 3, one on each line half; 8 = all four pairs. *(The first version of this line said "pairs 1–2 for 4 outputs"; that put both pairs on one half and broke the TMC symmetry rule.)*
 - **Configurable footprints:**
   - **Q1 base damping:** stopper, bead, R-C absorber.
   - **Q2/Q3 base stoppers.**
@@ -114,7 +114,7 @@ In the TMC arrangement, board ground is the most positive potential. Every E.3 c
 
 Stage 2 will port the E.3 blocks (`design_single.py`) with these changes, then simulate the comparator thresholds before PCB placement.
 
-## 7. PCB plan (not yet laid out)
+## 7. PCB plan (first plan; superseded by sections 18 and 22)
 
 - **Stack-up:** four layers, 1.6 mm, 2 oz outer copper:
   - L1: components and short RF runs, local ground pour;
@@ -234,13 +234,13 @@ Simulated response with each candidate, using the default Q1 220 Ω stopper. Gai
 | --- | --- | --- | --- | --- |
 | A: BN-73-202 (Fair-Rite 2873000202), 4:12 turns | ~136 µH | −20.3 / −2.1 / +1.4 dB | −7.6 / −0.5 / +1.5 dB | Yes; TMC-like |
 | B: BN-73-202, 7:21 | ~416 µH | −13.3 / +0.2 / +1.7 | −0.8 / +1.8 / +1.8 | Yes (about 28 wire passes per hole, AWG 32) |
-| C: 11:33, ~1 mH | ~1.0 mH | −11.2 / +0.4 / +1.75 | **+1.3 / +2.1 / +1.9** | **Not on BN-73-202:** 44 passes of AWG 32 per 1.5 mm hole will not fit. Use a larger core (BN-73-302 = 2873000302, 3.8 mm holes) with the turns recomputed from a measured AL |
+| C: 11:33, ~1 mH | ~1.0 mH | −11.2 / +0.4 / +1.75 | **+1.3 / +2.1 / +1.9** | **CORRECTED in section 23.** The original remark here ("will not fit a 1.5 mm hole; use BN-73-302 with 3.8 mm holes") was wrong: both cores have 3.8 mm apertures, and the 302 is the *shorter* core (10.3 mm against 14.35 mm). 11:33 fits the BN-73-202 at about 33 % fill with AWG 30 heavy build |
 | D: BN-43-202 (2843000202), 6:18 | ~104 µH | −22.5 / −3.3 / +1.2 | −9.7 / −1.7 / +1.3 | Yes; 43 material has lower loss above 10 MHz |
 | E: BN-43-7051 (Amidon designation; confirm the Fair-Rite number), 5:15 | ~125 µH | −21.0 / −2.5 / +1.4 | −8.3 / −0.8 / +1.5 | Yes; large holes, easy to wind |
 
 The Lp values use typical AL figures (about 8.5 µH/turn² for BN-73-202, 2.9 for BN-43-202, 5 for BN-43-7051). **Fair-Rite does not specify AL for 73 and 43 material**, and core loss is not frequency-modelled. Every candidate's Lp and its 30–50 MHz behaviour must be measured.
 
-**Recommendation:**
+**Recommendation (superseded by section 23):**
 - Reference build: start with A (closest to a 1970s TMC binocular design) and D. Keep whichever gives the lower 30 MHz loss and flatter response.
 - Optimized build: B on BN-73-202, or C on a larger core.
 
@@ -304,6 +304,8 @@ Results with the stage-2 front end in place are in section 17.
 
 Assumptions: mains ±10 %; transformer rated at full load; light-load rise up to 15 % for a small transformer; bridge drop 2 V at peak current; ripple I/(2fC) with C = 4400 µF at 60 Hz, giving 1.3 V p-p.
 
+**This table is SUPERSEDED by section 20** (worst case with tolerances; corrected 24 VAC figure; F601 and F602 corrected). Kept as the record of the first review.
+
 | Condition | Reference, 28 VAC | Optimized, 24 VAC (LK8 fitted, Q601 omitted) |
 | --- | --- | --- |
 | Raw rail at nominal mains, full load (peak / trough) | 37.6 / 36.3 V | 31.9 / 30.8 V |
@@ -314,12 +316,12 @@ Assumptions: mains ±10 %; transformer rated at full load; light-load rise up to
 | U601 dissipation | (31.7 − 27) × 0.71 ≈ **3.4 W**, chassis mount, insulated | (30 − 24) × 0.57 ≈ 3.4 W |
 | U602 and R605 | VLIN ≈ 27 − 6.4 = 20.6 V → U602 ≈ 1.0 W (clip-on fin or chassis); R605 0.74 W in a 2 W part | VLIN ≈ 17.6 V → U602 0.65 W |
 | Output short (VREG to GND) | U601 limits at 1.5–2.2 A with thermal/SOA protection; Q601 briefly dissipates ≈ 18 W; **F602 (T1 A) clears in seconds**. The PTC F601 protects the transformer | Same; U601 sees ≤ 36 V |
-| Startup / shutdown | The logic holds K707 released until \|VM\| > 20.7 V and releases it below 19.8 V while the −12 V rail is still up (section 16) | Same |
+| Startup / shutdown | The logic holds K707 released until \|VM\| > 21.7 V and releases it below 20.9 V while the −12 V rail is still up (simulated, section 16; the 20.7 / 19.8 V first written here were the pre-fix design values) | Same |
 
 - **The −12 V rail needs no pass transistor:** about 0.13 A at worst, and dissipation is split between R605 and U602.
 - **An external pass transistor for U601 is not justified:** 3.4 W is within a chassis-mounted TO-220's capability.
 - **The pre-regulator Q601 is justified:** without it, a 28 VAC build would exceed the LM337's 40 V input–output limit during an output short at high mains.
-- **Open items:** the low-mains headroom of the reference build; transformer regulation for the 24 VAC build.
+- **Open items (closed in section 20):** the low-mains headroom of the reference build; transformer regulation for the 24 VAC build.
 
 ## 16. Stage-2 schematic and negative-rail logic validation (question 1)
 
@@ -392,7 +394,7 @@ Transistors: 2N3866 at data-sheet typical fT/Cob; 2N5160 library model. T1 prima
 - **The conservative cases are therefore still** the preamplifier driven directly (LK1 removed, J2), where the 220 Ω stopper gives 0.92 (section 14), and the bench measurement of J2's |S11|.
 - **The noise-figure / stability trade-off is unresolved by design.** The TMC circuit as built (no damping) meets the NF objective. The 220 Ω first-power-up fallback does not.
 
-## 18. PCB: four-layer floorplan, placement and routing (questions 7, 8)
+## 18. PCB: four-layer floorplan, placement and routing (questions 7, 8) — first pass, superseded by section 22
 
 Scripts: `hardware/amc21/place_e4.py` (floorplan and per-pair template), `layout4.py` (4-layer build, checks, DRC), `route4.sh` (Freerouting, two passes) and `ses_import.py`, which now maps inner layers.
 
@@ -435,7 +437,7 @@ Scripts: `hardware/amc21/place_e4.py` (floorplan and per-pair template), `layout
   - The clamp bar and panel need a mechanical drawing.
 
 
-## 19. Review status (fabrication NOT authorised)
+## 19. Review status (fabrication NOT authorised) — superseded by section 28
 
 | Review | Status |
 | --- | --- |
@@ -449,3 +451,301 @@ Scripts: `hardware/amc21/place_e4.py` (floorplan and per-pair template), `layout
 | Protection revalidation (front end on the new logic) | Not done |
 | BOM sourcing | Not done |
 | Commissioning / characterization procedure for E.4 | Not written (the E.3 procedure and section 13's T1 procedure are the starting points) |
+
+---
+
+# Part 3 — engineering review findings of 2026-12-16 (sections 20–28)
+
+Everything below is **simulation, arithmetic or datasheet review. Nothing has been built, wound or measured.** Where this part corrects an
+earlier section, the earlier text is kept and marked as superseded.
+
+## 20. Power supply — worst-case review (finding 3)
+
+Script `sim/tmc/psu_e4.py` (time-domain transformer + bridge + capacitor model; assumptions in its header). Inputs:
+
+- **Regulators (selected makers' data):** TI LM337 (SLVS047): input–output abs. max. 40 V, recommended 2.5–37 V. ST LM337: short-circuit
+  current 1.5–2.2 A for |VI−VO| ≤ 15 V, falling to 0.15–0.4 A at 40 V (safe-area protection). onsemi TIP127: VBE(on) ≤ 2.5 V at 3 A, hFE ≥ 1000,
+  65 W at TC 25 °C derated 0.52 W/°C, RθJC 1.92 °C/W; its SOA curve is only published as a graph (Figure 6), not read numerically here.
+- **Transformer:** 115 V primary (Hammond 186/187 series), regulation unknown → swept 5–15 %. **Mains:** 120 V nominal, ANSI C84.1 range B
+  110–127 V, plus ±10 % (108–132 V) as a stress case.
+- **Capacitors** 2 × 2200 µF −20 %; bridge 2 × 1N5404 (0.7 V + 0.12 Ω each).
+
+**Changes made to the schematic as a result:**
+
+| Change | Why |
+| --- | --- |
+| **F601 RXEF110 → RXEF250** (2.5 A hold) | The capacitor-input filter draws 1.3–1.5 A RMS from the secondary (1.9–2.1 × IDC). The 1.1 A-hold PTC would have tripped in normal use |
+| **D610 1N4148 in series with D608** | Restores U601 headroom: worst-case PRE (zener −5 %, VBE 1.5 V) was 29.85 V → 2.85 V headroom, too close to the 2.5 V minimum once zener current and temperature move it. With D610: **30.4–34.4 V → 3.4 V minimum headroom**, 34.4 V maximum input–output voltage with the output shorted (< 37 V recommended) |
+| **Q601 kept in BOTH assemblies; LK8 marked "do not fit"** | Corrected 24 VAC figure: at +10 % mains and 8 % regulation the no-load raw rail is **38.3 V** with a 2 V bridge drop (the owner's correction; the model gives 38.8 V at 127 V on a 115 V primary). That is above the 37 V recommendation, and 39.5–41 V with 10–15 % regulation exceeds the 40 V limit if the output is shorted. With Q601 the 24 VAC build keeps ≥ 2.9 V headroom at 108 V mains and ≤ 34.4 V across U601 |
+| **C604, C605, C606 35 V → 50 V** | A failed-short U601 puts PRE (up to 34.4 V) on these nodes |
+| **D609 1.5KE39A** TVS at VREG | Double fault (Q601 and U601 both short): the raw rail (up to 49.8 V) would reach the RF rail. The TVS conducts above about 37 V so that F602 clears |
+| **R606 6.8 kΩ 1 W** bleeder | C601/C602 hold up to 3.5 J after switch-off; time constant 30 s |
+| Q601, U601, U602 moved to the board edge on a wall bracket | Shared chassis heat path (section 25) |
+
+**Worst-case results (115 V primary, 2 A transformer, full load, C −20 %):**
+
+| Case | Raw valley | No-load peak | U601 headroom (need ≥ 2.5 V) | U601 VIO with output shorted (≤ 37 rec., 40 max.) | Q601 dissipation |
+| --- | --- | --- | --- | --- | --- |
+| REF 28 VAC, 8 % reg., 110 V | 34.2 V | 39.2 V | 3.4 V | 34.4 V | 0.3 W |
+| REF 28 VAC, 15 % reg., 108 V | 33.9 V | 40.5 V | 3.4 V | 34.4 V | 0.1 W |
+| REF 28 VAC, 15 % reg., 132 V | 42.9 V | 49.8 V | 3.4 V | 34.4 V | 6.5 W |
+| OPT 24 VAC, 5 % reg., 108 V | 28.8 V | 32.0 V | 2.7 V | 34.4 V | 0 W |
+| OPT 24 VAC, 8 % reg., 127 V | 34.8 V | 38.8 V | 6.4 V | 34.4 V | 0.5 W |
+| OPT 24 VAC, 15 % reg., 132 V | 37.4 V | 42.7 V | 6.4 V | 34.4 V | 2.0 W |
+| *OPT with LK8 (no Q601), 10 % reg., 127 V* | *35.1 V* | *39.5 V* | *11 V* | ***39.5 V: above 37 V*** | – |
+
+- **Narrowest margin:** OPT at 108 V mains with a stiff (5 %) transformer, 2.7 V against 2.5 V. Low-mains operation of the optimized build
+  depends on the transformer's measured regulation (commissioning step 1).
+- **Ripple:** 1.0–1.3 V p-p on the raw rail; U601's rejection makes this sub-millivolt on VM (not modelled; measure).
+- **Q601 safe operating area:** normal worst 6.5 W at VCE ≈ 11 V. **Output short:** U601 limits to roughly 0.3–1.5 A at 31–34 V across it
+  (interpolated from the ST data); Q601 then carries that current at VCE = raw − PRE ≤ 15 V → ≤ 22 W, inside the 65 W thermal rating at a
+  case temperature below about 95 °C. Whether (15 V, 1.5 A) DC is inside the second-breakdown line must be read from onsemi Figure 6 — **not
+  done here** (graph not machine-readable in this session); it is on the review list.
+- **Startup:** U601's input rises with Q601's base (C610); the output capacitors charge through U601's current limit; VIO stays ≤ 34.4 V.
+  Not transient-simulated.
+- **Fuse coordination (Schurter FST / IEC 60127-2 sheet 3 time-lag):** at 1.5 × In the fuse must not open within 60 min; it opens within
+  2 min at 2.1 × In, 0.6–10 s at 2.75 × In, 0.15–3 s at 4 × In and 20–300 ms at 10 × In. **F602 (T1 A) therefore does NOT clear a regulated-rail
+  short**, which U601 holds below 1.5 A: U601's current limit and thermal shutdown are the protection, and Q601 must survive it (above). F602
+  clears faults where only the transformer limits the current (PRE or a capacitor shorted, double regulator failure with D609 conducting):
+  the transformer's short-circuit current is several amperes (≥ 4 × In → ≤ 3 s). The earlier claim "F602 clears in seconds" (section 15) is
+  withdrawn.
+- **Protection diodes and discharge paths:** D605 (output → input) protects U601 if the input collapses first; D606 discharges C604 on an
+  output short; Q601's internal C–E diode discharges PRE if the raw side is shorted; R606 discharges the bulk capacitors.
+- **Failure modes:** U601 short → VM = PRE ≤ 34.4 V (followers and drivers survive; 2N5160 VCEO 40 V, 2N3866 VCE ≈ 13 V; capacitors now 50 V);
+  Q601 short → U601 sees the raw rail (≤ 49.8 V) at startup or on a short → possible U601 failure → D609/F602; U601 open → K707 releases on
+  undervoltage (the receivers see the power-off bypass only if JP702 is set). The −12 V rail: U602 failure short puts VLIN (≈ 21 V) on the logic
+  rail — the TLV1702 (36 V) and the relays (coil rating not checked at 21 V) are the exposure; open item.
+- **−12 V rail and relay loads:** 82 mA for seven energised relays (EC2-12NU, 1028 Ω), 18 mA LEDs, 6 mA logic and TL431 → about 0.11 A.
+  R605 drops 6.2 V (0.68 W); U602 dissipates about 1.0 W. At the undervoltage release point (|VM| = 20.9 V) VLIN is about 14.7 V, enough for
+  U602 to stay in regulation (L7912 needs about 13.5–14 V).
+
+## 21. Protection validation (finding 6)
+
+**Logic and relays** (`sim/tmc/logic_e4b.py`, extends `logic_e4.py` with the K707 coil inductance, assumed 0.2 H because KEMET publishes none):
+
+| Scenario | Result (simulated, electrical) |
+| --- | --- |
+| Mute by a closure to ground | K707 coil current below release 0.5 ms after the closure; reconnects 0.9 ms after it opens |
+| Mute by +5 V or +12 V on MUTE (through Q801) | Release within 0.5 ms; same as above |
+| Optocoupler option (U803 PC817, CTR 0.5 assumed, +5 / +12 V PTT through R864 1.5 kΩ) | Release within 0.2–0.4 ms |
+| Slow brown-out 27 → 19.5 → 27 V over 1.6 s | One release at 20.9 V, one reconnect at 21.7 V: **no chatter** |
+| Rail parked inside the hysteresis (21.3 V) for 1 s | No change of state |
+| Overload burst, LATCH | Released, stays released |
+| Overload bursts every 0.3 s, AUTO | Released at the first burst; reconnects 1.49 s after the LAST burst (retriggerable) |
+
+**Contact timing (not simulated):** KEMET EC2: operate about 2 ms and release about 1 ms, both excluding bounce. Bounce is not specified;
+allow 1–2 ms. **Total from a mute or overload event to the antenna path opening: about 1.5 ms, plus bounce.** The suppression is a plain diode
+(D716–D718, D717 + D721 15 V zener on K707), which keeps the release fast; it was not changed.
+
+**Overload stress before K707 opens** (`charb_study.py stress, stress3, stressd`; single tone at the selected jack, 50 Ω source, pad out, both
+assemblies with the 220 Ω Q1 stopper; the model has no base–emitter breakdown, so voltages above the rating are what the junction is asked to stand):
+
+| Reverse base–emitter voltage, worst of 2 / 7 / 28 MHz (rating) | +20 dBm | +24 dBm | +27 dBm | +30 dBm |
+| --- | --- | --- | --- | --- |
+| Output follower 2N3866 (3.5 V), as TMC, REF / OPT | 1.0 / 2.3 V | **4.1 / 5.0 V** | 6.7 / 5.2 V | 8.1 / 6.3 V |
+| Q101 2N5160 (4.0 V), as TMC, REF / OPT | inside | 0.4 / 0.7 V | **3.0 / 19.9 V** | 21 / 24 V |
+| Same with the TMC's three-diode clamp strings, follower | 0.1 / 1.7 V | 2.8 / 4.2 V | 5.1 / 5.3 V | – |
+| **With reverse-VBE diodes on Q101 and the eight followers (OPT build):** follower / Q101 | not run | 0.7 / 0.6 V | 0.7 / 0.8 V | 0.7 / 0.8 V |
+| … then the drivers Q102 (4.0 V) / Q103 (3.5 V) | not run | 0.1 / 0.6 V | 2.1 / **3.1 V** | **6.6 / 6.6 V** |
+
+- **Finding:** the TMC output followers cannot follow a large negative bus swing (class-A, 45–62 mA into 50 Ω), so their base–emitter
+  junctions are reverse-biased beyond 3.5 V from about +24 dBm at the antenna. E.3 recorded the same mechanism for its followers.
+- **Change made (documented deviation D9):** footprints for a 1N4148 across each follower's base–emitter (D201/D202 … D501/D502) and Q101's
+  (D102). Fitted in OPT, not fitted in REF (faithful). Their effect on normal operation in simulation: IIP3 7 MHz 42.9 vs 43.4 dBm, IIP2 7 MHz
+  unchanged at +60 dBm, NF unchanged (REF + 220 Ω).
+- **Clamp strings kept at four diodes:** the TMC's three-diode strings lower the stress only a little (row 3) and would start to conduct on
+  strong two-tone test signals.
+- **Clamp energy before disconnection:** the clamp current at +27 dBm is 64–91 mA peak, at +30 dBm 107–203 mA peak, for the 0.5–2 ms from the
+  detector trip to the contacts opening: **under 1 mJ per event** in the clamp string. 1N4148: 450 mA repetitive, 1 A for 1 ms — inside.
+- **Protection levels now stated (simulation only, none tested; not increased beyond E.3):**
+  - **REF (as TMC, no B–E diodes): every checked stress inside its rating up to +20 dBm** at the selected jack, pad out.
+  - **OPT (B–E diodes fitted): up to +27 dBm**, with Q103 at 3.1 V against 3.5 V the narrowest margin.
+  - With the 10 dB pad in, 10 dB more. Nothing is claimed above +30 dBm for any duration.
+  - **This is LOWER than E.3's +27 dBm claim for the REF build.** The difference is the TMC follower, not the protection circuitry.
+- **Power-off bypass failure modes:** K705/K706 de-energised → ANT A goes straight to OUT 1 through JP702. A receiver on OUT 1 then sees the
+  antenna with no amplifier and no clamp in the path. If K705 welds energised, the bypass is lost (OUT 1 dead when unpowered) — safe for the
+  receivers. If K706 fails half-way, OUT 1 may see the bypass and the amplifier together: a loss of isolation, not a hazard. **The bypass path
+  has no surge protection other than the GDTs at the jacks**; that is stated in the operating notes. Downstream receivers are never protected
+  against direct transmitter output (unchanged constraint).
+
+## 22. PCB — RF section placed by hand and routed first (finding 2)
+
+**Placement (`hardware/amc21/place_e4.py`, hand coordinates for every RF part):**
+
+- **Front end:** a column up the left edge in signal order — ANT A/B and the GDTs at the rear-left corner, then K701 (A/B), K705 (power-off
+  bypass), K707 (disconnect), K702 (pad) with the clamp strings beside its output, K703 (AM band-stop), K704 (high-pass). Every relay is
+  turned so the signal enters at pin 4 and leaves at pin 9 straight above it, the switched network hangs on pins 5/8 to the right, and the
+  coil is on the left (logic side). The fixed low-pass runs along y = 50 mm into LK1, shunt capacitors below the line.
+- **Preamplifier:** LK1 → C120/C121/C102 → L102 → T1 (new compact footprint, pads in signal order) → R101/C103 → stopper R112 → L112 → Q101
+  on one row; the R113-L113-C113 absorber and D102 next to Q101's base; R104 straight up from the emitter; C104/C124/C105/C125 and the two
+  base links down to Q102/Q103, which stand side by side with D101 between the cans; R108/R109 meet at O, then C107 / C117 / L106 to LK3 on
+  the centre line.
+- **Distribution:** LK3 at x = 179.5 mm; R190 and R191 left and right; the line at y = 101 mm; one feed link per pair dropping to the pair.
+  Pairs 2 and 3 are 29.5 mm from the centre, pairs 1 and 4 88.5 mm, as before.
+- **Output pairs:** the unchanged per-pair template (section 18).
+- **Regulators** Q601 / U601 / U602 at the right edge, tabs to an angle bracket (mechanical sheet 2). FN4 now separates the preamplifier
+  from the supply. Placement check: 0 courtyard overlaps, 0 edge violations.
+
+**Routing:**
+
+- **RF nets first, by script (`hardware/amc21/rfroute.py`).** This is deterministic scripted routing of a fixed list of 128 RF nets
+  (front end, preamplifier, distribution line, pair networks, emitter-choke nodes and pair rails), **not hand-drawn in the KiCad editor**.
+  Rules: 0.6 mm tracks, 0.25 mm clearance, 45° geometry, F.Cu preferred, B.Cu at 1.5× cost, In1.Cu never used, no F.Cu under the T1
+  core, nets in signal order, all tracks locked. **Result: 128 of 128 RF nets routed**, 18 vias, no clearance violation.
+- **Then Freerouting** (two passes, 60 + 60) for the DC, bias, logic, relay and supply nets, with the RF tracks fixed.
+- **GND:** pours on all four layers; In1.Cu is an unbroken plane (nothing routed on it).
+- **Footprints refreshed from the KiCad 9 libraries** (`refresh_fp9.py`): 414 footprints, pad numbers and positions compared old against new
+  (no pad moved); nets kept.
+
+**Verification (KiCad 9.0.3, `drc_e4_kicad9.rpt`, with schematic parity):**
+
+| Item | Count | Meaning |
+| --- | --- | --- |
+| Clearance, short, hole, track-crossing, edge violations | **0** | – |
+| **Unconnected** | **35** | Not routed: mostly the protection-logic nets around U801/U802 (VLGF, THR, OVSF, VTHA, UVS, GATE, G7 …) and a few supply links (RNEG, PRE, ADJ, VLIN, VLOG, VP). **The board is not complete** |
+| Track dangling | 60 | Short track ends that meet another track mid-segment (T-junctions from the RF script). Copper is connected; KiCad wants the segment split. To clean up in the editor |
+| Footprint / symbol parity | 66 | Value and attribute fields of not-fitted option parts differ between the board and the schematic symbols (a tooling issue in how the board is generated); nets and pads all agree |
+| Silkscreen overlap | 2 | Cosmetic |
+| Starved thermal | 1 | One In2.Cu GND relief with a single spoke |
+| Board against schematic (`check_pcb.py`, own netlist comparison) | 867 of 867 pads match | — |
+
+**Status: not DRC-clean and not complete.** What remains is the protection-logic corner (give it more room or hand-route it), the
+T-junction clean-up, the parity fields, and a human review of the RF routing in the KiCad editor (return paths, stitching vias around the
+RF runs, BNC ground pads, coupling between pairs, shield fences). No Gerbers were made.
+
+## 23. T1 — corrected core data and winding feasibility (finding 1)
+
+**Correction.** Fair-Rite 2873000202 (BN-73-202) and 2873000302 (BN-73-302) have the **same 13.3 × 7.5 mm section and the same two 3.8 mm
+apertures**; the 202 is 14.35 mm long and the 302 is 10.3 mm long. Section 13's remark that 11:33 "will not fit" and that the 302 has larger
+holes was wrong (it assumed 1.5 mm holes). The 302 is the *shorter* core, so it gives about 28 % less inductance per turn², not more room.
+
+Feasibility (`sim/tmc/t1_fill_e4.py`; wire OD = NEMA heavy-build maximum; fill = conductors per hole × OD² / hole area, hole 11.34 mm²;
+practical hand-threading limit about 35 %, very hard above 40 %; AL values are third-party planning numbers, not Fair-Rite data):
+
+| Candidate | Conductors per hole | Lp, BN-73-202 | Fill AWG 28 / 30 / 32 | Secondary wire length (202) | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| A 4:12 | 16 | ~0.14 mH | 18 / 12 / 8 % | 0.49 m | Easy |
+| B 7:21 | 28 | ~0.42 mH | 32 / 21 / 14 % | 0.86 m | Easy in AWG 30–32 |
+| **C 11:33** | 44 | ~1.03 mH | 51 / **33** / 22 % | 1.36 m | **Practical on BN-73-202 in AWG 30 (heavy build) or AWG 32**; not in AWG 28 |
+| **F 11 turns trifilar, autotransformer 1:3** | 33 | ~1.03 mH (primary = one strand) | 38 / 24 / 16 % | 1.36 m | Practical; tighter coupling (lower leakage) than C |
+| G 13:39 on BN-73-302 (same Lp as C) | 52 | ~1.03 mH | 60 / 39 / 26 % | 1.29 m | Only in AWG 32 |
+| D 6:18 on BN-43-202 | 24 | ~0.10 mH | 28 / 18 / 12 % | 0.74 m | Easy |
+
+- **Retained:** candidate C (11:33 on BN-73-202, AWG 30 heavy build or AWG 32) and the new candidate F for the OPT build; A or D for REF.
+- **Inductance is not enough.** 1.36 m of secondary wire is close to a tenth of a wavelength at 22 MHz in free space and less inside the
+  winding; with 73 material whose permeability falls and losses rise through the HF range, the 30–50 MHz response, the winding capacitance and
+  the leakage of C may be worse than A's even though its 10 kHz response is better. Candidate F trades DC isolation (not needed: both TMC
+  winding ends 4 and 16 are grounded) for much tighter coupling.
+- **New footprint** `amc21:T_Binocular_BN202_BN302_6pad`: takes either core lying flat, pads in signal order (primary hot, primary cold,
+  secondary cold, secondary hot) at the near end, duplicate secondary pads at the far end, two cable-tie holes, no F.Cu copper under the core
+  (enforced by the RF router). It replaces the 24 × 34 mm generic footprint.
+- **Characterization plan additions** (to section 13's steps):
+  1. **Frequency-dependent core loss:** primary S11 with the secondary open, 10 kHz–100 MHz; convert to series R + jX. R/X(f) is the loss.
+     Repeat at 0 °C and 50 °C if possible.
+  2. **Winding capacitance:** primary open, secondary driven; first parallel resonance and the slope above it give C.
+  3. **Leakage:** secondary shorted, primary inductance 1–30 MHz (as before).
+  4. **Insertion loss and flatness in circuit:** 50 Ω source, 450 Ω load (R101 ∥ Q1), S21 10 kHz–50 MHz; |S21| corrected for the 1:9
+     impedance ratio.
+  5. **Large-signal linearity:** the transformer alone, two tones at 7 MHz at +10 to +20 dBm each into the primary, the secondary loaded with
+     450 Ω through a 9:1 pad; IM3 below the test system's floor is the pass criterion. At 10 kHz–100 kHz repeat with a single tone and look
+     for 2nd/3rd harmonics (core saturation at low frequency is the risk for the high-turns candidates).
+  6. Record core lot, AL from the 5-turn test winding, turns, wire, and every plot.
+
+## 24. Stability review (finding 5)
+
+- **Retained:** R112 = 220 Ω as the first-power-up configuration in both assemblies.
+- **What the analysis can and cannot say.** The nine-port scaled-norm test is a *sufficient* condition: a value below 1 guarantees
+  stability for every passive termination within the model; a value above 1 does **not** show an oscillation. The undamped core's 1.24 and
+  the RLC options' 0.99–1.00 mean "not proven stable", not "unstable". The model's transistor parasitics are themselves uncertain (section 9).
+- **A good input reflection on the bench does not prove unconditional stability either:** |S11| at J2 tests one port into one
+  termination. The test matrix below varies the terminations the board will meet.
+- **Test matrix (each cell: spectrum search with input terminated / open / shorted, then S11 at J2 and S22 at each fitted output, 50 kHz–300 MHz):**
+
+| Variable | Values |
+| --- | --- |
+| Q1 base damping | 220 Ω → 150 → 100 → 47 Ω → 0 Ω; RLC absorber options |
+| Output loading | all 50 Ω; one output open; one shorted; one into 1 m and 3 m of open-ended RG-58 (reactive load sweeping through all phases); one into a receiver |
+| Input source | 50 Ω; open; shorted; antenna through 10 m of coax; the T1 candidate fitted |
+| Filter state | pad / AM / HPF each in and out; bypass relays energised and released |
+| Supply | −24 and −27 V; ±10 % around each |
+| Temperature | cold start; after 2 h; with the lid on |
+| Population | 2, 4 and 8 outputs with dummy loads at absent pairs |
+
+- **Pass criterion for a damping value:** no spur in any cell, and J2 |S11| ≤ −2 dB everywhere 50–300 MHz with the output terminations of
+  the matrix. Choose the smallest stopper that passes with margin (one step larger than the smallest passing value).
+- **VNA protection, calibration and de-embedding:** DC block at every port (the board's RF nodes sit at up to −27 V through a fault);
+  −25 dBm or less port power; SOLT calibration at the end of the test cable, then the DC block measured and de-embedded (or included in the
+  calibration). For J2 / J3 pigtails, calibrate at the SMA end and state that the 30 mm of RG316 is not de-embedded.
+
+## 25. Thermal (finding 4)
+
+`sim/tmc/thermal_e4.py`: one enclosure budget with every part, a shared chassis temperature, then each device's junction. Box 330 × 310 ×
+100 mm aluminium (mechanical sheet 3), h = 10 W/m²K, vents 2 × 50 cm².
+
+| | REF 120 V | REF 127 V | OPT 120 V | OPT 127 V |
+| --- | --- | --- | --- | --- |
+| Total heat in the box | 32.8 W | 34.9 W | 23.3 W | 24.8 W |
+| of which chassis-mounted (bar, regulators, transformer) | 20.3 W | 22.4 W | 14.1 W | 15.6 W |
+| Box surface rise | 9.8 K | 10.5 K | 7.0 K | 7.5 K |
+| Internal air rise, vented / sealed | 9.8 / 17.7 K | 10.3 / 18.9 K | 7.2 / 12.6 K | 7.6 / 13.4 K |
+
+Largest items (REF): emitter resistors 6.7 W, followers 5.9 W, transformer about 5 W (estimate), Q601 3.9–6 W, U601 3.8 W.
+
+Junction temperatures, **40 °C room, sealed box, 127 V** (worst of the table; vented about 10 K lower): followers 86 °C, Q101 90 °C,
+Q102/Q103 107 °C (200 °C rating), Q601 83 °C (150 °C), U601 81 °C (125 °C commercial), U602 73 °C. The 2 W emitter resistors run at about
+130 °C body temperature at 0.84 W: they stand upright, 3 mm off the board, and nothing temperature-sensitive (film capacitors are rated
+100 °C) may touch them. Every coefficient is an assumption to be checked in commissioning step 9.
+
+Mechanical drawings: `hardware/amc21/amc21_e4_mechanical.pdf` (sheet 1 split clamp bar; sheet 2 regulator bracket and driver heatsinks;
+sheet 3 enclosure and panels). Drafts, not test-fitted.
+
+## 26. Design-record reconciliation (finding 7)
+
+| Statement | Where | Now |
+| --- | --- | --- |
+| "4 outputs = pairs 1–2" | section 5 | Corrected there: pairs 1 and 3 (section 12) |
+| LM339 comparators | progress record section 9 | Annotated: TLV1702 (section 6) |
+| PCB "not yet laid out" / 76 % routed | sections 7, 18 | Marked superseded by section 22 |
+| BN-73-302 "larger holes", 11:33 "does not fit" | section 13 | Corrected in place; section 23 |
+| Undervoltage thresholds 20.7 / 19.8 V | section 15 | Corrected to the simulated 21.7 / 20.9 V |
+| 24 VAC "≤ 36 V across U601" | section 15 | Superseded: 38.3–41 V without Q601 (section 20) |
+| "F602 clears an output short in seconds" | section 15, F602 note | Withdrawn (section 20); schematic note corrected |
+| RXEF110 primary-side PTC | schematic | RXEF250 (section 20) |
+| Transformer footprint 24 × 28 mm | section 18 | New compact footprint (section 23) |
+| E.4 current predictions | section 17 | Still current for the RF path (no RF value changed); the B–E diodes change them by ≤ 0.5 dB IIP3 |
+
+Historical simulation results stay in sections 8–9, 13–14, 17 and the progress record; Part 3 adds results without overwriting them.
+
+## 27. BOMs, population and sourcing (finding 8)
+
+- `BOM_amc21_e4_REF.csv` (301 fitted parts), `BOM_amc21_e4_OPT.csv` (330), `BOM_amc21_e4_options.csv` (every option position and its state in
+  each assembly), all generated by `make_bom_e4.py` from the schematic source.
+- **OPT differences:** bias dividers 3.74k / 2.74k, emitter resistors 270 Ω 2 W, R104 270 Ω, 0.47 µF input and 2.2 µF output film couplings
+  and C117 / C123–C125 for 10 kHz, the nine reverse-VBE 1N4148s, 24 VAC transformer, RV601 set to −24.0 V.
+- **Population order:** section 12 (2 → pairs 1 + dummy at 3; 4 → pairs 1 and 3; 8 → all) and the commissioning procedure.
+- **Sourcing review — NOT done in this session.** Every manufacturer part number is marked "candidate". Known items needing attention:
+  genuine 2N5160 / 2N3866 from a trustworthy source (counterfeit TO-39 parts are common: check hFE, VEBO and the case–collector connection
+  on arrival); 1N456A (substitute 1N4148 only with a documented bias re-check); RXEF250 footprint pitch; 1.5KE39A; EC2-12NU stock;
+  Hammond 186E28 (56 VA) availability; Fair-Rite cores (lead times of 20 weeks are listed by some distributors).
+
+## 28. Review status and authorisation (replaces section 19)
+
+| Review | Status |
+| --- | --- |
+| Schematic (414 parts) | Done. KiCad 9 ERC 0 errors, 0 warnings (`erc_e4_kicad9.rpt`) |
+| Power supply | Worst case done (section 20). Open: TIP127 second-breakdown point to read from the datasheet graph; U602-short exposure of the relays |
+| Protection | Logic, timing and overload stress simulated (section 21). Levels: REF +20 dBm, OPT +27 dBm (simulation only) |
+| Stability | Not proven; bench matrix defined (section 24) |
+| T1 | Feasibility corrected (section 23); nothing wound |
+| Thermal / mechanical | Budget done (section 25); drawings drafted, not test-fitted |
+| PCB | RF section hand-placed and script-routed first; 35 connections unrouted; not DRC-clean (section 22) |
+| BOM / sourcing | BOMs generated; sourcing not checked |
+| Commissioning procedure | Written: `docs/amc21-revE4-commissioning.md` (not executed) |
+
+**Fabrication remains unauthorised.** Two levels are distinguished from here on:
+
+- **Controlled engineering prototype (one board, owner-built, for the measurements in sections 23–25):** could be considered once the PCB
+  is fully routed and DRC-clean in KiCad 9, the RF layout has had a human review in the KiCad editor, and the TIP127 SOA point is read. It
+  would be built with R112 = 220 Ω, a current-limited bench supply first, and the commissioning procedure. That decision is the owner's.
+- **Production (more than one board, or a board relied on for station use):** not before the prototype's stability matrix, T1 choice,
+  protection threshold and thermal measurements are complete and the documents are updated from measured data.

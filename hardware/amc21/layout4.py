@@ -43,7 +43,7 @@ def build(outfile):
         s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.Edge_Cuts); s.SetStart(V(x1, y1)); s.SetEnd(V(x2, y2)); s.SetWidth(pcbnew.FromMM(0.1)); b.Add(s)
     # clamp-bar keep-out outline on the fab and silk layers (mechanical reference)
     for lay in (pcbnew.F_Fab, pcbnew.Dwgs_User):
-        s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_RECT); s.SetLayer(lay); s.SetStart(V(P.XC[0] - 20, P.Y_BAR - 5.5)); s.SetEnd(V(P.XC[3] + 20, P.Y_BAR + 5.5)); s.SetWidth(pcbnew.FromMM(0.15)); b.Add(s)
+        s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_RECT); s.SetLayer(lay); s.SetStart(V(P.XC[0] - 28.5, P.Y_BAR - 6.0)); s.SetEnd(V(P.XC[3] + 28.0, P.Y_BAR + 6.0)); s.SetWidth(pcbnew.FromMM(0.15)); b.Add(s)
     b.Save(outfile); return b
 def check():
     build("/tmp/e4_place.kicad_pcb"); b = pcbnew.LoadBoard("/tmp/e4_place.kicad_pcb"); polys = {}

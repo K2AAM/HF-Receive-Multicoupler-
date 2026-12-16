@@ -1,2205 +1,540 @@
 ** Drc report for amc21_e4.kicad_pcb **
-** Created on 2026-12-16T01:27:37-0500 **
+** Created on 2026-12-16T02:51:49-0500 **
 
-** Found 508 DRC violations **
+** Found 63 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(112.7900 mm, 109.3700 mm): Segment of J9 on F.Silkscreen
-    @(114.1200 mm, 109.3750 mm): Reference field of J9
+    @(336.4450 mm, 88.4900 mm): Reference field of U601
+    @(338.7600 mm, 87.6500 mm): Segment of U601 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(114.1200 mm, 95.6750 mm): Reference field of JP801
-    @(112.7900 mm, 94.4200 mm): Segment of JP801 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(108.7000 mm, 49.9000 mm): Circle of R756 on F.Silkscreen
-    @(109.7450 mm, 49.9000 mm): Reference field of R756
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(57.7800 mm, 127.9300 mm): Segment of D708 on F.Silkscreen
-    @(59.1800 mm, 129.0500 mm): Reference field of D708
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(57.9000 mm, 127.9300 mm): Segment of D708 on F.Silkscreen
-    @(59.1800 mm, 129.0500 mm): Reference field of D708
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(46.4600 mm, 123.8300 mm): Segment of D702 on F.Silkscreen
-    @(47.8600 mm, 124.9500 mm): Reference field of D702
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(46.5800 mm, 123.8300 mm): Segment of D702 on F.Silkscreen
-    @(47.8600 mm, 124.9500 mm): Reference field of D702
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(57.7800 mm, 123.8300 mm): Segment of D703 on F.Silkscreen
-    @(59.1800 mm, 124.9500 mm): Reference field of D703
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(57.9000 mm, 123.8300 mm): Segment of D703 on F.Silkscreen
-    @(59.1800 mm, 124.9500 mm): Reference field of D703
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(47.8600 mm, 129.0500 mm): Reference field of D707
-    @(46.5800 mm, 127.9300 mm): Segment of D707 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(47.8600 mm, 129.0500 mm): Reference field of D707
-    @(46.4600 mm, 127.9300 mm): Segment of D707 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(70.5000 mm, 124.9500 mm): Reference field of D704
-    @(69.2200 mm, 123.8300 mm): Segment of D704 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(70.5000 mm, 124.9500 mm): Reference field of D704
-    @(69.1000 mm, 123.8300 mm): Segment of D704 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(81.8200 mm, 124.9500 mm): Reference field of D705
-    @(80.4200 mm, 123.8300 mm): Segment of D705 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(81.8200 mm, 124.9500 mm): Reference field of D705
-    @(80.5400 mm, 123.8300 mm): Segment of D705 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(80.4200 mm, 127.9300 mm): Segment of D720 on F.Silkscreen
-    @(81.8200 mm, 129.0500 mm): Reference field of D720
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(81.8200 mm, 129.0500 mm): Reference field of D720
-    @(80.5400 mm, 127.9300 mm): Segment of D720 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(140.4600 mm, 70.1820 mm): Segment of C825 on F.Silkscreen
-    @(140.3350 mm, 73.4100 mm): Reference field of C825
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(140.5000 mm, 70.1830 mm): Segment of C825 on F.Silkscreen
-    @(140.3350 mm, 73.4100 mm): Reference field of C825
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(140.5400 mm, 70.1860 mm): Segment of C825 on F.Silkscreen
-    @(140.3350 mm, 73.4100 mm): Reference field of C825
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(140.3350 mm, 73.4100 mm): Reference field of C825
-    @(140.4200 mm, 70.1800 mm): Segment of C825 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(140.3800 mm, 70.1800 mm): Segment of C825 on F.Silkscreen
-    @(140.3350 mm, 73.4100 mm): Reference field of C825
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(89.4400 mm, 120.3500 mm): Reference field of D701
-    @(88.1600 mm, 119.2300 mm): Segment of D701 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(88.0400 mm, 119.2300 mm): Segment of D701 on F.Silkscreen
-    @(89.4400 mm, 120.3500 mm): Reference field of D701
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(102.8000 mm, 117.1250 mm): Reference field of J811
-    @(101.4700 mm, 117.1200 mm): Segment of J811 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(91.8600 mm, 123.8300 mm): Segment of D706 on F.Silkscreen
-    @(93.1400 mm, 124.9500 mm): Reference field of D706
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(93.1400 mm, 124.9500 mm): Reference field of D706
-    @(91.7400 mm, 123.8300 mm): Segment of D706 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(102.8000 mm, 129.0750 mm): Reference field of J10
-    @(101.4700 mm, 129.0700 mm): Segment of J10 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(112.0600 mm, 139.6000 mm): Reference field of D825
-    @(110.6600 mm, 138.4800 mm): Segment of D825 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(110.7800 mm, 138.4800 mm): Segment of D825 on F.Silkscreen
-    @(112.0600 mm, 139.6000 mm): Reference field of D825
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(317.6300 mm, 192.0400 mm): Segment of R505 on F.Silkscreen
-    @(319.0000 mm, 195.3100 mm): Reference field of R505
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(319.0000 mm, 195.3100 mm): Reference field of R505
-    @(320.3700 mm, 192.0400 mm): Segment of R505 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(319.0000 mm, 206.1900 mm): Reference field of L515
-    @(317.6300 mm, 202.9200 mm): Segment of L515 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(282.3000 mm, 159.5750 mm): Reference field of LK7
-    @(280.9700 mm, 159.5700 mm): Segment of LK7 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(298.3700 mm, 192.0400 mm): Segment of R504 on F.Silkscreen
-    @(297.0000 mm, 195.3100 mm): Reference field of R504
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(295.6300 mm, 192.0400 mm): Segment of R504 on F.Silkscreen
-    @(297.0000 mm, 195.3100 mm): Reference field of R504
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(321.5400 mm, 229.8100 mm): Reference field of R513
-    @(320.1700 mm, 226.5400 mm): Segment of R513 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(321.5400 mm, 229.8100 mm): Reference field of R513
-    @(322.9100 mm, 226.5400 mm): Segment of R513 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(325.5400 mm, 226.0000 mm): Circle of R511 on F.Silkscreen
-    @(327.5550 mm, 226.0000 mm): Reference field of R511
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(330.6200 mm, 234.1200 mm): Segment of L504 on F.Silkscreen
-    @(330.6200 mm, 234.0400 mm): Reference field of L504
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(316.8100 mm, 229.0800 mm): Segment of C510 on F.Silkscreen
-    @(317.5451 mm, 229.0000 mm): Value field of TP25 (-11.8V)
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(319.0000 mm, 206.1900 mm): Reference field of L515
-    @(320.3700 mm, 202.9200 mm): Segment of L515 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(299.5400 mm, 229.8100 mm): Reference field of R512
-    @(298.1700 mm, 226.5400 mm): Segment of R512 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(300.9100 mm, 226.5400 mm): Segment of R512 on F.Silkscreen
-    @(299.5400 mm, 229.8100 mm): Reference field of R512
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(293.5250 mm, 226.0000 mm): Reference field of R510
-    @(293.1700 mm, 226.0000 mm): Segment of R510 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(295.5400 mm, 226.0000 mm): Circle of R510 on F.Silkscreen
-    @(293.5250 mm, 226.0000 mm): Reference field of R510
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(290.4600 mm, 232.0000 mm): Circle of L503 on F.Silkscreen
-    @(290.4600 mm, 234.0400 mm): Reference field of L503
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(304.2700 mm, 229.0800 mm): Segment of C509 on F.Silkscreen
-    @(303.5451 mm, 229.0000 mm): Value field of TP23 (-11.8V)
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(327.5550 mm, 226.0000 mm): Reference field of R511
-    @(327.9100 mm, 226.0000 mm): Segment of R511 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(330.6200 mm, 232.0000 mm): Circle of L504 on F.Silkscreen
-    @(330.6200 mm, 234.0400 mm): Reference field of L504
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(316.8100 mm, 229.7050 mm): Segment of C510 on F.Silkscreen
-    @(317.5451 mm, 229.0000 mm): Value field of TP25 (-11.8V)
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(298.3700 mm, 202.9200 mm): Segment of L514 on F.Silkscreen
-    @(297.0000 mm, 206.1900 mm): Reference field of L514
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(295.6300 mm, 202.9200 mm): Segment of L514 on F.Silkscreen
-    @(297.0000 mm, 206.1900 mm): Reference field of L514
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(261.3700 mm, 202.9200 mm): Segment of L415 on F.Silkscreen
-    @(260.0000 mm, 206.1900 mm): Reference field of L415
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(260.0000 mm, 206.1900 mm): Reference field of L415
-    @(258.6300 mm, 202.9200 mm): Segment of L415 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(240.5400 mm, 229.8100 mm): Reference field of R412
-    @(239.1700 mm, 226.5400 mm): Segment of R412 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(241.9100 mm, 226.5400 mm): Segment of R412 on F.Silkscreen
-    @(240.5400 mm, 229.8100 mm): Reference field of R412
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(234.1700 mm, 226.0000 mm): Segment of R410 on F.Silkscreen
-    @(234.5250 mm, 226.0000 mm): Reference field of R410
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(234.5250 mm, 226.0000 mm): Reference field of R410
-    @(236.5400 mm, 226.0000 mm): Circle of R410 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(236.6300 mm, 202.9200 mm): Segment of L414 on F.Silkscreen
-    @(238.0000 mm, 206.1900 mm): Reference field of L414
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(238.0000 mm, 206.1900 mm): Reference field of L414
-    @(239.3700 mm, 202.9200 mm): Segment of L414 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(236.6300 mm, 192.0400 mm): Segment of R404 on F.Silkscreen
-    @(238.0000 mm, 195.3100 mm): Reference field of R404
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(238.0000 mm, 195.3100 mm): Reference field of R404
-    @(239.3700 mm, 192.0400 mm): Segment of R404 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(260.0000 mm, 195.3100 mm): Reference field of R405
-    @(261.3700 mm, 192.0400 mm): Segment of R405 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(260.0000 mm, 195.3100 mm): Reference field of R405
-    @(258.6300 mm, 192.0400 mm): Segment of R405 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(231.4600 mm, 234.0400 mm): Reference field of L403
-    @(231.4600 mm, 232.0000 mm): Circle of L403 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(231.4600 mm, 234.1200 mm): Segment of L403 on F.Silkscreen
-    @(231.4600 mm, 234.0400 mm): Reference field of L403
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(258.5451 mm, 229.0000 mm): Value field of TP21 (-11.8V)
-    @(257.8100 mm, 229.7050 mm): Segment of C410 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(258.5451 mm, 229.0000 mm): Value field of TP21 (-11.8V)
-    @(257.8100 mm, 229.0800 mm): Segment of C410 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(261.1700 mm, 226.5400 mm): Segment of R413 on F.Silkscreen
-    @(262.5400 mm, 229.8100 mm): Reference field of R413
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(263.9100 mm, 226.5400 mm): Segment of R413 on F.Silkscreen
-    @(262.5400 mm, 229.8100 mm): Reference field of R413
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(290.4600 mm, 234.1200 mm): Segment of L503 on F.Silkscreen
-    @(290.4600 mm, 234.0400 mm): Reference field of L503
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(245.2700 mm, 229.0800 mm): Segment of C409 on F.Silkscreen
-    @(244.5451 mm, 229.0000 mm): Value field of TP19 (-11.8V)
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(271.6200 mm, 234.0400 mm): Reference field of L404
-    @(271.6200 mm, 232.0000 mm): Circle of L404 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(271.6200 mm, 234.1200 mm): Segment of L404 on F.Silkscreen
-    @(271.6200 mm, 234.0400 mm): Reference field of L404
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(266.5400 mm, 226.0000 mm): Circle of R411 on F.Silkscreen
-    @(268.5550 mm, 226.0000 mm): Reference field of R411
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(268.9100 mm, 226.0000 mm): Segment of R411 on F.Silkscreen
-    @(268.5550 mm, 226.0000 mm): Reference field of R411
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(145.6800 mm, 150.2100 mm): Reference field of D813
-    @(144.4000 mm, 149.0900 mm): Segment of D813 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(144.2800 mm, 149.0900 mm): Segment of D813 on F.Silkscreen
-    @(145.6800 mm, 150.2100 mm): Reference field of D813
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(162.9700 mm, 159.5700 mm): Segment of LK5 on F.Silkscreen
-    @(164.3000 mm, 159.5750 mm): Reference field of LK5
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(145.6800 mm, 159.4100 mm): Reference field of D815
-    @(144.4000 mm, 158.2900 mm): Segment of D815 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(145.6800 mm, 159.4100 mm): Reference field of D815
-    @(144.2800 mm, 158.2900 mm): Segment of D815 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(145.6800 mm, 154.8100 mm): Reference field of D814
-    @(144.4000 mm, 153.6900 mm): Segment of D814 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(145.6800 mm, 154.8100 mm): Reference field of D814
-    @(144.2800 mm, 153.6900 mm): Segment of D814 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(116.1700 mm, 226.0000 mm): Segment of R210 on F.Silkscreen
-    @(116.5250 mm, 226.0000 mm): Reference field of R210
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(116.5250 mm, 226.0000 mm): Reference field of R210
-    @(118.5400 mm, 226.0000 mm): Circle of R210 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(85.3900 mm, 192.3300 mm): Segment of D717 on F.Silkscreen
-    @(86.7900 mm, 193.4500 mm): Reference field of D717
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(86.7900 mm, 193.4500 mm): Reference field of D717
-    @(85.5100 mm, 192.3300 mm): Segment of D717 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(120.0000 mm, 195.3100 mm): Reference field of R204
-    @(121.3700 mm, 192.0400 mm): Segment of R204 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(120.0000 mm, 195.3100 mm): Reference field of R204
-    @(118.6300 mm, 192.0400 mm): Segment of R204 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(44.5000 mm, 193.7000 mm): Circle of R755 on F.Silkscreen
-    @(45.5450 mm, 193.7000 mm): Reference field of R755
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(46.4600 mm, 209.4300 mm): Segment of D721 on F.Silkscreen
-    @(47.8600 mm, 210.5500 mm): Reference field of D721
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(46.5800 mm, 209.4300 mm): Segment of D721 on F.Silkscreen
-    @(47.8600 mm, 210.5500 mm): Reference field of D721
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(62.7500 mm, 192.3300 mm): Segment of D716 on F.Silkscreen
-    @(64.1500 mm, 193.4500 mm): Reference field of D716
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(62.8700 mm, 192.3300 mm): Segment of D716 on F.Silkscreen
-    @(64.1500 mm, 193.4500 mm): Reference field of D716
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(74.1900 mm, 192.3300 mm): Segment of D718 on F.Silkscreen
-    @(75.4700 mm, 193.4500 mm): Reference field of D718
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(75.4700 mm, 193.4500 mm): Reference field of D718
-    @(74.0700 mm, 192.3300 mm): Segment of D718 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(80.7900 mm, 178.1700 mm): Segment of JP702 on F.Silkscreen
-    @(82.1200 mm, 179.4250 mm): Reference field of JP702
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(122.5400 mm, 229.8100 mm): Reference field of R212
-    @(121.1700 mm, 226.5400 mm): Segment of R212 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(122.5400 mm, 229.8100 mm): Reference field of R212
-    @(123.9100 mm, 226.5400 mm): Segment of R212 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(127.2700 mm, 229.0800 mm): Segment of C209 on F.Silkscreen
-    @(126.5451 mm, 229.0000 mm): Value field of TP11 (-11.8V)
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(148.5400 mm, 226.0000 mm): Circle of R211 on F.Silkscreen
-    @(150.5550 mm, 226.0000 mm): Reference field of R211
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(150.9100 mm, 226.0000 mm): Segment of R211 on F.Silkscreen
-    @(150.5550 mm, 226.0000 mm): Reference field of R211
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(142.0000 mm, 206.1900 mm): Reference field of L215
-    @(140.6300 mm, 202.9200 mm): Segment of L215 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(142.0000 mm, 206.1900 mm): Reference field of L215
-    @(143.3700 mm, 202.9200 mm): Segment of L215 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(113.4600 mm, 234.0400 mm): Reference field of L203
-    @(113.4600 mm, 232.0000 mm): Circle of L203 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(113.4600 mm, 234.0400 mm): Reference field of L203
-    @(113.4600 mm, 234.1200 mm): Segment of L203 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(144.5400 mm, 229.8100 mm): Reference field of R213
-    @(145.9100 mm, 226.5400 mm): Segment of R213 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(153.6200 mm, 234.0400 mm): Reference field of L204
-    @(153.6200 mm, 232.0000 mm): Circle of L204 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(153.6200 mm, 234.0400 mm): Reference field of L204
-    @(153.6200 mm, 234.1200 mm): Segment of L204 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(144.5400 mm, 229.8100 mm): Reference field of R213
-    @(143.1700 mm, 226.5400 mm): Segment of R213 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(140.5451 mm, 229.0000 mm): Value field of TP13 (-11.8V)
-    @(139.8100 mm, 229.0800 mm): Segment of C210 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(139.8100 mm, 229.7050 mm): Segment of C210 on F.Silkscreen
-    @(140.5451 mm, 229.0000 mm): Value field of TP13 (-11.8V)
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(120.0000 mm, 206.1900 mm): Reference field of L214
-    @(118.6300 mm, 202.9200 mm): Segment of L214 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(121.3700 mm, 202.9200 mm): Segment of L214 on F.Silkscreen
-    @(120.0000 mm, 206.1900 mm): Reference field of L214
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(180.3700 mm, 192.0400 mm): Segment of R304 on F.Silkscreen
-    @(179.0000 mm, 195.3100 mm): Reference field of R304
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(177.6300 mm, 192.0400 mm): Segment of R304 on F.Silkscreen
-    @(179.0000 mm, 195.3100 mm): Reference field of R304
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(179.0000 mm, 206.1900 mm): Reference field of L314
-    @(177.6300 mm, 202.9200 mm): Segment of L314 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(143.3700 mm, 192.0400 mm): Segment of R205 on F.Silkscreen
-    @(142.0000 mm, 195.3100 mm): Reference field of R205
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(142.0000 mm, 195.3100 mm): Reference field of R205
-    @(140.6300 mm, 192.0400 mm): Segment of R205 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(185.5451 mm, 229.0000 mm): Value field of TP15 (-11.8V)
-    @(186.2700 mm, 229.0800 mm): Segment of C309 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(181.5400 mm, 229.8100 mm): Reference field of R312
-    @(180.1700 mm, 226.5400 mm): Segment of R312 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(181.5400 mm, 229.8100 mm): Reference field of R312
-    @(182.9100 mm, 226.5400 mm): Segment of R312 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(180.3700 mm, 202.9200 mm): Segment of L314 on F.Silkscreen
-    @(179.0000 mm, 206.1900 mm): Reference field of L314
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(199.6300 mm, 192.0400 mm): Segment of R305 on F.Silkscreen
-    @(201.0000 mm, 195.3100 mm): Reference field of R305
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(201.0000 mm, 206.1900 mm): Reference field of L315
-    @(199.6300 mm, 202.9200 mm): Segment of L315 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(201.0000 mm, 206.1900 mm): Reference field of L315
-    @(202.3700 mm, 202.9200 mm): Segment of L315 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(202.3700 mm, 192.0400 mm): Segment of R305 on F.Silkscreen
-    @(201.0000 mm, 195.3100 mm): Reference field of R305
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(212.6200 mm, 232.0000 mm): Circle of L304 on F.Silkscreen
-    @(212.6200 mm, 234.0400 mm): Reference field of L304
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(212.6200 mm, 234.1200 mm): Segment of L304 on F.Silkscreen
-    @(212.6200 mm, 234.0400 mm): Reference field of L304
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(203.5400 mm, 229.8100 mm): Reference field of R313
-    @(204.9100 mm, 226.5400 mm): Segment of R313 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(203.5400 mm, 229.8100 mm): Reference field of R313
-    @(202.1700 mm, 226.5400 mm): Segment of R313 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(209.5550 mm, 226.0000 mm): Reference field of R311
-    @(207.5400 mm, 226.0000 mm): Circle of R311 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(209.5550 mm, 226.0000 mm): Reference field of R311
-    @(209.9100 mm, 226.0000 mm): Segment of R311 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(198.8100 mm, 229.0800 mm): Segment of C310 on F.Silkscreen
-    @(199.5451 mm, 229.0000 mm): Value field of TP17 (-11.8V)
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(198.8100 mm, 229.7050 mm): Segment of C310 on F.Silkscreen
-    @(199.5451 mm, 229.0000 mm): Value field of TP17 (-11.8V)
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(172.4600 mm, 234.0400 mm): Reference field of L303
-    @(172.4600 mm, 232.0000 mm): Circle of L303 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(172.4600 mm, 234.1200 mm): Segment of L303 on F.Silkscreen
-    @(172.4600 mm, 234.0400 mm): Reference field of L303
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(177.5400 mm, 226.0000 mm): Circle of R310 on F.Silkscreen
-    @(175.5250 mm, 226.0000 mm): Reference field of R310
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(175.1700 mm, 226.0000 mm): Segment of R310 on F.Silkscreen
-    @(175.5250 mm, 226.0000 mm): Reference field of R310
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(103.9700 mm, 170.8700 mm): Segment of LK4 on F.Silkscreen
-    @(105.3000 mm, 170.8750 mm): Reference field of LK4
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(221.9700 mm, 159.5700 mm): Segment of LK6 on F.Silkscreen
-    @(223.3000 mm, 159.5750 mm): Reference field of LK6
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.0410 mm, 70.5750 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.0810 mm, 70.5780 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-    @(276.1210 mm, 70.5820 mm): Segment of C602 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.1610 mm, 70.5860 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.2010 mm, 70.5900 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.2410 mm, 70.5940 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.2810 mm, 70.5990 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.3210 mm, 70.6040 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.3610 mm, 70.6090 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.4010 mm, 70.6140 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.4410 mm, 70.6190 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.4810 mm, 70.6240 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.5210 mm, 70.6300 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.5610 mm, 70.6360 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.6010 mm, 70.6410 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.6410 mm, 70.6480 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.6810 mm, 70.6540 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(276.7210 mm, 70.6600 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.5200 mm, 70.5440 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.5600 mm, 70.5450 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.6000 mm, 70.5470 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-    @(275.6400 mm, 70.5480 mm): Segment of C602 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.6800 mm, 70.5500 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.7200 mm, 70.5520 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.7600 mm, 70.5540 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.8000 mm, 70.5570 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.8400 mm, 70.5590 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.8800 mm, 70.5620 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.9200 mm, 70.5650 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.3200 mm, 70.5400 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.3600 mm, 70.5400 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.4000 mm, 70.5410 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.4400 mm, 70.5420 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.4800 mm, 70.5430 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(275.9610 mm, 70.5680 mm): Segment of C602 on F.Silkscreen
-    @(275.2450 mm, 79.6200 mm): Reference field of C602
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.6400 mm, 107.8200 mm): Segment of C605 on F.Silkscreen
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.6800 mm, 107.8210 mm): Segment of C605 on F.Silkscreen
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-    @(281.7200 mm, 107.8230 mm): Segment of C605 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-    @(281.7600 mm, 107.8240 mm): Segment of C605 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-    @(281.8000 mm, 107.8260 mm): Segment of C605 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.8400 mm, 107.8290 mm): Segment of C605 on F.Silkscreen
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-    @(281.8800 mm, 107.8320 mm): Segment of C605 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.9200 mm, 107.8350 mm): Segment of C605 on F.Silkscreen
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.9600 mm, 107.8390 mm): Segment of C605 on F.Silkscreen
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(282.0000 mm, 107.8430 mm): Segment of C605 on F.Silkscreen
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-    @(282.0400 mm, 107.8480 mm): Segment of C605 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-    @(282.0800 mm, 107.8520 mm): Segment of C605 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-    @(282.1200 mm, 107.8580 mm): Segment of C605 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-    @(282.1600 mm, 107.8630 mm): Segment of C605 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(282.2000 mm, 107.8700 mm): Segment of C605 on F.Silkscreen
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(282.2400 mm, 107.8760 mm): Segment of C605 on F.Silkscreen
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(270.8600 mm, 108.9100 mm): Reference field of D606
-    @(269.4600 mm, 107.7900 mm): Segment of D606 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(270.8600 mm, 108.9100 mm): Reference field of D606
-    @(269.5800 mm, 107.7900 mm): Segment of D606 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(322.9200 mm, 90.6700 mm): Segment of C612 on F.Silkscreen
-    @(322.2851 mm, 94.7000 mm): Reference field of C612
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(322.2851 mm, 94.7000 mm): Reference field of C612
-    @(322.3600 mm, 90.6200 mm): Segment of C612 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(322.2851 mm, 94.7000 mm): Reference field of C612
-    @(322.4000 mm, 90.6210 mm): Segment of C612 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(322.2851 mm, 94.7000 mm): Reference field of C612
-    @(322.4400 mm, 90.6230 mm): Segment of C612 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(103.3000 mm, 139.9000 mm): Reference field of C833
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(105.3000 mm, 170.8750 mm): Reference field of LK4
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(314.1000 mm, 158.0500 mm): Reference field of C519
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(60.4000 mm, 68.6500 mm): Reference field of C710
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(282.3000 mm, 159.5750 mm): Reference field of LK7
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(116.5250 mm, 226.0000 mm): Reference field of R210
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(315.1850 mm, 103.3000 mm): Reference field of C604
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(271.2500 mm, 102.9950 mm): Reference field of U601
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(114.1200 mm, 109.3750 mm): Reference field of J9
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(314.1400 mm, 92.0100 mm): Reference field of C611
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(164.3000 mm, 159.5750 mm): Reference field of LK5
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(114.1200 mm, 95.6750 mm): Reference field of JP801
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(66.6000 mm, 85.7500 mm): Reference field of C713
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(150.5550 mm, 226.0000 mm): Reference field of R211
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(129.2900 mm, 230.5000 mm): Reference field of C209
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(137.1000 mm, 169.3500 mm): Reference field of C219
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(108.5000 mm, 127.5500 mm): Reference field of C834
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(86.3200 mm, 210.8500 mm): Reference field of C835
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(189.8500 mm, 99.8000 mm): Reference field of RV106
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(193.3000 mm, 117.1500 mm): Reference field of C108
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(45.5450 mm, 193.7000 mm): Reference field of R755
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(102.4949 mm, 220.5000 mm): Reference field of HB1
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(91.3000 mm, 51.5500 mm): Reference field of C709
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(103.3000 mm, 49.9500 mm): Reference field of C707
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(134.4500 mm, 136.6800 mm): Reference field of J7
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(147.1600 mm, 79.9600 mm): Reference field of C832
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(308.4551 mm, 111.9000 mm): Reference field of C606
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(281.5651 mm, 111.9000 mm): Reference field of C605
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(275.5451 mm, 234.5000 mm): Value field of TP22 (-26.8V)
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(327.5550 mm, 226.0000 mm): Reference field of R511
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(206.8500 mm, 129.8500 mm): Reference field of J3
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(114.6200 mm, 103.1500 mm): Reference field of C839
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(137.7900 mm, 230.5000 mm): Reference field of C210
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(255.1000 mm, 158.0500 mm): Reference field of C419
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(335.9949 mm, 220.5000 mm): Reference field of HB2
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(223.3000 mm, 159.5750 mm): Reference field of LK6
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(117.8900 mm, 80.7800 mm): Reference field of U803R
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(247.1400 mm, 80.5500 mm): Reference field of C109
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(70.0000 mm, 51.5500 mm): Reference field of C708
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(305.7900 mm, 103.2400 mm): Reference field of RV601
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(187.1000 mm, 117.1500 mm): Reference field of C106
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(325.1400 mm, 72.8350 mm): Reference field of Q601
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(109.7450 mm, 49.9000 mm): Reference field of R756
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(315.9900 mm, 71.9300 mm): Reference field of C603
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(103.3000 mm, 44.5500 mm): Reference field of C704
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(306.2900 mm, 230.5000 mm): Reference field of C509
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(245.3000 mm, 105.6500 mm): Reference field of C101
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(255.7900 mm, 230.5000 mm): Reference field of C410
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(188.2900 mm, 230.5000 mm): Reference field of C309
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(115.0650 mm, 72.7600 mm): Reference field of C836
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(121.2500 mm, 140.7200 mm): Reference field of Q801
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(116.1900 mm, 49.9500 mm): Reference field of C120
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(247.2900 mm, 230.5000 mm): Reference field of C409
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(239.0000 mm, 44.5500 mm): Reference field of C103
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(196.7900 mm, 230.5000 mm): Reference field of C310
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(293.5250 mm, 226.0000 mm): Reference field of R510
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(297.1900 mm, 120.1950 mm): Reference field of U602
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(143.4200 mm, 44.5500 mm): Reference field of C706
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(216.5451 mm, 234.5000 mm): Value field of TP18 (-26.8V)
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(102.8000 mm, 117.1250 mm): Reference field of J811
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(45.3000 mm, 85.7500 mm): Reference field of C712
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(140.3350 mm, 73.4100 mm): Reference field of C825
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(122.3900 mm, 49.9500 mm): Reference field of C121
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(126.4200 mm, 177.1000 mm): Reference field of C216
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(243.2800 mm, 92.0500 mm): Reference field of C105
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(313.4300 mm, 119.2900 mm): Reference field of C609
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(185.4200 mm, 165.8000 mm): Reference field of C316
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(57.0500 mm, 211.6700 mm): Reference field of Q805
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(197.8000 mm, 131.0750 mm): Reference field of LK3
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(102.8000 mm, 129.0750 mm): Reference field of J10
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(167.8000 mm, 67.0750 mm): Reference field of LK1
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(314.7900 mm, 230.5000 mm): Reference field of C510
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(121.7100 mm, 71.5500 mm): Reference field of C837
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(322.2851 mm, 94.7000 mm): Reference field of C612
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(104.1800 mm, 80.1600 mm): Reference field of U802
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(303.4200 mm, 165.8000 mm): Reference field of C516
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(319.7550 mm, 119.9900 mm): Reference field of D607
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(123.3600 mm, 44.5500 mm): Reference field of C705
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(147.6400 mm, 71.5500 mm): Reference field of C828
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(176.8500 mm, 65.8500 mm): Reference field of J2
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(218.4800 mm, 92.0500 mm): Reference field of C104
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(157.5451 mm, 234.5000 mm): Value field of TP14 (-26.8V)
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(229.4400 mm, 80.5500 mm): Reference field of C113
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(209.5550 mm, 226.0000 mm): Reference field of R311
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(45.3000 mm, 133.9500 mm): Reference field of C730
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(219.7500 mm, 129.8500 mm): Reference field of J4
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(199.0000 mm, 118.6750 mm): Reference field of LK2
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(82.1200 mm, 179.4250 mm): Reference field of JP702
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(244.4200 mm, 165.8000 mm): Reference field of C416
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(306.7850 mm, 120.5000 mm): Reference field of C608
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(76.2000 mm, 68.6500 mm): Reference field of C711
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(234.5250 mm, 226.0000 mm): Reference field of R410
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(111.2600 mm, 79.9600 mm): Reference field of C838
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(175.5250 mm, 226.0000 mm): Reference field of R310
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(212.2800 mm, 92.0500 mm): Reference field of C114
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(316.6000 mm, 109.2100 mm): Reference field of C607
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(153.8400 mm, 71.5500 mm): Reference field of C829
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(299.0900 mm, 75.4300 mm): Reference field of F602
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(294.0800 mm, 92.0100 mm): Reference field of C610
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(160.9200 mm, 71.7500 mm): Reference field of U801
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(288.0400 mm, 119.2900 mm): Reference field of C613
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(268.5550 mm, 226.0000 mm): Reference field of R411
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(196.1000 mm, 158.0500 mm): Reference field of C319
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(215.9400 mm, 105.6500 mm): Reference field of C107
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(270.0900 mm, 44.5500 mm): Reference field of J601
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(170.3000 mm, 44.5500 mm): Reference field of C102
-[starved_thermal]: Thermal relief connection to zone incomplete (layer In2.Cu; 1 spokes connected to isolated island)
-    Local override; error
-    @(40.0000 mm, 40.0000 mm): Zone 'GND_In2' [GND] on In2.Cu, priority 0
-    @(114.1200 mm, 93.1500 mm): PTH pad 1 [GND] of JP801
+    @(338.7600 mm, 67.6500 mm): Segment of Q601 on F.Silkscreen
+    @(336.4450 mm, 68.4900 mm): Reference field of Q601
 [starved_thermal]: Thermal relief connection to zone incomplete (layer In2.Cu; zone min spoke count 2; actual 1)
     Local override; error
     @(40.0000 mm, 40.0000 mm): Zone 'GND_In2' [GND] on In2.Cu, priority 0
-    @(194.5500 mm, 117.1500 mm): PTH pad 2 [GND] of C108
-[starved_thermal]: Thermal relief connection to zone incomplete (layer In2.Cu; zone min spoke count 2; actual 1)
+    @(77.0600 mm, 45.7600 mm): PTH pad 1 [GND] of C836
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(173.5400 mm, 94.5475 mm): Track [/PIN] on F.Cu, length 3.4525 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(173.5400 mm, 92.1837 mm): Track [/PIN] on F.Cu, length 2.1837 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(196.9600 mm, 87.6400 mm): Track [/TP1] on F.Cu, length 2.3600 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(205.8100 mm, 86.3900 mm): Track [/SEC] on F.Cu, length 2.3900 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(227.5900 mm, 116.6000 mm): Track [/E1] on F.Cu, length 1.6122 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(242.4000 mm, 96.3000 mm): Track [/B2] on F.Cu, length 0.1414 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(240.5400 mm, 114.6727 mm): Track [/BQ2] on B.Cu, length 1.8673 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(213.6400 mm, 54.2224 mm): Track [/E2] on F.Cu, length 9.5824 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(253.1000 mm, 120.6000 mm): Track [/E3] on F.Cu, length 1.9799 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(245.1000 mm, 130.4000 mm): Track [/O7] on F.Cu, length 2.2627 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(152.2200 mm, 216.2800 mm): Track [/VMO1] on F.Cu, length 8.2800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(109.7800 mm, 212.5674 mm): Track [/VMO1] on F.Cu, length 4.5674 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(116.1700 mm, 175.4700 mm): Track [/BUS1] on F.Cu, length 7.3700 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(142.0500 mm, 161.2874 mm): Track [/BO1] on F.Cu, length 3.5374 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(149.6700 mm, 169.2300 mm): Track [/EO1] on F.Cu, length 11.4800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(122.5400 mm, 221.2400 mm): Track [/EO1] on F.Cu, length 3.2400 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(113.4600 mm, 228.6687 mm): Track [/K1] on F.Cu, length 2.6687 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(153.6200 mm, 228.9800 mm): Track [/K2] on F.Cu, length 2.9800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(211.2200 mm, 216.2800 mm): Track [/VMO2] on F.Cu, length 8.2800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(168.7800 mm, 213.6800 mm): Track [/VMO2] on F.Cu, length 5.6800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(175.1700 mm, 175.4700 mm): Track [/BUS2] on F.Cu, length 7.3700 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(195.4000 mm, 174.3000 mm): Track [/BUS2] on F.Cu, length 0.1273 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(181.5400 mm, 221.9400 mm): Track [/EO3] on F.Cu, length 3.9400 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(172.4600 mm, 230.5600 mm): Track [/K3] on F.Cu, length 1.4400 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(172.4600 mm, 228.9400 mm): Track [/K3] on F.Cu, length 2.9400 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(181.5400 mm, 242.9400 mm): Track [/P3] on F.Cu, length 1.4400 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(212.6200 mm, 228.9800 mm): Track [/K4] on F.Cu, length 2.9800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(254.4000 mm, 174.2000 mm): Track [/BUS3] on F.Cu, length 0.1273 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(234.1700 mm, 172.2694 mm): Track [/BUS3] on F.Cu, length 4.1694 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(240.5400 mm, 221.6400 mm): Track [/EO5] on F.Cu, length 3.6400 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(267.6700 mm, 169.2300 mm): Track [/EO5] on F.Cu, length 11.4800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(229.5000 mm, 232.0000 mm): Track [/K5] on F.Cu, length 1.9600 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(231.4600 mm, 228.9400 mm): Track [/K5] on F.Cu, length 2.9400 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(271.6200 mm, 228.9800 mm): Track [/K6] on F.Cu, length 2.9800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(257.0400 mm, 231.9600 mm): Track [/OC6] on F.Cu, length 1.4600 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(329.2200 mm, 212.5674 mm): Track [/VMO4] on F.Cu, length 4.5674 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(319.0500 mm, 161.2874 mm): Track [/BO7] on F.Cu, length 3.5374 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(326.6700 mm, 169.2300 mm): Track [/EO7] on F.Cu, length 11.4800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(299.5400 mm, 221.1400 mm): Track [/EO7] on F.Cu, length 3.1400 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(288.5000 mm, 232.0000 mm): Track [/K7] on F.Cu, length 1.9600 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(290.4600 mm, 228.9400 mm): Track [/K7] on F.Cu, length 2.9400 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(281.5500 mm, 170.7500 mm): Track [/BO8] on F.Cu, length 5.2500 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(322.2400 mm, 217.3000 mm): Track [/EO8] on F.Cu, length 0.9899 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(330.6200 mm, 228.9800 mm): Track [/K8] on F.Cu, length 2.9800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(54.7976 mm, 214.8224 mm): Track [/INA] on F.Cu, length 1.1630 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(56.3825 mm, 226.1575 mm): Track [/TERM] on F.Cu, length 1.0783 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(58.8600 mm, 213.3000 mm): Track [/INB] on F.Cu, length 0.9899 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(54.3400 mm, 196.0000 mm): Track [/INB] on F.Cu, length 1.2800 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(53.0800 mm, 175.5800 mm): Track [/BYP0] on F.Cu, length 2.4200 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(65.0500 mm, 167.9500 mm): Track [/AT_IN] on F.Cu, length 1.4500 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(60.2625 mm, 175.8975 mm): Track [/AT_IN] on F.Cu, length 2.9734 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(53.0800 mm, 141.5800 mm): Track [/BYP1] on F.Cu, length 2.4200 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(59.6975 mm, 142.4625 mm): Track [/BS_IN] on F.Cu, length 2.1744 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(55.6200 mm, 121.7300 mm): Track [/FC] on F.Cu, length 5.7300 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(55.6200 mm, 127.5200 mm): Track [/FC] on F.Cu, length 11.4000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(65.2624 mm, 144.5624 mm): Track [/SX3] on F.Cu, length 1.0075 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(53.0800 mm, 113.5800 mm): Track [/BYP2] on F.Cu, length 2.4200 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(92.0500 mm, 142.7500 mm): Track [/HP_IN] on F.Cu, length 1.1000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(55.6200 mm, 104.2200 mm): Track [/FB] on F.Cu, length 6.7000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(94.5500 mm, 141.7506 mm): Track [/H1] on F.Cu, length 2.0994 mm
+
+** Found 35 unconnected pads **
+[unconnected_items]: Missing connection between items
     Local override; error
-    @(40.0000 mm, 40.0000 mm): Zone 'GND_In2' [GND] on In2.Cu, priority 0
-    @(74.3500 mm, 162.3500 mm): PTH pad 3 [GND] of GDT702
-[starved_thermal]: Thermal relief connection to zone incomplete (layer In2.Cu; zone min spoke count 2; actual 1)
+    @(294.2300 mm, 80.8200 mm): Track [/RNEG] on In2.Cu, length 7.6226 mm
+    @(279.9900 mm, 79.6200 mm): PTH pad 2 [/RNEG] of C602
+[unconnected_items]: Missing connection between items
     Local override; error
-    @(40.0000 mm, 40.0000 mm): Zone 'GND_In2' [GND] on In2.Cu, priority 0
-    @(114.0600 mm, 72.7600 mm): PTH pad 1 [GND] of C836
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(102.0500 mm, 139.9000 mm): Footprint C833
-[lib_footprint_mismatch]: Footprint 'PinHeader_1x02_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.
-    Local override; warning
-    @(105.3000 mm, 169.6000 mm): Footprint LK4
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(312.8500 mm, 158.0500 mm): Footprint C519
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(59.1500 mm, 68.6500 mm): Footprint C710
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(102.0500 mm, 107.8000 mm): Footprint R837
-[lib_footprint_mismatch]: Footprint 'PinHeader_1x02_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.
-    Local override; warning
-    @(282.3000 mm, 158.3000 mm): Footprint LK7
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(321.5400 mm, 226.0000 mm): Footprint R513
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(113.3700 mm, 86.2500 mm): Footprint R834
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(118.5400 mm, 226.0000 mm): Footprint R210
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(118.5700 mm, 107.8000 mm): Footprint R848
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(179.0000 mm, 191.5000 mm): Footprint R304
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(282.3100 mm, 126.5000 mm): Footprint TP4
-[lib_footprint_mismatch]: Footprint 'D_DO-35_SOD27_P7.62mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(55.3700 mm, 129.0500 mm): Footprint D708
-[lib_footprint_mismatch]: Footprint 'L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(183.1100 mm, 92.7500 mm): Footprint L103
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(102.0500 mm, 86.2500 mm): Footprint R833
-[lib_footprint_mismatch]: Footprint 'CP_Radial_D5.0mm_P2.00mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(314.1800 mm, 103.3000 mm): Footprint C604
-[lib_footprint_mismatch]: Footprint 'D_DO-35_SOD27_P7.62mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(44.0500 mm, 124.9500 mm): Footprint D702
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(122.5400 mm, 236.5000 mm): Footprint C205
-[lib_footprint_mismatch]: Footprint 'D_DO-41_SOD81_P10.16mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(320.8800 mm, 102.1400 mm): Footprint D605
-[lib_footprint_mismatch]: Footprint 'TO-220-3_Vertical' does not match copy in library 'Package_TO_SOT_THT'.
-    Local override; warning
-    @(268.7100 mm, 103.9400 mm): Footprint U601
-[lib_footprint_mismatch]: Footprint 'PinHeader_1x02_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.
-    Local override; warning
-    @(114.1200 mm, 108.1000 mm): Footprint J9
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(312.8900 mm, 92.0100 mm): Footprint C611
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(81.3700 mm, 103.5000 mm): Footprint R716
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(325.0000 mm, 183.0000 mm): Footprint C521
-[lib_footprint_mismatch]: Footprint 'PinHeader_1x02_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.
-    Local override; warning
-    @(164.3000 mm, 158.3000 mm): Footprint LK5
-[lib_footprint_mismatch]: Footprint 'D_DO-41_SOD81_P10.16mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(267.3500 mm, 92.0600 mm): Footprint D608
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(180.3700 mm, 80.5000 mm): Footprint R112
-[lib_footprint_mismatch]: Footprint 'PinHeader_1x03_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.
-    Local override; warning
-    @(114.1200 mm, 93.1500 mm): Footprint JP801
-[lib_footprint_mismatch]: Footprint 'D_DO-201AD_P15.24mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(288.3900 mm, 53.1500 mm): Footprint D604
-[lib_footprint_mismatch]: Footprint 'L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(288.6600 mm, 109.9100 mm): Footprint L601
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(44.0500 mm, 176.6000 mm): Footprint R714
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(144.6000 mm, 204.0000 mm): Footprint R209
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(122.5400 mm, 226.0000 mm): Footprint R212
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(169.6400 mm, 134.5200 mm): Footprint TP806
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(319.0000 mm, 202.3800 mm): Footprint L515
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(65.3500 mm, 85.7500 mm): Footprint C713
-[lib_footprint_mismatch]: Footprint 'L_Axial_L9.5mm_D4.0mm_P5.08mm_Vertical_Fastron_SMCC' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(212.6200 mm, 232.0000 mm): Footprint L304
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(204.0400 mm, 117.2400 mm): Footprint TP6
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(148.5400 mm, 226.0000 mm): Footprint R211
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(128.0400 mm, 230.5000 mm): Footprint C209
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(297.0000 mm, 191.5000 mm): Footprint R504
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(144.5400 mm, 226.0000 mm): Footprint R213
-[lib_footprint_mismatch]: Footprint 'D_DO-35_SOD27_P7.62mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(85.6300 mm, 120.3500 mm): Footprint D701
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(135.8500 mm, 169.3500 mm): Footprint C219
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(260.0500 mm, 158.0000 mm): Footprint L409
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(107.2500 mm, 127.5500 mm): Footprint C834
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(197.0400 mm, 236.5000 mm): Footprint C308
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(85.0700 mm, 210.8500 mm): Footprint C835
-[lib_footprint_mismatch]: Footprint 'Potentiometer_Bourns_3296W_Vertical' does not match copy in library 'Potentiometer_THT'.
-    Local override; warning
-    @(192.4000 mm, 99.8000 mm): Footprint RV106
-[lib_footprint_mismatch]: Footprint 'L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(209.0700 mm, 99.3500 mm): Footprint L105
-[lib_footprint_mismatch]: Footprint 'TO-39-3' does not match copy in library 'Package_TO_SOT_THT'.
-    Local override; warning
-    @(144.5400 mm, 218.0000 mm): Footprint Q204
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(130.5500 mm, 155.0600 mm): Footprint R820
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(192.0500 mm, 117.1500 mm): Footprint C108
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(207.0000 mm, 183.0000 mm): Footprint C321
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(44.5000 mm, 193.7000 mm): Footprint R755
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(120.0000 mm, 191.5000 mm): Footprint R204
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(290.4700 mm, 102.0400 mm): Footprint R602
-[lib_footprint_mismatch]: Footprint 'L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(49.7500 mm, 68.6500 mm): Footprint L706
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(248.2300 mm, 92.0000 mm): Footprint R105
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(199.7100 mm, 92.0000 mm): Footprint R114
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(90.0500 mm, 51.5500 mm): Footprint C709
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(104.8500 mm, 179.4000 mm): Footprint C215
-[lib_footprint_mismatch]: Footprint 'D_DO-201AD_P15.24mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(267.8500 mm, 53.1500 mm): Footprint D603
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(102.0500 mm, 49.9500 mm): Footprint C707
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(152.5300 mm, 92.8500 mm): Footprint R844
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(299.0300 mm, 91.9600 mm): Footprint LK8
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(203.6000 mm, 208.0000 mm): Footprint R308
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(319.0000 mm, 191.5000 mm): Footprint R505
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(130.5500 mm, 150.4600 mm): Footprint R819
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(120.0000 mm, 183.0000 mm): Footprint C203
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(240.5400 mm, 236.5000 mm): Footprint C405
-[lib_footprint_mismatch]: Footprint 'TO-39-3' does not match copy in library 'Package_TO_SOT_THT'.
-    Local override; warning
-    @(170.4100 mm, 109.0500 mm): Footprint Q102
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(142.0000 mm, 191.5000 mm): Footprint R205
-[lib_footprint_mismatch]: Footprint 'L_Axial_L9.5mm_D4.0mm_P5.08mm_Vertical_Fastron_SMCC' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(113.4600 mm, 232.0000 mm): Footprint L203
-[lib_footprint_mismatch]: Footprint 'IDC-Header_2x05_P2.54mm_Vertical' does not match copy in library 'Connector_IDC'.
-    Local override; warning
-    @(133.1800 mm, 131.6000 mm): Footprint J7
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(145.9100 mm, 79.9600 mm): Footprint C832
-[lib_footprint_mismatch]: Footprint 'D_DO-35_SOD27_P7.62mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(44.0500 mm, 210.5500 mm): Footprint D721
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(262.6000 mm, 208.0000 mm): Footprint R408
-[lib_footprint_mismatch]: Footprint 'CP_Radial_D8.0mm_P3.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(306.7000 mm, 111.9000 mm): Footprint C606
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(123.2700 mm, 79.9100 mm): Footprint R842
-[lib_footprint_mismatch]: Footprint 'CP_Radial_D8.0mm_P3.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(279.8100 mm, 111.9000 mm): Footprint C605
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(223.7300 mm, 93.0000 mm): Footprint C124
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(281.8500 mm, 168.1000 mm): Footprint C515
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(141.2100 mm, 92.8500 mm): Footprint R843
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(126.5400 mm, 226.5000 mm): Footprint TP11
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(275.5400 mm, 232.0000 mm): Footprint TP22
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(325.5400 mm, 226.0000 mm): Footprint R511
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(142.0000 mm, 202.3800 mm): Footprint L215
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(174.5300 mm, 129.6400 mm): Footprint TP802
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(113.4500 mm, 127.5000 mm): Footprint R861
-[lib_footprint_mismatch]: Footprint 'L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(59.3500 mm, 51.5500 mm): Footprint L704
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(113.3700 mm, 103.1500 mm): Footprint C839
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(139.0400 mm, 230.5000 mm): Footprint C210
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(66.6900 mm, 129.3000 mm): Footprint R727
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(267.6400 mm, 126.5000 mm): Footprint TP1
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(315.0400 mm, 236.5000 mm): Footprint C508
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(253.8500 mm, 158.0500 mm): Footprint C419
-[lib_footprint_mismatch]: Footprint 'L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(286.9500 mm, 158.7500 mm): Footprint L501
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(221.1900 mm, 107.9500 mm): Footprint C117
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(279.1500 mm, 102.0400 mm): Footprint R601
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(203.5400 mm, 236.5000 mm): Footprint C306
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(53.6500 mm, 103.5000 mm): Footprint R715
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(235.4000 mm, 204.0000 mm): Footprint R407
-[lib_footprint_mismatch]: Footprint 'L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(169.2500 mm, 99.3500 mm): Footprint L104
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(124.6900 mm, 86.2500 mm): Footprint R835
-[lib_footprint_mismatch]: Footprint 'D_DO-201AD_P15.24mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(287.1300 mm, 45.8500 mm): Footprint D601
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(176.4000 mm, 208.0000 mm): Footprint R306
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(138.0400 mm, 236.5000 mm): Footprint C208
-[lib_footprint_mismatch]: Footprint 'D_DO-35_SOD27_P7.62mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(141.8700 mm, 159.4100 mm): Footprint D815
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(102.0500 mm, 92.8500 mm): Footprint R831
-[lib_footprint_mismatch]: Footprint 'PinHeader_1x02_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.
-    Local override; warning
-    @(223.3000 mm, 158.3000 mm): Footprint LK6
-[lib_footprint_mismatch]: Footprint 'TO-39-3' does not match copy in library 'Package_TO_SOT_THT'.
-    Local override; warning
-    @(181.5400 mm, 218.0000 mm): Footprint Q303
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(272.5300 mm, 126.5000 mm): Footprint TP2
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(109.5400 mm, 232.0000 mm): Footprint TP12
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(144.6000 mm, 208.0000 mm): Footprint R208
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(245.8900 mm, 80.5500 mm): Footprint C109
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(260.0000 mm, 191.5000 mm): Footprint R405
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(299.5400 mm, 226.0000 mm): Footprint R512
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(68.7500 mm, 51.5500 mm): Footprint C708
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(297.0000 mm, 183.0000 mm): Footprint C503
-[lib_footprint_mismatch]: Footprint 'Potentiometer_Bourns_3296W_Vertical' does not match copy in library 'Potentiometer_THT'.
-    Local override; warning
-    @(308.3400 mm, 103.2400 mm): Footprint RV601
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(114.0000 mm, 183.0000 mm): Footprint C220
-[lib_footprint_mismatch]: Footprint 'D_DO-35_SOD27_P7.62mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(145.3100 mm, 86.0000 mm): Footprint D822
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(185.8500 mm, 117.1500 mm): Footprint C106
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(197.0500 mm, 137.2500 mm): Footprint R191
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(119.5700 mm, 103.1000 mm): Footprint R846
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(225.6700 mm, 98.6000 mm): Footprint R107
-[lib_footprint_mismatch]: Footprint 'TO-39-3' does not match copy in library 'Package_TO_SOT_THT'.
-    Local override; warning
-    @(203.5400 mm, 218.0000 mm): Footprint Q304
-[lib_footprint_mismatch]: Footprint 'TO-220-3_Vertical' does not match copy in library 'Package_TO_SOT_THT'.
-    Local override; warning
-    @(322.6000 mm, 73.7800 mm): Footprint Q601
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(57.9100 mm, 120.6000 mm): Footprint R717
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(108.7000 mm, 49.9000 mm): Footprint R756
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(314.7400 mm, 71.9300 mm): Footprint C603
-[lib_footprint_mismatch]: Footprint 'D_DO-35_SOD27_P7.62mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(141.8700 mm, 154.8100 mm): Footprint D814
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(102.0500 mm, 44.5500 mm): Footprint C704
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(321.6000 mm, 208.0000 mm): Footprint R508
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(142.0000 mm, 183.0000 mm): Footprint C204
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(305.0400 mm, 230.5000 mm): Footprint C509
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(244.0500 mm, 105.6500 mm): Footprint C101
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(321.6000 mm, 204.0000 mm): Footprint R509
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(102.0500 mm, 103.1000 mm): Footprint R845
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(257.0400 mm, 230.5000 mm): Footprint C410
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(208.9300 mm, 117.2400 mm): Footprint TP7
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(210.9100 mm, 137.2500 mm): Footprint R192
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(187.0400 mm, 230.5000 mm): Footprint C309
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(169.6400 mm, 129.6400 mm): Footprint TP801
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(238.0000 mm, 191.5000 mm): Footprint R404
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(130.5500 mm, 159.6600 mm): Footprint R821
-[lib_footprint_mismatch]: Footprint 'L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(128.3100 mm, 44.9000 mm): Footprint L702
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(192.0500 mm, 105.6000 mm): Footprint R108
-[lib_footprint_mismatch]: Footprint 'CP_Radial_D5.0mm_P2.00mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(114.0600 mm, 72.7600 mm): Footprint C836
-[lib_footprint_mismatch]: Footprint 'L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC' does not match copy in library 'Inductor_THT'.
-    Local override; warning
-    @(175.2500 mm, 44.9000 mm): Footprint L102
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(303.8500 mm, 159.0000 mm): Footprint C501
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(286.5400 mm, 232.0000 mm): Footprint TP24
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(203.5400 mm, 226.0000 mm): Footprint R313
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(317.5400 mm, 226.5000 mm): Footprint TP25
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(117.4000 mm, 204.0000 mm): Footprint R207
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(238.0000 mm, 202.3800 mm): Footprint L414
-[lib_footprint_mismatch]: Footprint 'CP_Radial_D18.0mm_P7.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(271.4900 mm, 79.6200 mm): Footprint C602
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(114.9400 mm, 49.9500 mm): Footprint C120
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(173.0000 mm, 183.0000 mm): Footprint C320
-[lib_footprint_mismatch]: Footprint 'CP_Radial_D18.0mm_P7.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(312.5700 mm, 59.5400 mm): Footprint C601
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(246.0400 mm, 230.5000 mm): Footprint C409
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(144.5400 mm, 236.5000 mm): Footprint C206
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(140.5400 mm, 226.5000 mm): Footprint TP13
-[lib_footprint_mismatch]: Footprint 'D_DO-35_SOD27_P7.62mm_Horizontal' does not match copy in library 'Diode_THT'.
-    Local override; warning
-    @(71.6600 mm, 193.4500 mm): Footprint D718
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(290.8500 mm, 165.7500 mm): Footprint R515
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(237.7500 mm, 44.5500 mm): Footprint C103
-[lib_footprint_mismatch]: Footprint 'C_Disc_D3.8mm_W2.6mm_P2.50mm' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(198.0400 mm, 230.5000 mm): Footprint C310
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(181.5400 mm, 226.0000 mm): Footprint R312
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(227.5400 mm, 232.0000 mm): Footprint TP20
-[lib_footprint_mismatch]: Footprint 'TO-39-3' does not match copy in library 'Package_TO_SOT_THT'.
-    Local override; warning
-    @(122.5400 mm, 218.0000 mm): Footprint Q203
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(179.0000 mm, 202.3800 mm): Footprint L314
-[lib_footprint_mismatch]: Footprint 'TO-39-3' does not match copy in library 'Package_TO_SOT_THT'.
-    Local override; warning
-    @(240.5400 mm, 218.0000 mm): Footprint Q403
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(266.0000 mm, 183.0000 mm): Footprint C421
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(281.5100 mm, 91.9600 mm): Footprint R604
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(295.5400 mm, 226.0000 mm): Footprint R510
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
-    Local override; warning
-    @(299.5400 mm, 236.5000 mm): Footprint C505
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(73.7500 mm, 210.8000 mm): Footprint R853
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(334.5400 mm, 232.0000 mm): Footprint TP26
-[lib_footprint_mismatch]: Footprint 'TO-220-3_Vertical' does not match copy in library 'Package_TO_SOT_THT'.
-    Local override; warning
-    @(294.6500 mm, 121.1400 mm): Footprint U602
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
-    Local override; warning
-    @(260.0000 mm, 202.3800 mm): Footprint L415
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(199.5400 mm, 226.5000 mm): Footprint TP17
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
-    Local override; warning
-    @(258.5400 mm, 226.5000 mm): Footprint TP21
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
+    @(299.7000 mm, 128.9400 mm): PTH pad 1 [/RNEG] of TP1
+    @(294.2300 mm, 92.9600 mm): Track [/RNEG] on In2.Cu, length 12.1400 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(281.9100 mm, 98.6100 mm): PTH pad 1 [/PRE] of C611
+    @(278.2100 mm, 98.5600 mm): PTH pad 2 [/PRE] of LK8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(312.3350 mm, 95.7450 mm): Track [/ADJ] on In2.Cu, length 3.9810 mm
+    @(305.8200 mm, 98.5600 mm): Track [/ADJ] on In2.Cu, length 1.2519 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(316.7800 mm, 119.7200 mm): PTH pad 2 [/VLIN] of R605
+    @(330.8576 mm, 108.7924 mm): Track [/VLIN] on F.Cu, length 14.1105 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(270.7400 mm, 129.4749 mm): Track [/VLOG] on In2.Cu, length 1.6047 mm
+    @(277.3935 mm, 131.1035 mm): Track [/VLOG] on In2.Cu, length 3.1869 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(204.8409 mm, 116.1791 mm): Track [/VP] on In2.Cu, length 2.0802 mm
+    @(199.4700 mm, 118.3500 mm): Track [/VP] on In2.Cu, length 1.6519 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(203.1085 mm, 109.8715 mm): Track [/Z6] on In2.Cu, length 2.7273 mm
+    @(198.6400 mm, 111.8000 mm): PTH pad 3 [/Z6] of RV106
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.7875 mm, 44.5000 mm): Track [/URLY] on In2.Cu, length 2.5491 mm
+    @(110.8953 mm, 43.0447 mm): Track [/URLY] on F.Cu, length 2.1288 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(77.6320 mm, 211.4280 mm): Track [/GQ5] on F.Cu, length 1.7847 mm
+    @(72.6700 mm, 212.6900 mm): PTH pad 2 [/GQ5] of R852
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(88.4400 mm, 70.7000 mm): Track [/G7] on In2.Cu, length 11.6781 mm
+    @(129.7675 mm, 43.7750 mm): Pad 1 [/G7] of U802 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(184.3100 mm, 145.6400 mm): PTH pad 1 [/G7] of TP804
+    @(129.7675 mm, 43.7750 mm): Pad 1 [/G7] of U802 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(79.0600 mm, 45.1970 mm): Track [/VLGF] on In2.Cu, length 0.5630 mm
+    @(83.4600 mm, 44.5500 mm): PTH pad 1 [/VLGF] of C837
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(130.4630 mm, 51.7970 mm): Track [/VLGF] on F.Cu, length 5.1000 mm
+    @(129.7675 mm, 45.7250 mm): Pad 4 [/VLGF] of U802 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(129.7675 mm, 45.7250 mm): Pad 4 [/VLGF] of U802 on F.Cu
+    @(121.8075 mm, 45.7250 mm): Pad 4 [/VLGF] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(83.4600 mm, 44.5500 mm): PTH pad 1 [/VLGF] of C837
+    @(121.8075 mm, 45.7250 mm): Pad 4 [/VLGF] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.1500 mm, 52.9100 mm): Track [/TRIPN] on B.Cu, length 1.2519 mm
+    @(121.8075 mm, 43.7750 mm): Pad 1 [/TRIPN] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(90.1900 mm, 52.9100 mm): PTH pad 2 [/VTHA] of R830
+    @(93.8900 mm, 52.9100 mm): PTH pad 1 [/VTHA] of R833
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(93.8900 mm, 52.9100 mm): PTH pad 1 [/VTHA] of R833
+    @(121.8075 mm, 44.4250 mm): Pad 2 [/VTHA] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(72.6700 mm, 52.9100 mm): PTH pad 2 [/OVSF] of R829
+    @(76.3700 mm, 52.9600 mm): PTH pad 1 [/OVSF] of C832
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.8300 mm, 52.9100 mm): PTH pad 2 [/OVSF] of R834
+    @(121.8075 mm, 45.0750 mm): Pad 3 [/OVSF] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(76.3700 mm, 52.9600 mm): PTH pad 1 [/OVSF] of C832
+    @(112.8300 mm, 52.9100 mm): PTH pad 2 [/OVSF] of R834
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.0325 mm, 44.4250 mm): Pad 7 [/BH] of U801 on F.Cu
+    @(122.3861 mm, 51.3887 mm): Track [/BH] on In2.Cu, length 22.8916 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(110.3300 mm, 63.1600 mm): PTH pad 1 [/THR] of R845
+    @(106.6300 mm, 63.1600 mm): PTH pad 2 [/THR] of R844
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(129.7675 mm, 44.4250 mm): Pad 2 [/THR] of U802 on F.Cu
+    @(126.0325 mm, 45.0750 mm): Pad 6 [/THR] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.0325 mm, 45.0750 mm): Pad 6 [/THR] of U801 on F.Cu
+    @(120.3069 mm, 61.8669 mm): Track [/THR] on In2.Cu, length 8.6838 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(83.9900 mm, 63.1600 mm): Track [/BP] on In2.Cu, length 1.2519 mm
+    @(126.0325 mm, 45.7250 mm): Pad 5 [/BP] of U801 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.9925 mm, 44.4250 mm): Pad 7 [/GATE] of U802 on F.Cu
+    @(129.7675 mm, 45.0750 mm): Pad 3 [/GATE] of U802 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(129.5181 mm, 67.8600 mm): Track [/GATE] on B.Cu, length 6.6468 mm
+    @(129.7675 mm, 45.0750 mm): Pad 3 [/GATE] of U802 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.2100 mm, 67.8600 mm): Track [/UVS] on In2.Cu, length 27.9601 mm
+    @(100.5100 mm, 67.8600 mm): PTH pad 2 [/UVS] of R848
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.2100 mm, 67.8600 mm): Track [/UVS] on In2.Cu, length 27.9601 mm
+    @(133.9925 mm, 45.0750 mm): Pad 6 [/UVS] of U802 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.9925 mm, 45.7250 mm): Pad 5 [/VUVR] of U802 on F.Cu
+    @(131.9485 mm, 66.5904 mm): Track [/VUVR] on F.Cu, length 6.2770 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(148.4700 mm, 52.9100 mm): PTH pad 1 [/CT] of R831
+    @(144.7700 mm, 61.6590 mm): Track [/CT] on In2.Cu, length 8.9990 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(114.3700 mm, 122.2000 mm): PTH pad 1 [/MRET] of R865
+    @(110.6700 mm, 122.2000 mm): PTH pad 2 [/MRET] of R864
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(115.6702 mm, 111.5502 mm): Track [/MB] on B.Cu, length 1.8388 mm
+    @(110.6700 mm, 110.2500 mm): Track [/MB] on In2.Cu, length 1.2519 mm
+
+** Found 66 Footprint errors **
+[footprint_symbol_mismatch]: Value (C102) doesn't match symbol value (47p C0G).
+    Local override; warning
+    @(183.6000 mm, 90.0000 mm): Footprint C102
+[footprint_symbol_mismatch]: Value (C113) doesn't match symbol value (22p C0G).
+    Local override; warning
+    @(232.0000 mm, 76.5000 mm): Footprint C113
+[footprint_symbol_mismatch]: Value (C114) doesn't match symbol value (47p C0G).
+    Local override; warning
+    @(219.8100 mm, 104.5500 mm): Footprint C114
+[footprint_symbol_mismatch]: Value (C117) doesn't match symbol value (2.2u film).
+    Local override; warning
+    @(251.5000 mm, 125.5000 mm): Footprint C117
+[footprint_symbol_mismatch]: Value (C120) doesn't match symbol value (22p mica).
+    Local override; warning
+    @(177.2000 mm, 90.0000 mm): Footprint C120
+[footprint_symbol_mismatch]: Value (C121) doesn't match symbol value (22p mica).
+    Local override; warning
+    @(180.4000 mm, 90.0000 mm): Footprint C121
+[footprint_symbol_mismatch]: Value (C123) doesn't match symbol value (0.47u film).
+    Local override; warning
+    @(209.0000 mm, 96.0000 mm): Footprint C123
+[footprint_symbol_mismatch]: Value (C124) doesn't match symbol value (0.47u film).
+    Local override; warning
+    @(247.0000 mm, 91.0000 mm): Footprint C124
+[footprint_symbol_mismatch]: Value (C125) doesn't match symbol value (0.47u film).
+    Local override; warning
+    @(256.0000 mm, 91.0000 mm): Footprint C125
+[footprint_symbol_mismatch]: Value (C207) doesn't match symbol value (2.2u film).
     Local override; warning
     @(129.0400 mm, 236.5000 mm): Footprint C207
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
+[footprint_symbol_mismatch]: Value (C208) doesn't match symbol value (2.2u film).
+    Local override; warning
+    @(138.0400 mm, 236.5000 mm): Footprint C208
+[footprint_symbol_mismatch]: Value (C209) doesn't match symbol value (open).
+    Local override; warning
+    @(128.0400 mm, 230.5000 mm): Footprint C209
+[footprint_symbol_mismatch]: Value (C210) doesn't match symbol value (open).
+    Local override; warning
+    @(139.0400 mm, 230.5000 mm): Footprint C210
+[footprint_symbol_mismatch]: Value (C215) doesn't match symbol value (2.2u film).
+    Local override; warning
+    @(116.1700 mm, 168.1000 mm): Footprint C215
+[footprint_symbol_mismatch]: Value (C216) doesn't match symbol value (8.2p C0G).
+    Local override; warning
+    @(136.4900 mm, 165.8000 mm): Footprint C216
+[footprint_symbol_mismatch]: Value (C219) doesn't match symbol value (10n X7R).
+    Local override; warning
+    @(135.8500 mm, 158.0500 mm): Footprint C219
+[footprint_symbol_mismatch]: Value (C220) doesn't match symbol value (0.47u film).
+    Local override; warning
+    @(114.0000 mm, 183.0000 mm): Footprint C220
+[footprint_symbol_mismatch]: Value (C221) doesn't match symbol value (0.47u film).
+    Local override; warning
+    @(148.0000 mm, 183.0000 mm): Footprint C221
+[footprint_symbol_mismatch]: Value (C307) doesn't match symbol value (2.2u film).
     Local override; warning
     @(188.0400 mm, 236.5000 mm): Footprint C307
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
+[footprint_symbol_mismatch]: Value (C308) doesn't match symbol value (2.2u film).
     Local override; warning
-    @(203.3700 mm, 105.6000 mm): Footprint R109
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
+    @(197.0400 mm, 236.5000 mm): Footprint C308
+[footprint_symbol_mismatch]: Value (C309) doesn't match symbol value (open).
     Local override; warning
-    @(222.8500 mm, 168.1000 mm): Footprint C415
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
+    @(187.0400 mm, 230.5000 mm): Footprint C309
+[footprint_symbol_mismatch]: Value (C310) doesn't match symbol value (open).
     Local override; warning
-    @(136.3100 mm, 87.2500 mm): Footprint C831
-[lib_footprint_mismatch]: Footprint 'C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2' does not match copy in library 'Capacitor_THT'.
+    @(198.0400 mm, 230.5000 mm): Footprint C310
+[footprint_symbol_mismatch]: Value (C315) doesn't match symbol value (2.2u film).
+    Local override; warning
+    @(175.1700 mm, 168.1000 mm): Footprint C315
+[footprint_symbol_mismatch]: Value (C316) doesn't match symbol value (8.2p C0G).
+    Local override; warning
+    @(195.4900 mm, 165.8000 mm): Footprint C316
+[footprint_symbol_mismatch]: Value (C319) doesn't match symbol value (10n X7R).
+    Local override; warning
+    @(194.8500 mm, 158.0500 mm): Footprint C319
+[footprint_symbol_mismatch]: Value (C320) doesn't match symbol value (0.47u film).
+    Local override; warning
+    @(173.0000 mm, 183.0000 mm): Footprint C320
+[footprint_symbol_mismatch]: Value (C321) doesn't match symbol value (0.47u film).
+    Local override; warning
+    @(207.0000 mm, 183.0000 mm): Footprint C321
+[footprint_symbol_mismatch]: Value (C407) doesn't match symbol value (2.2u film).
+    Local override; warning
+    @(247.0400 mm, 236.5000 mm): Footprint C407
+[footprint_symbol_mismatch]: Value (C408) doesn't match symbol value (2.2u film).
+    Local override; warning
+    @(256.0400 mm, 236.5000 mm): Footprint C408
+[footprint_symbol_mismatch]: Value (C409) doesn't match symbol value (open).
+    Local override; warning
+    @(246.0400 mm, 230.5000 mm): Footprint C409
+[footprint_symbol_mismatch]: Value (C410) doesn't match symbol value (open).
+    Local override; warning
+    @(257.0400 mm, 230.5000 mm): Footprint C410
+[footprint_symbol_mismatch]: Value (C415) doesn't match symbol value (2.2u film).
+    Local override; warning
+    @(234.1700 mm, 168.1000 mm): Footprint C415
+[footprint_symbol_mismatch]: Value (C416) doesn't match symbol value (8.2p C0G).
+    Local override; warning
+    @(254.4900 mm, 165.8000 mm): Footprint C416
+[footprint_symbol_mismatch]: Value (C419) doesn't match symbol value (10n X7R).
+    Local override; warning
+    @(253.8500 mm, 158.0500 mm): Footprint C419
+[footprint_symbol_mismatch]: Value (C420) doesn't match symbol value (0.47u film).
+    Local override; warning
+    @(232.0000 mm, 183.0000 mm): Footprint C420
+[footprint_symbol_mismatch]: Value (C421) doesn't match symbol value (0.47u film).
+    Local override; warning
+    @(266.0000 mm, 183.0000 mm): Footprint C421
+[footprint_symbol_mismatch]: Value (C507) doesn't match symbol value (2.2u film).
     Local override; warning
     @(306.0400 mm, 236.5000 mm): Footprint C507
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
+[footprint_symbol_mismatch]: Value (C508) doesn't match symbol value (2.2u film).
     Local override; warning
-    @(297.0000 mm, 202.3800 mm): Footprint L514
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
+    @(315.0400 mm, 236.5000 mm): Footprint C508
+[footprint_symbol_mismatch]: Value (C509) doesn't match symbol value (open).
     Local override; warning
-    @(113.8500 mm, 177.0500 mm): Footprint R215
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
+    @(305.0400 mm, 230.5000 mm): Footprint C509
+[footprint_symbol_mismatch]: Value (C510) doesn't match symbol value (open).
     Local override; warning
-    @(213.8200 mm, 117.2400 mm): Footprint TP8
-[lib_footprint_mismatch]: Footprint 'TestPoint_Keystone_5000-5004_Miniature' does not match copy in library 'TestPoint'.
+    @(316.0400 mm, 230.5000 mm): Footprint C510
+[footprint_symbol_mismatch]: Value (C515) doesn't match symbol value (2.2u film).
     Local override; warning
-    @(244.5400 mm, 226.5000 mm): Footprint TP19
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
+    @(293.1700 mm, 168.1000 mm): Footprint C515
+[footprint_symbol_mismatch]: Value (C516) doesn't match symbol value (8.2p C0G).
     Local override; warning
-    @(102.0500 mm, 71.5000 mm): Footprint R801
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
+    @(313.4900 mm, 165.8000 mm): Footprint C516
+[footprint_symbol_mismatch]: Value (C519) doesn't match symbol value (10n X7R).
     Local override; warning
-    @(203.6000 mm, 204.0000 mm): Footprint R309
-[lib_footprint_mismatch]: Footprint 'L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC' does not match copy in library 'Inductor_THT'.
+    @(312.8500 mm, 158.0500 mm): Footprint C519
+[footprint_symbol_mismatch]: Value (C520) doesn't match symbol value (0.47u film).
     Local override; warning
-    @(169.2500 mm, 117.8500 mm): Footprint L101
-[lib_footprint_mismatch]: Footprint 'D_DO-35_SOD27_P7.62mm_Horizontal' does not match copy in library 'Diode_THT'.
+    @(291.0000 mm, 183.0000 mm): Footprint C520
+[footprint_symbol_mismatch]: Value (C521) doesn't match symbol value (0.47u film).
     Local override; warning
-    @(130.8900 mm, 102.8500 mm): Footprint D823
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
+    @(325.0000 mm, 183.0000 mm): Footprint C521
+[footprint_symbol_mismatch]: Value (D102) doesn't match symbol value (1N4148).
     Local override; warning
-    @(130.5500 mm, 164.2600 mm): Footprint R822
-[lib_footprint_mismatch]: Footprint 'R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal' does not match copy in library 'Resistor_THT'.
+    @(232.0000 mm, 83.0000 mm): Footprint D102
+[footprint_symbol_mismatch]: Value (D201) doesn't match symbol value (1N4148).
     Local override; warning
-    @(172.8500 mm, 165.7500 mm): Footprint R315
-
-** Found 117 unconnected pads **
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(267.5500 mm, 44.5500 mm): PTH pad 1 [AC1] of J601
-    @(277.1800 mm, 44.7500 mm): PTH pad 1 [AC1] of F601
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(287.1300 mm, 45.8500 mm): PTH pad 1 [ACF] of D601
-    @(282.2800 mm, 44.7500 mm): PTH pad 2 [ACF] of F601
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(278.9900 mm, 84.0369 mm): Track [RNEG] on In2.Cu, length 4.4169 mm
-    @(291.3400 mm, 71.9300 mm): Track [RNEG] on In2.Cu, length 4.9497 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(277.5100 mm, 92.0600 mm): PTH pad 2 [PREB] of D608
-    @(281.5100 mm, 91.9600 mm): PTH pad 1 [PREB] of R604
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(309.1900 mm, 91.9600 mm): Track [PRE] on F.Cu, length 1.8019 mm
-    @(312.8900 mm, 92.0100 mm): PTH pad 1 [PRE] of C611
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(286.7700 mm, 102.0400 mm): PTH pad 2 [ADJ] of R601
-    @(290.4700 mm, 102.0400 mm): PTH pad 1 [ADJ] of R602
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(273.7900 mm, 106.2281 mm): Track [VREG] on In2.Cu, length 2.2881 mm
-    @(283.3100 mm, 106.2000 mm): Track [VREG] on In2.Cu, length 5.8831 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(308.2100 mm, 109.9100 mm): Track [VM] on In2.Cu, length 2.8143 mm
-    @(318.4917 mm, 112.4467 mm): Track [VM] on In2.Cu, length 4.4430 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(286.7900 mm, 119.2900 mm): PTH pad 1 [VLIN] of C613
-    @(282.6900 mm, 120.2400 mm): PTH pad 2 [VLIN] of R605
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(306.8911 mm, 119.0481 mm): Track [VLOG] on In2.Cu, length 1.2571 mm
-    @(312.1800 mm, 119.2900 mm): PTH pad 1 [VLOG] of C609
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(253.2500 mm, 44.5000 mm): PTH pad 1 [B1] of R102
-    @(247.9392 mm, 44.1892 mm): Track [B1] on In2.Cu, length 1.8538 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(240.2500 mm, 44.5500 mm): Track [B1] on In2.Cu, length 0.5102 mm
-    @(203.0100 mm, 80.5000 mm): Track [B1] on In2.Cu, length 1.8634 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(187.3319 mm, 118.6319 mm): Track [VP] on F.Cu, length 2.0957 mm
-    @(181.9500 mm, 117.8500 mm): PTH pad 2 [VP] of L101
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(187.9900 mm, 80.5000 mm): PTH pad 2 [BS1] of R112
-    @(191.6900 mm, 80.5000 mm): PTH pad 1 [BS1] of L112
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(210.6300 mm, 80.5000 mm): PTH pad 2 [DQ] of R113
-    @(214.3300 mm, 80.9000 mm): PTH pad 1 [DQ] of L113
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(224.4900 mm, 80.9000 mm): PTH pad 2 [DQ2] of L113
-    @(228.1900 mm, 80.5500 mm): PTH pad 1 [DQ2] of C113
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(179.2100 mm, 92.0000 mm): PTH pad 2 [E1L] of R104
-    @(183.1100 mm, 92.7500 mm): PTH pad 1 [E1L] of L103
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(207.3300 mm, 92.0000 mm): PTH pad 2 [SN] of R114
-    @(211.0300 mm, 92.0500 mm): PTH pad 1 [SN] of C114
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(189.8600 mm, 99.8000 mm): PTH pad 2 [Z6] of RV106
-    @(187.3200 mm, 99.8000 mm): PTH pad 3 [Z6] of RV106
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(216.9900 mm, 107.9500 mm): Track [O] on In2.Cu, length 3.2527 mm
-    @(210.9900 mm, 105.6000 mm): PTH pad 2 [O] of R109
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(226.1900 mm, 107.9500 mm): PTH pad 2 [O7] of C117
-    @(230.1900 mm, 106.0000 mm): PTH pad 1 [O7] of L106
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(122.6500 mm, 170.0500 mm): Track [VMO1] on In2.Cu, length 1.6519 mm
-    @(128.3060 mm, 168.8440 mm): Track [VMO1] on In2.Cu, length 2.0591 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(114.0000 mm, 183.0000 mm): PTH pad 1 [BUS1] of C220
-    @(120.0000 mm, 183.0000 mm): PTH pad 1 [BUS1] of C203
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(142.0000 mm, 183.0000 mm): PTH pad 1 [BUS1] of C204
-    @(148.0000 mm, 183.0000 mm): PTH pad 1 [BUS1] of C221
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(142.0000 mm, 183.0000 mm): PTH pad 1 [BUS1] of C204
-    @(125.1700 mm, 177.1000 mm): PTH pad 1 [BUS1] of C216
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(118.5400 mm, 226.0000 mm): PTH pad 1 [EO1] of R210
-    @(122.5400 mm, 226.0000 mm): PTH pad 1 [EO1] of R212
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(126.5400 mm, 226.5000 mm): PTH pad 1 [EO1] of TP11
-    @(122.5400 mm, 226.0000 mm): PTH pad 1 [EO1] of R212
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(109.5400 mm, 232.0000 mm): PTH pad 1 [K1] of TP12
-    @(113.4600 mm, 232.0000 mm): PTH pad 1 [K1] of L203
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(128.0400 mm, 235.5000 mm): Track [OC1] on In2.Cu, length 5.0000 mm
-    @(122.5400 mm, 236.5000 mm): PTH pad 1 [OC1] of C205
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(122.5400 mm, 241.5000 mm): PTH pad 2 [P1] of C205
-    @(129.0400 mm, 241.5000 mm): PTH pad 2 [P1] of C207
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(144.6000 mm, 208.0000 mm): Track [BO2] on In2.Cu, length 1.9065 mm
-    @(144.6000 mm, 204.0000 mm): PTH pad 1 [BO2] of R209
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(148.5400 mm, 226.0000 mm): PTH pad 1 [EO2] of R211
-    @(144.5400 mm, 218.0000 mm): Track [EO2] on In2.Cu, length 8.0000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(144.5400 mm, 218.0000 mm): Track [EO2] on In2.Cu, length 8.0000 mm
-    @(140.5400 mm, 226.5000 mm): PTH pad 1 [EO2] of TP13
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(153.6200 mm, 226.0000 mm): Track [K2] on In2.Cu, length 6.0000 mm
-    @(157.5400 mm, 232.0000 mm): PTH pad 1 [K2] of TP14
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.0400 mm, 236.5000 mm): Track [OC2] on In2.Cu, length 1.4142 mm
-    @(144.5400 mm, 236.5000 mm): Track [OC2] on In2.Cu, length 2.8800 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(181.6500 mm, 158.7500 mm): PTH pad 2 [VMO2] of L301
-    @(187.3352 mm, 160.4852 mm): Track [VMO2] on In2.Cu, length 2.1004 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(173.0000 mm, 167.0504 mm): Track [BUS2] on In2.Cu, length 15.9496 mm
-    @(179.0000 mm, 183.0000 mm): PTH pad 1 [BUS2] of C303
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(201.0000 mm, 183.0000 mm): PTH pad 1 [BUS2] of C304
-    @(207.0000 mm, 183.0000 mm): PTH pad 1 [BUS2] of C321
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(179.0000 mm, 183.0000 mm): PTH pad 1 [BUS2] of C303
-    @(201.0000 mm, 183.0000 mm): PTH pad 1 [BUS2] of C304
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(179.0000 mm, 188.0000 mm): Track [RI3] on In2.Cu, length 3.5000 mm
-    @(173.0000 mm, 188.0000 mm): PTH pad 2 [RI3] of C320
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(177.5400 mm, 226.0000 mm): PTH pad 1 [EO3] of R310
-    @(181.5400 mm, 218.0000 mm): Track [EO3] on In2.Cu, length 8.0000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(185.5400 mm, 226.5000 mm): PTH pad 1 [EO3] of TP15
-    @(181.5400 mm, 218.0000 mm): Track [EO3] on In2.Cu, length 8.0000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(168.5400 mm, 232.0000 mm): PTH pad 1 [K3] of TP16
-    @(172.4600 mm, 232.0000 mm): PTH pad 1 [K3] of L303
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(188.0400 mm, 236.5000 mm): Track [OC3] on In2.Cu, length 1.4142 mm
-    @(181.5400 mm, 236.5000 mm): Track [OC3] on In2.Cu, length 2.8800 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(188.0400 mm, 241.5000 mm): PTH pad 2 [P3] of C307
-    @(179.0000 mm, 244.0400 mm): Track [P3] on In2.Cu, length 3.5921 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(207.0000 mm, 188.0000 mm): PTH pad 2 [RI4] of C321
-    @(201.0000 mm, 188.0000 mm): Track [RI4] on In2.Cu, length 3.5000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(207.5400 mm, 226.0000 mm): PTH pad 1 [EO4] of R311
-    @(203.5400 mm, 226.0000 mm): PTH pad 1 [EO4] of R313
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(203.5400 mm, 226.0000 mm): PTH pad 1 [EO4] of R313
-    @(199.5400 mm, 226.5000 mm): PTH pad 1 [EO4] of TP17
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(212.6200 mm, 232.0000 mm): PTH pad 1 [K4] of L304
-    @(216.5400 mm, 232.0000 mm): PTH pad 1 [K4] of TP18
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(197.0400 mm, 236.5000 mm): Track [OC4] on In2.Cu, length 1.4142 mm
-    @(203.5400 mm, 236.5000 mm): PTH pad 1 [OC4] of C306
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(168.8500 mm, 168.1000 mm): PTH pad 2 [DL2] of C315
-    @(172.8500 mm, 165.7500 mm): PTH pad 1 [DL2] of R315
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(240.6500 mm, 158.7500 mm): Track [VMO3] on In2.Cu, length 1.6519 mm
-    @(246.3054 mm, 157.5446 mm): Track [VMO3] on B.Cu, length 2.0582 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(222.8500 mm, 173.8500 mm): Track [BUS3] on In2.Cu, length 12.9401 mm
-    @(243.1700 mm, 177.8300 mm): Track [BUS3] on In2.Cu, length 7.3115 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(260.0000 mm, 183.0000 mm): PTH pad 1 [BUS3] of C404
-    @(266.0000 mm, 160.9219 mm): Track [BUS3] on In2.Cu, length 22.0781 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(260.0000 mm, 183.0000 mm): PTH pad 1 [BUS3] of C404
-    @(243.1700 mm, 165.8000 mm): Track [BUS3] on In2.Cu, length 12.0300 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(238.0000 mm, 188.0000 mm): Track [RI5] on In2.Cu, length 3.5000 mm
-    @(232.0000 mm, 188.0000 mm): PTH pad 2 [RI5] of C420
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(236.5400 mm, 226.0000 mm): PTH pad 1 [EO5] of R410
-    @(240.5400 mm, 226.0000 mm): PTH pad 1 [EO5] of R412
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(244.5400 mm, 226.5000 mm): PTH pad 1 [EO5] of TP19
-    @(240.5400 mm, 226.0000 mm): PTH pad 1 [EO5] of R412
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(227.5400 mm, 232.0000 mm): PTH pad 1 [K5] of TP20
-    @(231.4600 mm, 232.0000 mm): PTH pad 1 [K5] of L403
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(246.0400 mm, 235.5000 mm): Track [OC5] on In2.Cu, length 5.0000 mm
-    @(240.5400 mm, 236.5000 mm): PTH pad 1 [OC5] of C405
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(247.0400 mm, 241.5000 mm): PTH pad 2 [P5] of C407
-    @(240.5400 mm, 241.5000 mm): PTH pad 2 [P5] of C405
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(266.0000 mm, 188.0000 mm): PTH pad 2 [RI6] of C421
-    @(260.0000 mm, 188.0000 mm): Track [RI6] on In2.Cu, length 3.5000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(266.5400 mm, 226.0000 mm): PTH pad 1 [EO6] of R411
-    @(262.5400 mm, 218.0000 mm): Track [EO6] on In2.Cu, length 8.0000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(258.5400 mm, 226.5000 mm): PTH pad 1 [EO6] of TP21
-    @(262.5400 mm, 226.0000 mm): PTH pad 1 [EO6] of R413
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(271.6200 mm, 226.0000 mm): Track [K6] on In2.Cu, length 6.0000 mm
-    @(275.5400 mm, 232.0000 mm): PTH pad 1 [K6] of TP22
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(256.0400 mm, 236.5000 mm): Track [OC6] on In2.Cu, length 1.4142 mm
-    @(262.5400 mm, 236.5000 mm): PTH pad 1 [OC6] of C406
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(227.8500 mm, 168.1000 mm): PTH pad 2 [DL3] of C415
-    @(231.8500 mm, 165.7500 mm): PTH pad 1 [DL3] of R415
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(305.3520 mm, 160.5020 mm): Track [VMO4] on In2.Cu, length 2.1241 mm
-    @(299.6500 mm, 158.7500 mm): PTH pad 2 [VMO4] of L501
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(319.0000 mm, 183.0000 mm): PTH pad 1 [BUS4] of C504
-    @(325.0000 mm, 183.0000 mm): PTH pad 1 [BUS4] of C521
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(281.8500 mm, 173.8500 mm): Track [BUS4] on In2.Cu, length 12.9401 mm
-    @(297.0000 mm, 183.0000 mm): PTH pad 1 [BUS4] of C503
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(302.1700 mm, 177.8300 mm): Track [BUS4] on In2.Cu, length 7.3115 mm
-    @(319.0000 mm, 183.0000 mm): PTH pad 1 [BUS4] of C504
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(295.5400 mm, 226.0000 mm): PTH pad 1 [EO7] of R510
-    @(299.5400 mm, 226.0000 mm): PTH pad 1 [EO7] of R512
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(303.5400 mm, 226.5000 mm): PTH pad 1 [EO7] of TP23
-    @(299.5400 mm, 226.0000 mm): PTH pad 1 [EO7] of R512
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(286.5400 mm, 232.0000 mm): PTH pad 1 [K7] of TP24
-    @(290.4600 mm, 226.0000 mm): Track [K7] on In2.Cu, length 6.0000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(306.0400 mm, 236.5000 mm): Track [OC7] on In2.Cu, length 1.4142 mm
-    @(299.5400 mm, 236.5000 mm): PTH pad 1 [OC7] of C505
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(306.0400 mm, 241.5000 mm): PTH pad 2 [P7] of C507
-    @(297.0000 mm, 244.0400 mm): Track [P7] on In2.Cu, length 3.5921 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(325.5400 mm, 226.0000 mm): PTH pad 1 [EO8] of R511
-    @(321.5400 mm, 218.0000 mm): Track [EO8] on In2.Cu, length 8.0000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(321.5400 mm, 218.0000 mm): Track [EO8] on In2.Cu, length 8.0000 mm
-    @(317.5400 mm, 226.5000 mm): PTH pad 1 [EO8] of TP25
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(330.6200 mm, 226.0000 mm): Track [K8] on In2.Cu, length 6.0000 mm
-    @(334.5400 mm, 232.0000 mm): PTH pad 1 [K8] of TP26
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(315.0400 mm, 236.5000 mm): Track [OC8] on In2.Cu, length 1.4142 mm
-    @(321.5400 mm, 236.5000 mm): PTH pad 1 [OC8] of C506
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(286.8500 mm, 168.1000 mm): PTH pad 2 [DL4] of C515
-    @(290.8500 mm, 165.7500 mm): PTH pad 1 [DL4] of R515
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(139.7515 mm, 71.5000 mm): Track [URLY] on In2.Cu, length 2.6000 mm
-    @(147.8793 mm, 70.0607 mm): Track [URLY] on In2.Cu, length 2.1062 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(51.1500 mm, 198.6800 mm): PTH pad 3 [INB] of K707
-    @(51.1500 mm, 201.2200 mm): PTH pad 4 [INB] of K707
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(73.7500 mm, 210.8000 mm): PTH pad 1 [GQ5] of R853
-    @(70.0500 mm, 210.8000 mm): PTH pad 2 [GQ5] of R852
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(114.1200 mm, 110.6400 mm): Track [G7] on In2.Cu, length 1.3019 mm
-    @(102.0675 mm, 79.1850 mm): Pad 1 [G7] of U802 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(44.4600 mm, 108.4800 mm): PTH pad 3 [BYP0] of K702
-    @(49.5400 mm, 108.4800 mm): PTH pad 10 [BYP0] of K702
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(54.2100 mm, 118.2300 mm): Track [AT_OUT] on In2.Cu, length 2.3700 mm
-    @(59.1686 mm, 121.8586 mm): Track [AT_OUT] on In2.Cu, length 1.7799 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(51.6700 mm, 124.9500 mm): PTH pad 2 [PA2] of D702
-    @(55.3700 mm, 124.9500 mm): PTH pad 1 [PA2] of D703
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(62.9900 mm, 124.9500 mm): PTH pad 2 [PA3] of D703
-    @(66.6900 mm, 124.9500 mm): PTH pad 1 [PA3] of D704
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(85.6300 mm, 129.0500 mm): Track [CLS] on In2.Cu, length 1.2519 mm
-    @(89.3300 mm, 129.3000 mm): PTH pad 1 [CLS] of R728
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(44.4600 mm, 56.4800 mm): PTH pad 3 [BYP1] of K703
-    @(49.5400 mm, 56.4800 mm): PTH pad 10 [BYP1] of K703
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(80.6500 mm, 51.5500 mm): PTH pad 1 [S1] of L705
-    @(65.6500 mm, 57.1500 mm): Track [S1] on In2.Cu, length 7.9196 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(65.7600 mm, 73.5800 mm): PTH pad 3 [BYP2] of K704
-    @(70.8400 mm, 73.5800 mm): PTH pad 10 [BYP2] of K704
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(123.3675 mm, 45.8075 mm): Track [F2] on In2.Cu, length 1.7784 mm
-    @(118.4100 mm, 44.9000 mm): PTH pad 2 [F2] of L701
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(138.4700 mm, 44.9000 mm): PTH pad 2 [F3] of L702
-    @(143.4756 mm, 43.2444 mm): Track [F3] on In2.Cu, length 1.8464 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(104.5500 mm, 49.9500 mm): PTH pad 2 [CFD] of C707
-    @(108.7000 mm, 49.9000 mm): PTH pad 1 [CFD] of R756
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(119.9800 mm, 141.0800 mm): PTH pad 1 [VLGF] of Q801
-    @(115.8700 mm, 139.6000 mm): Track [VLGF] on F.Cu, length 1.4519 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(128.8200 mm, 79.9100 mm): Track [VLGF] on F.Cu, length 11.8228 mm
-    @(115.1711 mm, 71.3081 mm): Track [VLGF] on In2.Cu, length 1.2571 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(110.0100 mm, 79.9600 mm): Track [VLGF] on F.Cu, length 8.5560 mm
-    @(102.0675 mm, 81.1350 mm): Pad 4 [VLGF] of U802 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(115.8700 mm, 139.6000 mm): Track [VLGF] on F.Cu, length 1.4519 mm
-    @(109.7200 mm, 148.7800 mm): Track [VLGF] on In2.Cu, length 7.3115 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(112.5330 mm, 101.6889 mm): Track [VLGF] on In2.Cu, length 1.8759 mm
-    @(110.0100 mm, 79.9600 mm): Track [VLGF] on F.Cu, length 8.5560 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(130.8900 mm, 79.9100 mm): PTH pad 2 [VLGF] of R842
-    @(158.8075 mm, 72.7250 mm): Pad 4 [VLGF] of U801 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(158.8075 mm, 70.7750 mm): Pad 1 [TRIPN] of U801 on F.Cu
-    @(145.3100 mm, 86.0000 mm): PTH pad 1 [TRIPN] of D822
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(155.7040 mm, 82.6841 mm): Track [VTHA] on B.Cu, length 3.9232 mm
-    @(158.8075 mm, 71.4250 mm): Pad 2 [VTHA] of U801 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(142.2100 mm, 79.9100 mm): Track [OVSF] on In2.Cu, length 1.2519 mm
-    @(145.9100 mm, 79.9600 mm): PTH pad 1 [OVSF] of C832
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(145.9100 mm, 79.9600 mm): PTH pad 1 [OVSF] of C832
-    @(158.8075 mm, 72.0750 mm): Pad 3 [OVSF] of U801 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(148.8300 mm, 92.8500 mm): Track [BH] on B.Cu, length 1.2519 mm
-    @(163.0325 mm, 71.4250 mm): Pad 7 [BH] of U801 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(160.1500 mm, 92.8500 mm): PTH pad 2 [THR] of R844
-    @(163.0325 mm, 72.0750 mm): Pad 6 [THR] of U801 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(102.0675 mm, 79.8350 mm): Pad 2 [THR] of U802 on F.Cu
-    @(112.0670 mm, 101.8470 mm): Track [THR] on F.Cu, length 8.7640 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(113.3700 mm, 103.1500 mm): PTH pad 1 [THR] of C839
-    @(160.1500 mm, 92.8500 mm): PTH pad 2 [THR] of R844
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(137.5100 mm, 92.8500 mm): Track [BP] on F.Cu, length 0.0317 mm
-    @(163.0325 mm, 72.7250 mm): Pad 5 [BP] of U801 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.2925 mm, 79.8350 mm): Pad 7 [GATE] of U802 on F.Cu
-    @(102.0675 mm, 80.4850 mm): Pad 3 [GATE] of U802 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.2925 mm, 79.8350 mm): Pad 7 [GATE] of U802 on F.Cu
-    @(127.1900 mm, 103.1000 mm): Track [GATE] on In2.Cu, length 1.2519 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(131.1635 mm, 106.5265 mm): Track [UVS] on In2.Cu, length 1.8010 mm
-    @(126.1900 mm, 107.8000 mm): PTH pad 2 [UVS] of R848
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.2925 mm, 80.4850 mm): Pad 6 [UVS] of U802 on F.Cu
-    @(126.1900 mm, 107.8000 mm): PTH pad 2 [UVS] of R848
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.2925 mm, 81.1350 mm): Pad 5 [VUVR] of U802 on F.Cu
-    @(148.8300 mm, 107.8000 mm): PTH pad 2 [VUVR] of R850
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(117.9981 mm, 139.8781 mm): Track [MB] on In2.Cu, length 6.5451 mm
-    @(109.6700 mm, 135.2500 mm): Track [MB] on In2.Cu, length 1.2519 mm
-
-** Found 0 Footprint errors **
+    @(142.0500 mm, 157.7500 mm): Footprint D201
+[footprint_symbol_mismatch]: Value (D202) doesn't match symbol value (1N4148).
+    Local override; warning
+    @(104.5500 mm, 165.5000 mm): Footprint D202
+[footprint_symbol_mismatch]: Value (D301) doesn't match symbol value (1N4148).
+    Local override; warning
+    @(201.0500 mm, 157.7500 mm): Footprint D301
+[footprint_symbol_mismatch]: Value (D302) doesn't match symbol value (1N4148).
+    Local override; warning
+    @(163.5500 mm, 165.5000 mm): Footprint D302
+[footprint_symbol_mismatch]: Value (D401) doesn't match symbol value (1N4148).
+    Local override; warning
+    @(260.0500 mm, 157.7500 mm): Footprint D401
+[footprint_symbol_mismatch]: Value (D402) doesn't match symbol value (1N4148).
+    Local override; warning
+    @(222.5500 mm, 165.5000 mm): Footprint D402
+[footprint_symbol_mismatch]: Value (D501) doesn't match symbol value (1N4148).
+    Local override; warning
+    @(319.0500 mm, 157.7500 mm): Footprint D501
+[footprint_symbol_mismatch]: Value (D502) doesn't match symbol value (1N4148).
+    Local override; warning
+    @(281.5500 mm, 165.5000 mm): Footprint D502
+[footprint_symbol_mismatch]: Value (L113) doesn't match symbol value (0R link).
+    Local override; warning
+    @(219.0000 mm, 78.0000 mm): Footprint L113
+[footprint_symbol_mismatch]: Value (LK8) doesn't match symbol value (LK8 PREREG BYPASS).
+    Local override; warning
+    @(268.0500 mm, 98.5600 mm): Footprint LK8
+[footprint_symbol_mismatch]: Value (R111) doesn't match symbol value (open).
+    Local override; warning
+    @(202.5000 mm, 94.0000 mm): Footprint R111
+[footprint_symbol_mismatch]: Value (R113) doesn't match symbol value (47).
+    Local override; warning
+    @(216.0000 mm, 86.5000 mm): Footprint R113
+[footprint_symbol_mismatch]: Value (R114) doesn't match symbol value (47).
+    Local override; warning
+    @(208.4900 mm, 104.5000 mm): Footprint R114
+[footprint_symbol_mismatch]: Value (R215) doesn't match symbol value (698).
+    Local override; warning
+    @(125.1700 mm, 165.7500 mm): Footprint R215
+[footprint_symbol_mismatch]: Value (R315) doesn't match symbol value (698).
+    Local override; warning
+    @(184.1700 mm, 165.7500 mm): Footprint R315
+[footprint_symbol_mismatch]: Value (R415) doesn't match symbol value (698).
+    Local override; warning
+    @(243.1700 mm, 165.7500 mm): Footprint R415
+[footprint_symbol_mismatch]: Value (R515) doesn't match symbol value (698).
+    Local override; warning
+    @(302.1700 mm, 165.7500 mm): Footprint R515
+[footprint_symbol_mismatch]: Value (R864) doesn't match symbol value (1.5k).
+    Local override; warning
+    @(103.0500 mm, 122.2000 mm): Footprint R864
+[footprint_symbol_mismatch]: amc21:T_Binocular_BN202_BN302_6pad doesn't match footprint given by symbol (amc21:T_Binocular_Large_4pad).
+    Local override; warning
+    @(202.0000 mm, 74.5000 mm): Footprint T101
+[footprint_symbol_mismatch]: Value (U803) doesn't match symbol value (PC817).
+    Local override; warning
+    @(121.4800 mm, 115.0000 mm): Footprint U803
 
 ** End of Report **
