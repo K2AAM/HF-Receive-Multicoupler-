@@ -21,17 +21,21 @@ RAIL_H, RAIL_D = 10.0, 25.0                            # EST envelope of a europ
 CARD_H, CARD_D, CARD_T = 100.0, 160.0, 1.6             # STD Eurocard
 Z_CARD0 = (BODY_H - CARD_H)/2                          # 16.675: card bottom edge (EST: equal margins; confirm with guide-rail drawing)
 Y_REAR = SUBRACK_D                                     # rear plug-in panel mounting plane (rear horizontal rails)
-BP_FROM_REAR = 175.0                                   # EST: rear rail plane to backplane front face for 160 mm cards (europacPRO D1 = 175 hint) - VERIFY
+BP_FROM_REAR = 175.0                                   # PUB (Schroff europacPRO catalogue p. 6.9: insertion depth D1 = 175 mm for 160 mm boards, D2 = D1 - 15);
+                                                       # exact backplane-face offset from the rail datum still to confirm on the nVent drawing
 Y_BP = Y_REAR - BP_FROM_REAR                           # 180: backplane plane
 BP_T = 1.6
 PIU_H, PIU_W6, PIU_T = 128.4, 30.1, 2.5                # STD/PUB 3U plug-in front panel (Schroff 30849-089: 30.1 x 128.4, 2.5 mm)
 # Slot plan seen from the REAR (HP counted from the rear-left = front-right side panel)
-SLOTS = [("FE-01", 6), ("DA-02 #1", 6), ("DA-02 #2", 6), ("DA-02 #3", 6), ("DA-02 #4", 6), ("CTRL-01", 6), ("spare", 6), ("spare", 6), ("TEST IN / spare", 6)]
+# Revision 2 (2026-12-16 10:59): DA-02 at 8 HP (thermal / service), no expansion spares; the remaining 6 HP is a blank panel.
+SLOTS = [("FE-01", 6), ("DA-02 #1", 8), ("DA-02 #2", 8), ("DA-02 #3", 8), ("DA-02 #4", 8), ("CTRL-01", 6), ("TEST IN", 4), ("blank", 6)]
+PIU_W = {4: 20.0, 6: 30.1, 8: 40.3}                    # PUB (Schroff 30849-087 / -089 / -091 widths: 20.0 / 30.1 / 40.3 mm)
 PSU_HP = 30                                            # PSU-01 column, front-LEFT (rear-right): mains stays beside the POWER switch
 X_DIV = X_CAGE0 + PSU_HP*HP                            # 180.34: divider plate between PSU column and card cage (front view x)
 DIV_T = 2.0                                            # DES (SendCutSend 5052, 0.080")
 PCB_OFFSET_IN_SLOT = 1.5*HP                            # EST: PCB plane from the slot's left edge (seen from the rear) - VERIFY against IEC 60297-3-101
-MAX_COMPONENT_H_6HP = 6*HP - PCB_OFFSET_IN_SLOT - CARD_T - 2.0   # EST ~19.3 mm usable component height per 6 HP slot (incl. 2 mm clearance)
+def max_component_h(hp): return hp*HP - PCB_OFFSET_IN_SLOT - CARD_T - 2.0   # EST usable component height (2 mm clearance): 6 HP ~19.3, 8 HP ~29.5 mm
+MAX_COMPONENT_H_6HP = max_component_h(6)
 # DIN 41612 type 2C envelopes (EST from catalogue-class outlines; replace by Harting STEP)
 CONN_M_L, CONN_M_W, CONN_M_H = 50.0, 10.2, 12.0        # male angled 09 23 148 6921 on the card (length along card edge x width x height off board)
 CONN_F_L, CONN_F_W, CONN_F_H = 50.0, 8.0, 12.0         # female straight 09 23 248 6824 on BP-01

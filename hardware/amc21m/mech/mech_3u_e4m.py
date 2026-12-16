@@ -27,8 +27,8 @@ def cyl_z(x, y, d, z0, z1):
     return cq.Workplane("XY").center(x, y).circle(d/2).extrude(z1 - z0).translate((0, 0, z0))
 
 # ------------------------------------------------------------------ slot geometry (front-view x)
-def slot_x(k):           # slot k counted from the REAR-left; returns front-view x range
-    x1 = X_CAGE0 + CAGE_W - 6*HP*k; return x1 - 6*HP, x1
+def slot_x(k):           # slot k counted from the REAR-left; returns front-view x range (variable HP widths)
+    x1 = X_CAGE0 + CAGE_W - HP*sum(h for _, h in SLOTS[:k]); return x1 - SLOTS[k][1]*HP, x1
 def pcb_x(k):            # PCB plane (front-view x) inside slot k
     return slot_x(k)[1] - PCB_OFFSET_IN_SLOT
 
@@ -65,17 +65,17 @@ flat_part("P03_outputs_plate", ow, oh, 1.5, [(sx, sz, 2.7, "M2.5") for sx in (3.
           note="8 OUTPUTS plate", vendor="Front Panel Express", finish="as P02", texts=[(ow/2, oh*0.62, "8"), (ow/2, oh*0.30, "OUTPUTS")])
 # Plug-in panels (FPE, 3U x 6 HP, 2.5 mm): collar-screw holes 5.9 x 3.3 mm (Schroff 21101-101 / sleeve 21100-464) - positions EST
 PIU_FIX = [(7.5, 3.0), (7.5, PIU_H - 3.0)]   # EST: hole centres from bottom-left; confirm with IEC 60297-3-102 / Schroff drawing (122.4 mm pitch)
-def piu(name, holes, texts, note):
-    flat_part(name, PIU_W6, PIU_H, PIU_T, holes, slots=[(x, y, 5.9, 3.3, 0, "collar screw slot 5.9 x 3.3") for x, y in PIU_FIX],
+def piu(name, holes, texts, note, w=PIU_W6):
+    flat_part(name, w, PIU_H, PIU_T, holes, slots=[(x, y, 5.9, 3.3, 0, "collar screw slot 5.9 x 3.3") for x, y in PIU_FIX],
               note=note + " Handle: Schroff static handle kit or pull handle, fixed with 2 x M2.5 (EST positions).",
               vendor="Front Panel Express", finish="black anodised, white engraving", texts=texts)
 bnc = 9.7     # EST: BNC bulkhead D-hole class (take the chosen BNC's panel cut-out)
-piu("P05_DA02_plugin_panel", [(15.05, 92, bnc, "OUT n BNC"), (15.05, 60, bnc, "OUT n+1 BNC")] + [(x, 24, 4.1, "bias tip jack (recessed, see guard)") for x in (6.0, 12.0, 18.1, 24.1)]
-    + [(15.05, 112, 3.2, "card ID / rev label rivet")], [(15.05, 104, "OUT"), (15.05, 16, "BIAS EO K EO K")],
-    "DA-02 rear plate (x4, identical; OUT numbers on a label by slot). Bias jacks behind a recessed guard window (P05a).")
+piu("P05_DA02_plugin_panel_8HP", [(20.15, 92, bnc, "OUT n BNC"), (20.15, 60, bnc, "OUT n+1 BNC")] + [(x, 24, 4.1, "bias tip jack, insulated (Cinch 105 series class)") for x in (8.0, 15.0, 25.3, 32.3)]
+    + [(20.15, 112, 3.2, "card ID / rev label rivet")], [(20.15, 104, "OUT"), (20.15, 16, "BIAS EO K EO K")],
+    "DA-02 rear plate, 8 HP (x4, identical). Base: Schroff 3U 8 HP panel (30849-091 class) drilled from the 1:1 template.", w=PIU_W[8])
 piu("P06_FE01_plugin_panel", [(15.05, 92, bnc, "ANT A"), (15.05, 60, bnc, "ANT B")], [(15.05, 104, "ANT A"), (15.05, 48, "ANT B")], "FE-01 rear plate.")
 piu("P07_CTRL01_plugin_panel", [(15.05, 92, bnc, "MUTE BNC (or 3.5 mm jack)")], [(15.05, 104, "MUTE")], "CTRL-01 rear plate.")
-piu("P08_TESTIN_plate", [(15.05, 92, bnc, "TEST IN BNC")], [(15.05, 104, "TEST IN")], "Fixed plate (slot 9): TEST IN BNC with coax pigtail to BP-01.")
+piu("P08_TESTIN_plate_4HP", [(10.0, 92, bnc, "TEST IN BNC")], [(10.0, 104, "TEST IN")], "Fixed 4 HP plate: TEST IN BNC with coax pigtail to BP-01.", w=PIU_W[4])
 # P04 PSU rear plate (30 HP): IEC inlet, PE stud, external heatsink fixing, Q601 lead window, labels
 psu_w = PSU_HP*HP - 0.4
 flat_part("P04_PSU_rear_plate_30HP", psu_w, PIU_H, 3.0,
@@ -104,9 +104,9 @@ flat_part("P11_DA02_clamp_block", 30.0, 14.0, 16.0, [(8.5, 7.0, 9.4, "TO-39 can 
           note="Height 16 mm max (6 HP component limit EST 19.3 mm). Split through the bores, M3 clamp; bolted to the card's ground pour.",
           vendor="SendCutSend CNC machining (6061-T6)", finish="clear / chromate (cans at ground, no insulator)", material="Al 6061-T6")
 # P12 bias-jack guard (protects the rear bias test points)
-flat_part("P12_bias_guard", PIU_W6 - 2.0, 16.0, 1.5, [(4.0, 8.0, 2.7, "M2.5")] + [(PIU_W6 - 6.0, 8.0, 2.7, "M2.5")],
-          rects=[((PIU_W6 - 2.0)/2, 8.0, 22.0, 6.0, "probe window (4 mm probes only)")],
-          note="Recessed guard over the 4 bias tip jacks on each DA-02 plate: probe-only access, prevents shorts by cables.",
+flat_part("P12_bias_guard", PIU_W[8] - 2.0, 16.0, 1.5, [(4.0, 8.0, 2.7, "M2.5")] + [(PIU_W[8] - 6.0, 8.0, 2.7, "M2.5")],
+          rects=[((PIU_W[8] - 2.0)/2, 8.0, 30.0, 6.0, "probe window")],
+          note="OPTIONAL (finished build). Prototype: insulated tip jacks + vinyl dust caps instead. Recessed guard over the bias jacks.",
           vendor="SendCutSend (polycarbonate 1.5 mm or Al)", finish="black", material="PC or Al")
 
 # ------------------------------------------------------------------ build flat-part solids
@@ -205,7 +205,7 @@ def assembly():
         x0, x1 = slot_x(k); xp = pcb_x(k)
         for z0 in (RAIL_H, BODY_H - RAIL_H - 6):
             A.add(box(xp - 4, xp + 4, Y_BP + 8, Y_REAR - 3, z0, z0 + 6), name=f"guide_rail_s{k}_{int(z0)}", color=plast)
-        if name in ("spare",):
+        if name in ("spare", "blank"):
             A.add(box(x0 + 0.2, x1 - 0.2, Y_REAR, Y_REAR + PIU_T, (BODY_H - PIU_H)/2, (BODY_H + PIU_H)/2), name=f"blank_panel_s{k}", color=dark); continue
         A.add(box(x0 + 0.2, x1 - 0.2, Y_REAR, Y_REAR + PIU_T, (BODY_H - PIU_H)/2, (BODY_H + PIU_H)/2), name=f"plugin_panel_s{k}_{name}", color=dark)
         if name.startswith("TEST"):
@@ -215,11 +215,12 @@ def assembly():
         A.add(box(xp - CARD_T - 0.1 - CONN_M_W, xp - CARD_T - 0.1, Y_BP + BP_T, Y_BP + 10 + 2, Z_CONN_CENTRE - CONN_M_L/2, Z_CONN_CENTRE + CONN_M_L/2), name=f"din2C_male_s{k}", color=C(.9, .9, .85))
         A.add(box(xp - CARD_T - 0.1 - CONN_M_W, xp - CARD_T - 0.1, Y_BP - CONN_F_H*0.2, Y_BP, Z_CONN_CENTRE - CONN_F_L/2, Z_CONN_CENTRE + CONN_F_L/2), name=f"din2C_female_tails_s{k}", color=C(.9, .9, .85))
         # component envelope on the component side (toward lower front-view x), max height per 6 HP
-        A.add(box(xp - CARD_T - MAX_COMPONENT_H_6HP, xp - CARD_T, Y_BP + 25, Y_REAR - 20, Z_CARD0 + 5, Z_CARD0 + CARD_H - 5), name=f"component_envelope_s{k}", color=C(.5, .6, .9, 0.25))
+        A.add(box(xp - CARD_T - max_component_h(hp), xp - CARD_T, Y_BP + 25, Y_REAR - 20, Z_CARD0 + 5, Z_CARD0 + CARD_H - 5), name=f"component_envelope_s{k}", color=C(.5, .6, .9, 0.25))
         if name.startswith("DA"):
             for zz in (85, 50):
                 A.add(cyl_y((x0 + x1)/2, zz, 9.5, Y_REAR - 22, Y_REAR), name=f"bnc_s{k}_{zz}", color=al)
-            A.add(box(xp - CARD_T - 16, xp - CARD_T, Y_REAR - 60, Y_REAR - 30, 40, 54), name=f"clamp_block_s{k}", color=al)
+            for j, zz in enumerate((40, 75)):     # Boyd 578305B00000G-class push-on TO-39 heatsink envelope: 19.05 x 21.08 x 10.03 mm fin height (PUB)
+                A.add(box(xp - CARD_T - 10.0 - 5.0, xp - CARD_T, Y_REAR - 70, Y_REAR - 70 + 19.05, zz, zz + 21.08), name=f"to39_heatsink_s{k}_{j}", color=blk)
         if name.startswith("FE"):
             for zz in (85, 50): A.add(cyl_y((x0 + x1)/2, zz, 9.5, Y_REAR - 22, Y_REAR), name=f"bnc_fe_{zz}", color=al)
     # PSU column
@@ -266,3 +267,25 @@ def cutaway_views():
         cq.exporters.export(comp, f, opt={"width": 1600, "height": 900, "projectionDir": d, "showHidden": False, "strokeWidth": 0.2})
         cairosvg.svg2png(url=f, write_to=f[:-4] + ".png", output_width=1800, background_color="white")
 if __name__ == "__main__" and "--views" in sys.argv: cutaway_views()
+
+def drilling_templates():
+    """1:1 drilling templates (A4, print at 100 % / 'actual size'; check the 100 mm scale bar) for home-drilled Schroff panels."""
+    path = os.path.join(OUT, "amc21m_drilling_templates_1to1_A4.pdf")
+    with PdfPages(path) as pdf:
+        for n in [k for k in PARTS if k.startswith(("P05", "P06", "P07", "P08", "P04"))]:
+            p = PARTS[n]
+            fig = plt.figure(figsize=(210/25.4, 297/25.4)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 210); ax.set_ylim(0, 297); ax.axis("off")
+            ox, oy = (210 - p["w"])/2, 297 - 30 - p["h"]
+            ax.add_patch(Rectangle((ox, oy), p["w"], p["h"], fill=False, lw=0.4))
+            for x, y, d, lab in p["holes"]:
+                ax.add_patch(Circle((ox + x, oy + y), d/2, fill=False, lw=0.3)); ax.plot([ox + x - 3, ox + x + 3], [oy + y, oy + y], lw=0.2, color="k"); ax.plot([ox + x, ox + x], [oy + y - 3, oy + y + 3], lw=0.2, color="k")
+                ax.text(ox + p["w"] + 3, oy + y, f"D{d:.1f}  {lab}", fontsize=5, va="center")
+            for xc, yc, w, h, lab in p["rects"]:
+                ax.add_patch(Rectangle((ox + xc - w/2, oy + yc - h/2), w, h, fill=False, lw=0.3)); ax.text(ox + p["w"] + 3, oy + yc, f"{w:.1f} x {h:.1f}  {lab}", fontsize=5, va="center")
+            for xc, yc, L, W, a, lab in p["slots"]:
+                ax.add_patch(Rectangle((ox + xc - L/2, oy + yc - W/2), L, W, fill=False, lw=0.3, ls="--")); ax.text(ox - 3, oy + yc, "existing slot", fontsize=4, ha="right", va="center")
+            ax.plot([20, 120], [12, 12], lw=0.8, color="k"); ax.text(70, 14, "100 mm: check before drilling", ha="center", fontsize=6)
+            ax.text(10, 287, f"{n} - 1:1 DRILLING TEMPLATE (PRELIMINARY; verify panel and part drawings first). Tape to the panel's front face, centre-punch, pilot 2.5 mm, step drill to size.", fontsize=5)
+            pdf.savefig(fig); plt.close(fig)
+    return path
+if __name__ == "__main__" and "--templates" in sys.argv: print(drilling_templates())

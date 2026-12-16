@@ -1,0 +1,328 @@
+{
+ "inputs": {
+  "2N3866 theta_JC": [
+   35.0,
+   "K/W, arithmetic from the commonly published 5 W at Tc 25 C / Tj 200 C rating - CONFIRM on the chosen maker's data sheet"
+  ],
+  "P per device REF / OPT": [
+   [
+    0.84,
+    0.53
+   ],
+   "W, E.4 simulation (D7 row of the design record)"
+  ],
+  "internal air 3U shaded REF / OPT": [
+   [
+    56.0,
+    52.0
+   ],
+   "C at 40 C room, thermal_e4m.py arithmetic"
+  ],
+  "internal air 3U free REF / OPT": [
+   [
+    48.0,
+    46.0
+   ],
+   "C at 40 C room (2U free figures used as a proxy for 3U with 1U gaps)"
+  ],
+  "contact push-on": [
+   3.0,
+   "K/W EST (press fit, no compound)"
+  ],
+  "enclosure derating of catalogue natural-convection R_sa": [
+   1.25,
+   "EST: catalogue values are for free air; in a card cage x1.25 (6 HP); x1.10 (8 HP, wider channel)"
+  ]
+ },
+ "thermal": [
+  {
+   "slot": "6 HP",
+   "sink": "Boyd 578305B00000G (press fit, 19.05 x 21.08 mm, 10.0 mm fins)",
+   "cond": "shaded",
+   "tj_REF": 125,
+   "tj_OPT": 95
+  },
+  {
+   "slot": "6 HP",
+   "sink": "Boyd 578305B00000G (press fit, 19.05 x 21.08 mm, 10.0 mm fins)",
+   "cond": "free",
+   "tj_REF": 117,
+   "tj_OPT": 89
+  },
+  {
+   "slot": "6 HP",
+   "sink": "Boyd 321527B00000G (threaded coupling, 19.05 mm OD, 7.4 mm)",
+   "cond": "shaded",
+   "tj_REF": 125,
+   "tj_OPT": 95
+  },
+  {
+   "slot": "6 HP",
+   "sink": "Boyd 321527B00000G (threaded coupling, 19.05 mm OD, 7.4 mm)",
+   "cond": "free",
+   "tj_REF": 117,
+   "tj_OPT": 89
+  },
+  {
+   "slot": "6 HP",
+   "sink": "Boyd 326005B00000G (press fit, 12.7 mm OD, 9.5 mm)",
+   "cond": "shaded",
+   "tj_REF": 148,
+   "tj_OPT": 110
+  },
+  {
+   "slot": "6 HP",
+   "sink": "Boyd 326005B00000G (press fit, 12.7 mm OD, 9.5 mm)",
+   "cond": "free",
+   "tj_REF": 140,
+   "tj_OPT": 104
+  },
+  {
+   "slot": "6 HP",
+   "sink": "Boyd 325705B00000G (push-on, 12.7 mm OD, 6.35 mm)",
+   "cond": "shaded",
+   "tj_REF": 151,
+   "tj_OPT": 112
+  },
+  {
+   "slot": "6 HP",
+   "sink": "Boyd 325705B00000G (push-on, 12.7 mm OD, 6.35 mm)",
+   "cond": "free",
+   "tj_REF": 143,
+   "tj_OPT": 106
+  },
+  {
+   "slot": "8 HP",
+   "sink": "Boyd 578305B00000G (press fit, 19.05 x 21.08 mm, 10.0 mm fins)",
+   "cond": "shaded",
+   "tj_REF": 120,
+   "tj_OPT": 93
+  },
+  {
+   "slot": "8 HP",
+   "sink": "Boyd 578305B00000G (press fit, 19.05 x 21.08 mm, 10.0 mm fins)",
+   "cond": "free",
+   "tj_REF": 112,
+   "tj_OPT": 87
+  },
+  {
+   "slot": "8 HP",
+   "sink": "Boyd 321527B00000G (threaded coupling, 19.05 mm OD, 7.4 mm)",
+   "cond": "shaded",
+   "tj_REF": 120,
+   "tj_OPT": 93
+  },
+  {
+   "slot": "8 HP",
+   "sink": "Boyd 321527B00000G (threaded coupling, 19.05 mm OD, 7.4 mm)",
+   "cond": "free",
+   "tj_REF": 112,
+   "tj_OPT": 87
+  },
+  {
+   "slot": "8 HP",
+   "sink": "Boyd 326005B00000G (press fit, 12.7 mm OD, 9.5 mm)",
+   "cond": "shaded",
+   "tj_REF": 141,
+   "tj_OPT": 105
+  },
+  {
+   "slot": "8 HP",
+   "sink": "Boyd 326005B00000G (press fit, 12.7 mm OD, 9.5 mm)",
+   "cond": "free",
+   "tj_REF": 133,
+   "tj_OPT": 99
+  },
+  {
+   "slot": "8 HP",
+   "sink": "Boyd 325705B00000G (push-on, 12.7 mm OD, 6.35 mm)",
+   "cond": "shaded",
+   "tj_REF": 143,
+   "tj_OPT": 107
+  },
+  {
+   "slot": "8 HP",
+   "sink": "Boyd 325705B00000G (push-on, 12.7 mm OD, 6.35 mm)",
+   "cond": "free",
+   "tj_REF": 135,
+   "tj_OPT": 101
+  },
+  {
+   "slot": "6/8 HP",
+   "sink": "two-can clamp block to the rear plate (thermal_e4m.py)",
+   "cond": "shaded",
+   "tj_REF": 94,
+   "tj_OPT": 76
+  }
+ ],
+ "magnetic": {
+  "toroid one-turn effect, primary 0.47 A rms, mean radius 30 mm": [
+   {
+    "r_m": 0.1,
+    "f": "60 Hz",
+    "B_uT": 0.2658,
+    "emf_uV": 0.01
+   },
+   {
+    "r_m": 0.1,
+    "f": "2 kHz rectifier harmonic (amplitude taken equal: pessimistic)",
+    "B_uT": 0.2658,
+    "emf_uV": 0.334
+   },
+   {
+    "r_m": 0.1,
+    "f": "20 kHz (amplitude /100 of the pulse, EST)",
+    "B_uT": 0.0027,
+    "emf_uV": 0.0334
+   },
+   {
+    "r_m": 0.15,
+    "f": "60 Hz",
+    "B_uT": 0.0787,
+    "emf_uV": 0.003
+   },
+   {
+    "r_m": 0.15,
+    "f": "2 kHz rectifier harmonic (amplitude taken equal: pessimistic)",
+    "B_uT": 0.0787,
+    "emf_uV": 0.099
+   },
+   {
+    "r_m": 0.15,
+    "f": "20 kHz (amplitude /100 of the pulse, EST)",
+    "B_uT": 0.0008,
+    "emf_uV": 0.0099
+   },
+   {
+    "r_m": 0.25,
+    "f": "60 Hz",
+    "B_uT": 0.017,
+    "emf_uV": 0.0006
+   },
+   {
+    "r_m": 0.25,
+    "f": "2 kHz rectifier harmonic (amplitude taken equal: pessimistic)",
+    "B_uT": 0.017,
+    "emf_uV": 0.0214
+   },
+   {
+    "r_m": 0.25,
+    "f": "20 kHz (amplitude /100 of the pulse, EST)",
+    "B_uT": 0.0002,
+    "emf_uV": 0.0021
+   }
+  ],
+  "rectifier / reservoir loop, 5 A peak pulses, loop 5 cm^2 (tight layout)": [
+   {
+    "r_m": 0.1,
+    "f": "60 Hz",
+    "B_uT": 0.5,
+    "emf_uV": 0.0188
+   },
+   {
+    "r_m": 0.1,
+    "f": "2 kHz rectifier harmonic (amplitude taken equal: pessimistic)",
+    "B_uT": 0.5,
+    "emf_uV": 0.6283
+   },
+   {
+    "r_m": 0.1,
+    "f": "20 kHz (amplitude /100 of the pulse, EST)",
+    "B_uT": 0.005,
+    "emf_uV": 0.0628
+   },
+   {
+    "r_m": 0.15,
+    "f": "60 Hz",
+    "B_uT": 0.1481,
+    "emf_uV": 0.0056
+   },
+   {
+    "r_m": 0.15,
+    "f": "2 kHz rectifier harmonic (amplitude taken equal: pessimistic)",
+    "B_uT": 0.1481,
+    "emf_uV": 0.1862
+   },
+   {
+    "r_m": 0.15,
+    "f": "20 kHz (amplitude /100 of the pulse, EST)",
+    "B_uT": 0.0015,
+    "emf_uV": 0.0186
+   },
+   {
+    "r_m": 0.25,
+    "f": "60 Hz",
+    "B_uT": 0.032,
+    "emf_uV": 0.0012
+   },
+   {
+    "r_m": 0.25,
+    "f": "2 kHz rectifier harmonic (amplitude taken equal: pessimistic)",
+    "B_uT": 0.032,
+    "emf_uV": 0.0402
+   },
+   {
+    "r_m": 0.25,
+    "f": "20 kHz (amplitude /100 of the pulse, EST)",
+    "B_uT": 0.0003,
+    "emf_uV": 0.004
+   }
+  ],
+  "rectifier / reservoir loop, 5 A peak pulses, loop 30 cm^2 (careless layout)": [
+   {
+    "r_m": 0.1,
+    "f": "60 Hz",
+    "B_uT": 3.0,
+    "emf_uV": 0.1131
+   },
+   {
+    "r_m": 0.1,
+    "f": "2 kHz rectifier harmonic (amplitude taken equal: pessimistic)",
+    "B_uT": 3.0,
+    "emf_uV": 3.7699
+   },
+   {
+    "r_m": 0.1,
+    "f": "20 kHz (amplitude /100 of the pulse, EST)",
+    "B_uT": 0.03,
+    "emf_uV": 0.377
+   },
+   {
+    "r_m": 0.15,
+    "f": "60 Hz",
+    "B_uT": 0.8889,
+    "emf_uV": 0.0335
+   },
+   {
+    "r_m": 0.15,
+    "f": "2 kHz rectifier harmonic (amplitude taken equal: pessimistic)",
+    "B_uT": 0.8889,
+    "emf_uV": 1.117
+   },
+   {
+    "r_m": 0.15,
+    "f": "20 kHz (amplitude /100 of the pulse, EST)",
+    "B_uT": 0.0089,
+    "emf_uV": 0.1117
+   },
+   {
+    "r_m": 0.25,
+    "f": "60 Hz",
+    "B_uT": 0.192,
+    "emf_uV": 0.0072
+   },
+   {
+    "r_m": 0.25,
+    "f": "2 kHz rectifier harmonic (amplitude taken equal: pessimistic)",
+    "B_uT": 0.192,
+    "emf_uV": 0.2413
+   },
+   {
+    "r_m": 0.25,
+    "f": "20 kHz (amplitude /100 of the pulse, EST)",
+    "B_uT": 0.0019,
+    "emf_uV": 0.0241
+   }
+  ]
+ }
+}
