@@ -11,12 +11,12 @@ they are not acceptance evidence. Fabrication and mains operation are not author
 | R&S SMG signal generator | Tone 1; CW drive for gain, compression, isolation | Frequency and level range, harmonics and spurious **to be read from the owner's SMG manual / data sheet** before use; not verified here |
 | HP 8601A sweep generator | Tone 2 (CW); swept response | **To be confirmed from the HP manual** (commonly listed as 0.1–110 MHz). A sweep generator's harmonics are usually much worse than a synthesiser's: always follow it with a low-pass filter for IM work (§2.3) |
 | Kay 431C variable attenuators ×2 | Generator isolation and level setting | Step range, accuracy and frequency range **to be confirmed from the Kay data**; check each step with the VNA before relying on it (§1.3) |
-| Mini-Circuits ZSC-2-1(+) | Two-tone combiner, 50 Ω | Published: 2-way 0°, 50 Ω, **0.1–400 MHz**, isolation about 26 dB at 0.1 MHz (typ.), 1 W max as a splitter, 0.125 W internal dissipation (Mini-Circuits ZSC-2-1+ data sheet). **Not usable below 100 kHz.** |
-| Mini-Circuits ZSC-2-1-19 | Possible second combiner | **Not verified.** No Mini-Circuits data sheet or distributor listing for a "-19" variant was found in this session. Do not rely on any frequency range, impedance or isolation figure for it until it has been measured (§1.4). |
-| TinySA Ultra | Spectrum / level measurement | Its own intermodulation and spurious responses are **not known here**; they are measured as part of the residual test (§2.2). Treat its absolute level accuracy as ±1–2 dB until checked against the 34401A / SMG |
-| S4401A VNA | Gain, flatness, S11/S22, isolation, fixture and connector characterisation | Frequency range, dynamic range and port power to be taken from its manual. SOLT calibration at the fixture reference plane for every S-parameter measurement |
-| Tek 2465A | Relay timing, supply transients, bias waveform checks | 300 MHz analogue scope; use ×10 probes with short ground springs at RF |
-| HP 34401A | DC bias, supply currents, attenuator / resistor checks | — |
+| Mini-Circuits ZSC-2-1 (owner's unit; standard, not a -19 variant) | Two-tone combiner, 50 Ω | Published: 2-way 0°, 50 Ω, **0.1–400 MHz**, isolation about 26 dB at 0.1 MHz (typ.), 1 W max as a splitter, 0.125 W internal dissipation (Mini-Circuits ZSC-2-1+ data sheet). **Not usable below 100 kHz.** |
+| HP 5246L frequency counter | Tone-frequency and spacing checks, generator frequency verification | Counting range set by the mainframe and the **installed plug-in**; read both from the instrument / its manual before use. A counter, not a level meter |
+| TinySA Ultra | Spectrum / level measurement | Its own intermodulation and spurious responses are **not known here**; they are measured as part of the residual test (§2.2). Treat its absolute level accuracy as ±1–2 dB (assumption) until checked against the calibrated SMG output; all IM results are taken as level **differences** on the same analyser setting |
+| SV4401A VNA (owner's "S4401A") | Gain, flatness, S11/S22, isolation, fixture and connector characterisation | Published (WiMo listing): 50 kHz–4.4 GHz, S21 dynamic range 75 dB, S11 dynamic range 50 dB; supplied with an SMA open/short/load kit. **Its lowest frequency is 50 kHz**, so 10–50 kHz is not covered. SOLT calibration at the fixture reference plane (a thru adapter as the thru standard) for every S-parameter measurement |
+| Tek 2465A | Relay timing, supply transients, bias waveform checks | 350 MHz analogue oscilloscope (owner). Use ×10 probes with short ground springs at RF. Its probe grounds are at protective earth: never connect it to the mains primary (see `amc21-revE4M-safety.md`) |
+| HP 34401A | DC bias, supply currents, attenuator / resistor checks, bonding resistance | DC and low-frequency AC only. **Not an HF power or level meter**: no RF level in these procedures is read with it |
 | B&K Precision 1652 | Bench DC supply for module tests | Published: two 0–24 V outputs at 0–500 mA each, plus a fixed 5 V / 4 A output; series tracking for higher voltage, parallel for higher current (B&K 1651A/1652 data sheet). **So: at most 48 V / 0.5 A (series) or 24 V / 1 A (parallel).** See §6 for the consequences |
 
 ## 1. Preparation (once)
@@ -30,12 +30,12 @@ unused AMC-21 output is terminated during every RF test: isolation and stability
 1.3 **Attenuator check.** With the VNA, record S21 of each Kay 431C at 1, 7, 14, 30 and 50 MHz for the steps you will use (0, 3, 6,
 10, 20 dB) and S11 at 0 dB. Keep the table with the test record.
 
-1.4 **Combiner check (both ZSC units).** With the VNA, three ports terminated as appropriate:
+1.4 **Combiner check (ZSC-2-1).** With the VNA, three ports terminated as appropriate:
 - S21 and S31 (sum → each port): expect about −3.2 to −3.6 dB for the ZSC-2-1 per its data sheet (total loss);
 - isolation S23 (port 1 ↔ port 2, sum port terminated): about 25–26 dB typical for the ZSC-2-1;
 - all three return losses.
-Measure from the lowest frequency you intend to use up to 60 MHz. **For the ZSC-2-1-19, this measurement is the only basis for using
-it.** If its isolation or loss is not comparable with the ZSC-2-1 in the band you need, do not use it for two-tone work.
+Measure from 100 kHz (the ZSC-2-1's lower limit) to 60 MHz. The owner's unit is the standard ZSC-2-1 (0.1–400 MHz, 50 Ω); there is no second
+combiner, so a resistive combiner is used below 100 kHz (§2.3).
 
 1.5 **Low-pass filters after each generator** (needed for IIP2 and for the HP 8601A in all IM work): a 5- or 7-pole 50 Ω low-pass
 per tone, cut-off about 1.3 × the tone frequency, measured with the VNA. Harmonics of the generators otherwise land on, or mix to, the
@@ -67,13 +67,15 @@ the DUT input plane with the TinySA (DUT replaced by a through) before connectin
 
 ### 2.2 Residual intermodulation of the test system (do this first, every session)
 
-1. Replace the DUT with a through (or with a pad equal to minus the DUT gain, so the analyser sees the same tone level as in the real
-   test — for the AMC-21, about +2 dB gain, so a through is close enough).
+1. Replace the DUT with a through. **The analyser-input tone levels must be identical in the through and DUT measurements**: in the
+   through case raise both generator levels by the DUT gain (about +2.2 dB at 7 MHz, simulation) or remove the same amount of attenuation
+   ahead of the analyser, and record the tone levels read on the TinySA in both cases. Products are compared only at equal tone
+   levels.
 2. Measure the IM3 (and IM2) products exactly as for the DUT. This is the **system residual**.
 3. **Analyser check:** increase the attenuation in front of the TinySA by 10 dB. Tones drop by 10 dB. Products that drop by 10 dB
    come from before the analyser (generators, combiner); products that drop by about 30 dB (IM3) or 20 dB (IM2) are generated inside
    the analyser. Increase the analyser-input attenuation until its own products are below the noise floor, and keep that setting.
-4. **Generator check:** reduce Kay #2 by 10 dB (tone 2 drops 10 dB). A pure third-order product 2f1−f2 should drop by 10 dB, and
+4. **Generator check:** **increase** the Kay #2 attenuation by 10 dB (tone 2 falls by 10 dB). A pure third-order product 2f1−f2 should drop by 10 dB, and
    2f2−f1 by 20 dB. A different slope shows generator-to-generator coupling: increase both Kay attenuations (§2.3).
 5. Record the residual as an equivalent IIP3 of the test system: IIP3,sys = P_tone + (P_tone − P_IM3)/2, all at the DUT input plane.
 
@@ -136,7 +138,7 @@ pairs on the same DA card and adjacent cards at least (prediction about 43–45 
 
 ## 4. Compression
 
-SMG → Kay → ANT A, OUT n → 20 dB pad → TinySA (or 34401A on an RF detector if you have one; not assumed). Step the input from −10 dBm
+SMG → Kay → ANT A, OUT n → 20 dB pad → TinySA (relative levels on one analyser setting; the 34401A is not used for RF level). Step the input from −10 dBm
 in 1 dB steps at 7 and 28 MHz until the output gain has fallen 1 dB. Stop at the input level stated in the E.4 protection notes; do not
 exceed the overload / clamp limits documented in `amc21-revE4-tmc-baseline.md`. The overload LED and clamp action are part of the
 result: record where they start.
@@ -195,4 +197,4 @@ distribution is retained.** Reasons, from published data and from the E.4 simula
 **What a measurement could add (optional, cheap with owned parts):** above 100 kHz, compare one ZSC-2-1 used as a 2-way split against
 two AMC-21 outputs (E.4 or E.4-M), with two receivers or with mismatched loads (for example a 25 Ω and a 100 Ω termination) on the
 outputs. Measure output-to-output isolation and the gain change when one load is open-circuited. This would quantify the load
-sensitivity argued above. It does not cover 10–100 kHz, and the ZSC-2-1-19 should not be used for it until §1.4 has been done.
+sensitivity argued above. It does not cover 10–100 kHz (the ZSC-2-1 starts at 100 kHz).

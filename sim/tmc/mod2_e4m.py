@@ -88,6 +88,8 @@ def mod_net(P, src="50", load="50"):
     # card grounds: connector ground contacts || rear-plate bond
     for g in ("gfe", "gpa"): s += gnd(g, o, sc)
     # FE -> PA (replace the 10 nH link) and PA -> DIST
+    if P.get("FE") and P.get("_fe_open"):
+        s, nrep = re.subn(r"^LKR1 in fa (\S+)", r"LKR1 in fa2 \1\nRKOPEN fa2 fa 1G", s, flags=re.M); assert nrep == 1
     if P.get("FE"):
         s = s.replace("LLK1 feout tfe 10n", "*")
         s += link("CIN", "feout", "tfe", "gfe", "gpa", o, sc)
@@ -116,7 +118,11 @@ def mod_net(P, src="50", load="50"):
                 s += f"LT{half}{m}{k} {prev} {nxt} {TRACE_L*seg:.4g}\nCT{half}{m}{k} {nxt} 0 {TRACE_C*seg:.4g}\n"; prev = nxt
             x_prev = x
     # DA cards
+    pop = P.get("_pop", (1, 2, 3, 4)); dum = P.get("_dummy", ())
     for m in range(1, 5):
+        if m not in pop:          # absent DA-02: E.4 dummy-load footprint on BP-01 (2.2 uF film + 698 ohm, 8.2 pF C0G) or nothing
+            if m in dum: s += f"CDM{m} bp{m} dm{m} 2.2u\nRDM{m} dm{m} 0 698\nCDN{m} bp{m} 0 8.2p\n"
+            continue
         g = f"gda{m}"; s += gnd(g, o, sc)
         s += f"RLBU{m} bp{m} bpl{m} 1m\n" + link(f"CDA{m}", f"bpl{m}", f"bus{m}", "0", g, o, sc)
         s += f"LSDA{m} vm vmc{m} {o['Lsup']:.4g}\n" + _reground_block(ch(f"M{m}L1", f"vmc{m}", f"vm{m}", P), g) + f"CM{m}1 vm{m} {g} 0.1u\n"
@@ -128,7 +134,8 @@ def mod_net(P, src="50", load="50"):
                    + f"RO{i} {e} oo{i} {P['RO']}\nCO{i} oo{i} kq{i} {P.get('COUT', 0.1e-6)}\nLKQ{i} kq{i} kr{i} {RELAY_L:.4g}\nCKQ{i} kr{i} 0 {RELAY_C:.4g}\n"
                    f"RKQ{i} kr{i} p{i} 1m\nCJ{i} p{i} 0 2p\n")
             s += _reground_block(blk, g)
-            if i > 1 and jj == 2: s += f"CJX{i} p{i-1} p{i} {P['CJACK']}\n"
+            if jj == 2: s += f"CJX{i} p{i-1} p{i} {P['CJACK']}\n"
+            if jj == 1 and (m - 1) in pop and m > 1: s += f"CJY{i} p{i-1} p{i} {P['CJACK']}\n"
     return s
 def gnd(g, o, sc):
     """Card ground to chassis: connector ground contacts in parallel with the rear-plate bond, as one inductance (+ 2 mohm)."""

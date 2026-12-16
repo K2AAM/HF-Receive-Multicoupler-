@@ -1,0 +1,81 @@
+[
+ {
+  "early_V": 8.635048137583947e-06,
+  "mid_V": 9.935272141053588e-10,
+  "late_V": 9.453456810532615e-10,
+  "ratio": 0.00010947775461015156,
+  "growth": 0.9515045663892727,
+  "case": "OPT 8 out no-FE limits | in loop 1 uH | outs hiZ 1k||20p @0.5 m",
+  "seconds": 2.1
+ },
+ {
+  "early_V": 0.004615188440477702,
+  "mid_V": 0.008089854833413845,
+  "late_V": 0.002262870980447751,
+  "ratio": 0.4903095528237042,
+  "growth": 0.2797171305350655,
+  "case": "OPT 8 out no-FE limits | in short | outs series-tuned 80 MHz @0",
+  "seconds": 15.3
+ },
+ {
+  "early_V": 6.8951985297031014e-06,
+  "mid_V": 8.625146818956874e-09,
+  "late_V": 7.199944950700589e-10,
+  "ratio": 0.0001044196903060108,
+  "growth": 0.08347620164419822,
+  "case": "OPT low-tolerance corner no-FE limits | in open 1 m | outs hiZ @0.5 m",
+  "seconds": 2.2
+ },
+ {
+  "early_V": 4.297669370977079e-06,
+  "mid_V": 8.91588632014928e-09,
+  "late_V": 8.08452108854204e-10,
+  "ratio": 0.00018811407743783736,
+  "growth": 0.09067546173476425,
+  "case": "OPT low-tolerance corner + R112 330 | in open 1 m | outs hiZ @0.5 m",
+  "seconds": 2.1
+ },
+ {
+  "early_V": 8.631022754865221e-06,
+  "mid_V": 8.54706710228334e-10,
+  "late_V": 7.363061222915984e-10,
+  "ratio": 8.530925513741115e-05,
+  "growth": 0.8614722611630077,
+  "case": "OPT 60 C limits no-FE | in loop 1 uH | outs hiZ @0.5 m",
+  "seconds": 2.1
+ },
+ {
+  "error": "transient stopped at 2.5e-12 s",
+  "case": "OPT FE path open (K707 / relay transfer) limits | in open | outs short @1 m",
+  "seconds": 2.2
+ },
+ {
+  "early_V": 7.355078937909521e-05,
+  "mid_V": 1.4774831131125062e-08,
+  "late_V": 7.096593961770052e-09,
+  "ratio": 9.648562607795837e-05,
+  "growth": 0.48031641775046574,
+  "case": "REF FE path open limits | in open | outs 200 ohm @0",
+  "seconds": 1.0
+ },
+ {
+  "early_V": 6.343707619833933e-05,
+  "mid_V": 6.474260619131552e-09,
+  "late_V": 1.4020056113918818e-09,
+  "ratio": 2.2100728712786797e-05,
+  "growth": 0.21655069109342479,
+  "case": "OPT FE path open limits | outs 200 ohm @0"
+ },
+ {
+  "error": "transient stopped at 5.01e-12 s",
+  "case": "OPT FE path open limits | outs short @0.5 m"
+ },
+ {
+  "early_V": 4.201981342451228e-05,
+  "mid_V": 8.180878074471823e-09,
+  "late_V": 1.415047173843376e-09,
+  "ratio": 3.36757129201794e-05,
+  "growth": 0.17297008474664682,
+  "case": "OPT FE path open limits | outs hiZ @1 m"
+ }
+]

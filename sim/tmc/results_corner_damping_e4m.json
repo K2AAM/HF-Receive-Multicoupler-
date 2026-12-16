@@ -1,0 +1,4682 @@
+[
+ {
+  "case": "OPT | F corner damping | low corner, R112 198 | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 1.0257500885614133,
+  "f_screen_MHz": 87.0,
+  "screen_above_300": 0.9966858322078265,
+  "screen_points_above_1": 15,
+  "term_cases": 5570,
+  "min_det": 0.0033730456162909548,
+  "min_det_f_MHz": 498.0,
+  "min_det_case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+  "min_det_p05": 0.016851182190800836,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0033730456162909548,
+    "f_MHz": 498.0,
+    "case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.003701996130479111,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004563259891098816,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004572728355297807,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004682254713358824,
+    "f_MHz": 491.0,
+    "case": "in open 0 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      0.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 15.4
+ },
+ {
+  "case": "OPT | F corner damping | low corner, R112 198 | 60 C | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 1.0398020267113894,
+  "f_screen_MHz": 86.0,
+  "screen_above_300": 0.9966838361336771,
+  "screen_points_above_1": 17,
+  "term_cases": 5570,
+  "min_det": 0.0033744088486940054,
+  "min_det_f_MHz": 498.0,
+  "min_det_case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+  "min_det_p05": 0.016527894120166996,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0033744088486940054,
+    "f_MHz": 498.0,
+    "case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0036740308769682164,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004429726553916352,
+    "f_MHz": 79.0,
+    "case": "in short 0 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      0.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004495034383914672,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004504285194020748,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 14.3
+ },
+ {
+  "case": "OPT | F corner damping | low corner, R112 198 + PP stoppers 22R (-5 %) | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.98096128346344,
+  "f_screen_MHz": 85.0,
+  "screen_above_300": 0.99667443176814,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.0033565081197853095,
+  "min_det_f_MHz": 498.0,
+  "min_det_case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+  "min_det_p05": 0.017024647492264695,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0033565081197853095,
+    "f_MHz": 498.0,
+    "case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0036809250215691642,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0045394764844870344,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004548902823846719,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004682045726243752,
+    "f_MHz": 491.0,
+    "case": "in open 0 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      0.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 14.3
+ },
+ {
+  "case": "OPT | F corner damping | low corner, R112 198 + PP stoppers 22R (-5 %) | 60 C | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.9937105063204074,
+  "f_screen_MHz": 84.0,
+  "screen_above_300": 0.9966736285497363,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.0033581845696764715,
+  "min_det_f_MHz": 498.0,
+  "min_det_case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+  "min_det_p05": 0.01682281854480184,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0033581845696764715,
+    "f_MHz": 498.0,
+    "case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.003653488326858115,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004472024245491702,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004481234710063425,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004594140002728789,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 14.4
+ },
+ {
+  "case": "OPT | F corner damping | low corner, R112 330 (-10 %: 297) | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.8760105743228451,
+  "f_screen_MHz": 83.0,
+  "screen_above_300": 0.9971285704634171,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.0033397670645228784,
+  "min_det_f_MHz": 498.0,
+  "min_det_case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+  "min_det_p05": 0.017203663349225386,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0033397670645228784,
+    "f_MHz": 498.0,
+    "case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0036138552964582473,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004454583832883541,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0044638274234687966,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004593307933524794,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 14.1
+ },
+ {
+  "case": "OPT | F corner damping | low corner, R112 330 (-10 %: 297) | 60 C | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.8869905454977084,
+  "f_screen_MHz": 82.0,
+  "screen_above_300": 0.9971266068140109,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.0033414385076433804,
+  "min_det_f_MHz": 498.0,
+  "min_det_case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+  "min_det_p05": 0.017064355139520464,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0033414385076433804,
+    "f_MHz": 498.0,
+    "case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0035869182308188273,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004388423034218428,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004397455016506888,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004507002729862531,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 14.1
+ },
+ {
+  "case": "OPT | F corner damping | low corner, R112 297 + PP stoppers 20.9 | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.8736846278449705,
+  "f_screen_MHz": 300.0,
+  "screen_above_300": 0.9971223702354007,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.0033290954052032913,
+  "min_det_f_MHz": 498.0,
+  "min_det_case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+  "min_det_p05": 0.017203881184762057,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0033290954052032913,
+    "f_MHz": 498.0,
+    "case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0036013434618422237,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004441257687969043,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004450480387741513,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004580803128508216,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 13.2
+ },
+ {
+  "case": "OPT | F corner damping | low corner, R112 297 + PP stoppers 20.9 | 60 C | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.8735946154686586,
+  "f_screen_MHz": 300.0,
+  "screen_above_300": 0.9971210732198923,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.0033309567637150447,
+  "min_det_f_MHz": 498.0,
+  "min_det_case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+  "min_det_p05": 0.017060118018725406,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0033309567637150447,
+    "f_MHz": 498.0,
+    "case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0035747119189084974,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004375522804141515,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004384534803961006,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004494948501242831,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 15.2
+ },
+ {
+  "case": "OPT | F corner damping | low corner, R112 198 + PP stoppers 47R (-5 %) | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.9340111744764487,
+  "f_screen_MHz": 83.0,
+  "screen_above_300": 0.9966654340074972,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.003341491953740838,
+  "min_det_f_MHz": 498.0,
+  "min_det_case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+  "min_det_p05": 0.016993848512078493,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.003341491953740838,
+    "f_MHz": 498.0,
+    "case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0036617039254035117,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004517759372085444,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0045271473922310615,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.00466092901475366,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 15.0
+ },
+ {
+  "case": "OPT | F corner damping | low corner, R112 198 + PP stoppers 47R (-5 %) | 60 C | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.9452866473120647,
+  "f_screen_MHz": 82.0,
+  "screen_above_300": 0.9966655322080062,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.0033434377576540965,
+  "min_det_f_MHz": 498.0,
+  "min_det_case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+  "min_det_p05": 0.01684602643287175,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0033434377576540965,
+    "f_MHz": 498.0,
+    "case": "in open 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "open",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0036347420693771306,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004451007496314861,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004460181259100385,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.004573675266324766,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 14.5
+ },
+ {
+  "case": "REF | F corner damping | low corner, R112 198 | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.9834515493613804,
+  "f_screen_MHz": 88.0,
+  "screen_above_300": 0.9965145506766,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.004895390787958986,
+  "min_det_f_MHz": 452.0,
+  "min_det_case": "in short 1 m | all out short 0.5 m",
+  "min_det_p05": 0.0195058323206359,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.004895390787958986,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0051843404993463646,
+    "f_MHz": 451.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005355508625962086,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005361913094224047,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005571010447032909,
+    "f_MHz": 314.0,
+    "case": "in loop 1 uH 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "loop 1 uH",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 13.3
+ },
+ {
+  "case": "REF | F corner damping | low corner, R112 198 | 60 C | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.9939094815764373,
+  "f_screen_MHz": 87.0,
+  "screen_above_300": 0.9965176310140675,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.004860014423832244,
+  "min_det_f_MHz": 452.0,
+  "min_det_case": "in short 1 m | all out short 0.5 m",
+  "min_det_p05": 0.019414767158079518,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.004860014423832244,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005204702462513903,
+    "f_MHz": 451.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005342813132803084,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005349040134504326,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005534435975365225,
+    "f_MHz": 314.0,
+    "case": "in loop 1 uH 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "loop 1 uH",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 13.1
+ },
+ {
+  "case": "REF | F corner damping | low corner, R112 198 + PP stoppers 22R (-5 %) | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.9442516049370768,
+  "f_screen_MHz": 86.0,
+  "screen_above_300": 0.9965227420139842,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.004868997944260065,
+  "min_det_f_MHz": 452.0,
+  "min_det_case": "in short 1 m | all out short 0.5 m",
+  "min_det_p05": 0.01981414287566925,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.004868997944260065,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005164208576699468,
+    "f_MHz": 451.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005325013521540376,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0053313904158843765,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005544743913514944,
+    "f_MHz": 314.0,
+    "case": "in loop 1 uH 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "loop 1 uH",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 13.3
+ },
+ {
+  "case": "REF | F corner damping | low corner, R112 198 + PP stoppers 22R (-5 %) | 60 C | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.9540033319012637,
+  "f_screen_MHz": 85.0,
+  "screen_above_300": 0.9965253213579628,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.0048339315529854305,
+  "min_det_f_MHz": 452.0,
+  "min_det_case": "in short 1 m | all out short 0.5 m",
+  "min_det_p05": 0.01966777943730827,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0048339315529854305,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005184536500772048,
+    "f_MHz": 451.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005312545165518625,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0053187456298337075,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005508148340195817,
+    "f_MHz": 314.0,
+    "case": "in loop 1 uH 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "loop 1 uH",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 12.0
+ },
+ {
+  "case": "REF | F corner damping | low corner, R112 330 (-10 %: 297) | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.8726737251076784,
+  "f_screen_MHz": 300.0,
+  "screen_above_300": 0.9970628545286712,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.004772720987210498,
+  "min_det_f_MHz": 452.0,
+  "min_det_case": "in short 1 m | all out short 0.5 m",
+  "min_det_p05": 0.020444929616108748,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.004772720987210498,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005221221979638474,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005227467605564713,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005258242248540065,
+    "f_MHz": 451.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0058631050522944764,
+    "f_MHz": 314.0,
+    "case": "in loop 1 uH 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "loop 1 uH",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 14.1
+ },
+ {
+  "case": "REF | F corner damping | low corner, R112 330 (-10 %: 297) | 60 C | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.8725535748491043,
+  "f_screen_MHz": 300.0,
+  "screen_above_300": 0.9970644854308923,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.004738050448065791,
+  "min_det_f_MHz": 452.0,
+  "min_det_case": "in short 1 m | all out short 0.5 m",
+  "min_det_p05": 0.020380433185911567,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.004738050448065791,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005208649117538314,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005214721451494057,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.00527811707676054,
+    "f_MHz": 451.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005822172092460343,
+    "f_MHz": 314.0,
+    "case": "in loop 1 uH 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "loop 1 uH",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 12.9
+ },
+ {
+  "case": "REF | F corner damping | low corner, R112 297 + PP stoppers 20.9 | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.8736793737388165,
+  "f_screen_MHz": 300.0,
+  "screen_above_300": 0.9970623903824146,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.004758282337426571,
+  "min_det_f_MHz": 452.0,
+  "min_det_case": "in short 1 m | all out short 0.5 m",
+  "min_det_p05": 0.02039997413284409,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.004758282337426571,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005203902230339185,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0052101352502895125,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.00524035967281381,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.0058462966288736476,
+    "f_MHz": 314.0,
+    "case": "in loop 1 uH 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "loop 1 uH",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 13.4
+ },
+ {
+  "case": "REF | F corner damping | low corner, R112 297 + PP stoppers 20.9 | 60 C | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.8735609742978807,
+  "f_screen_MHz": 300.0,
+  "screen_above_300": 0.9970637709551423,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.004723769190804887,
+  "min_det_f_MHz": 452.0,
+  "min_det_case": "in short 1 m | all out short 0.5 m",
+  "min_det_p05": 0.020375429438141173,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.004723769190804887,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005191450829206128,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005197511087703602,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005264877134069849,
+    "f_MHz": 451.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005805329400428621,
+    "f_MHz": 314.0,
+    "case": "in loop 1 uH 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "loop 1 uH",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 13.8
+ },
+ {
+  "case": "REF | F corner damping | low corner, R112 198 + PP stoppers 47R (-5 %) | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.9029115048698101,
+  "f_screen_MHz": 84.0,
+  "screen_above_300": 0.9965248266448226,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.0048442441693707676,
+  "min_det_f_MHz": 452.0,
+  "min_det_case": "in short 1 m | all out short 0.5 m",
+  "min_det_p05": 0.019803459982769365,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.0048442441693707676,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005143101723410462,
+    "f_MHz": 451.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005296465509969119,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005302816662170125,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005513057114951329,
+    "f_MHz": 314.0,
+    "case": "in loop 1 uH 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "loop 1 uH",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 13.8
+ },
+ {
+  "case": "REF | F corner damping | low corner, R112 198 + PP stoppers 47R (-5 %) | 60 C | no-FE | limits",
+  "ports": 9,
+  "screen_30_300": 0.9116973434267543,
+  "f_screen_MHz": 83.0,
+  "screen_above_300": 0.9965270106466186,
+  "screen_points_above_1": 0,
+  "term_cases": 5570,
+  "min_det": 0.004809508694497418,
+  "min_det_f_MHz": 452.0,
+  "min_det_case": "in short 1 m | all out short 0.5 m",
+  "min_det_p05": 0.019696874530137562,
+  "kicks": [],
+  "kick_worst_ratio": 0.0,
+  "worst_cases": [
+   {
+    "det": 0.004809508694497418,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out short 0.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ],
+     [
+      "short",
+      0.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005163458955798602,
+    "f_MHz": 451.0,
+    "case": "in short 1 m | all out open 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ],
+     [
+      "open",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005284250328074251,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out 1 uH 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ],
+     [
+      "1 uH",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005290426080813446,
+    "f_MHz": 452.0,
+    "case": "in short 1 m | all out series-tuned 80 MHz 1.5 m",
+    "spec": [
+     [
+      "short",
+      1.0
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ],
+     [
+      "series-tuned 80 MHz",
+      1.5
+     ]
+    ]
+   },
+   {
+    "det": 0.005476698101022792,
+    "f_MHz": 314.0,
+    "case": "in loop 1 uH 1 m | all out hiZ 1k||20p 0.5 m",
+    "spec": [
+     [
+      "loop 1 uH",
+      1.0
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ],
+     [
+      "hiZ 1k||20p",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "kick_errors": 0,
+  "seconds": 13.3
+ }
+]

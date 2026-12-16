@@ -74,9 +74,9 @@ def noise(P, F=(1e6, 7e6, 30e6)):
         d = run(net(P) + tl + "VS src 0 DC 0 AC 1\nRS src in 50\n.options temp=16.85\n", f"noise v(p1) VS lin 3 {f0*0.99:g} {f0*1.01:g}\nsetplot noise1", "inoise_spectrum")
         out.append(float(10*np.log10(d[1, 1]**2/(4*1.380649e-23*290.0*50))))
     return out
-def twotone(P, f1, pin=0.0, df=0.5e6, dt=0.25e-9):
+def twotone(P, f1, pin=0.0, df=0.5e6, dt=0.25e-9, opts=".options reltol=1e-4 abstol=1e-11 vntol=1e-7 method=gear maxord=2 cshunt=1e-14"):
     vpk = np.sqrt(2*50*1e-3*10**(pin/10))*2; T = 1/df
-    d = run(net(P) + terms(P) + f"VA src y SIN(0 {vpk} {f1})\nVB y 0 SIN(0 {vpk} {f1 + df})\nRS src in 50\n", f"tran {dt} {8*T} {4*T} {dt}\nlinearize v(p1)", "v(p1)", opts=".options reltol=1e-4 abstol=1e-11 vntol=1e-7 method=gear maxord=2 cshunt=1e-14")
+    d = run(net(P) + terms(P) + f"VA src y SIN(0 {vpk} {f1})\nVB y 0 SIN(0 {vpk} {f1 + df})\nRS src in 50\n", f"tran {dt} {8*T} {4*T} {dt}\nlinearize v(p1)", "v(p1)", opts=opts)
     v = d[:, 1] - d[:, 1].mean(); n = len(v); w = np.hanning(n); sp = np.abs(np.fft.rfft(v*w))/np.sum(w)*2; fr = np.fft.rfftfreq(n, dt)
     Pw = lambda f: 10*np.log10(max(sp[int(np.argmin(abs(fr - f)))], 1e-12)**2/2/50*1e3)
     fund = Pw(f1); im3 = max(Pw(2*f1 - df), Pw(2*(f1 + df) - f1)); im2 = Pw(2*f1 + df)

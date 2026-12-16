@@ -39,8 +39,26 @@ ICT equipment, or IEC 61010-1 if the unit is treated as laboratory equipment). N
 - **Inrush:** a toroidal transformer can draw a large inrush, many times its rated current, for a few half-cycles. A fast fuse at 0.5 A
   would blow at switch-on. The revision-1 panel note "T 0.5 A" is therefore **withdrawn**.
 - **Fuse:** a time-lag (T) 5 × 20 mm fuse in the inlet drawer, ceramic high-breaking-capacity type, rated at least 250 V. Starting value
-  **T 1 A**, to be confirmed against the transformer maker's recommended primary fuse and against a measured inrush. Measure the inrush
-  with the 2465A across a 0.1 Ω shunt, behind an isolation transformer, at the worst switch-on phase over 20 or more switch-ons.
+  **T 1 A**, to be confirmed against the transformer maker's recommended primary fuse and against a measured inrush. How the inrush is measured is
+  set out in section 3.1. (The revision-1 suggestion of a 0.1 Ω shunt read by the 2465A behind an isolation transformer is **withdrawn**:
+  it puts the oscilloscope's earthed probe ground on a primary conductor.)
+### 3.1 Primary inrush measurement — safe method (procedure for the qualified reviewer; not authorised by this document)
+
+- **Never connect an oscilloscope probe or its ground clip to any primary conductor**, with or without an isolation transformer. The
+  2465A's probe grounds are bonded to protective earth; an isolation transformer on the unit under test does not make a primary node a
+  safe reference (a second fault, the transformer's own capacitance or a mis-wired connection can put mains on the probe ground), and an
+  isolation transformer on the **oscilloscope** (defeating its earth) is never acceptable.
+- **Measure current without touching the circuit:** a clamp-on AC/DC current probe rated for the circuit (CAT II 300 V or better, with a
+  voltage output and at least 10–20 kHz bandwidth, e.g. a Hall-effect clamp) around the **line** conductor only, inside an inline
+  measurement adapter (an IEC extension lead with the line conductor separated in an insulated, enclosed loop). The clamp output goes to
+  the 2465A as an ordinary earthed low-voltage signal. Alternatively a purpose-made isolated (differential) probe rated CAT II 300 V
+  across a shunt in a commercial enclosed adapter.
+- Supply through an RCD/GFCI-protected outlet; unit under test closed (covers fitted), no hands inside.
+- Record the peak current over 20 or more switch-ons (random phase), and the I²t from the waveform, and compare with the fuse's
+  published melting I²t and time-current curve.
+- If a suitable clamp probe or rated isolated probe is not available, **do not improvise**: rely on the transformer maker's inrush data
+  and fuse recommendation, and leave the measurement to the reviewer.
+
 - **POWER switch** (front panel, as on the AMC-21B):
   - a double-pole mains toggle, recognised for 125 VAC (or more) at ≥ 3 A, with an inductive / motor or "T" rating covering toroid
     inrush;
