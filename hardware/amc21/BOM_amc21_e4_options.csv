@@ -57,7 +57,7 @@ D501,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs 
 D502,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
 L113,0R link,not fitted,not fitted,OPTION absorber inductor (series-resonant R-L-C); 0 ohm link for the plain R-C
 LK8,LK8 PREREG BYPASS,not fitted,not fitted,"NOT RECOMMENDED (leave open, keep Q601 in both assemblies). Bypassing Q601 with 24 VAC lets U601 see the full no-load raw voltage when its output is shorted: 38.3 V at +10 % mains and 8 % transformer "
-Q603,2N3906,not fitted,not fitted,OPTION current-limit sense for Q601 (with R609 = 0.56 ohm)
+Q603,2N3906,not fitted,not fitted,OPTION current-limit sense for Q601: DECIDED NOT FITTED (docs section 35)
 R104,330,330,270,OPT value
 R111,open,not fitted,not fitted,OPTION: second termination position (parallel with R101): not fitted
 R113,47,not fitted,not fitted,OPTION Q1 base absorber R (with C113): not fitted. Simulated 47R + 22p + 47 ohm stopper: stable in all model cases

@@ -37,11 +37,11 @@ The machine-readable versions are `hardware/amc21/BOM_amc21_e4_REF.csv`, `BOM_am
 | R113 / L113 / C113 (Q1 RLC absorber), R114 / C114 (Q1 snubber), R111, C102, C120, C121, C114 | not fitted | Experiment positions (section 7) |
 | Q601 (TIP127 pre-regulator) + D608 (33 V) + **D610 (1N4148 in series)** | fitted | Both assemblies |
 | **LK8** | **open — never fit** | Bypassing Q601 can exceed U601's limits |
-| R609 / Q603 (Q601 current limit option) | **undecided — depends on the TIP127 SOA check (readiness item 1)**. Until it is closed: R609 = 0 Ω link, Q603 not fitted, and the regulated-output short test stays deferred | If the SOA graph shows the short-circuit point outside the curve: R609 = 0.56 Ω 1 W, Q603 = 2N3906 (design record section 29) |
+| R609 / Q603 (Q601 current limit option) | **R609 = 0 Ω link, Q603 not fitted** (decided from the TIP127 SOA graph, design record section 35.1) | A current limit would stop F602 clearing a U601 short |
 | F601 | RXEF250 (2.5 A hold) | |
 | F602 | T 1 A, 5 × 20 mm | |
 | Crowbar Q602 (2N6505) + D609 (30 V) + R607 / R608 / C614 | fitted | Fires above about 29.3–33.8 V on VREG |
-| D611 (15 V 5 W) and R605 **56 Ω 5 W** | fitted | Limits the logic / relay rail if U602 fails short |
+| D611 **1N5351B (14 V 5 W)** and R605 **56 Ω 5 W** | fitted | Limits the logic / relay rail to ≤ 15.0 V if U602 fails short (relay coils ≤ 125 %, section 35.2) |
 | C604, C605, C606 | 50 V parts | |
 | JP702 (power-off bypass) | **2–3 OFF** (default); 1–2 ON only with a receiver on OUT 1 that may see the bare antenna | |
 | JP801 (overload recovery) | **2–3 LATCH** (default) for first tests; 1–2 AUTO later | |

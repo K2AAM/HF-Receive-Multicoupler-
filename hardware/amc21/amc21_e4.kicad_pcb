@@ -101501,7 +101501,7 @@
 				)
 			)
 		)
-		(property "MPN" "0 ohm link, or Vishay PR01000105608JR500 (0.56 ohm 1 W) with Q603"
+		(property "MPN" "0 ohm link (Vishay PR01 0 ohm or wire link)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -103951,7 +103951,7 @@
 				)
 			)
 		)
-		(property "Value" "15V 5W"
+		(property "Value" "14V 5W"
 			(at 7.62 3.72 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -103987,7 +103987,7 @@
 				)
 			)
 		)
-		(property "MPN" "onsemi 1N5352BG (15 V 5 W; candidate)"
+		(property "MPN" "onsemi 1N5351BG (14 V 5 W; candidate)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

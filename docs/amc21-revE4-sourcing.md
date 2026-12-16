@@ -27,11 +27,13 @@ no distributor was contacted.
 | Fair-Rite 2873000202 (T1 cores A/B/C/F) | In production. DigiKey about 6 900, Newark about 2 200 in snapshots; about $0.26–0.61 | Buy 10+ (AL varies by lot) |
 | Fair-Rite 2843000202 (candidate D) | Mouser about 56 900 in stock in a snapshot, about $1.15 | |
 | Fair-Rite 2873000302 | Not checked in detail | Only needed for the short-core variant |
-| KEMET **EC2-12NU** relays (7 per board) | DigiKey and element14 list manufacturer lead times of 16–99 weeks; RS shows it unavailable | **Lead-time risk.** Order early; if unobtainable, a footprint-compatible substitute would need a schematic and footprint review (not done) |
+| KEMET **EC2-12NU** relays (7 per board) | **DigiKey 399-11029-5-ND, Active.** A cached DigiKey US page (retrieved 2026-09-27) showed 20,732 in stock, $2.80 each (1 off), factory lead time 29 weeks; other DigiKey regional pages showed 16–99 weeks and one backorder; RS showed it unavailable. Owner reports substantial DigiKey US stock (2026-12-16) | Confirm at order; buy the seven (plus spares) together from DigiKey |
 | 1N4148W-7-F, Diodes Incorporated, SOD-123 (D201 … D502, OPT only, 8 per board) | Active; DigiKey sells it as a franchised distributor. Snapshots from different DigiKey regional sites disagreed (hundreds of thousands in stock on one, backorder on another); a few cents each | Any 1N4148W in SOD-123 from a franchised source is equivalent |
 | 1N456A (D101, TMC CR1) | Microchip lists it in production; onsemi 1N456A listed active at Future Electronics | Genuine source available |
 | TLV1702 (U801/U802) | Not checked in this session | TI, normally stocked |
-| TIP127, LM337, L7912, 2N6505, 1N5352B, 1N4751A, 1N4752A, RXEF250, 1N5404 | Not checked in this session | Common parts; check at order time |
+| 1N5351BG (D611, 14 V 5 W; replaces 1N5352B) | onsemi; not checked in this session | Common part |
+| Sensata-Airpax 67L090 (optional bracket thermostat) | Active at DigiKey; AC rating to confirm from the Sensata data sheet | Optional |
+| TIP127, LM337, L7912, 2N6505, 1N4751A, 1N4752A, RXEF250, 1N5404 | Not checked in this session | Common parts; check at order time |
 | Hammond 186E28 transformer | Not checked in this session | Any 28 VAC (REF) / 24 VAC (OPT), ≥ 2 A, floating secondary will do |
 
 ## 3. Incoming inspection (every 2N3866 and 2N5160, before fitting)

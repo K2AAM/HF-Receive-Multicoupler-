@@ -47,8 +47,8 @@ connect only to J601 pins 1 and 2. Scope and meter grounds go to a board **GND**
 | 2.3 | 40 V | **150 mA** | PRE stops at −30.4 to −34.4 V; record it | PRE beyond −34.4 V |
 | 2.4 | 34 V | 150 mA | Set RV601 for **−27.00 V (REF)** or **−24.00 V (OPT)** at TP VREG. **Never past −28.0 V** (crowbar) | |
 | 2.5 | 34 V | **1 A** | Connect the 47 Ω 50 W load from VM to GND: VM moves less than 50 mV; ripple on VM < 2 mV p-p (scope, ×10, ground spring) | |
-| 2.6 | – | – | **Output-short test: DEFERRED.** Not to be done until the TIP127 safe-operating-area check (design record section 29) is complete and the owner approves the test | |
-| 2.7 | 34 V | 150 mA | VLOG −12.0 V (±0.5 V); D611 cold | VLOG beyond −12.6 V |
+| 2.6 | 34 V | **1.0 A** | **Brief output short** (SOA check done, design record section 35.1; do it only with the owner's go-ahead at the bench): with the 47 Ω load removed, short TP3 (VREG) to TP27 (GND) with a 1 A-rated lead for **≤ 5 s**. Expect the bench supply to show 0.3–1.0 A and VREG ≈ 0 V; remove the short and VREG returns to the set value within 1 s. Q601 and U601 cases warm, not hot. A sustained short is **not** part of commissioning | Crowbar fires (VREG stays near 0 after the short is removed, supply in limit); VREG does not recover; any part too hot to touch after 5 s |
+| 2.7 | 34 V | 150 mA | VLOG −12.0 V (±0.5 V); D611 (1N5351B, 14 V) cold | VLOG beyond −12.6 V, or D611 warm (it must not conduct in normal use) |
 
 ## 3. Logic, relays and protection (LK2–LK7 still open)
 
