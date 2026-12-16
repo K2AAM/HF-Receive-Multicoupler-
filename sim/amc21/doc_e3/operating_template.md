@@ -134,8 +134,8 @@ until RESET. It is not a substitute for correct sequencing.
 | 2-3 OFF (default) | open circuit | grounded | dead |
 | 1-2 ON | connected straight to OUT 1, unprotected | the antenna | dead |
 
-During the few milliseconds of switching on or off, no relay state shorts or interconnects the antennas (design
-document, section 5).
+During the few milliseconds of switching on or off, no relay state shorts or interconnects the antennas (E.2 design
+document, section 5; the relay circuit is unchanged in E.3).
 
 ## What can go wrong that the unit cannot tell you
 
