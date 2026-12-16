@@ -112,6 +112,28 @@ def use_nexperia():
     sv = lambda part, obj: json.dump(obj, open(os.path.join(HERE, f"results_e4_nx_{part}.json"), "w"), indent=1, default=float)
     reve3.save = sv; reve3.reve2.save = sv
     reve3.load = lambda part: json.load(open(os.path.join(HERE, f"results_e4_nx_{part}.json")))
+# ---------- E.4 candidate 4: the E.3 driver (dual PXT2222A followers) feeding 2N3866 port followers at increased supply and standing current ----------
+def _c4(a):
+    name, k, t = a; k2 = dict(k, **tm(t)); k2['XLIB'] = k2.get('XLIB', '') + "\n" + TMCLIB
+    r = perf(P_(dict(), **k2)); r.update(case=name, model=t); return r
+def c4case(vcc, iport, idrv=0.040, q='Q3866T'):
+    """Port follower Vce set to half the supply by the base divider (total 8 kohm as in E.3); the driver's own divider is left as E.3 (it scales with VCC)."""
+    rbb = 8e3*(vcc/2 + 0.75)/vcc; return dict(VCC=vcc, IPORT=iport, IDRV=idrv, QP=q, RBB=rbb, RBA=8e3 - rbb)
+def part_c4(ex):
+    """Candidate 4. Port current sinks are E.3's 2N4401 sinks; at the higher supplies they would be replaced by a resistor + choke load (their dissipation is reported, not designed here)."""
+    global TMCLIB
+    cands = [("E.3 as built (control)", {}), ("2N3866 ports, 12 V, 45 mA", c4case(12, 0.045)), ("2N3866 ports, 18 V, 62 mA", c4case(18, 0.062)), ("2N3866 ports, 24 V, 62 mA", c4case(24, 0.062))]
+    R = list(ex.map(_c4, [(n, k, t) for n, k in cands for t in ("PH", "NX")])); save("c4", R)
+    for r in R:
+        try: print(f"{r['case'][:42]:42s} {r['model']:3s} I {r['i_total_mA']:.0f} mA gain 7/30 {r['gain']['7']:+.2f} {r['gain']['30']:+.2f} flat {r['flat_0p1_30']:.2f} S11 {-r['s11_worst']:.1f} S22 {-r['s22_worst']:.1f} iso {r['iso_adj_min']:.0f} NF {r['nf']['1']:.1f}/{r['nf']['7']:.1f}/{r['nf']['30']:.1f} IIP3 {r['tt_7']['iip3']:.1f}/{r['tt_28']['iip3']:.1f} IIP2 {r['tt_7']['iip2']:.0f}/{r['tt_28']['iip2']:.0f}", flush=True)
+        except Exception as e: print(r.get('case'), r.get('model'), "ERR", str(e)[:60], {k: v for k, v in r.items() if 'error' in k})
+import sys as _s
+_s.path.insert(0, os.path.join(HERE, "..", "tmc"))
+def _tmclib():
+    import tmc
+    return tmc.LIB + tmc.scaled("Q2N3866", "Q3866T", **tmc.TYP3866)
+TMCLIB = _tmclib()
+
 if __name__ == "__main__":
     parts = sys.argv[1:]
     if any(p.startswith("nx:") for p in parts): use_nexperia()

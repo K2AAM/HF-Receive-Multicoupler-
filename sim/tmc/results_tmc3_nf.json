@@ -1,0 +1,1183 @@
+[
+ {
+  "case": "TMC 27 V nominal, 2N3866 typical (ngspice convention: load noise included)",
+  "r": {
+   "1": {
+    "nf": 9.395456251086822,
+    "total": 3.1807569632399995e-13,
+    "share": {
+     "measured output follower 2N3866": 0.2509925041198949,
+     "Q1 2N5160 input follower": 0.2383215599987992,
+     "input termination R1 510 + Q1 bias divider": 0.1250515043131328,
+     "stopper and bias divider of the measured output follower": 0.12450803797772433,
+     "source (50 ohm)": 0.11493554907370504,
+     "load on the measured output": 0.06414549428343266,
+     "output resistor and emitter load of the measured follower": 0.06220502225701181,
+     "driver stage (push-pull or class-A) and its bias": 0.01761383712041586,
+     "other output followers (via the bus)": 0.0022228649202483807,
+     "other (chokes, bleeders, coupling)": 3.0152069859591125e-06,
+     "loads on the other outputs": 3.6548313502793526e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.22744085544844386,
+     "q.xq1.q1_ib": 0.2061647402095526,
+     "ri1_thermal": 0.11674901524831788,
+     "rs_thermal": 0.11493554907370504,
+     "rp1_thermal": 0.10143471997211367,
+     "rl1_thermal": 0.06414549428343266,
+     "ro1_thermal": 0.062204241980487025,
+     "q.xq1.q1_rb": 0.026589931214228212,
+     "rp3_thermal": 0.017290905605564556,
+     "q.xqo1.q1_rb": 0.015940554526237244
+    }
+   },
+   "7": {
+    "nf": 9.419924250044573,
+    "total": 3.2068300500544e-13,
+    "share": {
+     "measured output follower 2N3866": 0.24957883774440212,
+     "Q1 2N5160 input follower": 0.24407618681495835,
+     "input termination R1 510 + Q1 bias divider": 0.12452529094049054,
+     "stopper and bias divider of the measured output follower": 0.12356568203442118,
+     "source (50 ohm)": 0.11428982691296118,
+     "load on the measured output": 0.06361852619914769,
+     "output resistor and emitter load of the measured follower": 0.06169393234016669,
+     "driver stage (push-pull or class-A) and its bias": 0.016733126253464948,
+     "other output followers (via the bus)": 0.0019166550557962797,
+     "other (chokes, bleeders, coupling)": 1.2578909635967788e-06,
+     "loads on the other outputs": 4.796241636999718e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.22516694888391445,
+     "q.xq1.q1_ib": 0.20486896204968985,
+     "ri1_thermal": 0.11588802071933797,
+     "rs_thermal": 0.11428982691296118,
+     "rp1_thermal": 0.10105590836686296,
+     "rl1_thermal": 0.06361852619914769,
+     "ro1_thermal": 0.061693929584308284,
+     "q.xq1.q1_rb": 0.026444922868800735,
+     "rp3_thermal": 0.017183088639013237,
+     "q.xqo1.q1_rb": 0.015820646041925537,
+     "q.xq1.q1_ic": 0.012539892230376796
+    }
+   },
+   "30": {
+    "nf": 10.01823341342137,
+    "total": 3.9111277717800994e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.33217548109689976,
+     "measured output follower 2N3866": 0.22658987156204502,
+     "input termination R1 510 + Q1 bias divider": 0.11213660579928195,
+     "stopper and bias divider of the measured output follower": 0.1012703110805993,
+     "source (50 ohm)": 0.09958104023605853,
+     "load on the measured output": 0.052833952138068435,
+     "output resistor and emitter load of the measured follower": 0.050292117885706304,
+     "driver stage (push-pull or class-A) and its bias": 0.023325928853928223,
+     "other output followers (via the bus)": 0.0017660849370544425,
+     "other (chokes, bleeders, coupling)": 2.6268050525374486e-05,
+     "loads on the other outputs": 2.311374508164967e-06
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.18308072517830276,
+     "q.xqo1.q1_ib": 0.18293420317177692,
+     "q.xq1.q1_ic": 0.12569032798403276,
+     "rs_thermal": 0.09958104023605853,
+     "ri1_thermal": 0.09503442888211479,
+     "rp1_thermal": 0.09100273259620614,
+     "rl1_thermal": 0.052833952138068435,
+     "ro1_thermal": 0.050291053123681755,
+     "q.xqo1.q1_ic": 0.03053509244167303,
+     "q.xq1.q1_rb": 0.023201323930053898,
+     "rp3_thermal": 0.015473152733453205,
+     "q.xqo1.q1_rb": 0.01294254626968144
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 590.032901,
+   "iq1_mA": 18.999983536623684,
+   "vce_q1": 20.88339847,
+   "iqpp_mA": 38.999046666666715,
+   "vce_q3": 13.2555534,
+   "vce_q2": 13.1594609
+  }
+ },
+ {
+  "case": "same, measured-output load noiseless (IEEE definition: DUT-added noise only)",
+  "r": {
+   "1": {
+    "nf": 9.107538322196874,
+    "total": 2.9767248547969e-13,
+    "share": {
+     "measured output follower 2N3866": 0.2681961532030378,
+     "Q1 2N5160 input follower": 0.25465671112828486,
+     "input termination R1 510 + Q1 bias divider": 0.13362284474047326,
+     "stopper and bias divider of the measured output follower": 0.13304212787379632,
+     "source (50 ohm)": 0.12281351682567362,
+     "output resistor and emitter load of the measured follower": 0.06646870884745888,
+     "driver stage (push-pull or class-A) and its bias": 0.018821133226288898,
+     "other output followers (via the bus)": 0.0023752255980354527,
+     "other (chokes, bleeders, coupling)": 3.2218767551674513e-06,
+     "loads on the other outputs": 3.905342560678849e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.24303021608702205,
+     "q.xq1.q1_ib": 0.22029578311188658,
+     "ri1_thermal": 0.12475128247210371,
+     "rs_thermal": 0.12281351682567362,
+     "rp1_thermal": 0.10838730739445969,
+     "ro1_thermal": 0.06646787508884479,
+     "q.xq1.q1_rb": 0.028412471083928772,
+     "rp3_thermal": 0.01847606718403858,
+     "q.xqo1.q1_rb": 0.017033159690768747
+    }
+   },
+   "7": {
+    "nf": 9.13445103967831,
+    "total": 3.002815324202499e-13,
+    "share": {
+     "measured output follower 2N3866": 0.266535510953862,
+     "Q1 2N5160 input follower": 0.2606590035931616,
+     "input termination R1 510 + Q1 bias divider": 0.13298568238983802,
+     "stopper and bias divider of the measured output follower": 0.13196087655130367,
+     "source (50 ohm)": 0.12205480916724001,
+     "output resistor and emitter load of the measured follower": 0.06588548904085977,
+     "driver stage (push-pull or class-A) and its bias": 0.017869994091367216,
+     "other output followers (via the bus)": 0.0020468748041135654,
+     "other (chokes, bleeders, coupling)": 1.3433535220236567e-06,
+     "loads on the other outputs": 5.122103808677507e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.24046505029468335,
+     "q.xq1.q1_ib": 0.2187879948957179,
+     "ri1_thermal": 0.1237615860984724,
+     "rs_thermal": 0.12205480916724001,
+     "rp1_thermal": 0.10792176297837021,
+     "ro1_thermal": 0.06588548609776516,
+     "q.xq1.q1_rb": 0.02824162133565897,
+     "rp3_thermal": 0.018350527438769672,
+     "q.xqo1.q1_rb": 0.01689551892505917,
+     "q.xq1.q1_ic": 0.013391866927246358
+    }
+   },
+   "30": {
+    "nf": 9.78249454590146,
+    "total": 3.7044873602499993e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.350704597662556,
+     "measured output follower 2N3866": 0.23922930578189175,
+     "input termination R1 510 + Q1 bias divider": 0.11839170997876779,
+     "stopper and bias divider of the measured output follower": 0.10691928129494607,
+     "source (50 ohm)": 0.10513578105007117,
+     "output resistor and emitter load of the measured follower": 0.05309746797223523,
+     "driver stage (push-pull or class-A) and its bias": 0.024627075023144006,
+     "other output followers (via the bus)": 0.0018645991126205355,
+     "other (chokes, bleeders, coupling)": 2.773331150288543e-05,
+     "loads on the other outputs": 2.4403055404833385e-06
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.19329317098120072,
+     "q.xqo1.q1_ib": 0.19313847581472524,
+     "q.xq1.q1_ic": 0.13270147381183794,
+     "rs_thermal": 0.10513578105007117,
+     "ri1_thermal": 0.10033555467470029,
+     "rp1_thermal": 0.09607896590066387,
+     "ro1_thermal": 0.05309634381660462,
+     "q.xqo1.q1_ic": 0.03223837374746514,
+     "q.xq1.q1_rb": 0.024495519498486325,
+     "rp3_thermal": 0.016336262345546224,
+     "q.xqo1.q1_rb": 0.013664495847944774
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 590.032901,
+   "iq1_mA": 18.999983536623684,
+   "vce_q1": 20.88339847,
+   "iqpp_mA": 38.999046666666715,
+   "vce_q3": 13.2555534,
+   "vce_q2": 13.1594609
+  }
+ },
+ {
+  "case": "T1 1:2, load noiseless",
+  "r": {
+   "1": {
+    "nf": 8.565202004229693,
+    "total": 2.3170119196225004e-13,
+    "share": {
+     "measured output follower 2N3866": 0.3445165534668699,
+     "stopper and bias divider of the measured output follower": 0.1709230754785834,
+     "Q1 2N5160 input follower": 0.16578621688859685,
+     "source (50 ohm)": 0.1391489070739993,
+     "output resistor and emitter load of the measured follower": 0.08539418252784714,
+     "input termination R1 510 + Q1 bias divider": 0.06735013525228503,
+     "driver stage (push-pull or class-A) and its bias": 0.023836776271551983,
+     "other output followers (via the bus)": 0.003041169097597034,
+     "other (chokes, bleeders, coupling)": 2.702410368835434e-06,
+     "loads on the other outputs": 5.009620432166183e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.3121860821153869,
+     "ri1_thermal": 0.16027317985718567,
+     "rs_thermal": 0.1391489070739993,
+     "q.xq1.q1_ib": 0.12425477256888956,
+     "ro1_thermal": 0.08539311147688695,
+     "rp1_thermal": 0.054579464688556165,
+     "q.xq1.q1_rb": 0.036582072006367025,
+     "q.xqo1.q1_rb": 0.021882987872266457
+    }
+   },
+   "7": {
+    "nf": 8.57189592514635,
+    "total": 2.3259602398041e-13,
+    "share": {
+     "measured output follower 2N3866": 0.34411688067884283,
+     "stopper and bias divider of the measured output follower": 0.17035961130009836,
+     "Q1 2N5160 input follower": 0.16922734538693218,
+     "source (50 ohm)": 0.1389345975792421,
+     "output resistor and emitter load of the measured follower": 0.08505770111659527,
+     "input termination R1 510 + Q1 bias divider": 0.06727316120399841,
+     "driver stage (push-pull or class-A) and its bias": 0.022381555376639092,
+     "other output followers (via the bus)": 0.0026473866137866997,
+     "other (chokes, bleeders, coupling)": 9.400948857967175e-07,
+     "loads on the other outputs": 6.617768498580548e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.3104593945205268,
+     "ri1_thermal": 0.15977359030358992,
+     "rs_thermal": 0.1389345975792421,
+     "q.xq1.q1_ib": 0.12348366506225851,
+     "ro1_thermal": 0.08505769731677047,
+     "rp1_thermal": 0.05459870538590802,
+     "q.xq1.q1_rb": 0.03649387928357071,
+     "q.xqo1.q1_rb": 0.021811948198819577,
+     "q.xqo1.q1_ic": 0.011466811468801096
+    }
+   },
+   "30": {
+    "nf": 8.908545124100673,
+    "total": 2.7054364307161e-13,
+    "share": {
+     "measured output follower 2N3866": 0.3282460936579622,
+     "Q1 2N5160 input follower": 0.23143549292827734,
+     "stopper and bias divider of the measured output follower": 0.14631243188469065,
+     "source (50 ohm)": 0.12857172999608413,
+     "output resistor and emitter load of the measured follower": 0.07268484032622412,
+     "input termination R1 510 + Q1 bias divider": 0.06434134746227956,
+     "driver stage (push-pull or class-A) and its bias": 0.025778952772281954,
+     "other output followers (via the bus)": 0.0026083354237616575,
+     "other (chokes, bleeders, coupling)": 1.741390374352459e-05,
+     "loads on the other outputs": 3.37932472212845e-06
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.265032314758403,
+     "ri1_thermal": 0.137274999658446,
+     "rs_thermal": 0.12857172999608413,
+     "q.xq1.q1_ib": 0.1168553636013247,
+     "q.xq1.q1_ic": 0.0808310137916332,
+     "ro1_thermal": 0.07268329776041031,
+     "rp1_thermal": 0.05222046021266333,
+     "q.xqo1.q1_ic": 0.04425339164325148,
+     "q.xq1.q1_rb": 0.03346592936857106,
+     "q.xqo1.q1_rb": 0.018702836656800653
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 590.032901,
+   "iq1_mA": 18.999983536623684,
+   "vce_q1": 20.88339847,
+   "iqpp_mA": 38.999046666666715,
+   "vce_q3": 13.2555534,
+   "vce_q2": 13.1594609
+  }
+ },
+ {
+  "case": "T1 1:2.5, load noiseless",
+  "r": {
+   "1": {
+    "nf": 8.67864848845975,
+    "total": 2.6514157656100005e-13,
+    "share": {
+     "measured output follower 2N3866": 0.3010847857822623,
+     "Q1 2N5160 input follower": 0.21326158219399827,
+     "stopper and bias divider of the measured output follower": 0.1493656465684626,
+     "source (50 ohm)": 0.13556112089022285,
+     "input termination R1 510 + Q1 bias divider": 0.10245037438698765,
+     "output resistor and emitter load of the measured follower": 0.07462392739388649,
+     "driver stage (push-pull or class-A) and its bias": 0.020986954423117966,
+     "other output followers (via the bus)": 0.00266243820888049,
+     "other (chokes, bleeders, coupling)": 2.9990954867587303e-06,
+     "loads on the other outputs": 4.381376046347361e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.2728313854781552,
+     "q.xq1.q1_ib": 0.17581471028511178,
+     "ri1_thermal": 0.14005821360674622,
+     "rs_thermal": 0.13556112089022285,
+     "rp1_thermal": 0.083081567024974,
+     "ro1_thermal": 0.07462299138022209,
+     "q.xq1.q1_rb": 0.031930965547616444,
+     "q.xqo1.q1_rb": 0.019123023793454343,
+     "rp3_thermal": 0.014180756598100237
+    }
+   },
+   "7": {
+    "nf": 8.695822852150451,
+    "total": 2.6689860085728996e-13,
+    "share": {
+     "measured output follower 2N3866": 0.2998800241204932,
+     "Q1 2N5160 input follower": 0.2182262154809611,
+     "stopper and bias divider of the measured output follower": 0.14846542870204854,
+     "source (50 ohm)": 0.13502609714136185,
+     "input termination R1 510 + Q1 bias divider": 0.1021624811747279,
+     "output resistor and emitter load of the measured follower": 0.07412605119490538,
+     "driver stage (push-pull or class-A) and its bias": 0.019807475394549655,
+     "other output followers (via the bus)": 0.0023046319386708135,
+     "other (chokes, bleeders, coupling)": 1.1606233937205085e-06,
+     "loads on the other outputs": 5.764584083510962e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.27054859347640414,
+     "q.xq1.q1_ib": 0.17479970549173343,
+     "ri1_thermal": 0.13924032842611636,
+     "rs_thermal": 0.13502609714136185,
+     "rp1_thermal": 0.08291041889815733,
+     "ro1_thermal": 0.07412604788358756,
+     "q.xq1.q1_rb": 0.03179154844247787,
+     "q.xqo1.q1_rb": 0.01900869385722382,
+     "rp3_thermal": 0.014095385443489655,
+     "q.xq1.q1_ic": 0.011367882340568774
+    }
+   },
+   "30": {
+    "nf": 9.194354281752657,
+    "total": 3.2145656841796005e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.29803937925135643,
+     "measured output follower 2N3866": 0.27590770708235024,
+     "stopper and bias divider of the measured output follower": 0.12317873738799796,
+     "source (50 ohm)": 0.12038283642403219,
+     "input termination R1 510 + Q1 bias divider": 0.09413639403051567,
+     "output resistor and emitter load of the measured follower": 0.061181944158943236,
+     "driver stage (push-pull or class-A) and its bias": 0.024991482189059736,
+     "other output followers (via the bus)": 0.002155532374384869,
+     "other (chokes, bleeders, coupling)": 2.3214361319067637e-05,
+     "loads on the other outputs": 2.8173562817730455e-06
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.2227583586063356,
+     "q.xq1.q1_ib": 0.1596646950884716,
+     "rs_thermal": 0.12038283642403219,
+     "ri1_thermal": 0.1155843177655352,
+     "q.xq1.q1_ic": 0.10985843544031604,
+     "rp1_thermal": 0.0763976474191339,
+     "ro1_thermal": 0.06118064758244086,
+     "q.xqo1.q1_ic": 0.037188718091666434,
+     "q.xq1.q1_rb": 0.028273152630040373,
+     "q.xqo1.q1_rb": 0.01574404360408563,
+     "rp3_thermal": 0.01298741596054083
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 590.032901,
+   "iq1_mA": 18.999983536623684,
+   "vce_q1": 20.88339847,
+   "iqpp_mA": 38.999046666666715,
+   "vce_q3": 13.2555534,
+   "vce_q2": 13.1594609
+  }
+ },
+ {
+  "case": "T1 1:4, load noiseless",
+  "r": {
+   "1": {
+    "nf": 10.315327750135388,
+    "total": 3.5342264044095997e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.31516881350508047,
+     "measured output follower 2N3866": 0.22590943747730186,
+     "input termination R1 510 + Q1 bias divider": 0.1798509181026347,
+     "stopper and bias divider of the measured output follower": 0.11205544061755449,
+     "source (50 ohm)": 0.09299663300970815,
+     "output resistor and emitter load of the measured follower": 0.05598361675050798,
+     "driver stage (push-pull or class-A) and its bias": 0.01602597797599958,
+     "other output followers (via the bus)": 0.002005378917069553,
+     "other (chokes, bleeders, coupling)": 3.505801738170279e-06,
+     "loads on the other outputs": 3.2928817901333735e-07
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.28476578858592555,
+     "q.xqo1.q1_ib": 0.20471278443783297,
+     "rp1_thermal": 0.14590722288733612,
+     "ri1_thermal": 0.10507169531458876,
+     "rs_thermal": 0.09299663300970815,
+     "ro1_thermal": 0.055982914465450714,
+     "rp3_thermal": 0.024851721383869988,
+     "q.xq1.q1_rb": 0.023893311945630893,
+     "q.xqo1.q1_rb": 0.01434626783896462
+    }
+   },
+   "7": {
+    "nf": 10.35715146347746,
+    "total": 3.5741840488704e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.32222291306595785,
+     "measured output follower 2N3866": 0.22392131208157612,
+     "input termination R1 510 + Q1 bias divider": 0.17841299837063743,
+     "stopper and bias divider of the measured output follower": 0.11086658941600866,
+     "source (50 ohm)": 0.09210534924527522,
+     "output resistor and emitter load of the measured follower": 0.055353198395651164,
+     "driver stage (push-pull or class-A) and its bias": 0.01539762035658241,
+     "other output followers (via the bus)": 0.0017182658073688298,
+     "other (chokes, bleeders, coupling)": 1.5988940493721532e-06,
+     "loads on the other outputs": 4.3018468075159794e-07
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.28208484723094857,
+     "q.xqo1.q1_ib": 0.20201876662985513,
+     "rp1_thermal": 0.1447826094674521,
+     "ri1_thermal": 0.10397825722697572,
+     "rs_thermal": 0.09210534924527522,
+     "ro1_thermal": 0.05535319592314419,
+     "rp3_thermal": 0.024622455392434964,
+     "q.xq1.q1_rb": 0.02369759131415317,
+     "q.xq1.q1_ic": 0.016240629030424277,
+     "q.xqo1.q1_rb": 0.01419467859269819
+    }
+   },
+   "30": {
+    "nf": 11.228847060510933,
+    "total": 4.504825924e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.4195077899226723,
+     "measured output follower 2N3866": 0.19660275139270844,
+     "input termination R1 510 + Q1 bias divider": 0.15086175971378865,
+     "stopper and bias divider of the measured output follower": 0.08796302653419112,
+     "source (50 ohm)": 0.07535555866944083,
+     "output resistor and emitter load of the measured follower": 0.043672258664381895,
+     "driver stage (push-pull or class-A) and its bias": 0.024441338979739085,
+     "other output followers (via the bus)": 0.0015599610993913225,
+     "other (chokes, bleeders, coupling)": 3.3561000708180726e-05,
+     "loads on the other outputs": 2.0233886702091982e-06
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.23697652611892583,
+     "q.xq1.q1_ic": 0.16242108097795613,
+     "q.xqo1.q1_ib": 0.15872230832156342,
+     "rp1_thermal": 0.12242523266408463,
+     "ri1_thermal": 0.08255317829060248,
+     "rs_thermal": 0.07535555866944083,
+     "ro1_thermal": 0.043671334930832285,
+     "q.xqo1.q1_ic": 0.02648579482559824,
+     "rp3_thermal": 0.020819779437721286,
+     "q.xq1.q1_rb": 0.019929544958866428,
+     "q.xqo1.q1_rb": 0.01124005918832237
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 590.032901,
+   "iq1_mA": 18.999983536623684,
+   "vce_q1": 20.88339847,
+   "iqpp_mA": 38.999046666666715,
+   "vce_q3": 13.2555534,
+   "vce_q2": 13.1594609
+  }
+ },
+ {
+  "case": "library 2N3866 (fast) set, load noiseless",
+  "r": {
+   "1": {
+    "nf": 9.106259650572955,
+    "total": 2.9780497036800995e-13,
+    "share": {
+     "measured output follower 2N3866": 0.2681047351672633,
+     "Q1 2N5160 input follower": 0.2547316881515315,
+     "input termination R1 510 + Q1 bias divider": 0.1336620371336168,
+     "stopper and bias divider of the measured output follower": 0.13301257311062756,
+     "source (50 ohm)": 0.12284968152170224,
+     "output resistor and emitter load of the measured follower": 0.06644130687019317,
+     "driver stage (push-pull or class-A) and its bias": 0.018819618159029675,
+     "other output followers (via the bus)": 0.0023747956266140396,
+     "other (chokes, bleeders, coupling)": 3.222812003638401e-06,
+     "loads on the other outputs": 3.8796641161418005e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.24297520797410702,
+     "q.xq1.q1_ib": 0.22036050017632391,
+     "ri1_thermal": 0.12472361032154859,
+     "rs_thermal": 0.12284968152170224,
+     "rp1_thermal": 0.10841908167788702,
+     "ro1_thermal": 0.0664404781625681,
+     "q.xq1.q1_rb": 0.028420821822091664,
+     "rp3_thermal": 0.018481496778314767,
+     "q.xqo1.q1_rb": 0.01702859974012591
+    }
+   },
+   "7": {
+    "nf": 9.130152573666017,
+    "total": 2.9998635364201e-13,
+    "share": {
+     "measured output follower 2N3866": 0.265710214515563,
+     "Q1 2N5160 input follower": 0.2609171639779512,
+     "input termination R1 510 + Q1 bias divider": 0.1331174047492947,
+     "stopper and bias divider of the measured output follower": 0.13215401778286961,
+     "source (50 ohm)": 0.12217567374047178,
+     "output resistor and emitter load of the measured follower": 0.06597348268762107,
+     "driver stage (push-pull or class-A) and its bias": 0.017904849521097124,
+     "other output followers (via the bus)": 0.0020454971551973505,
+     "other (chokes, bleeders, coupling)": 1.3447511768758134e-06,
+     "loads on the other outputs": 4.173873850926715e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.24084661648386407,
+     "q.xq1.q1_ib": 0.21900464368256387,
+     "ri1_thermal": 0.12394197836285577,
+     "rs_thermal": 0.12217567374047178,
+     "rp1_thermal": 0.10802867530005446,
+     "ro1_thermal": 0.06597348019576199,
+     "q.xq1.q1_rb": 0.028269582265415743,
+     "rp3_thermal": 0.01836869275908533,
+     "q.xqo1.q1_rb": 0.016919680769861542,
+     "q.xq1.q1_ic": 0.0134051245045013
+    }
+   },
+   "30": {
+    "nf": 9.741391831596673,
+    "total": 3.6093252310755995e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.3540397034050864,
+     "measured output follower 2N3866": 0.22832201350777603,
+     "input termination R1 510 + Q1 bias divider": 0.1195175546629155,
+     "stopper and bias divider of the measured output follower": 0.11023837480504567,
+     "source (50 ohm)": 0.10613553583885282,
+     "output resistor and emitter load of the measured follower": 0.05481432350681414,
+     "driver stage (push-pull or class-A) and its bias": 0.025079636341756698,
+     "other output followers (via the bus)": 0.001823992954062058,
+     "other (chokes, bleeders, coupling)": 2.799796988798497e-05,
+     "loads on the other outputs": 1.0727728759731569e-06
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.19959873068066847,
+     "q.xq1.q1_ib": 0.19513120518654867,
+     "q.xq1.q1_ic": 0.13396338910605987,
+     "rs_thermal": 0.10613553583885282,
+     "ri1_thermal": 0.10343827867616182,
+     "rp1_thermal": 0.09699262968124787,
+     "ro1_thermal": 0.05481379742250113,
+     "q.xq1.q1_rb": 0.024728457491233362,
+     "rp3_thermal": 0.016491610481904576,
+     "q.xqo1.q1_ic": 0.014451566597979285,
+     "q.xqo1.q1_rb": 0.014093498597233656
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 590.032901,
+   "iq1_mA": 18.999983536623684,
+   "vce_q1": 20.88339847,
+   "iqpp_mA": 38.999046666666715,
+   "vce_q3": 13.2555534,
+   "vce_q2": 13.1594609
+  }
+ },
+ {
+  "case": "2N5160 set B, load noiseless",
+  "r": {
+   "1": {
+    "nf": 8.550778734953724,
+    "total": 2.6234965952063997e-13,
+    "share": {
+     "measured output follower 2N3866": 0.30412998112651546,
+     "Q1 2N5160 input follower": 0.1630174157968569,
+     "input termination R1 510 + Q1 bias divider": 0.1518995069418129,
+     "stopper and bias divider of the measured output follower": 0.1509563494414494,
+     "source (50 ohm)": 0.1396118000203786,
+     "output resistor and emitter load of the measured follower": 0.07541871597265046,
+     "driver stage (push-pull or class-A) and its bias": 0.01229903536518125,
+     "other output followers (via the bus)": 0.0026635155738739496,
+     "other (chokes, bleeders, coupling)": 3.2298753757404333e-06,
+     "loads on the other outputs": 4.407454656359197e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.27557986134863666,
+     "q.xq1.q1_ib": 0.15659323588917376,
+     "ri1_thermal": 0.14155576045292442,
+     "rs_thermal": 0.1396118000203786,
+     "rp1_thermal": 0.12321226513330732,
+     "ro1_thermal": 0.07541777036250882,
+     "rp3_thermal": 0.02100319284506102,
+     "q.xqo1.q1_rb": 0.01932670413402041
+    }
+   },
+   "7": {
+    "nf": 8.55208368875077,
+    "total": 2.6224917534729e-13,
+    "share": {
+     "measured output follower 2N3866": 0.30512433440217057,
+     "Q1 2N5160 input follower": 0.16346003486204283,
+     "input termination R1 510 + Q1 bias divider": 0.15206935269459945,
+     "stopper and bias divider of the measured output follower": 0.15109051099891954,
+     "source (50 ohm)": 0.13956985622707405,
+     "output resistor and emitter load of the measured follower": 0.07543894752595023,
+     "driver stage (push-pull or class-A) and its bias": 0.010916040653253248,
+     "other output followers (via the bus)": 0.0023297735049124042,
+     "other (chokes, bleeders, coupling)": 7.296990619483172e-07,
+     "loads on the other outputs": 5.84861530133144e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.27527364275083127,
+     "q.xq1.q1_ib": 0.15644339246531005,
+     "ri1_thermal": 0.14170451493861683,
+     "rs_thermal": 0.13956985622707405,
+     "rp1_thermal": 0.1234087011232405,
+     "ro1_thermal": 0.07543894415610958,
+     "rp3_thermal": 0.020983855486113607,
+     "q.xqo1.q1_rb": 0.01934516193583648,
+     "q.xqo1.q1_ic": 0.010169388402374092
+    }
+   },
+   "30": {
+    "nf": 8.789199853767046,
+    "total": 2.7746029502500004e-13,
+    "share": {
+     "measured output follower 2N3866": 0.3210662881187138,
+     "Q1 2N5160 input follower": 0.1702325140133805,
+     "input termination R1 510 + Q1 bias divider": 0.14881634924846807,
+     "stopper and bias divider of the measured output follower": 0.14250061109804152,
+     "source (50 ohm)": 0.13215390927536552,
+     "output resistor and emitter load of the measured follower": 0.07083664268361646,
+     "driver stage (push-pull or class-A) and its bias": 0.011711828915722465,
+     "other output followers (via the bus)": 0.0026718715472797546,
+     "other (chokes, bleeders, coupling)": 6.492886805147653e-06,
+     "loads on the other outputs": 3.379981135365427e-06
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.2592717754269244,
+     "q.xq1.q1_ib": 0.15314418982514738,
+     "ri1_thermal": 0.1336549312984354,
+     "rs_thermal": 0.13215390927536552,
+     "rp1_thermal": 0.12076959304386507,
+     "ro1_thermal": 0.07083513356200792,
+     "q.xqo1.q1_ic": 0.043320517586730695,
+     "rp3_thermal": 0.02053439569149575,
+     "q.xqo1.q1_rb": 0.0182227267697673,
+     "q.xq1.q1_ic": 0.016502765325509115
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 590.071241,
+   "iq1_mA": 18.99999030180941,
+   "vce_q1": 20.78956634,
+   "iqpp_mA": 39.00131333333334,
+   "vce_q3": 13.2704359,
+   "vce_q2": 13.1445444
+  }
+ },
+ {
+  "case": "Iq1 40 mA, load noiseless",
+  "r": {
+   "1": {
+    "nf": 10.031461437034697,
+    "total": 3.6834096192099995e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.397861747879784,
+     "measured output follower 2N3866": 0.2167180615012911,
+     "input termination R1 510 + Q1 bias divider": 0.10801606211999382,
+     "stopper and bias divider of the measured output follower": 0.10751736632370329,
+     "source (50 ohm)": 0.09927819128376762,
+     "output resistor and emitter load of the measured follower": 0.05371635502699252,
+     "driver stage (push-pull or class-A) and its bias": 0.014976670039540412,
+     "other output followers (via the bus)": 0.0019143439516134978,
+     "other (chokes, bleeders, coupling)": 1.0183000188112068e-06,
+     "loads on the other outputs": 3.1522229118286847e-07
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.3704444325871776,
+     "q.xqo1.q1_ib": 0.1963808861668882,
+     "ri1_thermal": 0.10081802886265641,
+     "rs_thermal": 0.09927819128376762,
+     "rp1_thermal": 0.08761653063544346,
+     "ro1_thermal": 0.05371568128446041,
+     "q.xq1.q1_rb": 0.020721204766894694,
+     "rp3_thermal": 0.01493541164017484,
+     "q.xqo1.q1_rb": 0.013765270425352142
+    }
+   },
+   "7": {
+    "nf": 10.076790768657403,
+    "total": 3.7249843660224997e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.404605311686024,
+     "measured output follower 2N3866": 0.21484587020574522,
+     "input termination R1 510 + Q1 bias divider": 0.10704613115219623,
+     "stopper and bias divider of the measured output follower": 0.10637701937615447,
+     "source (50 ohm)": 0.09824736765442561,
+     "output resistor and emitter load of the measured follower": 0.05311208192608138,
+     "driver stage (push-pull or class-A) and its bias": 0.014118575325488552,
+     "other output followers (via the bus)": 0.0016461691694038166,
+     "other (chokes, bleeders, coupling)": 8.52084069850185e-07,
+     "loads on the other outputs": 4.124766805118944e-07
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.36636006238589863,
+     "q.xqo1.q1_ib": 0.1938302455427108,
+     "ri1_thermal": 0.09976792433975419,
+     "rs_thermal": 0.09824736765442561,
+     "rp1_thermal": 0.08687105659869646,
+     "ro1_thermal": 0.05311207955367966,
+     "q.xq1.q1_rb": 0.02050928803150943,
+     "q.xq1.q1_ic": 0.017544402307167764,
+     "rp3_thermal": 0.014771161986319234,
+     "q.xqo1.q1_rb": 0.013619933046661961
+    }
+   },
+   "30": {
+    "nf": 10.95679624000663,
+    "total": 4.8265338550276e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.5039220978637872,
+     "measured output follower 2N3866": 0.1836776113658961,
+     "input termination R1 510 + Q1 bias divider": 0.09034229373375681,
+     "stopper and bias divider of the measured output follower": 0.08204955903088852,
+     "source (50 ohm)": 0.08022696738701023,
+     "output resistor and emitter load of the measured follower": 0.040750692202039474,
+     "driver stage (push-pull or class-A) and its bias": 0.01758775796092923,
+     "other output followers (via the bus)": 0.0014284804832119659,
+     "other (chokes, bleeders, coupling)": 1.2729851241456932e-05,
+     "loads on the other outputs": 1.8715163498942539e-06
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.3070841842472531,
+     "q.xq1.q1_ic": 0.17981308122100326,
+     "q.xqo1.q1_ib": 0.14829134046797385,
+     "rs_thermal": 0.08022696738701023,
+     "ri1_thermal": 0.07699427023428078,
+     "rp1_thermal": 0.0733158892681333,
+     "ro1_thermal": 0.04074982905455562,
+     "q.xqo1.q1_ic": 0.024755138525163572,
+     "q.xq1.q1_rb": 0.01686125123314413,
+     "rp3_thermal": 0.012465868813403554,
+     "q.xqo1.q1_rb": 0.010486703867041366
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 610.891988,
+   "iq1_mA": 39.998685147759815,
+   "vce_q1": 21.33019566,
+   "iqpp_mA": 38.999046666666715,
+   "vce_q3": 13.2555534,
+   "vce_q2": 13.1594609
+  }
+ },
+ {
+  "case": "output stopper 47 ohm, load noiseless",
+  "r": {
+   "1": {
+    "nf": 7.84114437875922,
+    "total": 2.3962503312800995e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.3408744030380777,
+     "input termination R1 510 + Q1 bias divider": 0.1788626366739263,
+     "source (50 ohm)": 0.16439384835020954,
+     "measured output follower 2N3866": 0.12219448106078254,
+     "output resistor and emitter load of the measured follower": 0.08372936193398578,
+     "stopper and bias divider of the measured output follower": 0.08132123183733717,
+     "driver stage (push-pull or class-A) and its bias": 0.025193288945045952,
+     "other output followers (via the bus)": 0.0034259719742828084,
+     "other (chokes, bleeders, coupling)": 4.3126304542974455e-06,
+     "loads on the other outputs": 3.7641144290635216e-07
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.2948798398146175,
+     "rs_thermal": 0.16439384835020954,
+     "rp1_thermal": 0.14508325129586064,
+     "q.xqo1.q1_ib": 0.09616931736447322,
+     "ro1_thermal": 0.08372886753831714,
+     "ri1_thermal": 0.0786156436197399,
+     "q.xq1.q1_rb": 0.038031912143778136,
+     "rp3_thermal": 0.024731398547006293,
+     "q.xqo1.q1_rb": 0.021471024374802677
+    }
+   },
+   "7": {
+    "nf": 7.875355179908809,
+    "total": 2.4225247267225e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.3483230336730675,
+     "input termination R1 510 + Q1 bias divider": 0.1777110833829767,
+     "source (50 ohm)": 0.16310395121484403,
+     "measured output follower 2N3866": 0.12069081555091664,
+     "output resistor and emitter load of the measured follower": 0.08284636850303333,
+     "stopper and bias divider of the measured output follower": 0.08049501856090914,
+     "driver stage (push-pull or class-A) and its bias": 0.02387998028415986,
+     "other output followers (via the bus)": 0.002947160528715607,
+     "other (chokes, bleeders, coupling)": 1.7951449891147565e-06,
+     "loads on the other outputs": 4.797817130484838e-07
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.2923700154699113,
+     "rs_thermal": 0.16310395121484403,
+     "rp1_thermal": 0.14421774395408282,
+     "q.xqo1.q1_ib": 0.0945130389462181,
+     "ro1_thermal": 0.08284636685811209,
+     "ri1_thermal": 0.07784493570690475,
+     "q.xq1.q1_rb": 0.03773976507115082,
+     "rp3_thermal": 0.02452212259786519,
+     "q.xqo1.q1_rb": 0.021255643067837896,
+     "q.xq1.q1_ic": 0.017895778939215377
+    }
+   },
+   "30": {
+    "nf": 8.694955901232825,
+    "total": 3.1483287334008997e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.4505005434033862,
+     "input termination R1 510 + Q1 bias divider": 0.15208107099014515,
+     "source (50 ohm)": 0.13505305412297214,
+     "measured output follower 2N3866": 0.10186062530998223,
+     "output resistor and emitter load of the measured follower": 0.06379774049588838,
+     "stopper and bias divider of the measured output follower": 0.06244380346474395,
+     "driver stage (push-pull or class-A) and its bias": 0.03163490772065545,
+     "other output followers (via the bus)": 0.0025904885535118485,
+     "other (chokes, bleeders, coupling)": 3.562505511923966e-05,
+     "loads on the other outputs": 2.262226732145629e-06
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.24829635288703447,
+     "q.xq1.q1_ic": 0.17046291261471058,
+     "rs_thermal": 0.13505305412297214,
+     "rp1_thermal": 0.12341904717829899,
+     "q.xqo1.q1_ib": 0.07242821117405326,
+     "ro1_thermal": 0.06379723059142937,
+     "ri1_thermal": 0.06041640793038467,
+     "q.xq1.q1_rb": 0.03146592489969227,
+     "rp3_thermal": 0.02098488299887049,
+     "q.xqo1.q1_rb": 0.01643354858858565,
+     "q.xqo1.q1_ic": 0.012805446951662814
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 590.032901,
+   "iq1_mA": 18.999983536623684,
+   "vce_q1": 20.88339847,
+   "iqpp_mA": 38.999046666666715,
+   "vce_q3": 13.2555534,
+   "vce_q2": 13.1594609
+  }
+ },
+ {
+  "case": "output stopper 10 ohm (noise experiment only), load noiseless",
+  "r": {
+   "1": {
+    "nf": 7.131047347887137,
+    "total": 2.1473464798809002e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.4014249453045462,
+     "input termination R1 510 + Q1 bias divider": 0.2106345590237918,
+     "source (50 ohm)": 0.1935955031253071,
+     "output resistor and emitter load of the measured follower": 0.09440476890554028,
+     "measured output follower 2N3866": 0.04601258932850049,
+     "driver stage (push-pull or class-A) and its bias": 0.029668453380653034,
+     "stopper and bias divider of the measured output follower": 0.019995767034984947,
+     "other output followers (via the bus)": 0.004257951532141822,
+     "other (chokes, bleeders, coupling)": 5.07867652534098e-06,
+     "loads on the other outputs": 3.7075650176006043e-07
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.34726050978571416,
+     "rs_thermal": 0.1935955031253071,
+     "rp1_thermal": 0.17085483424791736,
+     "ro1_thermal": 0.0944045230249678,
+     "q.xq1.q1_rb": 0.04478764019480926,
+     "rp3_thermal": 0.029124519245012446,
+     "q.xqo1.q1_rb": 0.02422070552389556,
+     "ri1_thermal": 0.019722574314485545,
+     "q.xqo1.q1_ib": 0.01965375464112189,
+     "rp2_thermal": 0.010655205530861994
+    }
+   },
+   "7": {
+    "nf": 7.171225366199381,
+    "total": 2.1743513044036e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.4096334459756057,
+     "input termination R1 510 + Q1 bias divider": 0.20899108586859208,
+     "source (50 ohm)": 0.19181274627418,
+     "output resistor and emitter load of the measured follower": 0.09327723407697987,
+     "measured output follower 2N3866": 0.044803141224070316,
+     "driver stage (push-pull or class-A) and its bias": 0.028083230746834133,
+     "stopper and bias divider of the measured output follower": 0.019739529990938566,
+     "other output followers (via the bus)": 0.0036571596761688103,
+     "other (chokes, bleeders, coupling)": 2.111118634408603e-06,
+     "loads on the other outputs": 4.6696704217015745e-07
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.3438318412651637,
+     "rs_thermal": 0.19181274627418,
+     "rp1_thermal": 0.1696023911331802,
+     "ro1_thermal": 0.09327723332896776,
+     "q.xq1.q1_rb": 0.04438255857837737,
+     "rp3_thermal": 0.028838399669260537,
+     "q.xqo1.q1_rb": 0.023939829165463083,
+     "q.xq1.q1_ic": 0.021045719325532668,
+     "ri1_thermal": 0.019499067140831803,
+     "q.xqo1.q1_ib": 0.018700660480471018,
+     "rp2_thermal": 0.010550295066151327
+    }
+   },
+   "30": {
+    "nf": 8.122811080563437,
+    "total": 2.9322409110289004e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.5139369550219222,
+     "input termination R1 510 + Q1 bias divider": 0.17349599875230542,
+     "source (50 ohm)": 0.1540702871339371,
+     "output resistor and emitter load of the measured follower": 0.06943046581513156,
+     "driver stage (push-pull or class-A) and its bias": 0.03608951783468155,
+     "measured output follower 2N3866": 0.034996481775295914,
+     "stopper and bias divider of the measured output follower": 0.014819316230503568,
+     "other output followers (via the bus)": 0.0031180411308903604,
+     "other (chokes, bleeders, coupling)": 4.06415258537495e-05,
+     "loads on the other outputs": 2.235387643987356e-06
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.28325963262102977,
+     "q.xq1.q1_ic": 0.19446626009399534,
+     "rs_thermal": 0.1540702871339371,
+     "rp1_thermal": 0.1407979923774861,
+     "ro1_thermal": 0.0694303055697641,
+     "q.xq1.q1_rb": 0.03589676258352381,
+     "rp3_thermal": 0.023939825320694167,
+     "q.xqo1.q1_rb": 0.017883795710687482,
+     "ri1_thermal": 0.014632123258522098,
+     "q.xqo1.q1_ib": 0.014001247613039449
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 590.032901,
+   "iq1_mA": 18.999983536623684,
+   "vce_q1": 20.88339847,
+   "iqpp_mA": 38.999046666666715,
+   "vce_q3": 13.2555534,
+   "vce_q2": 13.1594609
+  }
+ },
+ {
+  "case": "hFE x2 in every transistor, load noiseless",
+  "r": {
+   "1": {
+    "nf": 8.046008760764288,
+    "total": 2.3843405786841e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.20650988001527293,
+     "measured output follower 2N3866": 0.18923188010544628,
+     "input termination R1 510 + Q1 bias divider": 0.17062122102480445,
+     "stopper and bias divider of the measured output follower": 0.16875970879916027,
+     "source (50 ohm)": 0.15681916024931233,
+     "output resistor and emitter load of the measured follower": 0.08426713771565568,
+     "driver stage (push-pull or class-A) and its bias": 0.022170942679045093,
+     "other output followers (via the bus)": 0.0016173787366802702,
+     "other (chokes, bleeders, coupling)": 2.3956901517585546e-06,
+     "loads on the other outputs": 1.799840686474917e-07
+    },
+    "big_terms": {
+     "q.xqo1.q1_ib": 0.1630662342864956,
+     "q.xq1.q1_ib": 0.16285690878708417,
+     "ri1_thermal": 0.15825480129736647,
+     "rs_thermal": 0.15681916024931233,
+     "rp1_thermal": 0.13839829049515162,
+     "ro1_thermal": 0.08426666094844827,
+     "q.xq1.q1_rb": 0.0393294895435155,
+     "rp3_thermal": 0.023591862466143795,
+     "q.xqo1.q1_rb": 0.02171298351415095
+    }
+   },
+   "7": {
+    "nf": 8.092825456557978,
+    "total": 2.4126437425688997e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.214283716710668,
+     "measured output follower 2N3866": 0.18863261114462004,
+     "input termination R1 510 + Q1 bias divider": 0.1690313945883466,
+     "stopper and bias divider of the measured output follower": 0.16684569635301982,
+     "source (50 ohm)": 0.15513773780722664,
+     "output resistor and emitter load of the measured follower": 0.0832684806534475,
+     "driver stage (push-pull or class-A) and its bias": 0.02139947580635206,
+     "other output followers (via the bus)": 0.0013993862904711366,
+     "other (chokes, bleeders, coupling)": 1.4147421310265564e-06,
+     "loads on the other outputs": 3.613089914073681e-07
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.16100570686030607,
+     "q.xqo1.q1_ib": 0.16082130148886642,
+     "ri1_thermal": 0.1564904065040667,
+     "rs_thermal": 0.15513773780722664,
+     "rp1_thermal": 0.13717390963574838,
+     "ro1_thermal": 0.0832684784113595,
+     "q.xq1.q1_rb": 0.038914344190757705,
+     "rp3_thermal": 0.02332443512981401,
+     "q.xqo1.q1_rb": 0.02146776718926246,
+     "q.xq1.q1_ic": 0.014061820482689912
+    }
+   },
+   "30": {
+    "nf": 8.933582815733995,
+    "total": 3.1140618622884e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.33155603011163914,
+     "measured output follower 2N3866": 0.17693375799397407,
+     "input termination R1 510 + Q1 bias divider": 0.14395022867817736,
+     "stopper and bias divider of the measured output follower": 0.12913102150128916,
+     "source (50 ohm)": 0.12783262833306971,
+     "output resistor and emitter load of the measured follower": 0.06410127816036601,
+     "driver stage (push-pull or class-A) and its bias": 0.02516245443839093,
+     "other output followers (via the bus)": 0.0012954243664297486,
+     "other (chokes, bleeders, coupling)": 3.4397183429327814e-05,
+     "loads on the other outputs": 2.787480388203974e-06
+    },
+    "big_terms": {
+     "q.xq1.q1_ic": 0.16296998627379852,
+     "q.xq1.q1_ib": 0.13603625393436938,
+     "rs_thermal": 0.12783262833306971,
+     "q.xqo1.q1_ib": 0.12324394134211854,
+     "ri1_thermal": 0.12119799132222459,
+     "rp1_thermal": 0.11682060050944773,
+     "ro1_thermal": 0.06409992166235058,
+     "q.xqo1.q1_ic": 0.036887360328155774,
+     "q.xq1.q1_rb": 0.03228874579341543,
+     "rp3_thermal": 0.019862943275836736,
+     "q.xqo1.q1_rb": 0.016585987908694155
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 62.00000000000001,
+   "vce_out": 11.0106226,
+   "isup_mA": 591.33299,
+   "iq1_mA": 18.999998850734855,
+   "vce_q1": 20.71772512,
+   "iqpp_mA": 38.99969999999998,
+   "vce_q3": 13.2258461,
+   "vce_q2": 13.1891584
+  }
+ },
+ {
+  "case": "noise at the preamp output bus (before the output modules)",
+  "r": {
+   "1": {
+    "nf": 6.371770086009519,
+    "total": 7.034307737808401e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.47811446590299955,
+     "input termination R1 510 + Q1 bias divider": 0.2508748953498604,
+     "source (50 ohm)": 0.2305807202348728,
+     "driver stage (push-pull or class-A) and its bias": 0.03533640896581596,
+     "other output followers (via the bus)": 0.004460182876438687,
+     "measured output follower 2N3866": 0.0005994544754019767,
+     "stopper and bias divider of the measured output follower": 2.754226797406103e-05,
+     "other (chokes, bleeders, coupling)": 6.048925230629791e-06,
+     "loads on the other outputs": 3.195346708094243e-07,
+     "output resistor and emitter load of the measured follower": 4.2962204799399484e-08
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.4136020149921036,
+     "rs_thermal": 0.2305807202348728,
+     "rp1_thermal": 0.2034955251170289,
+     "q.xq1.q1_rb": 0.05334397918173945,
+     "rp3_thermal": 0.034688561627874336,
+     "rp2_thermal": 0.012690808604957218,
+     "q.xq2.q1_rb": 0.011713106996102852,
+     "q.xq1.q1_ic": 0.010720646259389325
+    }
+   },
+   "7": {
+    "nf": 6.425458043274754,
+    "total": 7.137546256e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.4863758139259476,
+     "input termination R1 510 + Q1 bias divider": 0.24814424565323617,
+     "source (50 ohm)": 0.2277478027313817,
+     "driver stage (push-pull or class-A) and its bias": 0.03334445847092935,
+     "other output followers (via the bus)": 0.003819102823709095,
+     "measured output follower 2N3866": 0.0005405393834439622,
+     "stopper and bias divider of the measured output follower": 2.4930637004018876e-05,
+     "other (chokes, bleeders, coupling)": 2.5066225505600587e-06,
+     "loads on the other outputs": 4.026579233478652e-07,
+     "output resistor and emitter load of the measured follower": 5.565543170753274e-08
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.40824678969854933,
+     "rs_thermal": 0.2277478027313817,
+     "rp1_thermal": 0.2013762969172553,
+     "q.xq1.q1_rb": 0.05269737493451839,
+     "rp3_thermal": 0.034241118558489665,
+     "q.xq1.q1_ic": 0.024988497839922096,
+     "rp2_thermal": 0.01252683017749118,
+     "q.xq2.q1_rb": 0.011655413635132174
+    }
+   },
+   "30": {
+    "nf": 7.5735311765043285,
+    "total": 9.9666438622864e-13,
+    "share": {
+     "Q1 2N5160 input follower": 0.5832272374636761,
+     "input termination R1 510 + Q1 bias divider": 0.19688733083598445,
+     "source (50 ohm)": 0.17484244955223474,
+     "driver stage (push-pull or class-A) and its bias": 0.04095518388509878,
+     "other output followers (via the bus)": 0.003095306857427206,
+     "measured output follower 2N3866": 0.0009010854984782971,
+     "other (chokes, bleeders, coupling)": 4.612094291684372e-05,
+     "stopper and bias divider of the measured output follower": 4.274590409211188e-05,
+     "loads on the other outputs": 1.95180528876687e-06,
+     "output resistor and emitter load of the measured follower": 5.589161957516656e-07
+    },
+    "big_terms": {
+     "q.xq1.q1_ib": 0.32144951337705746,
+     "q.xq1.q1_ic": 0.22068473762418822,
+     "rs_thermal": 0.17484244955223474,
+     "rp1_thermal": 0.15978089320521555,
+     "q.xq1.q1_rb": 0.04073643844270565,
+     "rp3_thermal": 0.02716745427477172
+    }
+   }
+  },
+  "dc": {
+   "io_mA": 61.99999999999999,
+   "vce_out": 11.6124272,
+   "isup_mA": 590.032901,
+   "iq1_mA": 18.999983536623684,
+   "vce_q1": 20.88339847,
+   "iqpp_mA": 38.999046666666715,
+   "vce_q3": 13.2555534,
+   "vce_q2": 13.1594609
+  }
+ }
+]
