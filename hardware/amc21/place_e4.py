@@ -15,6 +15,7 @@ XC = [91.0, 150.0, 209.0, 268.0]; X0 = sum(XC) / 4                  # 179.5
 Y_BAR, Y_BNC = 178.0, BOARD_H - 8.0          # BNC fork pads 2.9 mm inside the rear edge; the body projects 4.5 mm through the panel
 OVERHANG = ("J1", "J8", "J11", "J12", "J21", "J22", "J31", "J32", "J41", "J42")
 PL = {}
+BOTTOM = set()   # footprints mounted on the bottom side (flipped, then rotated)
 def bnc(ref, x): PL[ref] = (x, Y_BNC, 180)
 bnc("J1", 14.0); bnc("J8", 40.0)
 for n in range(4):
@@ -38,6 +39,7 @@ for n in range(4):
         xr = xq + 2.54 + sg * 4.0                                     # standing 2 W emitter resistor, pin 1 beside the emitter pad
         PL[f"R{h+re_}"] = (xr, Y + 8.0, 0 if sg > 0 else 180)
         PL[f"L{h+le}"] = (xr + sg * 5.08, Y + 14.0, 270)             # standing emitter choke, pin 1 (K) under the resistor's top lead
+        PL[f"D{h+1+j}"] = (xq + 2.54, Y - 2.54, 315); BOTTOM.add(f"D{h+1+j}")   # SOD-123 on B.Cu at the fourth corner of the B-C-E square: K pad 1.8 mm from the base, A pad 1.8 mm from the emitter
 # ---------------- hand placement of the RF path (E.4 review, docs section 22) ----------------
 # Two-pad parts are placed by pad 1 and the direction of pad 2 (R, L, U, D); axial parts have pad 2 at +x at rotation 0, pin headers and
 # vertical toroids at +y. Relays (EC2) are turned 90 degrees so that the signal enters at pin 4 and leaves at pin 9 directly above it,
@@ -48,6 +50,12 @@ def ydir(ref, x, y, d): PL[ref] = (x, y, ROT_Y[d])
 def relay(ref, ox, oy): PL[ref] = (ox, oy, 90)           # pins: 4 (ox+7.62, oy) in, 9 (ox+7.62, oy-5.08) out, 5 / 8 at ox+10.16, coil at ox
 # Regulators at the right board edge, tabs facing the side wall (rot 270): they bolt to a 3 mm aluminium angle on the chassis (docs section 25)
 PL["Q601"] = (295.5, 20.0, 270); PL["U601"] = (295.5, 40.0, 270); PL["U602"] = (295.5, 60.0, 270)
+for k in range(5): PL[f"TP{k+1}"] = (294.5, 72.0 + 5.0 * k, 0)      # supply test points in a column under the regulators
+# RF-node test points and the Q101 emitter R-C option beside their nodes (RF layout review, docs section 33): placed in the packing
+# regions they sat 35-70 mm away and hung that much copper on E1, E2, E3 and O
+PL["TP7"] = (199.25, 43.0, 0); PL["TP9"] = (196.5, 85.5, 0); PL["TP10"] = (217.0, 85.5, 0); PL["TP8"] = (208.7, 93.5, 0)
+PL["R114"] = (202.06, 48.0, 0); PL["C114"] = (210.02, 44.8, 180)
+pass
 # Front end, a column up the left edge in signal order (ANT -> K701 -> K705 -> K707 -> K702 pad/clamp -> K703 AM -> K704 HPF -> LPF -> LK1)
 two("GDT701", 24.0, 203.0, "R"); two("GDT702", 25.0, 194.0, "R")
 relay("K701", 8.0, 192.0); relay("K705", 8.0, 174.0); relay("K707", 8.0, 156.0); relay("K702", 8.0, 138.0)
@@ -72,7 +80,7 @@ two("R104", 196.0, 43.0, "U"); two("C109", 196.5, 57.0, "L")
 two("C104", 202.5, 51.0, "D"); two("C124", 207.0, 51.0, "D"); two("C105", 211.5, 51.0, "D"); two("C125", 216.0, 51.0, "D")
 two("R115", 202.5, 59.0, "D"); two("R116", 214.0, 59.0, "D")
 PL["Q102"] = (198.0, 74.0, 0); PL["Q103"] = (211.0, 74.0, 0)   # E at origin, B (+2.54, +2.54), C (+5.08, 0)
-two("D101", 207.0, 66.0, "D")                               # 1N456A standing between the two driver cans (thermal tracking)
+two("D101", 207.0, 66.0, "D"); two("D103", 193.5, 70.0, "D"); two("D104", 220.5, 70.0, "D")                               # 1N456A standing between the two driver cans (thermal tracking)
 two("R108", 196.5, 82.0, "R"); two("R109", 214.5, 82.0, "L")
 two("C107", 205.5, 85.0, "D"); two("C117", 211.5, 85.5, "D"); two("L106", 203.5, 92.0, "L")
 PL["J3"] = (186.0, 87.5, 0)
@@ -81,9 +89,9 @@ ydir("LK3", X0, 92.0, "D"); two("R190", X0 - 2.5, 98.0, "L"); two("R191", X0 + 2
 PL["J4"] = (166.0, 92.0, 0)
 for n in range(4): two(f"L{100 * (n + 2) + 9}", XC[n], 103.5, "D")
 REGIONS = {   # section-title prefix -> region (x0, y0, x1, y1) or a list of regions filled in order
-    "SUPPLY": (227.0, 3.0, 291.5, 98.0),
+    "SUPPLY": [(227.0, 3.0, 291.5, 98.0), (271.0, 98.0, 299.0, 115.5), (241.0, 104.0, 265.5, 114.0)],
     "ANT A AND": (128.0, 62.0, 145.0, 86.0),
-    "PREAMPLIFIER": [(128.0, 63.0, 194.0, 86.0), (172.0, 3.0, 223.0, 34.0), (128.0, 3.0, 149.0, 46.0)],
+    "PREAMPLIFIER": [(128.0, 63.0, 191.5, 86.0), (172.0, 3.0, 223.0, 34.0), (128.0, 3.0, 149.0, 46.0)],
     "DISTRIBUTION": (156.0, 104.0, 176.0, 114.0),
     "STAGE 2 - ANTENNA": [(24.0, 150.0, 58.0, 188.0), (64.0, 168.0, 78.0, 194.0)],
     "STAGE 2 - 10 dB": (24.0, 125.0, 61.0, 148.0),
@@ -93,7 +101,7 @@ REGIONS = {   # section-title prefix -> region (x0, y0, x1, y1) or a list of reg
     "STAGE 2 - TRANSMITTER": (62.0, 61.0, 92.0, 98.0),
     "STAGE 2 - FRONT-PANEL": [(94.0, 61.0, 126.0, 98.0), (94.0, 104.0, 126.0, 114.0)],
     "STAGE 2 - TEST": [(128.0, 104.0, 146.0, 114.0), (154.0, 104.0, 176.0, 114.0)],
-    "TEST POINTS": (227.0, 104.0, 262.0, 114.0),
+    "TEST POINTS": (227.0, 104.0, 240.0, 114.0),
     "MECHANICAL": None,
 }
 for n in range(4): REGIONS[f"OUTPUT PAIR {n+1}"] = (XC[n] - 27.5, 116.5, XC[n] + 27.5, Y_BAR - 39.0)
@@ -127,15 +135,17 @@ def pack(get_bbox, sections):
                 k = tp_region(parts[r]["pins"]["1"]) or "TEST POINTS"
             queue.setdefault(k, []).append(r)
     over = []
+    GAP = {"STAGE 2 - PROTECTION": 2.5, "STAGE 2 - TRANSMITTER": 2.6, "STAGE 2 - FRONT-PANEL": 2.6}
     for k, refs in queue.items():
+        gp = GAP.get(k, 1.6)
         regs = REGIONS[k] if isinstance(REGIONS[k], list) else [REGIONS[k]]; ri = 0
         x0, y0, x1, y1 = regs[0]; cx, cy, shelf = x0, y0, 0.0
         for r in refs:
             bx0, bx1, by0, by1 = get_bbox(parts[r]["fp"], 0); w, h = bx1 - bx0, by1 - by0
             while True:
-                if cx + w > x1: cx, cy, shelf = x0, cy + shelf + 1.6, 0.0
+                if cx + w > x1: cx, cy, shelf = x0, cy + shelf + gp, 0.0
                 if cy + h <= y1 or ri == len(regs) - 1: break
                 ri += 1; x0, y0, x1, y1 = regs[ri]; cx, cy, shelf = x0, y0, 0.0
-            PL[r] = (round(cx - bx0, 2), round(cy - by0, 2), 0); cx += w + 1.6; shelf = max(shelf, h)
+            PL[r] = (round(cx - bx0, 2), round(cy - by0, 2), 0); cx += w + gp; shelf = max(shelf, h)
             if cy + h > y1: over.append((k, r))
     return over

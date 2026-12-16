@@ -16,7 +16,7 @@ def opt_changes(p):
     if re.fullmatch(r"C[2-5]2[01]", r): return True, v, mpn, "OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)"
     if re.fullmatch(r"C[2-5]0[78]", r): return True, v, mpn, "OPT: 2.2 uF output coupling in parallel (10 kHz)"
     if r in ("C123", "C124", "C125", "C117"): return True, v, mpn, "OPT LF extension (10 kHz)"
-    if r == "D102" or re.fullmatch(r"D[2-5]0[12]", r): return True, v, mpn, "OPT reverse base-emitter clamp (overload, docs section 21)"
+    if r in ("D102", "D103", "D104") or re.fullmatch(r"D[2-5]0[12]", r): return True, v, mpn, "OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
     return (not dnp), v, mpn, ""
 def ref_state(p): return (not p["dnp"]), p["value"], p["mpn"], ""
 def group(rows):

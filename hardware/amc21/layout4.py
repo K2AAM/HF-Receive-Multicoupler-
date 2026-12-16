@@ -29,7 +29,9 @@ def build(outfile):
         fp = load(p["fp"]); fp.SetReference(p["ref"]); fp.SetValue(p["value"]); x, y, r = P.PL[p["ref"]]
         fp.SetPosition(V(x, y)); fp.SetOrientationDegrees(r); fp.SetProperty("MPN", p["mpn"]); fp.SetProperty("SimName", p.get("gen") or "")
         if p["dnp"]: fp.SetProperty("Fit", "no (option)")
-        b.Add(fp); tidy_silk(fp)
+        b.Add(fp)
+        if p["ref"] in getattr(P, "BOTTOM", ()): fp.Flip(V(x, y), False); fp.SetOrientationDegrees(r)   # bottom side: flip, then the listed rotation
+        tidy_silk(fp)
         if p["ref"] in P.OVERHANG:
             for g in fp.GraphicalItems():
                 if g.GetLayer() == pcbnew.F_SilkS: g.SetLayer(pcbnew.F_Fab)
@@ -47,17 +49,18 @@ def build(outfile):
     b.Save(outfile); return b
 def check():
     build("/tmp/e4_place.kicad_pcb"); b = pcbnew.LoadBoard("/tmp/e4_place.kicad_pcb"); polys = {}
+    side = {}
     for fp in b.GetFootprints():
-        fp.BuildCourtyardCaches(); c = fp.GetCourtyard(pcbnew.F_CrtYd)
+        fp.BuildCourtyardCaches(); c = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd)
         if c.OutlineCount() == 0:
             bb = fp.GetBoundingBox(False, False); c = pcbnew.SHAPE_POLY_SET(); c.NewOutline()
             for x, y in ((bb.GetLeft(), bb.GetTop()), (bb.GetRight(), bb.GetTop()), (bb.GetRight(), bb.GetBottom()), (bb.GetLeft(), bb.GetBottom())): c.Append(x, y)
-        polys[fp.GetReference()] = c
-    refs = list(polys); bad = 0
+        polys[fp.GetReference()] = c; side[fp.GetReference()] = fp.IsFlipped()
+    refs = list(polys); bad = 0   # courtyards are compared only between parts on the same side
     for i in range(len(refs)):
         bi = polys[refs[i]].BBox()
         for j in range(i + 1, len(refs)):
-            if not bi.Intersects(polys[refs[j]].BBox()): continue
+            if side[refs[i]] != side[refs[j]] or not bi.Intersects(polys[refs[j]].BBox()): continue
             a = pcbnew.SHAPE_POLY_SET(polys[refs[i]]); a.BooleanIntersection(polys[refs[j]], pcbnew.SHAPE_POLY_SET.PM_FAST)
             if a.OutlineCount() and a.Area() > 1e10: print("OVERLAP", refs[i], refs[j], round(a.Area() / 1e12, 2), "mm2"); bad += 1
     for fp in b.GetFootprints():

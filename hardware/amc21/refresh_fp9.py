@@ -36,6 +36,5 @@ for old in list(b.GetFootprints()):
         for g in new.GraphicalItems():
             if g.GetLayer() == pcbnew.F_SilkS: g.SetLayer(pcbnew.F_Fab)
     b.Remove(old); changed += 1
-filler = pcbnew.ZONE_FILLER(b); filler.Fill(b.Zones())
 b.Save(dst)
 print("footprints refreshed:", changed); [print("DIFF", *d) for d in diffs]

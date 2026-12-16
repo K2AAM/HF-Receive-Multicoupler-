@@ -91,7 +91,7 @@ def add_frontend(D):
     a("U802", LM393, "TLV1702", FP_MSOP, {"1": "G7", "2": "THR", "3": "GATE", "7": "GATE", "6": "UVS", "5": "VUVR", "8": "GND", "4": "VLGF"}, TLV,
       "A: combiner, drives K707. B: undervoltage (output low when UVS is above VUVR, i.e. the rail is too small)")
     a("C838", CAP, "100n X7R", FP["CK"], {"1": "VLGF", "2": "GND"}, "KEMET C320C104K5R5TA", "At U802")
-    a("U803R", ("Reference_Voltage", "TL431LP"), "TL431 (-2.50 V)", FP["Q92"], {"1": "GND", "2": "VR25N", "3": "GND"}, "TI TL431ACLP",
+    a("U804", ("Reference_Voltage", "TL431LP"), "TL431 (-2.50 V)", FP["Q92"], {"1": "GND", "2": "VR25N", "3": "GND"}, "TI TL431ACLP",
       "Cathode and reference tied to GND: anode = -2.50 V (VR25N). Both TO-92 pinouts in circulation work (pins 1 and 3 tied)")
     a("R842", RES, "2.2k", FP["R"], {"1": "VR25N", "2": "VLGF"}, mfr25("2K2"), "Reference bias, 4.3 mA. No capacitor on VR25N (TL431 stability)")
     a("R829", RES, "1k", FP["R"], {"1": "OVS", "2": "OVSF"}, mfr25("1K"), "With C832 filters the sense at the comparator")
@@ -121,7 +121,7 @@ def add_frontend(D):
     a("R850", RES, "10k", FP["R"], {"1": "VR25N", "2": "VUVR"}, mfr25("10K"), "Undervoltage reference node (10k/1M: the earlier 1k/100k loaded the permission node to -1.25 V; found in sim/tmc/logic_e4.py)")
     a("R851", RES, "1M", FP["R"], {"1": "GATE", "2": "VUVR"}, mfr25("1M"), "Undervoltage hysteresis (about 0.8 V on the rail)")
     a("J811", ("Connector_Generic", "Conn_01x02"), "RESET", FP["HDR2"], {"1": "CT", "2": "RSTR"}, "2-pin header", "Panel push-button: clears a latched trip; cannot override MUTE")
-    a("R841R", RES, "10k", FP["R"], {"1": "RSTR", "2": "GND"}, mfr25("10K"), "Reset recharges C831 in about 5 ms")
+    a("R866", RES, "10k", FP["R"], {"1": "RSTR", "2": "GND"}, mfr25("10K"), "Reset recharges C831 in about 5 ms")
     D.section("STAGE 2 - TRANSMITTER MUTE INTERFACE (closure to GND or a positive voltage asserts mute)", 9)
     a("J10", ("Connector_Generic", "Conn_01x02"), "MUTE", FP["HDR2"], {"1": "MUTE", "2": "MRET"}, "2-pin header to the rear MUTE jack",
       "Assert: contact or open collector to GND, or +3 to +30 V from the transceiver. Open = normal. Assert >= 10 ms before RF")

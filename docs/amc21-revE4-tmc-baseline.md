@@ -742,6 +742,12 @@ Historical simulation results stay in sections 8–9, 13–14, 17 and the progre
 | BOM / sourcing | BOMs generated; sourcing not checked |
 | Commissioning procedure | Written: `docs/amc21-revE4-commissioning.md` (not executed) |
 
+**Status of these items at the end of Part 4 (2026-12-16):** schematic 423 parts, ERC 0 / 0. Power supply: TIP127 operating points and
+decision rule done, **the maker's SOA graph still unread** (section 29); U602-short exposure resolved with D611 and a 5 W R605, EC2 coil
+graph unread (section 32); crowbar replaces the TVS (section 31). PCB: **fully routed, KiCad 9 DRC with parity clean, nothing excluded;
+RF layout reviewed and two layout defects corrected** (section 33). BOMs regenerated; sourcing reviewed (`amc21-revE4-sourcing.md`).
+Commissioning procedure rewritten (revision 2). Stability, T1, thermal and protection levels remain measurements to be made.
+
 **Fabrication remains unauthorised.** Two levels are distinguished from here on:
 
 - **Controlled engineering prototype (one board, owner-built, for the measurements in sections 23–25):** could be considered once the PCB
@@ -749,3 +755,175 @@ Historical simulation results stay in sections 8–9, 13–14, 17 and the progre
   would be built with R112 = 220 Ω, a current-limited bench supply first, and the commissioning procedure. That decision is the owner's.
 - **Production (more than one board, or a board relied on for station use):** not before the prototype's stability matrix, T1 choice,
   protection threshold and thermal measurements are complete and the documents are updated from measured data.
+
+---
+
+# Part 4 — prototype release-candidate work, 2026-12-16 (sections 29–34)
+
+Owner's direction: OPT is the intended operating configuration and REF the engineering control; no further RF architecture changes;
+R112 = 220 Ω for first power-up. As before, nothing has been built or measured.
+
+## 29. TIP127 safe operating area (finding 3)
+
+**The manufacturer's SOA graph has not been read.** The onsemi TIP120-series data sheet gives the forward-bias safe operating area only as
+a graph (Figure 6, "Active-Region Safe Operating Area"), whose text is not machine-readable. The onsemi site is blocked from this
+workspace's network, and the owner's Chrome was not reachable to view the PDF. **This check stays open and is listed as a pre-fabrication
+item (section 34).** Package power is not used as a substitute.
+
+The operating points that must be found inside the curve (case temperature up to 95 °C), from `sim/tmc/psu_e4.py`:
+
+| Point | VCE | IC | Duration | Source |
+| --- | --- | --- | --- | --- |
+| A Normal, worst mains and transformer | ≤ 14 V | 0.71 A (REF) | DC | Raw peak 44 V − PRE 30.4 V |
+| **B Regulated-output short (U601 current-limiting)** | ≤ 14 V | 0.3–1.5 A (ST LM337 short-circuit data, interpolated at 31–34 V input–output) | DC, until U601's thermal shutdown cycles | |
+| C Startup | ≤ 14 V | ≤ 2.2 A (U601 limit at low input–output voltage) | ≤ 5 ms (charging about 250 µF to 27 V) | C610 is only 100 nF, so Q601's base follows the raw rail up: no soft start, but VCE stays small while the raw rail rises |
+| D Faults (crowbar fired) | up to 49 V | several A | until F602 clears | Q601 is **not** required to survive; it is sacrificial |
+
+**Decision rule:**
+
+1. If point B is inside the DC curve at 95 °C, leave R609 as a 0 Ω link and Q603 unfitted.
+2. If point B is outside, fit **R609 = 0.56 Ω 1 W and Q603 2N3906** (both footprints are on the board). Q601's current is then limited to
+   about 1.1 A, and its worst dissipation to about 15 W at 14 V. The cost is 0.4 V of U601 headroom: 3.0 V minimum against the 2.5 V
+   requirement, REF.
+3. Point C must be checked against the 10 ms pulse curve.
+4. Read the graph from the data sheet supplied by the actual maker of the parts bought.
+
+## 30. Driver reverse-VBE clamps (finding 6)
+
+`sim/tmc/charb_study.py stressq` and `perfq`. OPT assembly, R112 220 Ω, follower and Q101 clamps fitted. Single tone at the selected
+jack, 2 and 7 MHz (the worst frequencies in section 21), +27 and +30 dBm. Five cases: the four transistor model sets of section 9, plus
+follower current −15 %. The model has no B–E breakdown, so the values are what the junction would be asked to stand.
+
+| Case | Q103 (2N3866, 3.5 V) at +27 / +30 dBm, **no driver clamps** | Q102 (2N5160, 4.0 V) at +27 / +30 dBm, no driver clamps | Worst of all transistors **with D103 / D104**, +27 / +30 dBm |
+| --- | --- | --- | --- |
+| Typical | 3.13 / 5.80 V | 2.07 / 4.50 V | 0.82 / 0.92 V |
+| **Limits (slow 2N3866)** | **3.57** / 5.83 V | 1.94 / 4.34 V | 0.82 / 0.92 V |
+| Fast | 2.93 / 5.79 V | 2.25 / 4.73 V | 0.82 / 0.92 V |
+| 2N5160 set B | 1.37 / 2.82 V | 1.12 / 2.32 V | 0.75 / 0.80 V |
+| Follower current −15 % | 3.13 / 5.91 V | 2.17 / 4.57 V | 0.82 / 0.92 V |
+
+- **Without the driver clamps, the +27 dBm OPT limit does not survive model tolerance:** Q103 exceeds its rating in the 'limits' case.
+- **With them,** every transistor stays at or below 0.92 V up to +30 dBm in every case.
+- **Small-signal cost:** none within the printed resolution. OPT + 220 Ω with and without D103/D104: gain +2.14 / +2.24 dB (7 / 30 MHz),
+  S11 −14.9 dB, S22 −27.6 dB, NF 12.1 / 12.2 / 13.8 dB, IIP3 +41.6 / +34.7 dBm (7 / 28 MHz, 0 dBm tones), IIP2 +64 / +38 dBm.
+- **Decision:** D103 and D104 are **fitted in OPT**, not in REF.
+- **The OPT protection level stays +27 dBm** (simulation only, not tested). It is not raised to +30 dBm: the clamp strings, the relay contacts
+  and the front-end parts at +30 dBm were not re-examined, and the request was not to increase the rating without evidence.
+
+## 31. F602 and the overvoltage protection: TVS replaced by an SCR crowbar (finding 4)
+
+**Why the 1.5KE39A did not work as a coordinated protection:**
+
+- **Breakdown tolerance.** Its breakdown spans 37.1–41.0 V.
+- **Double fault (Q601 and U601 both short).** The RF rail sees the raw rail: 34–50 V depending on mains, load and transformer.
+- **Low mains.** With a high-tolerance TVS the raw peaks (about 36–40 V) may never reach breakdown. The rail then sits at up to 41 V
+  indefinitely and F602 never clears.
+- **High mains.** The TVS conducts only near each peak. It can overheat without drawing enough average current to clear a T1 A fuse quickly.
+- **Survival at a 41 V rail.** The 2 W emitter resistors would run at about 1.95 W and U602's input at about 35 V (its absolute limit).
+  So the downstream parts would only marginally survive, and nothing guarantees the fault ends.
+
+**Replacement (schematic):**
+
+- **Parts:** Q602 2N6505 SCR (100 V, 25 A RMS, 250 A surge) across VREG, anode at GND. Trigger: D609 1N4751A (30 V) + R607 47 Ω into the
+  gate; R608 330 Ω and C614 100 nF gate–cathode against false triggering.
+- **Trigger threshold:** Vz (28.5–31.5 V) + VGT (≈ 0.8 V) + up to 1.5 V across R607 at the maximum IGT → **29.3–33.8 V**.
+- **Normal rails:** 27.0 V (REF), 24.0 V (OPT), 2.3 V minimum margin. RV601 must not be set past −28.0 V: written on the as-built sheet and
+  the commissioning procedure.
+
+**Coordination:**
+
+| Fault | Rail before the crowbar | Crowbar | Then | Downstream |
+| --- | --- | --- | --- | --- |
+| U601 short (single) | PRE = 30.4–34.4 V | Fires in most of the tolerance range; may not at the low end | If it fires: Q601 has no current limit (option R609/Q603 unfitted), so the bulk capacitors and transformer drive several amperes through Q601 and the SCR. F602 sees > 4 × In and clears within 0.15–3 s; Q601 may fail short first, which only speeds the fuse. If it does not fire: the rail stays at ≤ 34.4 V | Survive either way. At 34.4 V the emitter resistors run at 1.36 W in 2 W parts, the followers at about 1.2 W, U602's input at about 28 V, and the 50 V capacitors are fine |
+| Q601 short (single) | Unchanged; U601 regulates | No | U601 sees up to 50 V across it only if the output is also shorted | Survive |
+| **Q601 + U601 short (double)** | Raw rail, ≥ 33.9 V | **Fires** (threshold ≤ 33.8 V) | C601/C602 discharge through F602 → Q601 → U601 → SCR: an estimated 250 A peak, I²t about 20 A²s, well above a T1 A fuse's melting I²t. F602 opens in milliseconds. The SCR's 250 A surge rating is at the edge; its I²t rating must be checked against the chosen part (open item) | Rail pinned at about 1–2 V: survive |
+| False trigger (no fault) | Normal | Fires on a transient | U601 limits; the SCR holds above its holding current; U601 cycles in thermal shutdown; F602 does not open | Survive; power-cycle to reset. To be watched for in commissioning |
+
+**Open:** the SCR's I²t and surge rating against the measured bulk capacitor ESR, and F602's I²t (a T1 A 5 × 20 mm fuse is typically a
+few A²s, maker-dependent). Both are cheap to check on the bench with the board unpowered and a charged capacitor bank. Not done.
+
+## 32. L7912 failed short (finding 5)
+
+If U602 fails short, VLOG takes VLIN: VREG − 56 Ω × load. With seven relays drawing more at the higher voltage, it would settle near
+−17.5 V (REF) / −15 V (OPT).
+
+| Item on VLOG | Rating | At −17.5 V without a clamp | With D611 (clamp ≈ 15.5 V) |
+| --- | --- | --- | --- |
+| EC2-12NU coils (seven energised) | KEMET gives the maximum coil voltage only as a graph (not read); nominal 12 V, 1028 Ω | 146 % of nominal, 0.30 W each: risk of coil overheating | 129 %, 0.23 W: still above nominal; the graph must be checked |
+| 2N7000 relay drivers, VGS | ±20 V continuous (onsemi) | 17.5 V: inside, small margin | 15.5 V |
+| TLV1702 comparators | 36 V supply | Inside | Inside |
+| TL431 (cathode GND, anode via R842 2.2 kΩ) | 100 mA, 36 V | 6.8 mA, inside | Inside |
+| LEDs (3.3 kΩ feeds) | 20 mA | 5.3 mA | 4.7 mA |
+| C608 10 µF 35 V | 35 V | Inside | Inside |
+| PC817 option, Q801 | 35 V / 40 V | Inside | Inside |
+
+**Added:** D611 1N5352B (15 V 5 W zener) across VLOG and **R605 uprated to 5 W**. With D611 conducting:
+
+- R605: (27 − 15.5) / 56 = 205 mA, 2.4 W (beyond the old 2 W part);
+- D611: about 70 mA, 1.1 W.
+
+D611 cannot conduct in normal use: the L7912 holds 12.0 V ±4 %, while D611 needs at least 14.25 V.
+
+## 33. PCB completion and RF layout review (findings 1, 2)
+
+### 33.1 Completion
+
+Every check below was run with the released board file (`hardware/amc21/amc21_e4.kicad_pcb`). They are software checks of the design
+files; none of them says anything about a built board.
+
+| Check | Tool | Result | Report |
+| --- | --- | --- | --- |
+| ERC, all severities | KiCad 9.0.3 `kicad-cli sch erc --severity-all` | 0 errors, 0 warnings | `erc_e4_kicad9.rpt` |
+| DRC, all severities, with schematic parity | KiCad 9.0.3 `kicad-cli pcb drc --severity-all --schematic-parity` | 0 violations, 0 unconnected pads, 0 footprint errors | `drc_e4_kicad9.rpt` |
+| Same, with the five checks KiCad ignores by default raised to warnings | as above, project copy | 0 violations; 32 `footprint_filters_mismatch` notes (a symbol's footprint filter does not list the footprint chosen; informational, no electrical meaning). Courtyard checks clean | `drc_e4_kicad9_alltests.rpt` |
+| Pad-by-pad netlist comparison | `check_pcb.py` (KiCad 7) | 887 pads against 887 schematic pins, 0 unrouted | post_e4 log |
+| DRC exclusions | project file | none | |
+
+How the remaining 40 unconnected items, 76 dangling stubs and 4 starved thermals of the last routing run were closed, all scripted in
+`fix_e4.sh` and `post_e4.sh`: the open pairs were routed by `fixroute.py`; the MSOP comparator area (U801 / U802) was ripped up and
+re-routed with its ground pins tied to the plane first; stubs and copper joining nothing were removed (`dangle.py`, `prune.py`, the last
+one keeping only copper whose removal would split a pad group); pads that DRC found starved get a solid pour connection; the two
+reference labels on the TO-220 outlines were moved. No rule was relaxed and nothing was excluded.
+
+### 33.2 RF layout review, and what it changed
+
+Lengths are routed copper from `leads_e4.py` / `dump9.py` (in the release, `leads_e4.json`, `dump9.json`, `review9.json`). Annotated
+plots: `amc21_e4_rf_review.pdf` (front end, preamplifier, distribution, output pair 2, supply; top and bottom side by side).
+
+**Defects found by the review and corrected on this board:**
+
+1. **Follower clamp diodes 60 mm from their transistors.** D201 … D502 (OPT reverse-VBE clamps) had been packed into the free area above
+   the pairs, which left about 70 mm of copper on each 2N3866's base and emitter node (several pF at each node, plus series inductance in
+   the clamp path) and made the clamp physically unlike the lumped part simulated in section 30. They are now **1N4148W SOD-123 on the
+   bottom side**, 1.8 mm from the base and emitter holes. Base-node copper fell from 65–90 mm to **14 mm**, emitter-node copper from
+   83–88 mm to **17 mm**, the same on all eight outputs. Electrically the same part (1N4148 die, SOD-123).
+2. **Preamplifier test points 35–70 mm from their nodes.** TP7 (E1), TP8 (O), TP9 (E2) and TP10 (E3) had been packed along the top edge;
+   the R114 / C114 emitter R-C option sat 30 mm from Q101. All six were moved beside their nodes. Copper on E2 fell from 87 to **20 mm**,
+   E3 from 103 to **21 mm**, O from 102 to **23 mm**, E1 from 84 to **35 mm** (E1 still runs to the four TMC coupling capacitors, which is
+   the circuit, not a stub).
+
+**Findings accepted as they are:**
+
+| Item | Finding | Assessment |
+| --- | --- | --- |
+| Ground return | In1.Cu is a GND pour with **no tracks at all** (unbroken reference plane under all F.Cu RF routing). GND pours on all four layers | Good. The F.Cu RF tracks are 0.6 mm microstrip over In1 |
+| Stitching | 2 089 GND vias on a 4 mm grid outside courtyards | Spacing is far below λ/20 at 30 MHz (50 cm); adequate up to UHF |
+| BNC grounding | Every BNC has three plated GND pins into all four GND layers, thermal-relief connected (4 spokes × 0.6 mm per layer) | At 30 MHz the spokes add well under 1 nH in parallel; kept for solderability. Solid connection is an option if RF measurement shows a ground problem |
+| 2N3866 collector (case) | Pin 3 to all GND layers; can on the grounded clamp bar | As TMC |
+| Follower base and emitter leads | Stopper → link 3.2 mm, link → base 5.5 mm, emitter → 47 Ω 8.1 mm, emitter → 2 W resistor 12.1 mm — **identical on all eight outputs** | Short; one template per pair |
+| Distribution symmetry | DIST 24.5 mm; half A (BUSA) 77.9 mm vs half B (BUSB) 78.1 mm; pair feeds BUS1–BUS4 82.5–83.4 mm | Symmetric within 0.2 mm per half, 0.9 mm across pairs: negligible at 30 MHz |
+| Output-to-output coupling | Nearest output-path copper: 9.0 mm within a pair, 34.7–35.4 mm between pairs; fences FN1–FN3 optional | Isolation is set by the 12 Ω split line (≈ 43–45 dB, item 16 of section 34), not by board coupling; to be measured |
+| OUT 1 path | PJ1 34.6 mm (through K706, the power-off bypass relay) vs 14.6–16 mm for the others | Inherent in the bypass; OUT 1 S22 / gain to be measured separately |
+| RF on B.Cu | E2 16 mm, BQ2 11 mm, B3 16 mm on B.Cu (next to In2, which also carries signals); crossings with VP and Z6 on In2 (both decoupled DC nodes); no parallel runs | Acceptable; crossing coupling to bypassed nodes |
+| T1 | T101 between LK1 and Q101; no tracks inside the core outline (GND pour only) | As intended |
+| Preamplifier rails | VP mostly on In2.Cu between the planes | Fine for a decoupled rail |
+
+**Not verified by any of this:** stability with real parasitics, isolation, S22 per output, coupling. These are measurements (section 34,
+items 8, 9, 16).
+
+## 34. Readiness
+
+`docs/amc21-revE4-readiness.md` is the readiness assessment; it lists every open item as before-fabrication (BF) or controlled
+characterization (CC). Summary at this revision: the design files are complete and pass KiCad 9 ERC / DRC / parity with nothing excluded.
+Open before fabrication: the TIP127 SOA graph (section 29), T1 winding and measurement, 2N5160 and EC2-12NU sourcing, and the owner's human
+review of the copper and drawings. **Fabrication is not authorised.**

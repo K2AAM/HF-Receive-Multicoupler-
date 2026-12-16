@@ -1,109 +1,129 @@
 # AMC-21 rev E.4 — commissioning and characterization procedure (controlled engineering prototype)
 
-Status 2026-12-16. **For a single controlled engineering prototype only, and only once the owner authorises building one (baseline doc
-section 28). Nothing in this procedure has been carried out: every expected value below is a prediction from simulation or arithmetic, not a
-measurement.** Where a step's result disagrees with the expectation, stop and record it; do not adjust parts to force agreement.
+Revision 2, 2026-12-16 (replaces revision 1 of the same day). **For one controlled engineering prototype, only once the owner authorises
+building it. Nothing here has been carried out: every expected value is a prediction (simulation or arithmetic), not a measurement.**
+Parts, values and jumper settings come from `amc21-revE4-as-built.md`; blank record sheets are in `amc21-revE4-worksheets.md`.
 
-Assemblies: **REF** (faithful TMC, −27.0 V) and **OPT** (−24.0 V, 45 mA per follower, reverse-VBE clamps, 10 kHz couplings). The BOMs are
-`hardware/amc21/BOM_amc21_e4_REF.csv`, `..._OPT.csv` and `..._options.csv`.
+**Two kinds of deviation, handled differently:**
 
-## 0. Equipment and protection of the test equipment
+- **Unexpected result.** Anything outside the stated expectation: a current, a voltage, an oscillation, a gain. **Stop at that step, power
+  down, record it and investigate.** Do not change parts to make the result agree.
+- **Authorised configuration experiment.** One of the changes listed in as-built section 6, for example stepping R112. Record the
+  configuration before and after, and measure both.
 
-| Item | Used for | Protection rule |
+## 0. Equipment, coverage and protection
+
+| Item | Coverage / rating to confirm before use | Used for | Rule |
+| --- | --- | --- | --- |
+| **Floating** current-limited bench supply, 0–40 V, ≥ 1.5 A | Output terminals not linked to earth (remove any earth link) | Steps 2–6 | The board's ground is its **positive** rail. Earthing either supply terminal while the scope is grounded to the board shorts a bridge diode through the scope ground lead |
+| Variac or a 108–132 V source, isolation transformer ahead of it | – | Step 1, step 7.4 | Never earth the transformer secondary |
+| HP 34401A | DC V; **DC current ranges 10 mA, 100 mA, 1 A and 3 A; current input fused at 3 A** | Voltages; currents through LK links | Use the **1 A range** for link currents (up to about 0.25 A per pair). Shunt drop is a few tens of mV. **Insert the meter only with the power off**, power up through the bench supply's current limit, and never across a link during switch-on of the full board (capacitor inrush) |
+| Tek 2465A (350 MHz) / 454 (150 MHz) | ×10 probes, ground springs at RF test points | Ripple, relay timing, oscillation search | Scope ground = board GND only |
+| VNA | **Record its lowest and highest frequency.** Use it within that range only | S-parameters | DC block on every port; −25 dBm port power into amplifier inputs |
+| R&S SMG ×2 | 0.1–1000 MHz, +13 dBm max | Two-tone, T1 low frequency, injection | 6 dB pad on each source; hybrid combiner |
+| TinySA | About 0.1–350 MHz; input maximum +10 dBm; its own IMD limits two-tone tests (step 9) | Spectrum checks | Always 30 dB of attenuation in front on amplifier outputs during overload tests |
+| **DC blocks** | **Inner and outer, ≥ 50 V DC, and a passband that covers the test.** Typical commercial blocks start near 100 kHz: for 10–100 kHz tests build one (two 4.7 µF 63 V film capacitors in parallel, inner conductor, in a small metal box) and measure its S21 from 10 kHz before use | All VNA / analyser connections | Check continuity and insulation with the ohmmeter before connecting |
+| Attenuators 10 / 20 / 30 dB, ≥ 2 W | Same frequency range as the test | Analyser inputs, overload tests | – |
+| **Load resistor for the supply test: 47 Ω, 50 W aluminium-housed (e.g. Arcol HS50 47R), bolted to a heatsink with compound.** A 25 W housed part is acceptable only on a heatsink of ≤ 2 °C/W | 15.5 W at 27 V | Step 2 | Never in free air: a housed resistor's rating assumes its heatsink |
+| 50 Ω terminations ×8, ≥ 1 W | – | Every RF step | All outputs terminated unless the step says otherwise |
+
+## 1. Transformer (before it is connected to the board)
+
+1. Primary through its fuse; secondary open. Measure the no-load secondary RMS voltage and the mains voltage at the same time.
+2. Load the secondary with a resistor at its rated current: 28 V / 2 A → 14 Ω, ≥ 60 W, mounted on a heatsink. Measure it again.
+3. Regulation = (V no-load − V loaded) / V loaded. Record it. Any value from 5 % to 15 % is covered by the supply analysis (design record
+   section 20).
+4. Check that the secondary floats: no continuity to the chassis or earth.
+
+## 2. Supply section only (LK1–LK7 open; relays not yet energised by the logic test)
+
+DC is injected at **J601 (the AC input, either polarity)**, through the bridge, from the **floating** bench supply. The supply's terminals
+connect only to J601 pins 1 and 2. Scope and meter grounds go to a board **GND** test point.
+
+| Step | Bench supply | Current limit | Expect | Unexpected if |
+| --- | --- | --- | --- | --- |
+| 2.1 | 20 V | **100 mA** | Current < 60 mA. PRE ≈ −16 V; VREG below regulation | Current at the limit |
+| 2.2 | 32 V | 100 mA | PRE ≈ −28 V (Q601 follows raw − 2 V); VREG regulates | |
+| 2.3 | 40 V | **150 mA** | PRE stops at −30.4 to −34.4 V; record it | PRE beyond −34.4 V |
+| 2.4 | 34 V | 150 mA | Set RV601 for **−27.00 V (REF)** or **−24.00 V (OPT)** at TP VREG. **Never past −28.0 V** (crowbar) | |
+| 2.5 | 34 V | **1 A** | Connect the 47 Ω 50 W load from VM to GND: VM moves less than 50 mV; ripple on VM < 2 mV p-p (scope, ×10, ground spring) | |
+| 2.6 | – | – | **Output-short test: DEFERRED.** Not to be done until the TIP127 safe-operating-area check (design record section 29) is complete and the owner approves the test | |
+| 2.7 | 34 V | 150 mA | VLOG −12.0 V (±0.5 V); D611 cold | VLOG beyond −12.6 V |
+
+## 3. Logic, relays and protection (LK2–LK7 still open)
+
+Bench supply 32 V, **current limit 250 mA** (relays and logic about 110 mA).
+
+1. **Power-up.** K705 / K706 energise at once. K707 connects when |VM| passes about 21.7 V. Record the VM value at which it connects (scope on KC7).
+2. **Mute, closure to ground.** Short J10 MUTE to MRET. Expected: K707 coil current falls within about 0.6 ms, then the contacts open about
+   1 ms later (KEMET release about 1 ms, excluding bounce). Measure contact opening with a 1 kHz signal through ANT A → K707 on the second
+   scope channel.
+3. **Mute, positive voltage.** +5 V, then +12 V, into MUTE through 1 kΩ, return to MRET. Same expectation.
+4. **Optocoupler option:** only if U803 is fitted (and R865 removed).
+5. **Overload trip.** SMG at 7 MHz into ANT A; the front end alone (LK1 open, so no amplifier is driven); scope on KC7 and on the
+   clamp sense (CLS). Raise from −10 dBm in 1 dB steps. **Do not exceed +20 dBm (REF) or +27 dBm (OPT) at the jack**, and never with the SMG alone
+   (it gives +13 dBm; a power amplifier is needed above that and is outside this procedure unless the owner decides otherwise). Record the
+   trip level. LATCH: stays released until RESET. AUTO: reconnects about 1.5 s after the signal is removed.
+6. **Brown-out.** Lower the supply slowly. K707 releases at |VM| ≈ 20.9 V and reconnects at ≈ 21.7 V; hold at 21.3 V for 10 s; no chatter.
+7. **Power-off bypass.** Unpowered, JP702 at 1–2: ANT A reaches OUT 1 (VNA through DC blocks, expect a few tenths of a dB loss). At 2–3:
+   isolated. Return JP702 to its as-built setting.
+
+## 4. Preamplifier alone (LK1 open, LK3 open, LK2 fitted; J2 in, J3 out)
+
+- **Supply:** 34 V. **Current limit 150 mA.**
+- **Configuration:** R112 = 220 Ω; D102 / D103 / D104 per assembly (as-built section 4); T101 per the worksheet. Test points for this
+  step sit beside their nodes: TP7 (E1) by R104, TP9 (E2) and TP10 (E3) below R108 / R109, TP8 (O) below C107 / C117.
+- **Meter:** in place of LK2 (power off when connecting), 1 A range.
+
+1. Current through LK2: about 60 mA (19 mA Q101 + 39 mA push-pull + bias). Unexpected outside 45–80 mA.
+2. E1 −6.5 V (REF) / −5.7 V (OPT). Set RV106 for **0.59 V between E3 and E2 (39 mA)**. Recheck after 30 minutes.
+3. **Oscillation search.** Scope on O and E1; TinySA through 30 dB on J3, 100 kHz–350 MHz. J2 terminated, then open, then shorted. A spur
+   that does not move with an input signal is an oscillation: unexpected result.
+4. **J2 |S11|, from the VNA's lowest frequency (or 50 kHz) to 300 MHz,** DC blocked, −25 dBm. Interpretation: design record section 24.
+5. **S21 J2 → J3** (J3 to the VNA through a DC block): about +2 to +3 dB from 100 kHz (REF) / 10 kHz (OPT) to 30 MHz.
+
+## 5. Distribution line and pair 1 (LK3, LK4 fitted; dummy load at pair 3)
+
+- **Supply:** 34 V. **Current limit 400 mA.**
+- **Configuration:** OPT has D201 / D202 fitted on the bottom side (SOD-123, cathode band towards the base) before the 2N3866s; REF has
+  those pads empty. Check with the diode tester across each follower's base and emitter (power off): OPT ≈ 0.6 V emitter→base, REF open
+  (only the transistor's own B–E junction, ≈ 0.7 V base→emitter).
+
+1. EO1 − K1 and EO2 − K2: 13.6 V (REF, 62 mA) / 12.2 V (OPT, 45 mA). Unexpected outside ±15 %.
+2. S21 ANT A → OUT 1 / OUT 2; S22 at each output; isolation OUT 1 ↔ OUT 2. Compare with design record section 17.
+3. Repeat the oscillation search at the outputs.
+
+## 6. Four and eight outputs
+
+- **Pairs 1 + 3:** fit LK6, **current limit 600 mA**.
+- **All pairs:** fit LK5 and LK7, **current limit 1.0 A**; remove every dummy load.
+
+At each stage, repeat 5.1–5.3 for the new pairs.
+
+## 7. Transformer operation
+
+1. Disconnect the bench supply; connect the transformer to J601 (primary fused).
+2. Record the raw rail (TP RNEG), PRE, VREG and VLOG at nominal mains.
+3. After 30 minutes: the case temperatures of Q601, U601 and U602.
+4. With a variac (optional), at 108 V and 132 V: PRE and VREG (U601 must stay in regulation at 108 V: VREG unchanged within 50 mV).
+
+## 8. RF characterization (each assembly, 8 outputs, all outputs terminated)
+
+| Quantity | Method | Accuracy statement |
 | --- | --- | --- |
-| Current-limited bench supply, 0–40 V, ≥ 1 A | Steps 2–4 (instead of the transformer) | Start at 100 mA limit. Remember the board's **positive** terminal is ground |
-| Variac or a 108–132 V source (optional) | Step 1 transformer and step 4 mains-tolerance checks | Isolation transformer ahead of it; never ground the secondary |
-| HP 34401A | DC voltages, currents through the LK links | Use the 3 A range only through LK2 / LK4–LK7; fused leads |
-| Tek 2465A / 454 | Ripple, relay timing, oscillation search | ×10 probes, ground spring at RF test points; the RF rail is negative |
-| VNA (S4401A class) | T1, stability (S11 to 300 MHz), S21 / S22 / isolation | **Never connect the VNA to a powered port without a DC block**: every RF port of the board can carry up to −27 V through a fault. Port power −20 dBm or lower for S-parameters into the amplifier |
-| DC blocks (inner and outer, rated ≥ 50 V) | Every VNA and analyser connection | Fit before connecting; check with the ohmmeter |
-| 20 dB and 10 dB 2 W attenuators | Analyser inputs; large-signal tests | Two in series ahead of the TinySA for IIP3 tests |
-| R&S SMG ×2 (or SMG + second source), hybrid combiner, 6 dB pads on each source | IIP3 / IIP2 | Pads give the source isolation; check the generators' own IMD first (step 11) |
-| TinySA | Spectrum checks only | Its own dynamic range limits IIP3 to about +30–35 dBm: see step 11 |
-| 50 Ω terminations ×8 | Unused outputs during every RF measurement | All outputs terminated unless the step says otherwise |
+| Gain and flatness, 10 kHz–50 MHz | VNA S21 through DC blocks, through-calibrated **with the blocks in place** | About ±0.1 dB within the VNA's range |
+| S11 at ANT A / ANT B, S22 at each output | One-port SOLT at the cable end | At the jack; no de-embedding |
+| Isolation: same pair, next pair, opposite half | VNA S21 between outputs | Below about −60 dB the VNA's own leakage sets the floor: measure and quote it |
+| **Noise figure, 1 / 7 / 30 MHz** | Y-factor with a **calibrated** noise source (ENR known within ±0.2 dB) into an analyser with a preamplifier, second-stage correction applied | **About ±0.5 to ±1 dB** at the expected 9–14 dB. Without a calibrated noise source (gain method with a generator) expect **±2 to ±3 dB**: then report it as an estimate. These two statements replace revision 1's conflicting ones |
+| **IIP3** | Two SMGs, each with a 6 dB pad, into a hybrid combiner; **7.000 and 7.500 MHz**, then **28.000 and 28.500 MHz** (the same spacing as the simulation); tone levels 0 dBm and +5 dBm each at ANT A. Read the tones and the third-order products at **6.500 / 8.000 MHz** (and 27.500 / 29.000 MHz) at OUT 1 through 20 dB | First measure the combiner + pads + analyser **without the amplifier** (a 0 dB through): the system's own IIP3 must be at least 10 dB above the value claimed. If it is not, report "≥ system limit" |
+| **IIP2** | Same tones; the second-order sum products at **14.500 MHz** (7 MHz test) and **56.500 MHz** (28 MHz test) — the products the simulation uses. As a check, also tones at 3.000 and 4.000 MHz with the sum product at 7.000 MHz | Same rule; IIP2 above about +60 dBm usually needs a low-pass filter on each generator and a high-dynamic-range analyser |
+| Overload | As step 3.5 with the amplifier connected; S21 before and after | Limits as step 3.5 |
 
-## 1. Transformer and mains wiring (before the board is connected)
+## 9. Thermal (after 2 hours, highest available mains, lid on)
 
-1. Measure the transformer's no-load secondary and its secondary at a resistive load equal to its rated current (28 V / 2 A = 14 Ω, 60 W
-   rating). Regulation = (V_NL − V_FL) / V_FL. Record the mains voltage at the time.
-2. Compare with `sim/tmc/psu_e4.py`: any regulation from 5 to 15 % is acceptable with Q601 fitted. Note the value on the commissioning sheet.
-3. Check the primary fuse, the earth bond to the chassis, and that the secondary floats (no continuity to the chassis).
+Thermocouple on the cap rim of one follower per pair, Q101–Q103, the clamp bar (centre and ends), Q601, U601, U602, one 2 W emitter resistor
+body and the internal air near the top. Compare with `sim/tmc/thermal_e4.py`. Re-measure every EO − K pair afterwards.
 
-## 2. Supply section only (LK2, LK4–LK7 open; no relays energised; F601, F602 fitted)
+## 10. Stability matrix
 
-1. Bench supply instead of the transformer, 30 V, 100 mA limit, + to GND. Expect PRE ≈ −28 V (Q601 follows the input minus about 2 V),
-   VREG at the trim setting, VLOG −12.0 V.
-2. Raise to 40 V: PRE must stop at −30.4 to −34.4 V (D608 + D610 tolerance). Record it.
-3. Set RV601: −27.00 V (REF) or −24.00 V (OPT) at TP VREG.
-4. Load VM with a 47 Ω 10 W resistor (about 0.57 A): VM must not move by more than 50 mV. Measure ripple at VM with the scope (expect < 2 mV p-p).
-5. Short VM to GND through an ammeter for no more than 2 s: note the current (U601 limit; expect 0.3–1.5 A), then remove. **F602 is not
-   expected to blow** — it is not the protection for this case (section 20). Check that U601 and Q601 recover.
-
-## 3. Logic and relays (LK2, LK4–LK7 still open)
-
-1. Power with 32 V. K705 and K706 should energise at once (URLY). K707 connects when |VM| passes about 21.7 V (simulated 0.12 s after a 150 ms ramp).
-2. **Mute, ground closure:** short J10 MUTE to MRET. K707 must release; scope on KC7: expect the coil release to start within about 0.6 ms
-   and the contacts to open within about 1 ms more (KEMET: release about 1 ms excluding bounce). Record the time from the closure to the
-   contact opening (use a second relay pole or a continuity signal through the antenna path).
-3. **Mute, positive voltage:** +5 V and +12 V into MUTE through 1 kΩ: same result expected. **Optocoupler option:** only if U803 is fitted.
-4. **Overload:** inject a 7 MHz carrier at ANT A rising from −10 dBm with the amplifier stages still unpowered (LK2 open) — the clamp and
-   detector work from the front end alone. Record the level at which K707 releases. In AUTO it should reconnect about 1.5 s after the carrier
-   stops; repeated bursts closer than that keep it released. In LATCH it stays released until RESET.
-5. **Brown-out:** lower the bench supply slowly. K707 must release at |VM| ≈ 20.9 V and reconnect at ≈ 21.7 V with no chatter; hold at
-   21.3 V for 10 s and confirm it stays in whichever state it was.
-6. **Power-off bypass:** with the board unpowered, ANT A should reach OUT 1 through K705 / K706 when JP702 is on 1–2 (VNA, DC block; expect a
-   few tenths of a dB). With JP702 on 2–3 OUT 1 is isolated.
-
-## 4. Preamplifier alone (LK1 open, LK2 fitted, LK3 open; J2 in, J3 out)
-
-1. Q1 base stopper: **R112 = 220 Ω fitted (first power-up configuration)**, D102 per assembly.
-2. Supply current through LK2 (ammeter): expect about 60 mA (19 mA Q101 + 39 mA push-pull + bias). Test points: E1 −6.5 V, E2 −13.6 V, E3 −12.4 V, O −13 V.
-3. Set RV106 for 1.17 V between E3 and E2 (39 mA). Note the temperature; repeat after 30 minutes.
-4. **Stability search (section 24):** scope (×10, ground spring) on O and on E1; spectrum analyser through 30 dB on J3. No output with J2
-   terminated, then with J2 open, then shorted. Any spur that does not move with the input is an oscillation.
-5. **S11 at J2, 50 kHz–300 MHz,** DC-blocked, −25 dBm port power. Section 24 gives the interpretation.
-6. S21 J2 → J3 (J3 loaded by the VNA through a DC block): expect +2 to +3 dB, 100 kHz–30 MHz (REF) or 10 kHz–30 MHz (OPT).
-
-## 5. T1
-
-Wind, measure and record T1 before it goes on the board (section 23). Fit the candidate and repeat step 4.6.
-
-## 6. Distribution line and the first pair (LK3 fitted, LK4 fitted; dummy load at pair 3)
-
-1. Current through LK4: expect 124 mA (REF) or 90 mA (OPT). EO1/K1, EO2/K2: 13.6 V across R210/R211 (REF) → 62 mA each.
-2. S21 ANT → OUT 1 and OUT 2, S22 at each output, isolation OUT 1 ↔ OUT 2. Compare with section 17 (simulated).
-3. Repeat the stability search (4.4) at the outputs.
-
-## 7. Four outputs (pairs 1 and 3), then eight
-
-Fit the pairs in the order of section 12; repeat 6.1–6.3 for each new pair. With eight outputs remove every dummy load.
-
-## 8. Full RF characterization (each assembly)
-
-| Quantity | Method | Notes on accuracy |
-| --- | --- | --- |
-| Gain, flatness 10 kHz–50 MHz | VNA S21, DC blocks, others terminated | ±0.1 dB after a through calibration including the DC blocks |
-| S11, S22 | VNA, one-port calibration at the cable end | De-embed nothing; report at the jack |
-| Isolation (same pair, next pair, opposite half) | VNA S21 between outputs | Below about −60 dB the VNA's own crosstalk limits it; record its floor |
-| Noise figure | Y-factor or a calibrated noise source into an analyser with a preamp | Expect 9–14 dB depending on the Q1 damping. The ±0.5–1 dB typical NF uncertainty of a hobby setup is large compared with the differences between damping options |
-| IIP3 (7, 14, 28 MHz) | Two SMGs, 6 dB pads, hybrid; tones 0 to +10 dBm each at the jack | Measure the combiner + analyser alone first: the system's own IIP3 must be ≥ 10 dB above the claim. A TinySA cannot show +40 dBm IIP3: report "≥ (system limit)" where it applies |
-| IIP2 (7 MHz requirement +60 dBm; 28 MHz objective) | Same, tones at f1 + f2 straddling | As above; IIP2 above about +60 dBm needs a low-distortion combiner and analyser; report the system floor |
-| Output-port overload / protection threshold | Single tone rising at ANT; record the K707 release level and any change in gain afterwards | **Do not exceed +27 dBm (OPT) / +20 dBm (REF) during qualification** (section 21); measure S21 before and after |
-
-## 9. Thermal
-
-After 2 hours at the highest available mains: case temperatures of one follower in each pair (thermocouple on the cap rim), Q101–Q103,
-Q601, U601, U602, the clamp bar at the centre and the ends, and the box air near the top. Compare with `sim/tmc/thermal_e4.py`; the
-can-to-bar resistance (assumed 5 °C/W) is the first number to check. Re-measure EO/K bias after warm-up.
-
-## 10. Recording
-
-One sheet per board: assembly (REF/OPT), T1 details, R112 value, every measured value above with date, mains voltage and ambient,
-equipment serial numbers and calibration dates. Simulated values go in a separate column and are never copied into the measured column.
-
-## 11. Measurement limits that must be stated with the results
-
-- IIP3 / IIP2 claims are limited by the generator, combiner and analyser IMD; measure and quote that floor every time.
-- NF measurements below about 3 dB uncertainty are unlikely with hobby equipment; quote the uncertainty.
-- VNA isolation and S11 near the instrument's noise floor are floor-limited; quote the floor.
-- Overload thresholds depend on the source impedance; this procedure uses 50 Ω.
+Design record section 24, every cell, before R112 is changed from 220 Ω.

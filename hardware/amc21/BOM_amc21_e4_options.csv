@@ -44,17 +44,20 @@ C516,8.2p C0G,not fitted,not fitted,OPTION dummy load capacitance for an absent 
 C519,10n X7R,not fitted,not fitted,Added: local HF bypass at the module rail (not in the TMC module); DNP to stay faithful
 C520,0.47u film,not fitted,0.47u film,OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
 C521,0.47u film,not fitted,0.47u film,OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
-D102,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs section 21)"
-D201,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs section 21)"
-D202,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs section 21)"
-D301,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs section 21)"
-D302,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs section 21)"
-D401,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs section 21)"
-D402,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs section 21)"
-D501,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs section 21)"
-D502,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs section 21)"
+D102,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D103,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D104,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D201,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D202,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D301,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D302,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D401,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D402,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D501,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D502,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
 L113,0R link,not fitted,not fitted,OPTION absorber inductor (series-resonant R-L-C); 0 ohm link for the plain R-C
 LK8,LK8 PREREG BYPASS,not fitted,not fitted,"NOT RECOMMENDED (leave open, keep Q601 in both assemblies). Bypassing Q601 with 24 VAC lets U601 see the full no-load raw voltage when its output is shorted: 38.3 V at +10 % mains and 8 % transformer "
+Q603,2N3906,not fitted,not fitted,OPTION current-limit sense for Q601 (with R609 = 0.56 ohm)
 R104,330,330,270,OPT value
 R111,open,not fitted,not fitted,OPTION: second termination position (parallel with R101): not fitted
 R113,47,not fitted,not fitted,OPTION Q1 base absorber R (with C113): not fitted. Simulated 47R + 22p + 47 ohm stopper: stable in all model cases

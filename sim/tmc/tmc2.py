@@ -66,6 +66,7 @@ def net(P, src="50", load="50"):
         s += "RP7 0 y7 2k\n" + ch("PL5", "y7", "b3", P) + f"RP6 b3 z6 {P['R6']}\nDCR1 z6 b2 D1N456A\n" + ch("PL4", "b2", "w5", P) + "RP5 w5 vp 2k\n"
         rs = P.get('RSPP', 0) or 1e-3; s += f"RSB2 b2 bq2 {rs}\nRSB3 b3 bq3 {rs}\n"
         s += f"XQ2 vp bq2 e2 {P['Q2']}\nXQ3 0 bq3 e3 {P['Q3']}\nRP8 e2 o {P['REPP']}\nRP9 e3 o {P['REPP']}\n"
+        if P.get('DQ23'): s += "DQ2R bq2 e2 D1N4148\nDQ3R e3 bq3 D1N4148\n"     # optional reverse B-E clamps on the drivers (D103, D104)
     else:   # class-A NPN follower: base at about half the supply, emitter load = resistor + choke to the negative rail
         s += f"CP5 {drv_in} b3 {P.get('CIN', 0.01e-6)}\nRP7 0 y7 {P.get('RSA', 2e3)}\n" + ch("PL5", "y7", "b3", P) + ch("PL4", "b3", "w5", P) + f"RP5 w5 vp {P.get('RSB', 2e3)}\n"
         s += f"XQ3 0 b3 e3 {P['Q3']}\nRP9 e3 o {P['REPP']}\nRSE e3 xse {P['RSE']}\n" + ch("PL6", "xse", "vp", P)

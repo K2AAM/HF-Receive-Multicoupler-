@@ -1,0 +1,100 @@
+{
+ "OUT1": {
+  "base stopper (R204 pin 2) to base link L214": 3.22,
+  "base link to Q203 base": 5.46,
+  "Q203 emitter to output R212": 8.06,
+  "Q203 emitter to emitter resistor R210": 12.06,
+  "BO total copper": 13.93,
+  "EO total copper": 17.3,
+  "OC (R212 to coupling C) total": 15.2,
+  "P (coupling C to BNC) total": 34.61
+ },
+ "OUT2": {
+  "base stopper (R205 pin 2) to base link L215": 3.22,
+  "base link to Q204 base": 5.46,
+  "Q204 emitter to output R213": 8.06,
+  "Q204 emitter to emitter resistor R211": 12.06,
+  "BO total copper": 13.93,
+  "EO total copper": 17.3,
+  "OC (R213 to coupling C) total": 15.4,
+  "P (coupling C to BNC) total": 14.55
+ },
+ "OUT3": {
+  "base stopper (R304 pin 2) to base link L314": 3.22,
+  "base link to Q303 base": 5.46,
+  "Q303 emitter to output R312": 8.06,
+  "Q303 emitter to emitter resistor R310": 12.06,
+  "BO total copper": 13.93,
+  "EO total copper": 17.3,
+  "OC (R312 to coupling C) total": 15.61,
+  "P (coupling C to BNC) total": 15.59
+ },
+ "OUT4": {
+  "base stopper (R305 pin 2) to base link L315": 3.22,
+  "base link to Q304 base": 5.46,
+  "Q304 emitter to output R313": 8.06,
+  "Q304 emitter to emitter resistor R311": 12.06,
+  "BO total copper": 13.96,
+  "EO total copper": 17.3,
+  "OC (R313 to coupling C) total": 15.4,
+  "P (coupling C to BNC) total": 14.39
+ },
+ "OUT5": {
+  "base stopper (R404 pin 2) to base link L414": 3.22,
+  "base link to Q403 base": 5.46,
+  "Q403 emitter to output R412": 8.06,
+  "Q403 emitter to emitter resistor R410": 12.06,
+  "BO total copper": 13.96,
+  "EO total copper": 17.3,
+  "OC (R412 to coupling C) total": 15.2,
+  "P (coupling C to BNC) total": 15.31
+ },
+ "OUT6": {
+  "base stopper (R405 pin 2) to base link L415": 3.22,
+  "base link to Q404 base": 5.46,
+  "Q404 emitter to output R413": 8.06,
+  "Q404 emitter to emitter resistor R411": 12.06,
+  "BO total copper": 14.33,
+  "EO total copper": 17.3,
+  "OC (R413 to coupling C) total": 15.4,
+  "P (coupling C to BNC) total": 15.0
+ },
+ "OUT7": {
+  "base stopper (R504 pin 2) to base link L514": 3.22,
+  "base link to Q503 base": 5.46,
+  "Q503 emitter to output R512": 8.06,
+  "Q503 emitter to emitter resistor R510": 12.06,
+  "BO total copper": 14.53,
+  "EO total copper": 17.3,
+  "OC (R512 to coupling C) total": 15.2,
+  "P (coupling C to BNC) total": 15.59
+ },
+ "OUT8": {
+  "base stopper (R505 pin 2) to base link L515": 3.22,
+  "base link to Q504 base": 5.46,
+  "Q504 emitter to output R513": 8.06,
+  "Q504 emitter to emitter resistor R511": 12.06,
+  "BO total copper": 13.93,
+  "EO total copper": 17.3,
+  "OC (R513 to coupling C) total": 15.4,
+  "P (coupling C to BNC) total": 15.0
+ },
+ "preamp": {
+  "Q102 emitter E2 total": 19.91,
+  "Q103 emitter E3 total": 20.65,
+  "O total": 23.14,
+  "BQ2": 18.16,
+  "BQ3": 17.27,
+  "BQ1": 12.95,
+  "E1": 35.13,
+  "BUSA": 77.92,
+  "BUSB": 78.12,
+  "BUS1..4": [
+   83.29,
+   83.17,
+   83.35,
+   82.47
+  ],
+  "DIST": 24.47
+ }
+}

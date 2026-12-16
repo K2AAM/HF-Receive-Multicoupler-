@@ -2,8 +2,9 @@
 import sys, re, pcbnew
 f = sys.argv[1]
 MM = pcbnew.FromMM
+def crt(fp): return fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd)   # bottom-side parts: their own courtyard
 def cands(fp):
-    bb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+    bb = crt(fp).BBox()
     c = bb.Centre(); w, h = bb.GetWidth(), bb.GetHeight()
     vert = h > w * 1.3
     g = MM(0.7)
@@ -56,7 +57,7 @@ left = offenders("/tmp/silk.rpt") & set(state)
 b.Save(f); pcbnew.WriteDRCReport(b, "/tmp/silk.rpt", pcbnew.EDA_UNITS_MILLIMETRES, True)
 left = offenders("/tmp/silk.rpt") & set(state)
 for r in sorted(left):
-    fp = fps[r]; c = fp.GetCourtyard(pcbnew.F_CrtYd).BBox().Centre(); done = False
+    fp = fps[r]; c = crt(fp).BBox().Centre(); done = False
     for rr in [x * 0.5 for x in range(2, 16)]:
         for k in range(16):
             for ang in (0, 90):

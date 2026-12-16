@@ -56,7 +56,7 @@ def place(p, unit, nunits, X, Y):
     horiz = (0 in angs and 180 in angs) or not (angs & {90, 270})
     if horiz: fx_ = X + x0 + 1.0; pos = [(fx_, Y - y1 - 7.0), (fx_, Y - y1 - 4.6)]
     else: fx_ = X + x1 + 1.5; pos = [(fx_, Y - 1.3), (fx_, Y + 1.3)]
-    val = p["value"] + (" [DNP]" if p["dnp"] else "")
+    val = p["value"]                     # DNP is carried by the native (dnp yes) flag, so board and schematic values match exactly
     props = [("Reference", p["ref"], *pos[0], False), ("Value", val, *pos[1], False), ("Footprint", p["fp"], X, Y, True),
              ("Datasheet", "", X, Y, True), ("MPN", p["mpn"], X, Y, True)]
     if p.get("gen"): props.append(("SimName", p["gen"], X, Y, True))

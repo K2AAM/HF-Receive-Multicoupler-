@@ -1,5 +1,5 @@
 Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assembly note
-15,C101 C106 C107 C603 C607 C609 C610 C611 C613 C828 C829 C833 C837 C838 C839,100n X7R,C_Disc_D3.8mm_W2.6mm_P2.50mm,KEMET C320C104K5R5TA,
+16,C101 C106 C107 C603 C607 C609 C610 C611 C613 C614 C828 C829 C833 C837 C838 C839,100n X7R,C_Disc_D3.8mm_W2.6mm_P2.50mm,KEMET C320C104K5R5TA,
 5,C103 C104 C105 C108 C109,10n X7R,C_Disc_D3.8mm_W2.6mm_P2.50mm,"KEMET C320C103K5R5TA (10 nF X7R; candidate, confirm stock)",
 1,C117,2.2u film,C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,WIMA MKS2C042201A00 (candidate),OPT LF extension (10 kHz)
 3,C123 C124 C125,0.47u film,C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,WIMA MKS2C034701A00 (candidate),OPT LF extension (10 kHz)
@@ -28,13 +28,15 @@ Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assem
 1,C835,1n C0G,C_Disc_D3.8mm_W2.6mm_P2.50mm,KEMET C315C102J1G5TA (candidate; confirm stock),
 1,C836,10u 25V,CP_Radial_D5.0mm_P2.00mm,Panasonic ECA-1EM100,
 1,D101,1N456A,D_DO-35_SOD27_P7.62mm_Horizontal,1N456A (Microchip/NTE; else 1N4148 - document the substitution),
-9,D102 D201 D202 D301 D302 D401 D402 D501 D502,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,onsemi 1N4148,"OPT reverse base-emitter clamp (overload, docs section 21)"
+3,D102 D103 D104,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,onsemi 1N4148,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+8,D201 D202 D301 D302 D401 D402 D501 D502,1N4148W,D_SOD-123,Diodes Incorporated 1N4148W-7-F (SOD-123),"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
 4,D601 D602 D603 D604,1N5404,D_DO-201AD_P15.24mm_Horizontal,"onsemi 1N5404 (3 A, 400 V)",
 1,D605,1N4002,D_DO-41_SOD81_P10.16mm_Horizontal,onsemi 1N4002,
 22,D606 D610 D701 D702 D703 D704 D705 D706 D707 D708 D716 D717 D718 D720 D812 D813 D814 D815 D822 D823 D824 D825,1N4148,D_DO-35_SOD27_P7.62mm_Horizontal,onsemi 1N4148,
 1,D607,POWER,LED_D3.0mm,"Kingbright WP710A10SGD (green; candidate, confirm stock)",
 1,D608,33V 1W,D_DO-41_SOD81_P10.16mm_Horizontal,"onsemi 1N4752A (33 V, 1 W)",
-1,D609,1.5KE39A,D_DO-201AE_P15.24mm_Horizontal,"Littelfuse 1.5KE39A (TVS, VBR 37.1-41 V; candidate)",
+1,D609,30V 1W,D_DO-41_SOD81_P10.16mm_Horizontal,onsemi 1N4751A (30 V 5 %),
+1,D611,15V 5W,D_DO-201AD_P15.24mm_Horizontal,onsemi 1N5352BG (15 V 5 W; candidate),
 1,D721,15V zener,D_DO-35_SOD27_P7.62mm_Horizontal,onsemi 1N5245B,
 1,F601,2.5A hold,Fuse_Littelfuse_RXEF_7.4x3.0mm_P5.10mm,"Littelfuse RXEF250 (2.5 A hold, 5.0 A trip, 72 V; candidate, confirm stock and footprint pitch)",
 1,F602,T1A,Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open,Schurter 0031.8201 holder + 5x20 mm T1.0 A slow-blow,
@@ -83,6 +85,7 @@ Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assem
 2,Q101 Q102,2N5160,TO-39-3,"2N5160 (Microchip/Microsemi, or Central CM5160; genuine)",
 9,Q103 Q203 Q204 Q303 Q304 Q403 Q404 Q503 Q504,2N3866,TO-39-3,2N3866A (Microchip / Semicoa / Central; genuine),
 1,Q601,TIP127,TO-220-3_Vertical,"onsemi TIP127G (PNP Darlington, 100 V, 5 A)",
+1,Q602,2N6505,TO-220-3_Vertical,"onsemi 2N6505G (SCR, 100 V, 25 A RMS, 250 A surge; candidate)",
 1,Q801,2N3904,TO-92_Inline,onsemi 2N3904,
 1,Q805,2N7000,TO-92_Inline,onsemi 2N7000,
 1,R101,510,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-510R,
@@ -97,20 +100,22 @@ Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assem
 8,R206 R208 R306 R308 R406 R408 R506 R508,3.74k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-3K74,OPT bias divider (45 mA)
 8,R207 R209 R307 R309 R407 R409 R507 R509,2.74k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-2K74,OPT bias divider (45 mA)
 8,R210 R211 R310 R311 R410 R411 R510 R511,270 2W,R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical,Vishay PR02000202700JR500 (candidate),OPT emitter resistor (45 mA)
-9,R212 R213 R312 R313 R412 R413 R512 R513 R801,47,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-47R,
+10,R212 R213 R312 R313 R412 R413 R512 R513 R607 R801,47,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-47R,
 1,R601,120,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-120R,
 2,R602 R842,2.2k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-2K2,
 7,R603 R813 R819 R820 R821 R822 R837,3.3k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-3K3,
 1,R604,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-50FBF52-1K0 (0.5 W; candidate),
-1,R605,56 2W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,Vishay PR02000205609JR500 (56 ohm 2 W; candidate),
+1,R605,56 5W,R_Axial_Power_L20.0mm_W6.4mm_P25.40mm,Vishay AC05000005609JAC00 (56 ohm 5 W; candidate),
 1,R606,6.8k 1W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,Vishay PR01000106801JR500 (6.8k 1 W; candidate),
+1,R608,330,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-330R,
+1,R609,0R,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,"0 ohm link, or Vishay PR01000105608JR500 (0.56 ohm 1 W) with Q603",
 2,R714 R738,100,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"Vishay PR01000101000JR500 (PR01 metal film, 1 W, 5 %; 100 ohm)",
 2,R715 R717,200,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"Vishay PR01000102000JR500 (PR01 metal film, 1 W, 5 %; 200 ohm)",
 1,R716,160,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"Vishay PR01000101600JR500 (PR01 metal film, 1 W, 5 %; 160 ohm)",
 2,R718 R739,180,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"Vishay PR01000101800JR500 (PR01 metal film, 1 W, 5 %; 180 ohm)",
 1,R723,130,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"Vishay PR01000101300JR500 (PR01 metal film, 1 W, 5 %; 130 ohm)",
 1,R727,27,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-27R,
-5,R728 R848 R850 R863 R841R,10k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-10K,
+5,R728 R848 R850 R863 R866,10k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-10K,
 1,R755,51,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,Yageo MFR-25FBF52-51R,
 1,R756,22,R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,Yageo MFR-25FBF52-22R,
 1,R802,4.7,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-4R7,
@@ -129,7 +134,7 @@ Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assem
 1,U601,LM337,TO-220-3_Vertical,"TI LM337KCS or ST LM337T (chassis-mounted, insulated; about 3.8 W at full load)",
 1,U602,L7912,TO-220-3_Vertical,ST L7912CV,
 2,U801 U802,TLV1702,MSOP-8_3x3mm_P0.65mm,"TI TLV1702AIDGKR (dual, rail-to-rail inputs, 36 V, open collector; VSSOP-8 = MSOP-8)",
-1,U803R,TL431 (-2.50 V),TO-92_Inline,TI TL431ACLP,
+1,U804,TL431 (-2.50 V),TO-92_Inline,TI TL431ACLP,
 36,TP801-TP28,test point,TestPoint_Keystone_5000-5004_Miniature,"Keystone 5001 (black, GND) / 5000 (red)",
 1,off-board,"Mains transformer, floating secondary, fused primary. REF: 28 VAC 2 A (56 VA); OPT: 24 VAC >= 2 A",-,"REF: Hammond 186E28 (28 V CT @ 2 A, 56 VA, 115/230 V primary; candidate). OPT: Hammond 186E24 or equivalent (confirm)",TMC T1 TF443 is 28 VAC. Secondary RMS 1.3-1.5 A (psu_e4.py). Measure no-load and loaded secondary before use (commissioning step 1)
 8,off-board,TO-39 clamp-bar positions (eight 2N3866),-,"6061 aluminium bar, drilled 9.2 mm, slit and clamped",doc section 7

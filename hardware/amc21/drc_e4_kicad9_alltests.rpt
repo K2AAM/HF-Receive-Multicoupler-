@@ -1,0 +1,106 @@
+** Drc report for amc21_e4.kicad_pcb **
+** Created on 2026-12-16T08:38:19-0500 **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 32 Footprint errors **
+[footprint_filters_mismatch]: amc21:Fuse_Littelfuse_RXEF_7.4x3.0mm_P5.10mm doesn't match symbol's footprint filters (*polyfuse* *PTC*).
+    Local override; warning
+    @(278.1800 mm, 44.7500 mm): Footprint F601
+[footprint_filters_mismatch]: amc21:ShieldFence_8x5mm doesn't match symbol's footprint filters (MountingHole*Pad*).
+    Local override; warning
+    @(160.5000 mm, 204.0000 mm): Footprint FN1
+[footprint_filters_mismatch]: amc21:ShieldFence_8x5mm doesn't match symbol's footprint filters (MountingHole*Pad*).
+    Local override; warning
+    @(219.5000 mm, 204.0000 mm): Footprint FN2
+[footprint_filters_mismatch]: amc21:ShieldFence_8x5mm doesn't match symbol's footprint filters (MountingHole*Pad*).
+    Local override; warning
+    @(278.5000 mm, 204.0000 mm): Footprint FN3
+[footprint_filters_mismatch]: amc21:ShieldFence_8x5mm doesn't match symbol's footprint filters (MountingHole*Pad*).
+    Local override; warning
+    @(264.5000 mm, 90.0000 mm): Footprint FN4
+[footprint_filters_mismatch]: amc21:Pads_CoaxPigtail_RG316 doesn't match symbol's footprint filters (*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*).
+    Local override; warning
+    @(173.5400 mm, 98.0000 mm): Footprint J2
+[footprint_filters_mismatch]: amc21:Pads_CoaxPigtail_RG316 doesn't match symbol's footprint filters (*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*).
+    Local override; warning
+    @(226.0000 mm, 127.5000 mm): Footprint J3
+[footprint_filters_mismatch]: amc21:Pads_CoaxPigtail_RG316 doesn't match symbol's footprint filters (*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*).
+    Local override; warning
+    @(206.0000 mm, 132.0000 mm): Footprint J4
+[footprint_filters_mismatch]: amc21:Pads_PowerWire_1x02_P5.08mm doesn't match symbol's footprint filters (Connector*:*_1x??_*).
+    Local override; warning
+    @(268.5500 mm, 44.5500 mm): Footprint J601
+[footprint_filters_mismatch]: amc21:Relay_DPDT_Kemet_EC2 doesn't match symbol's footprint filters (Relay*THT*Kemet*EC2*).
+    Local override; warning
+    @(48.0000 mm, 232.0000 mm): Footprint K701
+[footprint_filters_mismatch]: amc21:Relay_DPDT_Kemet_EC2 doesn't match symbol's footprint filters (Relay*THT*Kemet*EC2*).
+    Local override; warning
+    @(48.0000 mm, 178.0000 mm): Footprint K702
+[footprint_filters_mismatch]: amc21:Relay_DPDT_Kemet_EC2 doesn't match symbol's footprint filters (Relay*THT*Kemet*EC2*).
+    Local override; warning
+    @(48.0000 mm, 144.0000 mm): Footprint K703
+[footprint_filters_mismatch]: amc21:Relay_DPDT_Kemet_EC2 doesn't match symbol's footprint filters (Relay*THT*Kemet*EC2*).
+    Local override; warning
+    @(48.0000 mm, 116.0000 mm): Footprint K704
+[footprint_filters_mismatch]: amc21:Relay_DPDT_Kemet_EC2 doesn't match symbol's footprint filters (Relay*THT*Kemet*EC2*).
+    Local override; warning
+    @(48.0000 mm, 214.0000 mm): Footprint K705
+[footprint_filters_mismatch]: amc21:Relay_DPDT_Kemet_EC2 doesn't match symbol's footprint filters (Relay*THT*Kemet*EC2*).
+    Local override; warning
+    @(84.0000 mm, 240.0000 mm): Footprint K706
+[footprint_filters_mismatch]: amc21:Relay_DPDT_Kemet_EC2 doesn't match symbol's footprint filters (Relay*THT*Kemet*EC2*).
+    Local override; warning
+    @(48.0000 mm, 196.0000 mm): Footprint K707
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(222.0000 mm, 90.0000 mm): Footprint L112
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(131.0000 mm, 143.5000 mm): Footprint L209
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(120.0000 mm, 202.3800 mm): Footprint L214
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(142.0000 mm, 202.3800 mm): Footprint L215
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(190.0000 mm, 143.5000 mm): Footprint L309
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(179.0000 mm, 202.3800 mm): Footprint L314
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(201.0000 mm, 202.3800 mm): Footprint L315
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(249.0000 mm, 143.5000 mm): Footprint L409
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(238.0000 mm, 202.3800 mm): Footprint L414
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(260.0000 mm, 202.3800 mm): Footprint L415
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(308.0000 mm, 143.5000 mm): Footprint L509
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(297.0000 mm, 202.3800 mm): Footprint L514
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*).
+    Local override; warning
+    @(319.0000 mm, 202.3800 mm): Footprint L515
+[footprint_filters_mismatch]: Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal doesn't match symbol's footprint filters (Connector*:*_1x??_*).
+    Local override; warning
+    @(305.3100 mm, 98.5600 mm): Footprint LK8
+[footprint_filters_mismatch]: Package_SO:MSOP-8_3x3mm_P0.65mm doesn't match symbol's footprint filters (SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* SOP*5.28x5.23mm*P1.27mm* VSSOP*3.0x3.0mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm*).
+    Local override; warning
+    @(130.2200 mm, 44.7500 mm): Footprint U801
+[footprint_filters_mismatch]: Package_SO:MSOP-8_3x3mm_P0.65mm doesn't match symbol's footprint filters (SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* SOP*5.28x5.23mm*P1.27mm* VSSOP*3.0x3.0mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm*).
+    Local override; warning
+    @(139.0800 mm, 44.7500 mm): Footprint U802
+
+** End of Report **

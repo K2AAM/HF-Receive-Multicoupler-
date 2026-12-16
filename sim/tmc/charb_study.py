@@ -239,6 +239,22 @@ def part_perfd(ex):
     R = list(ex.map(_pf, c)); save("perfd", R)
     for r in R:
         a = r['ac']; print(f"{r['case'][:40]:40s} I {r['dc']['isup_mA']:.0f} mA | g 7/30 {a['gain_dB'][2]:+.2f}/{a['gain_dB'][4]:+.2f} fl1-30 {a['flat_1_30']:.2f} S11 {a['s11_worst']:.1f} S22 {a['s22_worst']:.1f} iso {a['iso_same_module']:.0f}/{a['iso_next_module']:.0f} | NF {r['nf'][0]:.2f}/{r['nf'][1]:.2f}/{r['nf'][2]:.2f} | IIP3 7 {r['tt_7_0']['iip3']:.1f}/{r['tt_7_5']['iip3']:.1f} 28 {r['tt_28_0']['iip3']:.1f}/{r['tt_28_5']['iip3']:.1f} | IIP2 7 {r['tt_7_0']['iip2']:.0f} 28 {r['tt_28_0']['iip2']:.0f}", flush=True)
+def part_stressq(ex):
+    """OPT overload stress with model and bias tolerance: four transistor model cases plus follower current -15 %, with the follower / Q1 diodes,
+    without and with driver diodes (D103/D104)."""
+    base = dict(OPT, FE=True, RSQ1=220.0, DBE=1, DQ1=1)
+    cases = []
+    for mn, m in MODELS + (("typical, Io -15 %", dict(IO=OPT['IO'] * 0.85)),):
+        for dn, dd in (("no driver D", {}), ("driver D", dict(DQ23=1))):
+            cases.append((f"{mn} | {dn}", dict(base, **m, **dd)))
+    c = [(nm, k, f, pin) for nm, k in cases for f in (2e6, 7e6) for pin in (27.0, 30.0)]
+    R = list(ex.map(_ov, c)); save("stressq", R)
+    for r in R: print(f"{r['case']:34s} " + (r['error'] if 'error' in r else f"{r['f_MHz']:3.0f} MHz {r['pin']:+5.1f} dBm | Q101 {r['q1_rev']:+.2f} Q102 {r['q2_rev']:+.2f} Q103 {r['q3_rev']:+.2f} foll {r['qo_rev']:+.2f}"), flush=True)
+def part_perfq(ex):
+    c = [("OPT 220, follower+Q1 diodes", dict(OPT, FE=True, RSQ1=220.0, DBE=1, DQ1=1)), ("OPT 220, + driver diodes", dict(OPT, FE=True, RSQ1=220.0, DBE=1, DQ1=1, DQ23=1))]
+    R = list(ex.map(_pf, c)); save("perfq", R)
+    for r in R:
+        a = r['ac']; print(f"{r['case'][:40]:40s} I {r['dc']['isup_mA']:.0f} mA | g 7/30 {a['gain_dB'][2]:+.2f}/{a['gain_dB'][4]:+.2f} fl1-30 {a['flat_1_30']:.2f} S11 {a['s11_worst']:.1f} S22 {a['s22_worst']:.1f} | NF {r['nf'][0]:.2f}/{r['nf'][1]:.2f}/{r['nf'][2]:.2f} | IIP3 7 {r['tt_7_0']['iip3']:.1f}/{r['tt_7_5']['iip3']:.1f} 28 {r['tt_28_0']['iip3']:.1f}/{r['tt_28_5']['iip3']:.1f} | IIP2 7 {r['tt_7_0']['iip2']:.0f} 28 {r['tt_28_0']['iip2']:.0f}", flush=True)
 if __name__ == "__main__":
     with ProcessPoolExecutor(int(os.environ.get("JOBS", "2"))) as ex:
         for p in sys.argv[1:]: print("====", p, flush=True); globals()["part_" + p](ex)

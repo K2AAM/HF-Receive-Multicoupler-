@@ -43,9 +43,11 @@ a("C602", CPOL, "2200u 63V", "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm", {"1": "G
 a("F602", ("Device", "Fuse"), "T1A", "Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open", {"1": "RNEG", "2": "RNF"}, "Schurter 0031.8201 holder + 5x20 mm T1.0 A slow-blow",
   "DC fuse after the bulk capacitors. Clears hard faults where the current is limited only by the transformer (PRE shorted, Q601 or U601 failed short with D609 conducting). It does NOT clear a regulated-rail short: U601 limits that to roughly 0.3-1.5 A, below 1.5 x In (no-blow for 60 min)")
 a("C603", CAP, "100n X7R", FP["CK"], {"1": "RNEG", "2": "GND"}, X7R100)
-a("Q601", ("Transistor_BJT", "TIP127"), "TIP127", FP["TO220"], {"1": "PREB", "2": "RNF", "3": "PRE"}, "onsemi TIP127G (PNP Darlington, 100 V, 5 A)",
+a("Q601", ("Transistor_BJT", "TIP127"), "TIP127", FP["TO220"], {"1": "PREB", "2": "RNF", "3": "QE"}, "onsemi TIP127G (PNP Darlington, 100 V, 5 A)",
   "Pre-regulator (emitter follower): holds U601's input at -30.5 to -34.4 V (zener and VBE tolerance) so U601 stays below its 37 V recommended input-output limit even with its output shorted at high mains. Tab = collector = RNF: insulate on the chassis. Fitted in BOTH assemblies (sim/tmc/psu_e4.py)")
 a("D608", ("Device", "D_Zener"), "33V 1W", FP["D41"], {"1": "GND", "2": "PZ"}, "onsemi 1N4752A (33 V, 1 W)", "Pre-regulator reference (with D610 in series): base held about 33.7 V below GND")
+a("R609", RES, "0R", FP["R2W"], {"1": "QE", "2": "PRE"}, "0 ohm link, or Vishay PR01000105608JR500 (0.56 ohm 1 W) with Q603", "OPTION Q601 current limit (docs section 29): fit 0.56 ohm and Q603 if the TIP127 SOA check says the U601-limited short (up to 1.5 A at 14 V) is outside its DC safe area; limit then about 1.1 A. Costs 0.4 V of U601 headroom")
+a("Q603", ("Transistor_BJT", "2N3906"), "2N3906", FP["Q92"], {"1": "PRE", "2": "QE", "3": "PREB"}, "onsemi 2N3906BU", "OPTION current-limit sense for Q601 (with R609 = 0.56 ohm)", dnp=True)
 a("D610", DIO, "1N4148", FP["D35"], {"1": "PREB", "2": "PZ"}, "onsemi 1N4148", "In series with D608: adds about 0.65 V so U601 keeps at least 2.5 V headroom with a low-tolerance zener and high Q601 VBE (sim/tmc/psu_e4.py)")
 a("R606", RES, "6.8k 1W", FP["R2W"], {"1": "RNEG", "2": "GND"}, "Vishay PR01000106801JR500 (6.8k 1 W; candidate)", "Bleeder: discharges C601/C602 (time constant 30 s); 0.33 W at the highest raw voltage")
 a("R604", RES, "1k", FP["R"], {"1": "PREB", "2": "RNF"}, "Yageo MFR-50FBF52-1K0 (0.5 W; candidate)", "Zener / base feed: about 9 mA (0.3 W in D608) at high mains; 0.7 V drop at full load, low mains")
@@ -63,11 +65,16 @@ a("C604", CPOL, "10u 50V", FP["E5"], {"1": "GND", "2": "ADJ"}, "Panasonic ECA-1H
 a("D605", DIO, "1N4002", FP["D41"], {"1": "VREG", "2": "PRE"}, "onsemi 1N4002", "Protects U601 if RNEG collapses first")
 a("D606", DIO, "1N4148", FP["D35"], {"1": "ADJ", "2": "VREG"}, "onsemi 1N4148", "Discharges C604 safely")
 a("C605", CPOL, "100u 50V", FP["E8"], {"1": "GND", "2": "VREG"}, "Panasonic EEU-FR1H101 (candidate; confirm stock)", "POLARITY: + to GND. 50 V: a failed-short U601 puts up to 34.4 V on this node")
-a("D609", DIO, "1.5KE39A", "Diode_THT:D_DO-201AE_P15.24mm_Horizontal", {"1": "GND", "2": "VREG"}, "Littelfuse 1.5KE39A (TVS, VBR 37.1-41 V; candidate)", "Last-resort clamp for a double fault (Q601 and U601 both failed short): conducts above about 37 V so F602 clears. Does not conduct in normal use or with only U601 failed (VREG <= 34.4 V)")
+a("Q602", ("Device", "Q_SCR_KAG"), "2N6505", FP["TO220"], {"1": "VREG", "2": "GND", "3": "SCG"}, "onsemi 2N6505G (SCR, 100 V, 25 A RMS, 250 A surge; candidate)", "Crowbar (replaces the 1.5KE39A TVS of 2026-12-16): fires when VREG goes beyond about 29.3-33.8 V, shorting the RF rail so that F602 clears. Covers U601 failed short (usually) and Q601 + U601 both failed (always). Anode = GND. Does not need a heatsink (conducts only in a fault)")
+a("D609", ("Device", "D_Zener"), "30V 1W", FP["D41"], {"1": "GND", "2": "SCZ"}, "onsemi 1N4751A (30 V 5 %)", "Crowbar trigger reference. Keep RV601 at or below -28.0 V: at the -29.4 V end of the trim range the crowbar may fire")
+a("R607", RES, "47", FP["R"], {"1": "SCZ", "2": "SCG"}, mfr25("47R"), "Crowbar gate current limit")
+a("R608", RES, "330", FP["R"], {"1": "SCG", "2": "VREG"}, mfr25("330R"), "Crowbar gate-cathode bleed (no trigger on leakage)")
+a("C614", CAP, "100n X7R", FP["CK"], {"1": "SCG", "2": "VREG"}, X7R100, "Crowbar gate-cathode noise filter: no trigger on transients")
 a("L601", IND, "33u", FP["LCH"], {"1": "VREG", "2": "VM"}, "Fastron SMCC-330J-02 (candidate; confirm stock, >= 1 A)", note("chassis L1/C1 filter", "RF rail filter after the regulator"))
 a("C606", CPOL, "100u 50V", FP["E8"], {"1": "GND", "2": "VM"}, "Panasonic EEU-FR1H101 (candidate; confirm stock)", "POLARITY: + to GND. 50 V: a failed-short U601 puts up to 34.4 V on this node")
 a("C607", CAP, "100n X7R", FP["CK"], {"1": "VM", "2": "GND"}, X7R100)
-a("R605", RES, "56 2W", FP["R2W"], {"1": "VREG", "2": "VLIN"}, "Vishay PR02000205609JR500 (56 ohm 2 W; candidate)", "Shares U602's dissipation: drops about 6 V at 110 mA")
+a("R605", RES, "56 5W", "Resistor_THT:R_Axial_Power_L20.0mm_W6.4mm_P25.40mm", {"1": "VREG", "2": "VLIN"}, "Vishay AC05000005609JAC00 (56 ohm 5 W; candidate)", "Shares U602's dissipation: drops about 6 V at 110 mA")
+a("D611", ("Device", "D_Zener"), "15V 5W", "Diode_THT:D_DO-201AD_P15.24mm_Horizontal", {"1": "GND", "2": "VLOG"}, "onsemi 1N5352BG (15 V 5 W; candidate)", "Clamps the -12 V logic / relay rail at about 15.5 V if U602 fails short (otherwise about 17.5 V): keeps the relay coils at <= 130 % and the 2N7000 VGS at 15.5 V. Conducts nothing in normal use (12.5 V max). R605 is 5 W for this case")
 a("C613", CAP, "100n X7R", FP["CK"], {"1": "VLIN", "2": "GND"}, X7R100, "At U602's input")
 a("U602", ("Regulator_Linear", "L7912"), "L7912", FP["TO220"], {"1": "GND", "2": "VLIN", "3": "VLOG"}, "ST L7912CV",
   "Logic / relay rail -12 V for stage 2 (relays, comparators). Tab = input")
@@ -99,6 +106,8 @@ a("L113", IND, "0R link", FP["LAX"], {"1": "DQ", "2": "DQ2"}, ZOR, "OPTION absor
 a("C113", CAP, "22p C0G", FP["CK"], {"1": "DQ2", "2": "GND"}, "KEMET C315C220J1G5TA", "OPTION Q1 base absorber C: not fitted", gen="CDQ", dnp=True)
 a("Q101", PNP, "2N5160", FP["TO39"], {"1": "E1", "2": "BQ1", "3": "VP"}, N5160, note("Q1", "Star push-on heatsink as TMC Fig 7.3. Case = collector = VP (rail): fin must not touch ground"), gen="XQ1")
 a("C109", CAP, "10n X7R", FP["CK"], {"1": "VP", "2": "GND"}, X7R10, note("C9 0.01 uF (Fig 7.2/7.3 table; the parts list's 0.1 uF is taken as an error)", "At the Q1 collector lead"), gen="C9")
+a("D103", DIO, "1N4148", FP["D35"], {"1": "E2", "2": "BQ2"}, "onsemi 1N4148", "OPTION reverse base-emitter clamp for Q102 (anode base, cathode emitter). NOT in the TMC. Overload study 2026-12-16 (docs section 30)", dnp=True)
+a("D104", DIO, "1N4148", FP["D35"], {"1": "BQ3", "2": "E3"}, "onsemi 1N4148", "OPTION reverse base-emitter clamp for Q103 (anode emitter, cathode base). NOT in the TMC. Overload study 2026-12-16 (docs section 30)", dnp=True)
 a("D102", DIO, "1N4148", FP["D35"], {"1": "E1", "2": "BQ1"}, "onsemi 1N4148", "OPTION reverse base-emitter clamp for Q101 (anode base, cathode emitter). NOT in the TMC. Fitted in the optimized assembly, not in the reference: overload simulation shows Q101 reverse VBE above its 4 V rating from +27 dBm (sim/tmc/charb_study.py stress, stressd)", dnp=True)
 a("R104", RES, "330", FP["R10"], {"1": "E1", "2": "E1L"}, PR01("3300", "330 ohm"), note("R4 330 1/2 W comp", "", "270 ohm"), gen="RP4")
 a("L103", IND, "220u", FP["LCH"], {"1": "E1L", "2": "GND"}, CH220, note("L3 220 uH"), gen="PL3")
@@ -155,7 +164,7 @@ for n in range(1, 5):
         a(f"L{h+10+rs}", IND, "0R link", FP["R"], {"1": f"FBI{out}", "2": b}, ZOR, "OPTION ferrite bead position, fitted as a link", gen=f"FBO{out}")
         a(f"R{h+rba}", RES, "4.7k", FP["R"], {"1": b, "2": rail}, mfr25("4K7"), note(f"R{rba} 4.7k", "", "3.74k"), gen=f"RBA{out}")
         a(f"R{h+rbb}", RES, "3.3k", FP["R"], {"1": b, "2": "GND"}, mfr25("3K3"), note(f"R{rbb} 3.3k", "", "2.74k"), gen=f"RBB{out}")
-        a(f"D{h+1+j}", DIO, "1N4148", FP["D35"], {"1": b, "2": e}, "onsemi 1N4148", f"OPTION reverse base-emitter clamp for OUT {out} (anode emitter, cathode base). NOT in the TMC. Fitted in the optimized assembly: without it the follower reverse VBE exceeds the 2N3866 3.5 V rating from +24 dBm at the antenna (sim/tmc/charb_study.py stress)", dnp=True)
+        a(f"D{h+1+j}", DIO, "1N4148W", "Diode_SMD:D_SOD-123", {"1": b, "2": e}, "Diodes Incorporated 1N4148W-7-F (SOD-123)", f"OPTION reverse base-emitter clamp for OUT {out} (anode emitter, cathode base). NOT in the TMC. Fitted in the optimized assembly: without it the follower reverse VBE exceeds the 2N3866 3.5 V rating from +24 dBm at the antenna (sim/tmc/charb_study.py stress). Bottom side, directly across the base and emitter pins (about 2 mm leads); the earlier DO-35 position left 70 mm of copper on the base and emitter nodes (docs section 33)", dnp=True)
         a(f"Q{h+q}", NPN, "2N3866", FP["TO39"], {"1": e, "2": b, "3": "GND"}, N3866, note(f"Q{q}", "Case = collector = GND: clamp bar"), gen=f"XQO{out}")
         a(f"R{h+re_}", RES, "220 2W", "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical", {"1": e, "2": k}, PR02("2200"), note(f"R{re_} 220 1 W metal oxide", "Uprated to 2 W (0.84 W in the reference)", "270 ohm"), gen=f"RE{out}")
         a(f"L{h+le}", IND, "220u", "Inductor_THT:L_Axial_L9.5mm_D4.0mm_P5.08mm_Vertical_Fastron_SMCC", {"1": k, "2": rail}, CH220, note(f"L{le} 220 uH"), gen=f"LE{out}")
@@ -171,9 +180,9 @@ for n in range(1, 5):
 design_e4_fe.add_frontend(D)
 D.section("TEST POINTS (reference -27.0 V assembly; meter COM on GND)", 9)
 TPL = [("RNEG", "-35V", "Raw rail (28 VAC in, loaded)"), ("PRE", "-32.3V", "Pre-regulator output (U601 input); follows the raw valley minus about 2.2 V at low mains"), ("VREG", "-27.0V", "Regulator output: set with RV601"), ("VM", "-26.9V", "RF rail"), ("VLOG", "-12V", "Logic rail"),
-       ("VP", "-26.8V", "Preamplifier rail"), ("E1", "-6.5V", "Q101 emitter: 6.3 V across R104 = 19 mA"), ("O", "-13V", "Push-pull output"),
-       ("E2", "-13.6V", "1.17 V between E3 and E2 = 39 mA push-pull standing current"), ("E3", "-12.4V", "Q103 emitter")]
-for n in range(1, 9): TPL += [(f"EO{n}", "-11.8V", f"OUT {n} follower emitter"), (f"K{n}", "-26.8V", f"13.6 V between EO{n} and K{n} = 62 mA in OUT {n} follower")]
+       ("VP", "-26.8V", "Preamplifier rail"), ("E1", "-6.5V", "Q101 emitter: 6.3 V across R104 (330) = 19 mA. OPT about -5.7 V across 270 ohm = 21 mA"), ("O", "-13V", "Push-pull output"),
+       ("E2", "-13.3V", "0.59 V between E3 and E2 = 39 mA push-pull standing current (R108 + R109 = 15 ohm). OPT about -12.3 V"), ("E3", "-12.7V", "Q103 emitter. OPT about -11.7 V")]
+for n in range(1, 9): TPL += [(f"EO{n}", "-11.8V", f"OUT {n} follower emitter (OPT about -11.8 V)"), (f"K{n}", "-26.8V", f"13.6 V between EO{n} and K{n} = 62 mA in OUT {n} follower (OPT: about 12.2 V across 270 ohm = 45 mA)")]
 TPL += [("GND", "0V", "Ground"), ("GND", "0V", "Ground")]
 for k, (nn, v, nt) in enumerate(TPL): a(f"TP{k+1}", TPS, v, FP["TP"], {"1": nn}, "Keystone 5001 (black) for GND, 5000 (red) otherwise", nt)
 D.section("MECHANICAL: heatsink clamp bar, shield partitions, mounting", 9)

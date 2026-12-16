@@ -81,8 +81,9 @@ def route(board_in, board_out):
         results[net] = ok
         # commit: tracks + vias, inflate into the track grids
         nets = b.GetNetsByName(); ni = nets[net]
-        for path in segs_all:
-            for (a, c) in simplify(path):
+        flat = [sc for path in segs_all for sc in simplify(path)]
+        flat = split_t(flat)
+        for (a, c) in flat:
                 (i1, j1, l1), (i2, j2, l2) = a, c
                 if l1 != l2:
                     x, y = i1 * G, j1 * G
@@ -141,6 +142,25 @@ def astar(start, tree, block, padcells):
         ng = gc + vc
         if ng < g.get(nxt, 1e18): g[nxt] = ng; came[nxt] = cur; heapq.heappush(openl, (ng + H(i, j), nxt, d0))
     return None
+def split_t(segs):
+    """Split every straight segment at the end points of other segments that land on its interior (T-junctions), so that every copper
+    junction is a track end KiCad recognises (no 'dangling' ends)."""
+    pts = {}
+    for a, c in segs:
+        if a[2] == c[2]:
+            for p in (a, c): pts[p] = 1
+    out = []
+    for a, c in segs:
+        if a[2] != c[2]: out.append((a, c)); continue
+        di, dj = c[0] - a[0], c[1] - a[1]; n = max(abs(di), abs(dj))
+        if n == 0: continue
+        si, sj = di // n, dj // n
+        cuts = [k for k in range(1, n) if (a[0] + si * k, a[1] + sj * k, a[2]) in pts]
+        prev = a
+        for k in cuts:
+            q = (a[0] + si * k, a[1] + sj * k, a[2]); out.append((prev, q)); prev = q
+        out.append((prev, c))
+    return out
 def simplify(path):
     """Merge collinear steps; emit ((i,j,l),(i,j,l)) segments and layer changes."""
     out = []; a = path[0]; d = None
