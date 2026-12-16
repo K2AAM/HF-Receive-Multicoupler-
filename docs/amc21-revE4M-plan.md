@@ -10,12 +10,12 @@
 | Release candidate archive | `amc21-revE4-prototype-rc1.zip` (MANIFEST.txt inside records the commit and SHA-256 of every file) |
 | This branch | `amc21-revE4-M`, created from the same commit |
 
-The tag is named *design-baseline* rather than *prototype-baseline* because one engineering check is still open: the TIP127 SOA graph has not
-been read. The monolithic design stays buildable and reproducible from `amc21-revE4`; nothing on this branch changes it.
+The tag is named *design-baseline* rather than *prototype-baseline* because at tag time one engineering check was open: the TIP127 SOA graph had not
+been read (closed afterwards in `5dfbdac`). The monolithic design stays buildable and reproducible from `amc21-revE4`; nothing on this branch changes it.
 
 Physical validation still required for E.4 (needs hardware): transformer regulation; DC bias; the R112 stability matrix; noise figure;
 IIP2 / IIP3; isolation; S11 / S22; overload thresholds; crowbar and fuse coordination; EC2 coil heating at 15.5 V; thermal with the lid on;
-mechanical fit. Open before an E.4 prototype: TIP127 SOA, T1 winding and measurement, 2N5160 and EC2-12NU sourcing, the owner's review of
+mechanical fit. Open before an E.4 prototype: T1 winding and measurement, 2N5160 and EC2-12NU sourcing, the owner's review of
 the copper. Fabrication is not authorised.
 
 ## 2. E.4-M scope (owner's brief, 2026-12-16)
