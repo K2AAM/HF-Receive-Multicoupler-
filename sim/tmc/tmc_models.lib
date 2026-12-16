@@ -1,0 +1,34 @@
+* Transistor models for the TMC AMC-21C reconstruction (rev E.4 investigation).
+* 2N3866: parameter set from the KiCad-Spice-Library collection (github.com/kicad-spice-library), Models/Transistor/BJT/BJT.lib; no manufacturer
+*   is named in the file; same template and constants as the Motorola 2N5109 set beside it (KF=1f, NC=1.7, XTF=4, IKR=0.28), so probably Motorola. NOT a verified maker's model.
+*   Central Semiconductor's 2N3866.LIB (central.aeminc.com) could not be downloaded from this workspace (host blocked).
+* 2N5160 (A): set named 2N5160_ in the same collection, Bordodynovs Electronics Lib/cmp/standard.bjt; no source given; looks fitted to curves.
+* 2N5160 (B): set named 2n5160 in the same file; hand-written (IKF = 40 mA, RBM = 0.1); used only as a sensitivity check.
+.MODEL M2N3866 NPN ( BF=100 VAF=240 VAR=24 RC=4.9 RB=12.2 RE=0.132 IKF=0.28 ISE=3.6E-14 TF=7.1E-11 TR=8n ITF=0.12 VTF=9.9 CJC=2.7p CJE=3.5p XTI=3 NE=1.5 ISC=1.2E-14 EG=1.11 XTB=1.5 BR=1.5 VJC=0.75 VJE=0.75 IS=4f MJC=0.33 MJE=0.33 XTF=4.0 IKR=0.28 KF=1f NC=1.7 FC=0.5 RBM=9 IRB=0.04 XCJC=0.5 )
+.MODEL M2N5160A PNP BR=20 CJE=1.98683E-11 EG=1.11 FC=0.5 IKF=0.474812 IKR=1 IRB=0.0001 IS=9.00671f ISC=2.62044E-13 ISE=5.9926E-14 ITF=0 MJC=0.498243 MJE=0.412384 NC=1.26048 NE=1.43522 NF=1.0034 NR=1.0126 PTF=0 RB=37.1705 RBM=14.1378 RE=0.2 TR=1E-08 VAF=48.3618 VAR=5.98481 VJC=0.682839 VJE=0.796288 XCJC=1 XTB=1 XTI=3 BF=9.939980E+01 CJC=1.476847E-11 RC=2.000000E-01 TF=1.768388E-10 XTF=1
+.MODEL M2N5160B pnp IS=10f BF=150 NF=1 VAF=50 IKF=40m ISE=80f NE=1.5 BR=1 NR=1 ISC=0 NC=1 RB=10 IRB=10n RBM=0.1 RE=0.01 RC=20 CJE=12p VJE=0.6 MJE=0.6 TF=50p XTF=4.00 VTF=4.00 ITF=0.300 PTF=20 CJC=8.5p VJC=0.75 MJC=0.333 XCJC=0.5 TR=100p XTB=1.5 EG=1.11 XTI=3 KF=0 AF=1 FC=0.5
+* TO-39 wrappers (c b e) with ESTIMATED lead parasitics for leads cut to about 3 mm: 3 nH each, 0.3 pF between leads
+.subckt Q2N3866 c b e
+LB b bi 3n
+LE e ei 3n
+LC c ci 3n
+CBE bi ei 0.3p
+CBC bi ci 0.3p
+Q1 ci bi ei M2N3866
+.ends
+.subckt Q2N5160 c b e
+LB b bi 3n
+LE e ei 3n
+LC c ci 3n
+CBE bi ei 0.3p
+CBC bi ci 0.3p
+Q1 ci bi ei M2N5160A
+.ends
+.subckt Q2N5160B c b e
+LB b bi 3n
+LE e ei 3n
+LC c ci 3n
+CBE bi ei 0.3p
+CBC bi ci 0.3p
+Q1 ci bi ei M2N5160B
+.ends

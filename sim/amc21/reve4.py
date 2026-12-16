@@ -69,7 +69,55 @@ def part_damp1(ex):
     c = [("control: 220 ohm (E.3)", {}), ("100 ohm alone", dict(RI=100)), ("100 + trap 150R//220n//33p", TRAP(150, 220e-9, 33e-12, 100)), ("68 + trap 180R//220n//33p", TRAP(180, 220e-9, 33e-12, 68)), ("68 + trap 220R//150n//47p", TRAP(220, 150e-9, 47e-12, 68)),
          ("47 + trap 220R//220n//33p", TRAP(220, 220e-9, 33e-12, 47)), ("100 + 150R//560n", RL(150, 560e-9, 100)), ("68 + 220R//680n", RL(220, 680e-9, 68)), ("68 + 180R//1u", RL(180, 1e-6, 68))]
     save("damp1", edge(ex, c))
+DCANDS = [("control: 220 ohm (E.3)", {}), ("100 ohm alone", dict(RI=100)), ("100 + trap 150R//220n//33p", TRAP(150, 220e-9, 33e-12, 100)), ("100 + 150R//560n", RL(150, 560e-9, 100)), ("68 + 180R//1u", RL(180, 1e-6, 68)), ("150 + 100R//1u", RL(100, 1e-6, 150))]
+def part_damp2(ex):
+    """In-band cost of the damping candidates that passed the band-edge screen, under both transistor models (no track model, as in every performance table)."""
+    save("damp2", perfs(ex, DCANDS))
+PHTXT = re.search(r"^\.model MPZT2222A .*$", open(os.path.join(HERE, "models_e3.lib")).read(), re.M).group(0)
+def hybrid(name, ph_from=None, nx_from=None):
+    """A model that is one set with some parameters taken from the other: returns library text defining subcircuit QPXTH (c b e) with the E.3 package parasitics.
+    ph_from: start from the Philips set and take these parameter names from the Nexperia file; nx_from: start from the Nexperia file and take these from the Philips set."""
+    g = lambda txt, k: re.search(r"\b%s=([-+0-9.eEfpnumkMG]+)" % k, txt).group(1) if re.search(r"\b%s=" % k, txt) else None
+    NXM = re.search(r"\.model MPXTN NPN\((.*?)\)", NXLIB, re.S).group(1).replace("\n+", " "); PHM = PHTXT.split("NPN", 1)[1]
+    base, src, keys = (PHM, NXM, ph_from) if ph_from else (NXM, PHM, nx_from)
+    for k in keys:
+        v = g(src, k)
+        if g(base, k) is not None: base = re.sub(r"\b%s=[-+0-9.eEfpnumkMG]+" % k, f"{k}={v}" if v is not None else "", base)
+        elif v is not None: base += f" {k}={v}"
+    if ph_from is None and any(k in ("RB",) for k in nx_from): base = re.sub(r"\bIRB=[-+0-9.eE]+|\bRBM=[-+0-9.eE]+", "", base)
+    diode = "D1 bi ci DPXTH\n.model DPXTH D(IS=2.018E-12 N=1.111 BV=1000 IBV=0.001 RS=341.5)\n" if nx_from else ""
+    return f".model MPXTH NPN({base.strip()})\n.subckt QPXTH c b e\nLB b bi 1.5n\nLE e ei 1.5n\nLC c ci 0.6n\nCPBE bi ei 0.1p\nCPBC ci bi 0.1p\nQ1 ci bi ei MPXTH\n{diode}.ends\n"
+SWAP = [("Philips driver, Philips ports (E.3 as published)", dict()), ("Philips driver, Nexperia ports", dict(QP='QPXTN', XLIB=nx())), ("Nexperia driver, Philips ports", dict(QD='QPXTN', XLIB=nx())),
+        ("Nexperia driver, Nexperia ports", dict(Q='QPXTN', XLIB=nx())),
+        ("Nexperia file with the Philips RB (1 ohm, no IRB)", dict(Q='QPXTH', XLIB=hybrid("", nx_from=["RB"]))), ("Nexperia file with the Philips transit-time terms (TF XTF VTF ITF)", dict(Q='QPXTH', XLIB=hybrid("", nx_from=["TF", "XTF", "VTF", "ITF", "PTF"]))),
+        ("Nexperia file with the Philips Early voltages (VAF VAR)", dict(Q='QPXTH', XLIB=hybrid("", nx_from=["VAF", "VAR"]))), ("Nexperia file with the Philips junction capacitances", dict(Q='QPXTH', XLIB=hybrid("", nx_from=["CJE", "VJE", "MJE", "CJC", "VJC", "MJC", "XCJC"]))),
+        ("Nexperia file with the Philips RB and transit-time terms", dict(Q='QPXTH', XLIB=hybrid("", nx_from=["RB", "TF", "XTF", "VTF", "ITF", "PTF"]))),
+        ("Philips set with the Nexperia RB (120 ohm, IRB, RBM)", dict(Q='QPXTH', XLIB=hybrid("", ph_from=["RB", "IRB", "RBM"]))), ("Philips set with the Nexperia transit-time terms", dict(Q='QPXTH', XLIB=hybrid("", ph_from=["TF", "XTF", "VTF", "ITF", "PTF"])))]
+def part_swap(ex):
+    """Four-way substitution of the two PXT2222A models between the common driver (Q1, Q2) and the eight port followers, then single-parameter-group exchanges between the models:
+    which stage, and which parameters, account for the difference in IIP2, IIP3, noise figure and isolation. E.3 circuit values, no track model (as in every performance table)."""
+    R = list(ex.map(_perf, [(n, k, "PH") for n, k in SWAP]))
+    for r in R:
+        try: print(f"{r['case'][:66]:66s} gain 7/30 {r['gain']['7']:+.2f} {r['gain']['30']:+.2f} S22 {-r['s22_worst']:.1f} iso {r['iso_adj_min']:.0f} NF {r['nf']['1']:.1f}/{r['nf']['7']:.1f}/{r['nf']['30']:.1f} IIP3 {r['tt_7']['iip3']:.1f}/{r['tt_28']['iip3']:.1f} IIP2 {r['tt_7']['iip2']:.0f}/{r['tt_28']['iip2']:.0f}", flush=True)
+        except Exception as e: print(r['case'], "ERR", str(e)[:80], {k: str(v)[-200:] for k, v in r.items() if 'error' in str(k) or (isinstance(v, dict) and 'error' in v)}, flush=True)
+    save("swap", R)
+NX_VARIANTS = {"nominal (Nexperia file)": {}, "slow: TF x 1.15 (fT at 20 mA down to the 300 MHz data-sheet minimum)": dict(TF=1.15), "fast: TF x 0.7": dict(TF=0.7),
+               "Cc at its 8 pF maximum: CJC x 2.1": dict(CJC=2.1), "low gain: BF x 0.45": dict(BF=0.45), "high gain: BF x 1.2": dict(BF=1.2), "base resistance a quarter (RB x 0.25)": dict(RB=0.25),
+               "slow and capacitive: TF x 1.15, CJC x 2.1": dict(TF=1.15, CJC=2.1)}
+def use_nexperia():
+    """Make every E.3 analysis in reve3.py / reve2.py use Nexperia's PXT2222A model and its data-sheet corners, and write results_e4_nx_<part>.json."""
+    def nxvariant(name, base=None, lb=None, le=None, lc=None, **scale): return nx(**scale).replace("QPXTN", name).replace("MPXTN", "M" + name).replace("DPXTN", "D" + name)
+    mc2.BASE['Q'] = 'QPXTN'; mc2.BASE['XLIB'] = nx(); reve3.PXT = dict(Q='QPXTN', XLIB=nx()); reve3.variant = nxvariant
+    reve3.VARIANTS.clear(); reve3.VARIANTS.update(NX_VARIANTS)
+    sv = lambda part, obj: json.dump(obj, open(os.path.join(HERE, f"results_e4_nx_{part}.json"), "w"), indent=1, default=float)
+    reve3.save = sv; reve3.reve2.save = sv
+    reve3.load = lambda part: json.load(open(os.path.join(HERE, f"results_e4_nx_{part}.json")))
 if __name__ == "__main__":
     parts = sys.argv[1:]
+    if any(p.startswith("nx:") for p in parts): use_nexperia()
     with ProcessPoolExecutor(int(os.environ.get("JOBS", "2"))) as ex:
-        for p in parts: print("====", p, flush=True); globals()["part_" + p](ex)
+        for p in parts:
+            print("====", p, flush=True)
+            if p.startswith("nx:"):          # nx:<part> runs part <part> of reve3.py (or nx:e2:<part> of reve2.py) with Nexperia's model
+                q = p[3:]; (getattr(reve3.reve2, "part_" + q[3:]) if q.startswith("e2:") else getattr(reve3, "part_" + q))(ex)
+            else: globals()["part_" + p](ex)

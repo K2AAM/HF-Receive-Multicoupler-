@@ -1,5 +1,12 @@
 # Revision E.3: operating instructions
 
+> **Reclassified during revision E.4 (2026-12-15): unverified experimental fallback, not a confirmed high-linearity design.** E.3's
+> performance figures were computed with a Philips-era PZT2222A parameter set. Nexperia's own PXT2222A SPICE model (extraction
+> dated week 25 of 2014), obtained during E.4, predicts much poorer in-band performance for the same circuit: IIP3 +30.2 / +20.3 dBm
+> at 7 / 28 MHz (this document: +37.9 / +30.2), IIP2 +37 dBm at 7 MHz (+60), noise figure 14.8 to 17.3 dB (12.1 to 13.7) and
+> adjacent-output isolation 38.5 dB (51). Which model is nearer the real part is not known; only a two-tone measurement on hardware
+> can settle it. The figures below are kept unchanged as E.3's historical predictions. See docs/amc21-revE4-progress.md.
+
 For the design and its analysis see [amc21-revE3.md](amc21-revE3.md); for building and testing,
 [amc21-revE3-commissioning.md](amc21-revE3-commissioning.md). This replaces the E.2 instructions. What is different for the user:
 the input limits (below), slightly more loss and noise, and a note on cables. **The unit has not been built. Every figure here is

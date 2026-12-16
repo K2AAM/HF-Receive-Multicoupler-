@@ -1,5 +1,12 @@
 # AMC-21-architecture multicoupler: revision E.3 (transistor change and RF stability)
 
+> **Reclassified during revision E.4 (2026-12-15): unverified experimental fallback, not a confirmed high-linearity design.** E.3's
+> performance figures were computed with a Philips-era PZT2222A parameter set. Nexperia's own PXT2222A SPICE model (extraction
+> dated week 25 of 2014), obtained during E.4, predicts much poorer in-band performance for the same circuit: IIP3 +30.2 / +20.3 dBm
+> at 7 / 28 MHz (this document: +37.9 / +30.2), IIP2 +37 dBm at 7 MHz (+60), noise figure 14.8 to 17.3 dB (12.1 to 13.7) and
+> adjacent-output isolation 38.5 dB (51). Which model is nearer the real part is not known; only a two-tone measurement on hardware
+> can settle it. The figures below are kept unchanged as E.3's historical predictions. See docs/amc21-revE4-progress.md.
+
 **Status: design and simulation only. Nothing has been built or measured.** Every performance, stability and stress figure here is an
 ngspice result, or arithmetic from data-sheet ratings. Figures that rest on an assumption or an estimate say so.
 **KiCad's electrical rules check (ERC) was again not performed**: the only KiCad available to this work is 7.0.11, which has no
