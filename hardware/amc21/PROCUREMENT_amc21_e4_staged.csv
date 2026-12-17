@@ -1,0 +1,343 @@
+Stage,Category,Qty,References / item,Value / description,Manufacturer part (candidate unless stated),Unit USD (estimate),Line USD (estimate)
+S1,A,2,Q101 Q102,2N5160,"2N5160 (Microchip/Microsemi, or Central CM5160; genuine)",20.00,40.00
+S1,A,1,T101,TR10005 equiv 1:3,Custom: see doc section 3 (TR10005 construction not in the manual),0.00,0.00
+S1,A,1,T101 materials,2 x Fair-Rite 2873000202 + AWG 30 / 32 enamelled wire,Fair-Rite 2873000202,14.80,14.80
+S1,B,4,2N5160 stock,2N5160 (one lot),non-franchised; keep paperwork,20.00,80.00
+S2,PCB,5,bare board,"4 layers 300 x 218 mm, JLC04161H-3313, 1 oz / 0.5 oz, HASL-LF, flying probe",JLCPCB (quotation first),24.00,120.00
+S3,A,36,36 test points,test point,Keystone 5000 / 5001,0.35,12.60
+S3,A,13,C101 C106 C107 C603 C607 C609 C610 C611 C613 C614 C828 C829 C833 C837 C838 C839,100n X7R,KEMET C320C104K5R5TA,0.35,4.55
+S3,A,1,C601,2200u 63V,"Panasonic ECA-1JHG222 (NHG, 2200 uF 63 V, 18 x 35.5 mm, 7.5 mm pitch, 1.61 A ripple at 120 Hz / 105 C; candidate, confirm stock). rc2c: EEU-FC1J222 not found in Panasonic FC listings",3.00,3.00
+S3,A,1,C602,2200u 63V,"Panasonic ECA-1JHG222 (NHG, 2200 uF 63 V, 18 x 35.5 mm, 7.5 mm pitch; candidate, confirm stock)",3.00,3.00
+S3,A,1,C604,10u 50V,Panasonic ECA-1HM100 (candidate; confirm stock),0.35,0.35
+S3,A,2,C605 C606,100u 50V,Panasonic EEU-FR1H101 (candidate; confirm stock),0.35,0.70
+S3,A,1,C608,10u 35V,Panasonic ECA-1VM100 (candidate; confirm stock),0.35,0.35
+S3,A,1,C612,47u 50V,"Panasonic EEU-FR1H470 (6.3 x 11.2 mm, 2.5 mm leads on the 8 mm / 3.5 mm footprint: form the leads; candidate)",0.35,0.35
+S3,A,2,C704 C707,43p C0G 5%,KEMET C325C430JAG5TA,0.35,0.70
+S3,A,2,C705 C706,100p C0G 2%,KEMET C315C101G1G5TA,0.80,1.60
+S3,A,1,C708,3.3n C0G,KEMET Goldmax C0G 5 % (candidate),0.80,0.80
+S3,A,1,C709,5.6n C0G,KEMET Goldmax C0G 5 % (candidate),0.80,0.80
+S3,A,3,C710 C711 C713,1.5n C0G,KEMET Goldmax C0G 5 % (candidate),0.80,2.40
+S3,A,1,C712,910p C0G,KEMET Goldmax C0G 5 % (candidate),0.80,0.80
+S3,A,1,C730,47n X7R,KEMET C320C473K5R5TA (candidate; confirm stock),0.35,0.35
+S3,A,1,C825,100u 25V,Panasonic ECA-1EM101,0.35,0.35
+S3,A,1,C831,0.47u film,WIMA MKS2 0.47 uF 63 V (candidate),0.50,0.50
+S3,A,1,C832,1n C0G,KEMET C315C102J1G5TA (candidate),0.35,0.35
+S3,A,1,C834,10n X7R,KEMET C320C103K5R5TA (candidate),0.35,0.35
+S3,A,1,C835,1n C0G,KEMET C315C102J1G5TA (candidate; confirm stock),0.35,0.35
+S3,A,1,C836,10u 25V,Panasonic ECA-1EM100,0.35,0.35
+S3,A,4,D601 D602 D603 D604,1N5404,"onsemi 1N5404 (3 A, 400 V)",0.25,1.00
+S3,A,1,D605,1N4002,onsemi 1N4002,0.10,0.10
+S3,A,22,D606 D610 D701 D702 D703 D704 D705 D706 D707 D708 D716 D717 D718 D720 D812 D813 D814 D815 D822 D823 D824 D825,1N4148,onsemi 1N4148,0.10,2.20
+S3,A,1,D607,POWER,"Kingbright WP710A10SGD (green; candidate, confirm stock)",0.30,0.30
+S3,A,1,D608,33V 1W,"onsemi 1N4752A (33 V, 1 W)",0.20,0.20
+S3,A,1,D609,30V 1W,onsemi 1N4751A (30 V 5 %),0.20,0.20
+S3,A,1,D611,14V 5W,onsemi 1N5351BG (14 V 5 W; candidate),0.60,0.60
+S3,A,1,D721,15V zener,onsemi 1N5245B,0.20,0.20
+S3,A,1,F601,2.5A hold,"Littelfuse RXEF250 (2.5 A hold, 5.0 A trip, 72 V; disc 20.8 x 3.0 mm, 25.4 mm seated height max, 10.15 mm lead spacing; candidate, confirm stock)",0.90,0.90
+S3,A,1,F602,T1A,Schurter 0031.8201 holder + 5x20 mm T1.0 A slow-blow,2.50,2.50
+S3,A,2,GDT701 GDT702,90V,Bourns 2027-09-BLF,1.50,3.00
+S3,A,1,J1,ANT A,Amphenol RF 031-5431-10RFX,5.00,5.00
+S3,A,1,J10,MUTE,2-pin header to the rear MUTE jack,0.30,0.30
+S3,A,1,J2,PRE IN (test),"RG316 pigtail to a BNC, or leave empty",1.50,1.50
+S3,A,1,J601,AC / DC IN,wire pads to the panel input connector,0.50,0.50
+S3,A,1,J7,PANEL 2x5,Wurth 61201021621 or equivalent keyed 2x5 header (candidate),0.60,0.60
+S3,A,1,J8,ANT B,Amphenol RF 031-5431-10RFX,5.00,5.00
+S3,A,1,J811,RESET,2-pin header,0.30,0.30
+S3,A,1,J9,OVERLOAD LED,2-pin header,0.30,0.30
+S3,A,1,JP702,BYPASS 1-2 ON / 2-3 OFF,3-pin header + shunt,0.30,0.30
+S3,A,1,JP801,TRIP 1-2 AUTO / 2-3 LATCH,3-pin header + shunt,0.30,0.30
+S3,A,7,K701 K702 K703 K704 K705 K706 K707,EC2-12NU,"KEMET EC2-12NU (12 V non-latching, 1028 ohm coil)",3.00,21.00
+S3,A,1,L102 L112 L209 L214 L215 L309 L314 L315 L409 L414 L415 L509 L514 L515 R865,0R link,Yageo ZOR-25-B-52-0R (0 ohm link),0.10,0.10
+S3,A,1,L601,33u 1A,"Bourns 5800-330-RC (current data sheet after the March 2016 PCN: 33 uH +/-10 %, 0.090 ohm max, 1.3 A Irms, 2.0 A Isat max, 0.65 mm leads, -40 to +125 C; 7.0 x 17.8 mm axial, mounted vertical; SRF not published; candidate, confirm stock)",0.80,0.80
+S3,A,2,L701 L703,220n,Bourns 78FR22K-RC (VNA-selected),0.40,0.80
+S3,A,1,L702,270n,Bourns 78FR27K-RC (VNA-selected),0.40,0.40
+S3,A,1,L704,15u,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)",0.80,0.80
+S3,A,1,L705,4.7u,"Micrometals T50-1, 22 turns AWG 26 (trim on the VNA)",0.80,0.80
+S3,A,1,L706,10u,"Micrometals T50-1, 32 turns AWG 26 (trim on the VNA)",0.80,0.80
+S3,A,2,L707 L708,3.3u,"Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)",0.80,1.60
+S3,A,1,LK1,LK1 FE-PRE,2-pin header + shunt (or a 0 ohm link),0.10,0.10
+S3,A,1,LK2,LK2 PRE PWR,2-pin header + shunt,0.30,0.30
+S3,A,1,LK3,LK3 PRE-BUS,2-pin header + shunt,0.30,0.30
+S3,A,1,LK4,LK4 PAIR 1 PWR,2-pin header + shunt,0.30,0.30
+S3,A,1,LK5,LK5 PAIR 2 PWR,2-pin header + shunt,0.30,0.30
+S3,A,1,LK6,LK6 PAIR 3 PWR,2-pin header + shunt,0.30,0.30
+S3,A,1,LK7,LK7 PAIR 4 PWR,2-pin header + shunt,0.30,0.30
+S3,A,1,Q601,TIP127,"onsemi TIP127G (PNP Darlington, 100 V, 5 A)",0.70,0.70
+S3,A,3,Q601 U601 U602 insulators,TO-220 pad + shoulder bush + M3 hardware,Bergquist SP400-0.007 or equivalent,0.60,1.80
+S3,A,1,Q602,2N6505,"onsemi 2N6505G (SCR, 100 V, 25 A RMS, 250 A surge; candidate)",1.20,1.20
+S3,A,1,Q801,2N3904,onsemi 2N3904,0.20,0.20
+S3,A,1,Q805,2N7000,onsemi 2N7000,0.20,0.20
+S3,A,4,R192 R844 R845 R846 R852,100k,Yageo MFR-25FBF52-100K,0.10,0.40
+S3,A,2,R212 R213 R312 R313 R412 R413 R512 R513 R607 R801,47,Yageo MFR-25FBF52-47R,0.10,0.20
+S3,A,1,R601,120,Yageo MFR-25FBF52-120R,0.10,0.10
+S3,A,1,R602,2.0k,Yageo MFR-25FBF52-2K0,0.10,0.10
+S3,A,7,R603 R813 R819 R820 R821 R822 R837,3.3k,Yageo MFR-25FBF52-3K3,0.10,0.70
+S3,A,1,R604,1k,Yageo MFR-50FBF52-1K0 (0.5 W; candidate),0.10,0.10
+S3,A,1,R605,56 5W,Vishay AC05000005609JAC00 (56 ohm 5 W; candidate),0.60,0.60
+S3,A,1,R606,6.8k 1W,Vishay PR01000106801JR500 (6.8k 1 W; candidate),0.60,0.60
+S3,A,1,R608,330,Yageo MFR-25FBF52-330R,0.10,0.10
+S3,A,1,R609,0R,0 ohm link (Vishay PR01 0 ohm or wire link),0.60,0.60
+S3,A,2,R714 R738,100,"Vishay PR01000101000JR500 (PR01 metal film, 1 W, 5 %; 100 ohm)",0.60,1.20
+S3,A,2,R715 R717,200,"Vishay PR01000102000JR500 (PR01 metal film, 1 W, 5 %; 200 ohm)",0.60,1.20
+S3,A,1,R716,160,"Vishay PR01000101600JR500 (PR01 metal film, 1 W, 5 %; 160 ohm)",0.60,0.60
+S3,A,2,R718 R739,180,"Vishay PR01000101800JR500 (PR01 metal film, 1 W, 5 %; 180 ohm)",0.60,1.20
+S3,A,1,R723,130,"Vishay PR01000101300JR500 (PR01 metal film, 1 W, 5 %; 130 ohm)",0.60,0.60
+S3,A,1,R727,27,Yageo MFR-25FBF52-27R,0.10,0.10
+S3,A,5,R728 R848 R850 R863 R866,10k,Yageo MFR-25FBF52-10K,0.10,0.50
+S3,A,1,R755,51,Yageo MFR-25FBF52-51R,0.10,0.10
+S3,A,1,R756,22,Yageo MFR-25FBF52-22R,0.10,0.10
+S3,A,1,R802,4.7,Yageo MFR-25FBF52-4R7,0.10,0.10
+S3,A,1,R829,1k,Yageo MFR-25FBF52-1K,0.10,0.10
+S3,A,1,R830,47k,Yageo MFR-25FBF52-47K,0.10,0.10
+S3,A,1,R831,3.3M,Yageo MFR-25FBF52-3M3,0.10,0.10
+S3,A,2,R832 R851,1M,Yageo MFR-25FBF52-1M,0.10,0.20
+S3,A,1,R833,820,Yageo MFR-25FBF52-820R,0.10,0.10
+S3,A,1,R834,2.2M,Yageo MFR-25FBF52-2M2,0.10,0.10
+S3,A,5,R835 R843 R847 R861 R862,22k,Yageo MFR-25FBF52-22K,0.10,0.50
+S3,A,1,R836,10M,Yageo MFR-25FBF52-10M,0.10,0.10
+S3,A,1,R842,2.2k,Yageo MFR-25FBF52-2K2,0.10,0.10
+S3,A,1,R849,69.8k,Yageo MFR-25FBF52-69K8,0.10,0.10
+S3,A,1,R853,220k,Yageo MFR-25FBF52-220K,0.10,0.10
+S3,A,1,RV106 RV601,500,Bourns 3296W-1-501LF,2.50,2.50
+S3,A,1,U601,LM337,"TI LM337KCS or ST LM337T (chassis-mounted, insulated; about 3.8 W at full load)",1.00,1.00
+S3,A,1,U602,L7912,ST L7912CV,0.60,0.60
+S3,A,2,U801 U802,TLV1702,"TI TLV1702AIDGKR (dual, rail-to-rail inputs, 36 V, open collector; VSSOP-8 = MSOP-8)",1.30,2.60
+S3,A,1,U804,TL431 (-2.50 V),TI TL431ACLP,0.40,0.40
+S3,A,1,bracket and clamp-bar stock,"6061 flat 6 x 6 mm x 250 mm (2), 25 x 25 x 3 mm angle",owner-made (amc21_e4_mechanical.pdf),20.00,20.00
+S3,A,8,shunts,2.54 mm jumper shunts,any,0.10,0.80
+S3,D,1,bench plate and standoffs,"aluminium plate about 350 x 260 x 3 mm, 6 x M3 x 10 mm standoffs, 25 mm angle strip",local stock,35.00,35.00
+S3,D,1,supply-test load,100 ohm >= 25 W housed resistor,Arcol HS25 100R class,12.00,12.00
+S3,D,1,thermocouple reader,"K-type, 2 channels + fine-wire bead probes + Kapton tape",any,35.00,35.00
+S4,A,3,C101 C106 C107 C603 C607 C609 C610 C611 C613 C614 C828 C829 C833 C837 C838 C839,100n X7R,KEMET C320C104K5R5TA,0.35,1.05
+S4,A,5,C103 C104 C105 C108 C109,10n X7R,"KEMET C320C103K5R5TA (10 nF X7R; candidate, confirm stock)",0.35,1.75
+S4,A,1,C117,2.2u film,"WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)",1.20,1.20
+S4,A,3,C123 C124 C125,0.47u film,"WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)",0.50,1.50
+S4,A,1,C201 C301 C401 C501,100n film,"WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)",0.35,0.35
+S4,A,2,C203 C204 C303 C304 C403 C404 C503 C504,0.047u film,"WIMA MKS2C024701A00 (0.047 uF 63 V PET, 5 mm; candidate, confirm stock)",0.35,0.70
+S4,A,2,C205 C206 C305 C306 C405 C406 C505 C506,0.1u film,"WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)",0.35,0.70
+S4,A,2,C207 C208 C307 C308 C407 C408 C507 C508,2.2u film,"WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)",1.20,2.40
+S4,A,2,C220 C221 C320 C321 C420 C421 C520 C521,0.47u film,"WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)",0.50,1.00
+S4,A,1,C315 C415 C515,2.2u film,"WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)",1.20,1.20
+S4,A,1,C316 C416 C516,8.2p C0G,KEMET C315C829D1G5TA (candidate),0.35,0.35
+S4,A,1,D101,1N456A,1N456A (Microchip/NTE; else 1N4148 - document the substitution),1.50,1.50
+S4,A,3,D102 D103 D104,1N4148,onsemi 1N4148,0.10,0.30
+S4,A,2,D201 D202 D301 D302 D401 D402 D501 D502,1N4148W,Diodes Incorporated 1N4148W-7-F (SOD-123),0.12,0.24
+S4,A,1,J11,OUT 1,Amphenol RF 031-5431-10RFX,5.00,5.00
+S4,A,1,J12,OUT 2,Amphenol RF 031-5431-10RFX,5.00,5.00
+S4,A,1,J3,PRE OUT (test),"RG316 pigtail, or leave empty",1.50,1.50
+S4,A,1,J4,BUS IN (test),"RG316 pigtail, or leave empty",1.50,1.50
+S4,A,1,L101,33u,Fastron SMCC-330J-02 (candidate; confirm stock),0.40,0.40
+S4,A,5,L102 L112 L209 L214 L215 L309 L314 L315 L409 L414 L415 L509 L514 L515 R865,0R link,Yageo ZOR-25-B-52-0R (0 ohm link),0.10,0.50
+S4,A,6,L103 L104 L105 L201 L203 L204 L301 L303 L304 L401 L403 L404 L501 L503 L504,220u,"Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)",0.40,2.40
+S4,A,1,L106,0R link (1.5u),Yageo ZOR-25-B-52-0R (0 ohm link),0.10,0.10
+S4,A,3,Q101 Q102 Q103 heatsinks,push-on sleeve heatsink,"Boyd 311505B00000G (TO-5/TO-39 push-on sleeve, 8.05 ID / 9.52 OD / 10.16 tall, 90 C/W natural; DigiKey HS521-ND)",2.99,8.97
+S4,A,3,Q103 Q203 Q204 Q303 Q304 Q403 Q404 Q503 Q504,2N3866,2N3866A (Microchip / Semicoa / Central; genuine),3.00,9.00
+S4,A,1,R101,510,Yageo MFR-25FBF52-510R,0.10,0.10
+S4,A,1,R102,8.2k,Yageo MFR-25FBF52-8K2,0.10,0.10
+S4,A,1,R103,3k,Yageo MFR-25FBF52-3K,0.10,0.10
+S4,A,1,R104,270,Vishay PR01000102700JR500 (candidate),0.60,0.60
+S4,A,2,R105 R107,2k,Yageo MFR-25FBF52-2K,0.10,0.20
+S4,A,2,R108 R109,7.5,Yageo MFR-25FBF52-7R5,0.10,0.20
+S4,A,1,R112,220,Yageo MFR-25FBF52-220R,0.10,0.10
+S4,A,3,R112 matrix values,"150, 100, 47 ohm MF 1 %",Yageo MFR-25FBF52-150R / -100R / -47R,0.10,0.30
+S4,A,2,R115 R116,47,Yageo MFR-25FBF52-47R,0.10,0.20
+S4,A,4,R115 R116 matrix values,"2 x 22 ohm MF, 2 x 0 ohm link",Yageo MFR-25FBF52-22R; ZOR-25-B-52-0R,0.10,0.40
+S4,A,2,R190 R191,12,"Vishay PR01000101209JR500 (12 ohm 1 W; candidate, confirm stock)",0.60,1.20
+S4,A,1,R192 R844 R845 R846 R852,100k,Yageo MFR-25FBF52-100K,0.10,0.10
+S4,A,2,R204 R205 R304 R305 R404 R405 R504 R505,100,Yageo MFR-25FBF52-100R,0.10,0.20
+S4,A,2,R206 R208 R306 R308 R406 R408 R506 R508,3.74k,Yageo MFR-25FBF52-3K74,0.10,0.20
+S4,A,2,R207 R209 R307 R309 R407 R409 R507 R509,2.74k,Yageo MFR-25FBF52-2K74,0.10,0.20
+S4,A,2,R210 R211 R310 R311 R410 R411 R510 R511,270 2W,Vishay PR02000202700JR500 (candidate),0.50,1.00
+S4,A,2,R212 R213 R312 R313 R412 R413 R512 R513 R607 R801,47,Yageo MFR-25FBF52-47R,0.10,0.20
+S4,A,1,R315 R415 R515,698,Yageo MFR-25FBF52-698R,0.10,0.10
+S4,A,1,RV106 RV601,500,Bourns 3296W-1-501LF,2.50,2.50
+S4,B,6,2N3866 stock,2N3866 / 2N3866A,Central / Microchip,3.00,18.00
+S4,D,2,DC blocks,">= 50 V, 50 kHz-300 MHz, BNC (or two home-made film-capacitor blocks)",candidate: Mini-Circuits BLK-89-S+ class,30.00,60.00
+S4,D,2,RG-58 stubs,1 m and 3 m open-ended RG-58 with BNC,any,7.50,15.00
+S4,D,8,terminations,"50 ohm BNC, >= 1 W",any,5.00,40.00
+S5a,A,1,C201 C301 C401 C501,100n film,"WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)",0.35,0.35
+S5a,A,2,C203 C204 C303 C304 C403 C404 C503 C504,0.047u film,"WIMA MKS2C024701A00 (0.047 uF 63 V PET, 5 mm; candidate, confirm stock)",0.35,0.70
+S5a,A,2,C205 C206 C305 C306 C405 C406 C505 C506,0.1u film,"WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)",0.35,0.70
+S5a,A,2,C207 C208 C307 C308 C407 C408 C507 C508,2.2u film,"WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)",1.20,2.40
+S5a,A,2,C220 C221 C320 C321 C420 C421 C520 C521,0.47u film,"WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)",0.50,1.00
+S5a,A,2,D201 D202 D301 D302 D401 D402 D501 D502,1N4148W,Diodes Incorporated 1N4148W-7-F (SOD-123),0.12,0.24
+S5a,A,1,J31,OUT 5,Amphenol RF 031-5431-10RFX,5.00,5.00
+S5a,A,1,J32,OUT 6,Amphenol RF 031-5431-10RFX,5.00,5.00
+S5a,A,2,L102 L112 L209 L214 L215 L309 L314 L315 L409 L414 L415 L509 L514 L515 R865,0R link,Yageo ZOR-25-B-52-0R (0 ohm link),0.10,0.20
+S5a,A,3,L103 L104 L105 L201 L203 L204 L301 L303 L304 L401 L403 L404 L501 L503 L504,220u,"Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)",0.40,1.20
+S5a,A,2,Q103 Q203 Q204 Q303 Q304 Q403 Q404 Q503 Q504,2N3866,2N3866A (Microchip / Semicoa / Central; genuine),3.00,6.00
+S5a,A,2,R204 R205 R304 R305 R404 R405 R504 R505,100,Yageo MFR-25FBF52-100R,0.10,0.20
+S5a,A,2,R206 R208 R306 R308 R406 R408 R506 R508,3.74k,Yageo MFR-25FBF52-3K74,0.10,0.20
+S5a,A,2,R207 R209 R307 R309 R407 R409 R507 R509,2.74k,Yageo MFR-25FBF52-2K74,0.10,0.20
+S5a,A,2,R210 R211 R310 R311 R410 R411 R510 R511,270 2W,Vishay PR02000202700JR500 (candidate),0.50,1.00
+S5a,A,2,R212 R213 R312 R313 R412 R413 R512 R513 R607 R801,47,Yageo MFR-25FBF52-47R,0.10,0.20
+S5b,A,2,C201 C301 C401 C501,100n film,"WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)",0.35,0.70
+S5b,A,4,C203 C204 C303 C304 C403 C404 C503 C504,0.047u film,"WIMA MKS2C024701A00 (0.047 uF 63 V PET, 5 mm; candidate, confirm stock)",0.35,1.40
+S5b,A,4,C205 C206 C305 C306 C405 C406 C505 C506,0.1u film,"WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)",0.35,1.40
+S5b,A,4,C207 C208 C307 C308 C407 C408 C507 C508,2.2u film,"WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)",1.20,4.80
+S5b,A,4,C220 C221 C320 C321 C420 C421 C520 C521,0.47u film,"WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)",0.50,2.00
+S5b,A,4,D201 D202 D301 D302 D401 D402 D501 D502,1N4148W,Diodes Incorporated 1N4148W-7-F (SOD-123),0.12,0.48
+S5b,A,1,J21,OUT 3,Amphenol RF 031-5431-10RFX,5.00,5.00
+S5b,A,1,J22,OUT 4,Amphenol RF 031-5431-10RFX,5.00,5.00
+S5b,A,1,J41,OUT 7,Amphenol RF 031-5431-10RFX,5.00,5.00
+S5b,A,1,J42,OUT 8,Amphenol RF 031-5431-10RFX,5.00,5.00
+S5b,A,4,L102 L112 L209 L214 L215 L309 L314 L315 L409 L414 L415 L509 L514 L515 R865,0R link,Yageo ZOR-25-B-52-0R (0 ohm link),0.10,0.40
+S5b,A,6,L103 L104 L105 L201 L203 L204 L301 L303 L304 L401 L403 L404 L501 L503 L504,220u,"Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)",0.40,2.40
+S5b,A,4,Q103 Q203 Q204 Q303 Q304 Q403 Q404 Q503 Q504,2N3866,2N3866A (Microchip / Semicoa / Central; genuine),3.00,12.00
+S5b,A,4,R204 R205 R304 R305 R404 R405 R504 R505,100,Yageo MFR-25FBF52-100R,0.10,0.40
+S5b,A,4,R206 R208 R306 R308 R406 R408 R506 R508,3.74k,Yageo MFR-25FBF52-3K74,0.10,0.40
+S5b,A,4,R207 R209 R307 R309 R407 R409 R507 R509,2.74k,Yageo MFR-25FBF52-2K74,0.10,0.40
+S5b,A,4,R210 R211 R310 R311 R410 R411 R510 R511,270 2W,Vishay PR02000202700JR500 (candidate),0.50,2.00
+S5b,A,4,R212 R213 R312 R313 R412 R413 R512 R513 R607 R801,47,Yageo MFR-25FBF52-47R,0.10,0.40
+S5b,D,1,bench supply,"Floating 0-40 V (or 0-60 V), >= 1.5 A, adjustable current limit",candidate class: Korad KA6003P,130.00,130.00
+DEF,A,2,C315 C415 C515,2.2u film,"WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)",1.20,2.40
+DEF,A,2,C316 C416 C516,8.2p C0G,KEMET C315C829D1G5TA (candidate),0.35,0.70
+DEF,A,3,L102 L112 L209 L214 L215 L309 L314 L315 L409 L414 L415 L509 L514 L515 R865,0R link,Yageo ZOR-25-B-52-0R (0 ohm link),0.10,0.30
+DEF,A,2,R315 R415 R515,698,Yageo MFR-25FBF52-698R,0.10,0.20
+DEF,C,16,C101 C106 C107 C603 C607 C609 C610 C611 C613 C614 C828 C829 C833 C837 C838 C839,100n X7R,KEMET C320C104K5R5TA,0.35,5.60
+DEF,C,5,C103 C104 C105 C108 C109,10n X7R,"KEMET C320C103K5R5TA (10 nF X7R; candidate, confirm stock)",0.35,1.75
+DEF,C,4,C201 C301 C401 C501,100n film,"WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)",0.35,1.40
+DEF,C,8,C203 C204 C303 C304 C403 C404 C503 C504,0.047u film,"WIMA MKS2C024701A00 (0.047 uF 63 V PET, 5 mm; candidate, confirm stock)",0.35,2.80
+DEF,C,8,C205 C206 C305 C306 C405 C406 C505 C506,0.1u film,"WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)",0.35,2.80
+DEF,C,3,C315 C415 C515,2.2u film,"WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)",1.20,3.60
+DEF,C,3,C316 C416 C516,8.2p C0G,KEMET C315C829D1G5TA (candidate),0.35,1.05
+DEF,C,1,C601,2200u 63V,"Panasonic ECA-1JHG222 (NHG, 2200 uF 63 V, 18 x 35.5 mm, 7.5 mm pitch, 1.61 A ripple at 120 Hz / 105 C; candidate, confirm stock). rc2c: EEU-FC1J222 not found in Panasonic FC listings",3.00,3.00
+DEF,C,1,C602,2200u 63V,"Panasonic ECA-1JHG222 (NHG, 2200 uF 63 V, 18 x 35.5 mm, 7.5 mm pitch; candidate, confirm stock)",3.00,3.00
+DEF,C,1,C604,10u 50V,Panasonic ECA-1HM100 (candidate; confirm stock),0.35,0.35
+DEF,C,2,C605 C606,100u 50V,Panasonic EEU-FR1H101 (candidate; confirm stock),0.35,0.70
+DEF,C,1,C608,10u 35V,Panasonic ECA-1VM100 (candidate; confirm stock),0.35,0.35
+DEF,C,1,C612,47u 50V,"Panasonic EEU-FR1H470 (6.3 x 11.2 mm, 2.5 mm leads on the 8 mm / 3.5 mm footprint: form the leads; candidate)",0.35,0.35
+DEF,C,2,C704 C707,43p C0G 5%,KEMET C325C430JAG5TA,0.35,0.70
+DEF,C,2,C705 C706,100p C0G 2%,KEMET C315C101G1G5TA,0.80,1.60
+DEF,C,1,C708,3.3n C0G,KEMET Goldmax C0G 5 % (candidate),0.80,0.80
+DEF,C,1,C709,5.6n C0G,KEMET Goldmax C0G 5 % (candidate),0.80,0.80
+DEF,C,3,C710 C711 C713,1.5n C0G,KEMET Goldmax C0G 5 % (candidate),0.80,2.40
+DEF,C,1,C712,910p C0G,KEMET Goldmax C0G 5 % (candidate),0.80,0.80
+DEF,C,1,C730,47n X7R,KEMET C320C473K5R5TA (candidate; confirm stock),0.35,0.35
+DEF,C,1,C825,100u 25V,Panasonic ECA-1EM101,0.35,0.35
+DEF,C,1,C831,0.47u film,WIMA MKS2 0.47 uF 63 V (candidate),0.50,0.50
+DEF,C,1,C832,1n C0G,KEMET C315C102J1G5TA (candidate),0.35,0.35
+DEF,C,1,C834,10n X7R,KEMET C320C103K5R5TA (candidate),0.35,0.35
+DEF,C,1,C835,1n C0G,KEMET C315C102J1G5TA (candidate; confirm stock),0.35,0.35
+DEF,C,1,C836,10u 25V,Panasonic ECA-1EM100,0.35,0.35
+DEF,C,1,D101,1N456A,1N456A (Microchip/NTE; else 1N4148 - document the substitution),1.50,1.50
+DEF,C,4,D601 D602 D603 D604,1N5404,"onsemi 1N5404 (3 A, 400 V)",0.25,1.00
+DEF,C,1,D605,1N4002,onsemi 1N4002,0.10,0.10
+DEF,C,22,D606 D610 D701 D702 D703 D704 D705 D706 D707 D708 D716 D717 D718 D720 D812 D813 D814 D815 D822 D823 D824 D825,1N4148,onsemi 1N4148,0.10,2.20
+DEF,C,1,D607,POWER,"Kingbright WP710A10SGD (green; candidate, confirm stock)",0.30,0.30
+DEF,C,1,D608,33V 1W,"onsemi 1N4752A (33 V, 1 W)",0.20,0.20
+DEF,C,1,D609,30V 1W,onsemi 1N4751A (30 V 5 %),0.20,0.20
+DEF,C,1,D611,14V 5W,onsemi 1N5351BG (14 V 5 W; candidate),0.60,0.60
+DEF,C,1,D721,15V zener,onsemi 1N5245B,0.20,0.20
+DEF,C,1,F601,2.5A hold,"Littelfuse RXEF250 (2.5 A hold, 5.0 A trip, 72 V; disc 20.8 x 3.0 mm, 25.4 mm seated height max, 10.15 mm lead spacing; candidate, confirm stock)",0.90,0.90
+DEF,C,1,F602,T1A,Schurter 0031.8201 holder + 5x20 mm T1.0 A slow-blow,2.50,2.50
+DEF,C,2,GDT701 GDT702,90V,Bourns 2027-09-BLF,1.50,3.00
+DEF,C,1,J1,ANT A,Amphenol RF 031-5431-10RFX,5.00,5.00
+DEF,C,1,J10,MUTE,2-pin header to the rear MUTE jack,0.30,0.30
+DEF,C,1,J11,OUT 1,Amphenol RF 031-5431-10RFX,5.00,5.00
+DEF,C,1,J12,OUT 2,Amphenol RF 031-5431-10RFX,5.00,5.00
+DEF,C,1,J2,PRE IN (test),"RG316 pigtail to a BNC, or leave empty",1.50,1.50
+DEF,C,1,J21,OUT 3,Amphenol RF 031-5431-10RFX,5.00,5.00
+DEF,C,1,J22,OUT 4,Amphenol RF 031-5431-10RFX,5.00,5.00
+DEF,C,1,J3,PRE OUT (test),"RG316 pigtail, or leave empty",1.50,1.50
+DEF,C,1,J31,OUT 5,Amphenol RF 031-5431-10RFX,5.00,5.00
+DEF,C,1,J32,OUT 6,Amphenol RF 031-5431-10RFX,5.00,5.00
+DEF,C,1,J4,BUS IN (test),"RG316 pigtail, or leave empty",1.50,1.50
+DEF,C,1,J41,OUT 7,Amphenol RF 031-5431-10RFX,5.00,5.00
+DEF,C,1,J42,OUT 8,Amphenol RF 031-5431-10RFX,5.00,5.00
+DEF,C,1,J601,AC / DC IN,wire pads to the panel input connector,0.50,0.50
+DEF,C,1,J7,PANEL 2x5,Wurth 61201021621 or equivalent keyed 2x5 header (candidate),0.60,0.60
+DEF,C,1,J8,ANT B,Amphenol RF 031-5431-10RFX,5.00,5.00
+DEF,C,1,J811,RESET,2-pin header,0.30,0.30
+DEF,C,1,J9,OVERLOAD LED,2-pin header,0.30,0.30
+DEF,C,1,JP702,BYPASS 1-2 ON / 2-3 OFF,3-pin header + shunt,0.30,0.30
+DEF,C,1,JP801,TRIP 1-2 AUTO / 2-3 LATCH,3-pin header + shunt,0.30,0.30
+DEF,C,7,K701 K702 K703 K704 K705 K706 K707,EC2-12NU,"KEMET EC2-12NU (12 V non-latching, 1028 ohm coil)",3.00,21.00
+DEF,C,1,L101,33u,Fastron SMCC-330J-02 (candidate; confirm stock),0.40,0.40
+DEF,C,17,L102 L112 L209 L214 L215 L309 L314 L315 L409 L414 L415 L509 L514 L515 R115 R116 R865,0R link,Yageo ZOR-25-B-52-0R (0 ohm link),0.10,1.70
+DEF,C,15,L103 L104 L105 L201 L203 L204 L301 L303 L304 L401 L403 L404 L501 L503 L504,220u,"Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)",0.40,6.00
+DEF,C,1,L106,0R link (1.5u),Yageo ZOR-25-B-52-0R (0 ohm link),0.10,0.10
+DEF,C,1,L601,33u 1A,"Bourns 5800-330-RC (current data sheet after the March 2016 PCN: 33 uH +/-10 %, 0.090 ohm max, 1.3 A Irms, 2.0 A Isat max, 0.65 mm leads, -40 to +125 C; 7.0 x 17.8 mm axial, mounted vertical; SRF not published; candidate, confirm stock)",0.80,0.80
+DEF,C,2,L701 L703,220n,Bourns 78FR22K-RC (VNA-selected),0.40,0.80
+DEF,C,1,L702,270n,Bourns 78FR27K-RC (VNA-selected),0.40,0.40
+DEF,C,1,L704,15u,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)",0.80,0.80
+DEF,C,1,L705,4.7u,"Micrometals T50-1, 22 turns AWG 26 (trim on the VNA)",0.80,0.80
+DEF,C,1,L706,10u,"Micrometals T50-1, 32 turns AWG 26 (trim on the VNA)",0.80,0.80
+DEF,C,2,L707 L708,3.3u,"Micrometals T50-1, 18 turns AWG 26 (trim on the VNA)",0.80,1.60
+DEF,C,1,LK1,LK1 FE-PRE,2-pin header + shunt (or a 0 ohm link),0.10,0.10
+DEF,C,1,LK2,LK2 PRE PWR,2-pin header + shunt,0.30,0.30
+DEF,C,1,LK3,LK3 PRE-BUS,2-pin header + shunt,0.30,0.30
+DEF,C,1,LK4,LK4 PAIR 1 PWR,2-pin header + shunt,0.30,0.30
+DEF,C,1,LK5,LK5 PAIR 2 PWR,2-pin header + shunt,0.30,0.30
+DEF,C,1,LK6,LK6 PAIR 3 PWR,2-pin header + shunt,0.30,0.30
+DEF,C,1,LK7,LK7 PAIR 4 PWR,2-pin header + shunt,0.30,0.30
+DEF,C,2,Q101 Q102,2N5160,"2N5160 (Microchip/Microsemi, or Central CM5160; genuine)",20.00,40.00
+DEF,C,9,Q103 Q203 Q204 Q303 Q304 Q403 Q404 Q503 Q504,2N3866,2N3866A (Microchip / Semicoa / Central; genuine),3.00,27.00
+DEF,C,1,Q601,TIP127,"onsemi TIP127G (PNP Darlington, 100 V, 5 A)",0.70,0.70
+DEF,C,1,Q602,2N6505,"onsemi 2N6505G (SCR, 100 V, 25 A RMS, 250 A surge; candidate)",1.20,1.20
+DEF,C,1,Q801,2N3904,onsemi 2N3904,0.20,0.20
+DEF,C,1,Q805,2N7000,onsemi 2N7000,0.20,0.20
+DEF,C,1,R101,510,Yageo MFR-25FBF52-510R,0.10,0.10
+DEF,C,1,R102,8.2k,Yageo MFR-25FBF52-8K2,0.10,0.10
+DEF,C,1,R103,3k,Yageo MFR-25FBF52-3K,0.10,0.10
+DEF,C,1,R104,330,"Vishay PR01000103300JR500 (PR01 metal film, 1 W, 5 %; 330 ohm)",0.60,0.60
+DEF,C,2,R105 R107,2k,Yageo MFR-25FBF52-2K,0.10,0.20
+DEF,C,2,R108 R109,7.5,Yageo MFR-25FBF52-7R5,0.10,0.20
+DEF,C,1,R112,220,Yageo MFR-25FBF52-220R,0.10,0.10
+DEF,C,2,R190 R191,12,"Vishay PR01000101209JR500 (12 ohm 1 W; candidate, confirm stock)",0.60,1.20
+DEF,C,5,R192 R844 R845 R846 R852,100k,Yageo MFR-25FBF52-100K,0.10,0.50
+DEF,C,8,R204 R205 R304 R305 R404 R405 R504 R505,100,Yageo MFR-25FBF52-100R,0.10,0.80
+DEF,C,8,R206 R208 R306 R308 R406 R408 R506 R508,4.7k,Yageo MFR-25FBF52-4K7,0.10,0.80
+DEF,C,15,R207 R209 R307 R309 R407 R409 R507 R509 R603 R813 R819 R820 R821 R822 R837,3.3k,Yageo MFR-25FBF52-3K3,0.10,1.50
+DEF,C,8,R210 R211 R310 R311 R410 R411 R510 R511,220 2W,"Vishay PR020002022200JR500 (PR02 2 W metal film, 5 %; candidate, confirm stock)",0.50,4.00
+DEF,C,10,R212 R213 R312 R313 R412 R413 R512 R513 R607 R801,47,Yageo MFR-25FBF52-47R,0.10,1.00
+DEF,C,3,R315 R415 R515,698,Yageo MFR-25FBF52-698R,0.10,0.30
+DEF,C,1,R601,120,Yageo MFR-25FBF52-120R,0.10,0.10
+DEF,C,2,R602 R842,2.2k,Yageo MFR-25FBF52-2K2,0.10,0.20
+DEF,C,1,R604,1k,Yageo MFR-50FBF52-1K0 (0.5 W; candidate),0.10,0.10
+DEF,C,1,R605,56 5W,Vishay AC05000005609JAC00 (56 ohm 5 W; candidate),0.60,0.60
+DEF,C,1,R606,6.8k 1W,Vishay PR01000106801JR500 (6.8k 1 W; candidate),0.60,0.60
+DEF,C,1,R608,330,Yageo MFR-25FBF52-330R,0.10,0.10
+DEF,C,1,R609,0R,0 ohm link (Vishay PR01 0 ohm or wire link),0.60,0.60
+DEF,C,2,R714 R738,100,"Vishay PR01000101000JR500 (PR01 metal film, 1 W, 5 %; 100 ohm)",0.60,1.20
+DEF,C,2,R715 R717,200,"Vishay PR01000102000JR500 (PR01 metal film, 1 W, 5 %; 200 ohm)",0.60,1.20
+DEF,C,1,R716,160,"Vishay PR01000101600JR500 (PR01 metal film, 1 W, 5 %; 160 ohm)",0.60,0.60
+DEF,C,2,R718 R739,180,"Vishay PR01000101800JR500 (PR01 metal film, 1 W, 5 %; 180 ohm)",0.60,1.20
+DEF,C,1,R723,130,"Vishay PR01000101300JR500 (PR01 metal film, 1 W, 5 %; 130 ohm)",0.60,0.60
+DEF,C,1,R727,27,Yageo MFR-25FBF52-27R,0.10,0.10
+DEF,C,5,R728 R848 R850 R863 R866,10k,Yageo MFR-25FBF52-10K,0.10,0.50
+DEF,C,1,R755,51,Yageo MFR-25FBF52-51R,0.10,0.10
+DEF,C,1,R756,22,Yageo MFR-25FBF52-22R,0.10,0.10
+DEF,C,1,R802,4.7,Yageo MFR-25FBF52-4R7,0.10,0.10
+DEF,C,1,R829,1k,Yageo MFR-25FBF52-1K,0.10,0.10
+DEF,C,1,R830,47k,Yageo MFR-25FBF52-47K,0.10,0.10
+DEF,C,1,R831,3.3M,Yageo MFR-25FBF52-3M3,0.10,0.10
+DEF,C,2,R832 R851,1M,Yageo MFR-25FBF52-1M,0.10,0.20
+DEF,C,1,R833,820,Yageo MFR-25FBF52-820R,0.10,0.10
+DEF,C,1,R834,2.2M,Yageo MFR-25FBF52-2M2,0.10,0.10
+DEF,C,5,R835 R843 R847 R861 R862,22k,Yageo MFR-25FBF52-22K,0.10,0.50
+DEF,C,1,R836,10M,Yageo MFR-25FBF52-10M,0.10,0.10
+DEF,C,1,R849,69.8k,Yageo MFR-25FBF52-69K8,0.10,0.10
+DEF,C,1,R853,220k,Yageo MFR-25FBF52-220K,0.10,0.10
+DEF,C,3,REF Q101-Q103 heatsinks,push-on sleeve heatsink,"Boyd 311505B00000G (TO-5/TO-39 push-on sleeve, 8.05 ID / 9.52 OD / 10.16 tall, 90 C/W natural; DigiKey HS521-ND)",2.99,8.97
+DEF,C,1,REF T1 materials,Fair-Rite 2873000202 + wire,Fair-Rite,8.00,8.00
+DEF,C,3,REF TO-220 insulators,TO-220 pad + bush + hardware,as category A,0.60,1.80
+DEF,C,1,REF bracket and bar stock,as category A,owner-made,20.00,20.00
+DEF,C,8,REF shunts,2.54 mm jumper shunts,any,0.10,0.80
+DEF,C,2,RV106 RV601,500,Bourns 3296W-1-501LF,2.50,5.00
+DEF,C,1,T101,TR10005 equiv 1:3,Custom: see doc section 3 (TR10005 construction not in the manual),0.00,0.00
+DEF,C,1,U601,LM337,"TI LM337KCS or ST LM337T (chassis-mounted, insulated; about 3.8 W at full load)",1.00,1.00
+DEF,C,1,U602,L7912,ST L7912CV,0.60,0.60
+DEF,C,2,U801 U802,TLV1702,"TI TLV1702AIDGKR (dual, rail-to-rail inputs, 36 V, open collector; VSSOP-8 = MSOP-8)",1.30,2.60
+DEF,C,1,U804,TL431 (-2.50 V),TI TL431ACLP,0.40,0.40
+DEF,E,1,Q1 absorber / snubber / C120 C121 / L106 / U803 options,47 ohm + 22 pF C0G + link; 47 ohm + 47 pF C0G; 2 x 22 pF mica; 1.5 uH; PC817 + 1.5 k,see BOM_amc21_e4_options.csv,6.00,6.00
+DEF,E,2,T1 alternative cores,Fair-Rite 2873000302 and 2843000202,Fair-Rite,0.70,1.40
+DEF,E,1,calibrated noise source,noise source with ENR table,any,250.00,250.00
+DEF,E,1,low-frequency generator,"function / audio generator 10 Hz-1 MHz, >= 5 V p-p",any,60.00,60.00
+S1,TOTAL,,"risk retirement (2N5160 lot, T1 materials)",,,,134.80
+S2,TOTAL,,"bare PCBs (JLCPCB, 5 pcs)",,,,120.00
+S3,TOTAL,,"supply, logic, relays, front end, mechanical",,,,213.70
+S4,TOTAL,,"preamplifier + distribution + pair 1 (2 outputs), RF bench items",,,,189.61
+S5a,TOTAL,,pair 3 (4 outputs),,,,24.59
+S5b,TOTAL,,pairs 2 + 4 and the >= 1.5 A supply (8 outputs),,,,179.18
+DEF,TOTAL,,"deferred (REF board, category E, unused dummy loads)",,,,603.82

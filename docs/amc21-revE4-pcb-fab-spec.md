@@ -1,7 +1,7 @@
 # AMC-21 rev E.4 rc2a — bare-PCB fabrication specification (for quotations only)
 
-Date 2026-12-16 (rc2b update 2026-12-17: M5a stackup; JLCPCB settings in `amc21-revE4-jlcpcb-config.md`). Board: `hardware/amc21/amc21_e4.kicad_pcb` (branch `amc21-revE4`, rc2a). **This document is for obtaining quotations.
-It does not authorise fabrication.** A review-only Gerber / Excellon / IPC-D-356 set marked NOT RELEASED exists since rc2b (`hardware/amc21/review_rc2b/`; **current: rc2c, `review_rc2c/`**, after the F601 / L601 footprint change); released files would be regenerated at authorisation. Every board figure below was read from the board
+Date 2026-12-16 (rc2b update 2026-12-17: M5a stackup; rc2d update: M5a stackup in the board file, current review set `review_rc2d/`; JLCPCB settings in `amc21-revE4-jlcpcb-config.md`). Board: `hardware/amc21/amc21_e4.kicad_pcb` (branch `amc21-revE4`, rc2a). **This document is for obtaining quotations.
+It does not authorise fabrication.** A review-only Gerber / Excellon / IPC-D-356 set marked NOT RELEASED exists since rc2b (`hardware/amc21/review_rc2b/`; rc2c `review_rc2c/` after the F601 / L601 footprint change; **current: rc2d, `review_rc2d/`**); released files would be regenerated at authorisation. Every board figure below was read from the board
 file with KiCad 9.0.3 (`hardware/amc21/audit_fab_e4.py` → `audit_fab_e4.json`); fabricator figures come from their published capability
 pages as read on 2026-12-16 and must be re-checked at quotation time.
 
@@ -14,7 +14,7 @@ pages as read on 2026-12-16 and must be re-checked at quotation time.
 | M3 | Thickness | 1.6 mm ± 10 % | 1.6 mm |
 | M4 | Material | FR-4, Tg ≥ 130 °C | — |
 | M5 | Layer order | Top F.Cu (components, RF tracks) / In1.Cu (**continuous GND plane**) / In2.Cu (GND pour + some routing) / B.Cu (GND pour + routing) | as stated |
-| M5a | Stackup (rc2b) | **Specify and record it.** JLCPCB JLC04161H-3313 preferred; JLC04161H-7628 acceptable. The board file has no stackup block, so the Gerber job file shows KiCad's default (ignore it). Impedance control itself is not required | The stackup sets the distribution-track capacitance: `amc21-revE4-rc2b-final-prep.md` section 6 |
+| M5a | Stackup and layer order (rc2d) | **JLCPCB JLC04161H-3313, specified on the order.** (rc2b–rc2c allowed 7628; after the rc2c routed-copper model 3313 is the requirement; 7628 only by the owner's written decision.) rc2d writes this stackup into the board file, so the Gerber job file carries it; the job file's inner-layer numbering is corrected to L2 / L3 to match the Gerber headers. Layer order L1 .gtl, L2 .g1 (GND plane), L3 .g2, L4 .gbl (`STACKUP_AND_LAYER_ORDER.txt`). Impedance control itself is not required | Track capacitance and the GND-plane spacing set flatness and stability margin (`amc21-revE4-rc2c.md` section 3) |
 | M6 | Copper | Outer layers **1 oz (35 µm) finished minimum**; inner layers **0.5 oz (17.5 µm) minimum** | highest DC current about 0.7 A on 1.5 mm tracks |
 | M7 | Minimum track / space | 0.20 / 0.20 mm (8 / 8 mil) | min track 0.20 mm on F.Cu, In2.Cu and B.Cu; DRC clearance rule 0.20 mm |
 | M8 | Vias | 0.8 mm pad / 0.4 mm drill (single size) | 2127 vias, all 0.8 / 0.4 |

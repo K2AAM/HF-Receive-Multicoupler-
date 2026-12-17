@@ -1,0 +1,98 @@
+Reference,Schematic value,REF assembly,OPT assembly,Purpose
+C102,47p C0G,not fitted,not fitted,"TMC C2. 75 ohm version only in the TMC; OPTION: input compensation, not fitted"
+C113,22p C0G,not fitted,not fitted,OPTION Q1 base absorber C: not fitted
+C114,47p C0G,not fitted,not fitted,OPTION: not fitted
+C117,2.2u film,not fitted,2.2u film,OPT LF extension (10 kHz)
+C120,22p mica,not fitted,not fitted,"TMC chassis C1A (shunt at J1): OPTION at the preamplifier input, not fitted (it would detune the stage-2 filters if placed at the antenna)"
+C121,22p mica,not fitted,not fitted,"TMC chassis C1B (50 ohm units): OPTION, not fitted"
+C123,0.47u film,not fitted,0.47u film,OPT LF extension (10 kHz)
+C124,0.47u film,not fitted,0.47u film,OPT LF extension (10 kHz)
+C125,0.47u film,not fitted,0.47u film,OPT LF extension (10 kHz)
+C207,2.2u film,not fitted,2.2u film,OPT: 2.2 uF output coupling in parallel (10 kHz)
+C208,2.2u film,not fitted,2.2u film,OPT: 2.2 uF output coupling in parallel (10 kHz)
+C209,open,not fitted,not fitted,OPTION output compensation (shunt C at the jack side of R1x): not fitted
+C210,open,not fitted,not fitted,OPTION output compensation (shunt C at the jack side of R1x): not fitted
+C215,2.2u film,not fitted,not fitted,OPTION dummy load for an unpopulated pair 1: not fitted
+C216,8.2p C0G,not fitted,not fitted,OPTION dummy load capacitance for an absent pair 1
+C219,10n X7R,not fitted,not fitted,Added: local HF bypass at the module rail (not in the TMC module); DNP to stay faithful
+C220,0.47u film,not fitted,0.47u film,OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
+C221,0.47u film,not fitted,0.47u film,OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
+C307,2.2u film,not fitted,2.2u film,OPT: 2.2 uF output coupling in parallel (10 kHz)
+C308,2.2u film,not fitted,2.2u film,OPT: 2.2 uF output coupling in parallel (10 kHz)
+C309,open,not fitted,not fitted,OPTION output compensation (shunt C at the jack side of R1x): not fitted
+C310,open,not fitted,not fitted,OPTION output compensation (shunt C at the jack side of R1x): not fitted
+C315,2.2u film,not fitted,not fitted,OPTION dummy load for an unpopulated pair 2: not fitted
+C316,8.2p C0G,not fitted,not fitted,OPTION dummy load capacitance for an absent pair 2
+C319,10n X7R,not fitted,not fitted,Added: local HF bypass at the module rail (not in the TMC module); DNP to stay faithful
+C320,0.47u film,not fitted,0.47u film,OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
+C321,0.47u film,not fitted,0.47u film,OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
+C407,2.2u film,not fitted,2.2u film,OPT: 2.2 uF output coupling in parallel (10 kHz)
+C408,2.2u film,not fitted,2.2u film,OPT: 2.2 uF output coupling in parallel (10 kHz)
+C409,open,not fitted,not fitted,OPTION output compensation (shunt C at the jack side of R1x): not fitted
+C410,open,not fitted,not fitted,OPTION output compensation (shunt C at the jack side of R1x): not fitted
+C415,2.2u film,not fitted,not fitted,OPTION dummy load for an unpopulated pair 3: not fitted
+C416,8.2p C0G,not fitted,not fitted,OPTION dummy load capacitance for an absent pair 3
+C419,10n X7R,not fitted,not fitted,Added: local HF bypass at the module rail (not in the TMC module); DNP to stay faithful
+C420,0.47u film,not fitted,0.47u film,OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
+C421,0.47u film,not fitted,0.47u film,OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
+C507,2.2u film,not fitted,2.2u film,OPT: 2.2 uF output coupling in parallel (10 kHz)
+C508,2.2u film,not fitted,2.2u film,OPT: 2.2 uF output coupling in parallel (10 kHz)
+C509,open,not fitted,not fitted,OPTION output compensation (shunt C at the jack side of R1x): not fitted
+C510,open,not fitted,not fitted,OPTION output compensation (shunt C at the jack side of R1x): not fitted
+C515,2.2u film,not fitted,not fitted,OPTION dummy load for an unpopulated pair 4: not fitted
+C516,8.2p C0G,not fitted,not fitted,OPTION dummy load capacitance for an absent pair 4
+C519,10n X7R,not fitted,not fitted,Added: local HF bypass at the module rail (not in the TMC module); DNP to stay faithful
+C520,0.47u film,not fitted,0.47u film,OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
+C521,0.47u film,not fitted,0.47u film,OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
+D102,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D103,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D104,1N4148,not fitted,1N4148,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D201,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D202,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D301,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D302,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D401,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D402,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D501,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+D502,1N4148W,not fitted,1N4148W,"OPT reverse base-emitter clamp (overload, docs sections 21 and 30)"
+L113,0R link,not fitted,not fitted,OPTION absorber inductor (series-resonant R-L-C); 0 ohm link for the plain R-C
+LK8,LK8 PREREG BYPASS,not fitted,not fitted,"NOT RECOMMENDED (leave open, keep Q601 in both assemblies). Bypassing Q601 with 24 VAC lets U601 see the full no-load raw voltage when its output is shorted: 38.3 V at +10 % mains and 8 % transformer "
+Q603,2N3906,not fitted,not fitted,OPTION current-limit sense for Q601: DECIDED NOT FITTED (docs section 35)
+R104,330,330,270,OPT value
+R111,open,not fitted,not fitted,OPTION: second termination position (parallel with R101): not fitted
+R112,220,220,220,"Q1 base stopper, FITTED 220 ohm in REF and OPT for construction and commissioning (owner decision 2026-12-16; TMC has none). Change only inside the commissioning stability matrix"
+R113,47,not fitted,not fitted,OPTION Q1 base absorber R (with C113): not fitted. Simulated 47R + 22p + 47 ohm stopper: stable in all model cases
+R114,47,not fitted,not fitted,OPTION local compensation at Q1 emitter (R-C): not fitted
+R115,0R link,0R link,47,"OPT initial push-pull base stopper, conservative (rc2c tapped-line model: 22 ohm screens above 1 at the adverse corner); 22 ohm is the characterisation option; matrix options 0 / 22 / 47 ohm"
+R116,0R link,0R link,47,"OPT initial push-pull base stopper, conservative (rc2c tapped-line model: 22 ohm screens above 1 at the adverse corner); 22 ohm is the characterisation option; matrix options 0 / 22 / 47 ohm"
+R206,4.7k,4.7k,3.74k,OPT bias divider (45 mA)
+R207,3.3k,3.3k,2.74k,OPT bias divider (45 mA)
+R208,4.7k,4.7k,3.74k,OPT bias divider (45 mA)
+R209,3.3k,3.3k,2.74k,OPT bias divider (45 mA)
+R210,220 2W,220 2W,270 2W,OPT emitter resistor (45 mA)
+R211,220 2W,220 2W,270 2W,OPT emitter resistor (45 mA)
+R215,698,not fitted,not fitted,"OPTION dummy load for an absent pair: one pair = about 700 ohm || 9 pF, 1-30 MHz (sim/tmc/charb_study.py busz2). Not fitted when pair 1 is built"
+R306,4.7k,4.7k,3.74k,OPT bias divider (45 mA)
+R307,3.3k,3.3k,2.74k,OPT bias divider (45 mA)
+R308,4.7k,4.7k,3.74k,OPT bias divider (45 mA)
+R309,3.3k,3.3k,2.74k,OPT bias divider (45 mA)
+R310,220 2W,220 2W,270 2W,OPT emitter resistor (45 mA)
+R311,220 2W,220 2W,270 2W,OPT emitter resistor (45 mA)
+R315,698,not fitted,not fitted,"OPTION dummy load for an absent pair: one pair = about 700 ohm || 9 pF, 1-30 MHz (sim/tmc/charb_study.py busz2). Not fitted when pair 2 is built"
+R406,4.7k,4.7k,3.74k,OPT bias divider (45 mA)
+R407,3.3k,3.3k,2.74k,OPT bias divider (45 mA)
+R408,4.7k,4.7k,3.74k,OPT bias divider (45 mA)
+R409,3.3k,3.3k,2.74k,OPT bias divider (45 mA)
+R410,220 2W,220 2W,270 2W,OPT emitter resistor (45 mA)
+R411,220 2W,220 2W,270 2W,OPT emitter resistor (45 mA)
+R415,698,not fitted,not fitted,"OPTION dummy load for an absent pair: one pair = about 700 ohm || 9 pF, 1-30 MHz (sim/tmc/charb_study.py busz2). Not fitted when pair 3 is built"
+R506,4.7k,4.7k,3.74k,OPT bias divider (45 mA)
+R507,3.3k,3.3k,2.74k,OPT bias divider (45 mA)
+R508,4.7k,4.7k,3.74k,OPT bias divider (45 mA)
+R509,3.3k,3.3k,2.74k,OPT bias divider (45 mA)
+R510,220 2W,220 2W,270 2W,OPT emitter resistor (45 mA)
+R511,220 2W,220 2W,270 2W,OPT emitter resistor (45 mA)
+R515,698,not fitted,not fitted,"OPTION dummy load for an absent pair: one pair = about 700 ohm || 9 pF, 1-30 MHz (sim/tmc/charb_study.py busz2). Not fitted when pair 4 is built"
+R602,2.2k,2.2k,2.0k,OPT regulator set range (about -22.2 to -27.5 V nominal) so that -24.0 V is reachable at every tolerance
+R864,1.5k,not fitted,not fitted,OPTION with U803: LED current limit (+5 to +15 V PTT voltage)
+U803,PC817,not fitted,not fitted,OPTION isolated mute (fit instead of Q801 and R862/R863; fit R864): breaks ground loops to the transceiver

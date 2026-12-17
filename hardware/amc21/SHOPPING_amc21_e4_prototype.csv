@@ -68,7 +68,7 @@ A,1,L101,33u,Fastron SMCC-330J-02 (candidate; confirm stock),0.40,0.40,
 A,15,L102 L112 L209 L214 L215 L309 L314 L315 L409 L414 L415 L509 L514 L515 R865,0R link,Yageo ZOR-25-B-52-0R (0 ohm link),0.10,1.50,
 A,15,L103 L104 L105 L201 L203 L204 L301 L303 L304 L401 L403 L404 L501 L503 L504,220u,"Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)",0.40,6.00,
 A,1,L106,0R link (1.5u),Yageo ZOR-25-B-52-0R (0 ohm link),0.10,0.10,
-A,1,L601,33u 1A,"Bourns 5800-330-RC (33 uH +/-10 %, 0.075 ohm max, 1.008 A rated (35 C rise), 2.2 A Isat; 7.0 x 17.8 mm axial, mounted vertical; SRF not published; candidate, confirm stock)",0.80,0.80,
+A,1,L601,33u 1A,"Bourns 5800-330-RC (current data sheet after the March 2016 PCN: 33 uH +/-10 %, 0.090 ohm max, 1.3 A Irms, 2.0 A Isat max, 0.65 mm leads, -40 to +125 C; 7.0 x 17.8 mm axial, mounted vertical; SRF not published; candidate, confirm stock)",0.80,0.80,
 A,2,L701 L703,220n,Bourns 78FR22K-RC (VNA-selected),0.40,0.80,
 A,1,L702,270n,Bourns 78FR27K-RC (VNA-selected),0.40,0.40,
 A,1,L704,15u,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)",0.80,0.80,
@@ -212,7 +212,7 @@ C,1,L101,33u,Fastron SMCC-330J-02 (candidate; confirm stock),0.40,0.40,REF board
 C,17,L102 L112 L209 L214 L215 L309 L314 L315 L409 L414 L415 L509 L514 L515 R115 R116 R865,0R link,Yageo ZOR-25-B-52-0R (0 ohm link),0.10,1.70,REF board
 C,15,L103 L104 L105 L201 L203 L204 L301 L303 L304 L401 L403 L404 L501 L503 L504,220u,"Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)",0.40,6.00,REF board
 C,1,L106,0R link (1.5u),Yageo ZOR-25-B-52-0R (0 ohm link),0.10,0.10,REF board
-C,1,L601,33u 1A,"Bourns 5800-330-RC (33 uH +/-10 %, 0.075 ohm max, 1.008 A rated (35 C rise), 2.2 A Isat; 7.0 x 17.8 mm axial, mounted vertical; SRF not published; candidate, confirm stock)",0.80,0.80,REF board
+C,1,L601,33u 1A,"Bourns 5800-330-RC (current data sheet after the March 2016 PCN: 33 uH +/-10 %, 0.090 ohm max, 1.3 A Irms, 2.0 A Isat max, 0.65 mm leads, -40 to +125 C; 7.0 x 17.8 mm axial, mounted vertical; SRF not published; candidate, confirm stock)",0.80,0.80,REF board
 C,2,L701 L703,220n,Bourns 78FR22K-RC (VNA-selected),0.40,0.80,REF board
 C,1,L702,270n,Bourns 78FR27K-RC (VNA-selected),0.40,0.40,REF board
 C,1,L704,15u,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)",0.80,0.80,REF board

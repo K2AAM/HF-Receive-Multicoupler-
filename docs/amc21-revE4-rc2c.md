@@ -13,6 +13,11 @@ measured.** Labels used below:
 
 ## 1. Change record
 
+> **rc2d erratum (2026-12-17 evening):** the L601 figures below are from Bourns' pre-2016 5800 data sheet. The current data sheet
+> (after Bourns' March 2016 change notification for the 5800 series) gives 5800-330-RC as **1.3 A Irms, 2.0 A Isat max, 0.090 Ω max**,
+> 0.65 mm leads, −40 to +125 °C. No component change is needed: REF's 0.59 A is 45 % of the rating, 53 mV drop, about 7 °C rise.
+> See `amc21-revE4-rc2d.md` section 1.
+
 | # | Item | rc2b | rc2c | Basis |
 | --- | --- | --- | --- | --- |
 | 1 | **L601** (VREG → VM choke) | Fastron SMCC-330J-02: 0.5 A, 0.92 Ω max. REF draws about 0.59 A through it, which is **over its rating** | **Bourns 5800-330-RC**: 33 µH ±10 %, 0.075 Ω max, 1.008 A rated (35 °C rise), 2.2 A Isat, 7.0 × 17.8 mm axial. Mounted vertically on a new 7.62 mm footprint | Published (Bourns 5800 data sheet). Calculation: 0.59 A gives 44 mV drop, 26 mW and about 12 °C rise (REF); 0.45 A gives 34 mV and about 7 °C (OPT). Self-resonant frequency is not published; measure it as a loose part (VNA, from 50 kHz) |

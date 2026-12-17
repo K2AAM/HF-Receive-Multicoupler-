@@ -1,0 +1,14 @@
+AMC-21 rev E.4 - STACKUP AND LAYER ORDER (rc2d)          *** REVIEW ONLY - NOT RELEASED ***
+
+4 layers, finished thickness 1.6 mm (+/-10 %), FR-4 Tg >= 135, 1 oz outer / 0.5 oz inner, no impedance control.
+Fabricator stackup: JLCPCB JLC04161H-3313 (specify it on the order). JLC04161H-7628 only by the owner's written decision.
+
+ Order  Gerber file              X2 FileFunction     Layer      Function                         Dielectric below it
+ L1     amc21_e4-F_Cu.gtl        Copper,L1,Top       F.Cu       components, RF tracks, GND pour  3313 prepreg  ~0.10 mm, er 4.1
+ L2     amc21_e4-In1_Cu.g1       Copper,L2,Inr       In1.Cu     CONTINUOUS GND PLANE             core 1.265 mm, er ~4.6
+ L3     amc21_e4-In2_Cu.g2       Copper,L3,Inr       In2.Cu     routing + GND pour               3313 prepreg  ~0.10 mm, er 4.1
+ L4     amc21_e4-B_Cu.gbl        Copper,L4,Bot       B.Cu       routing, GND pour, SOD-123 (OPT)  -
+
+The .g1 file is the GND plane and must sit directly under the top layer. Do not let a CAM tool reorder the inner layers by file name.
+The .gbrjob carries this stackup and order (written into the board file in rc2d; the KiCad 9.0.3 inner-layer numbering of the job file
+was corrected to match the Gerber headers by fix_gbrjob_e4.py). Drill: amc21_e4-PTH.drl (plated) and amc21_e4-NPTH.drl (non-plated).

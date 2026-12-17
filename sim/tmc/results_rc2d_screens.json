@@ -1,0 +1,34 @@
+[
+ {
+  "case": "3313 | full | RSPP 47 | low corner | 60 C | typical",
+  "screen": 0.9606976222388994,
+  "f_MHz": 296.095328,
+  "above1": 0,
+  "edge_300_1000": 0.9992339255822464,
+  "model": "typical"
+ },
+ {
+  "case": "3313 | full | RSPP 47 | low corner | 60 C | limits",
+  "screen": 0.9603237347936391,
+  "f_MHz": 296.095328,
+  "above1": 0,
+  "edge_300_1000": 0.9992338175646237,
+  "model": "limits"
+ },
+ {
+  "case": "3313 | full | RSPP 47 | low corner | 60 C | fast",
+  "screen": 0.9618158514750623,
+  "f_MHz": 296.095328,
+  "above1": 0,
+  "edge_300_1000": 0.9992340531108403,
+  "model": "fast"
+ },
+ {
+  "case": "3313 | full | RSPP 47 | low corner | 60 C | 2N5160 set B",
+  "screen": 0.9658708100761677,
+  "f_MHz": 296.095328,
+  "above1": 0,
+  "edge_300_1000": 0.9991399522461489,
+  "model": "2N5160 set B"
+ }
+]

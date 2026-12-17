@@ -41,6 +41,70 @@
 		(55 "User.9" user)
 	)
 	(setup
+		(stackup
+			(layer "F.SilkS"
+				(type "Top Silk Screen")
+			)
+			(layer "F.Paste"
+				(type "Top Solder Paste")
+			)
+			(layer "F.Mask"
+				(type "Top Solder Mask")
+				(thickness 0.01)
+			)
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "dielectric 1"
+				(type "prepreg")
+				(color "FR4 natural")
+				(thickness 0.1)
+				(material "3313 (JLC04161H-3313)")
+				(epsilon_r 4.1)
+				(loss_tangent 0.02)
+			)
+			(layer "In1.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 2"
+				(type "core")
+				(color "FR4 natural")
+				(thickness 1.265)
+				(material "FR4 core (JLC04161H-3313)")
+				(epsilon_r 4.6)
+				(loss_tangent 0.02)
+			)
+			(layer "In2.Cu"
+				(type "copper")
+				(thickness 0.0152)
+			)
+			(layer "dielectric 3"
+				(type "prepreg")
+				(color "FR4 natural")
+				(thickness 0.1)
+				(material "3313 (JLC04161H-3313)")
+				(epsilon_r 4.1)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "B.Mask"
+				(type "Bottom Solder Mask")
+				(thickness 0.01)
+			)
+			(layer "B.Paste"
+				(type "Bottom Solder Paste")
+			)
+			(layer "B.SilkS"
+				(type "Bottom Silk Screen")
+			)
+			(copper_finish "HAL lead-free")
+			(dielectric_constraints no)
+		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting front back)
@@ -71687,7 +71751,7 @@
 				)
 			)
 		)
-		(property "MPN" "Bourns 5800-330-RC (33 uH +/-10 %, 0.075 ohm max, 1.008 A rated (35 C rise), 2.2 A Isat; 7.0 x 17.8 mm axial, mounted vertical; SRF not published; candidate, confirm stock)"
+		(property "MPN" "Bourns 5800-330-RC (current data sheet after the March 2016 PCN: 33 uH +/-10 %, 0.090 ohm max, 1.3 A Irms, 2.0 A Isat max, 0.65 mm leads, -40 to +125 C; 7.0 x 17.8 mm axial, mounted vertical; SRF not published; candidate, confirm stock)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

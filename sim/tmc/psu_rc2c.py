@@ -10,6 +10,8 @@
 2. L601 33 uH: old Fastron SMCC-330J-02 (published 0.5 A, 0.92 ohm max) against Bourns 5800-330-RC (published: 33 uH +/-10 %,
    DCR 0.075 ohm max, Isat 2.2 A, rated 1.008 A for a 35 C rise).  Load currents: OPT about 0.41-0.49 A, REF about 0.59 A
    (RF-section currents from the simulations; rc2a Monte Carlo 412-494 mA OPT).
+   rc2d: the current Bourns sheet (after the March 2016 PCN, deliveries from July 2016) gives 0.090 ohm max, 1.3 A Irms, 2.0 A Isat max;
+   rc2c used the older 1.008 A / 0.075 ohm / 2.2 A figures.  The temperature-rise estimate uses 35 C at the rated current for both.
 3. C601 / C602 ripple: Panasonic ECA-1JHG222 (NHG, 2200 uF 63 V, 18 x 35.5 mm, 7.5 mm pitch; published ripple 1.61 A at 120 Hz,
    105 C).  Secondary RMS 1.3-1.5 A (psu_e4.py note) with DC load 0.57 (OPT) / 0.71 A (REF): capacitor ripple = sqrt(Irms^2 - Idc^2),
    shared by two capacitors (equal split assumed).
@@ -31,7 +33,7 @@ for asm, r2, vset in (("REF R602 2.2k", 2200.0, 27.0), ("OPT R602 2.2k (rc2b, as
     s["trimmer_end_margin_to_29.3V_nominal"] = round(29.3 - s["nominal_max"], 2)
     R[asm] = s
 L = {}
-for part, dcr, irated in (("Fastron SMCC-330J-02 (rc2b)", 0.92, 0.5), ("Bourns 5800-330-RC (rc2c)", 0.075, 1.008)):
+for part, dcr, irated in (("Fastron SMCC-330J-02 (rc2b)", 0.92, 0.5), ("Bourns 5800-330-RC (rc2c, pre-2016 sheet: 0.075 ohm, 1.008 A)", 0.075, 1.008), ("Bourns 5800-330-RC (current sheet after the March 2016 PCN: 0.090 ohm, 1.3 A Irms)", 0.090, 1.3)):
     for asm, i in (("OPT", 0.453), ("OPT MC max", 0.494), ("REF", 0.59)):
         L[f"{part} | {asm} {i} A"] = dict(drop_V=round(i*dcr, 3), loss_W=round(i*i*dcr, 3), fraction_of_rated=round(i/irated, 2),
                                           rise_C_est=round(35*(i/irated)**2, 1) if "5800" in part else None, over_rating=i > irated)

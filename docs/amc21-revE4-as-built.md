@@ -11,7 +11,7 @@ had it right). R115 / R116 are **22 Ω metal film in OPT** and **0 Ω links in R
 
 **Revision rc2c, 2026-12-17 (independent-review correction package; `amc21-revE4-rc2c.md`).** OPT R115 / R116 are now **47 Ω** for
 initial commissioning (22 Ω is retained as the characterisation option); OPT **R602 = 2.0 kΩ** (REF stays 2.2 kΩ) so that −24.0 V is
-reachable; **L601 = Bourns 5800-330-RC** (1.0 A) in both; **F601 RXEF250** on a corrected 10.16 mm footprint; **C601 / C602 =
+reachable; **L601 = Bourns 5800-330-RC** (current data sheet: 1.3 A Irms, 2.0 A Isat, 0.090 Ω max) in both; **F601 RXEF250** on a corrected 10.16 mm footprint; **C601 / C602 =
 Panasonic ECA-1JHG222**. These supersede the rc2 values below where they differ; the CSVs carry them.
 
 - **OPT** (−24 V, 45 mA per follower) is the intended operating configuration.

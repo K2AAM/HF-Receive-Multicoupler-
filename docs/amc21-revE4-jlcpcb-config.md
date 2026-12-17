@@ -1,7 +1,7 @@
 # AMC-21 rev E.4 rc2b — JLCPCB order configuration sheet (for a QUOTATION only)
 
 Date 2026-12-17. **Not an authorisation to order.** Use it to fill in JLCPCB's quotation form, and stop at the quote and DFM review. The
-review-only data are in `hardware/amc21/review_rc2c/gerbers_REVIEW_ONLY_NOT_RELEASED/` (rc2c, current; rc2b superseded). Released files would be regenerated from the board
+review-only data are in `hardware/amc21/review_rc2d/gerbers_REVIEW_ONLY_NOT_RELEASED/` (rc2d, current; rc2b / rc2c superseded; rc2d copper and drill data are identical to rc2c). Released files would be regenerated from the board
 at authorisation, with the same settings. Option names follow JLCPCB's order form as understood on 2026-12-17; re-check them on the form.
 
 | JLCPCB form field | Setting | Mandatory? | Note |
@@ -31,6 +31,22 @@ at authorisation, with the same settings. Option names follow JLCPCB's order for
 | Paper between boards | Optional | — | |
 | PCB assembly (PCBA) | **No** | — | Hand-assembled; through-hole parts not sourced via JLCPCB |
 | Stencil | No | — | |
+
+## Stackup and layer order (rc2d)
+
+The board file now carries the intended stackup, so the Gerber job file (`amc21_e4-job.gbrjob`) states it too. KiCad 9.0.3 numbered the
+inner layers in the job file from its internal layer ids (L5 / L7); `fix_gbrjob_e4.py` checks each copper Gerber's own X2 header and sets
+the job file to match (L2 / L3). The same table is in `STACKUP_AND_LAYER_ORDER.txt` beside the Gerbers.
+
+| Order | Gerber | X2 function | Layer | Role | Dielectric below (JLC04161H-3313) |
+| --- | --- | --- | --- | --- | --- |
+| L1 | `amc21_e4-F_Cu.gtl` | Copper,L1,Top | F.Cu | components, RF tracks, GND pour | 3313 prepreg, about 0.10 mm, εr 4.1 |
+| L2 | `amc21_e4-In1_Cu.g1` | Copper,L2,Inr | In1.Cu | **continuous GND plane** | core 1.265 mm (εr about 4.6, not stated by JLCPCB) |
+| L3 | `amc21_e4-In2_Cu.g2` | Copper,L3,Inr | In2.Cu | routing + GND pour | 3313 prepreg, about 0.10 mm, εr 4.1 |
+| L4 | `amc21_e4-B_Cu.gbl` | Copper,L4,Bot | B.Cu | routing, GND pour, OPT SOD-123 parts | — |
+
+On the order form, add a remark: "Layer order L1 = .gtl, L2 = .g1 (GND plane), L3 = .g2, L4 = .gbl; stackup JLC04161H-3313." Check that the
+DFM report and the production file show this order before approving.
 
 ## Checks before accepting a quotation
 

@@ -426,3 +426,11 @@ Sections 1–8 here stay as the history of how E.4 got there.
   0.5–0.8 dB of rise toward 30 MHz; reported, not redesigned.
 - Commissioning revision 4 (LK1, dummy loads, 100 Ω load only, VNA from 50 kHz, fault tests deferred). Archive
   `amc21-revE4-prototype-rc2c.zip`. Development stops pending physical characterisation.
+
+## 14. rc2d final pre-fabrication audit (2026-12-17 evening, independent review of 9d1de33)
+
+- Full-model screens with 47 Ω reproduced exactly (0.9607 / 0.9603 / 0.9618 / 0.9659); flatness uncertainty accepted by the owner, no
+  RF copper redesign.
+- L601 documented against Bourns' current 5800 data sheet (March 2016 PCN: 1.3 A, 2.0 A Isat, 90 mΩ); no part change.
+- JLC04161H-3313 stackup written into the board file; Gerber job-file layer numbering corrected and checked against the Gerber headers;
+  copper and drill data identical to rc2c. Readiness figures reconciled. Staged procurement plan (S1 2N5160 lot + T1 materials first).
