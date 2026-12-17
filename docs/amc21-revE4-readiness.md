@@ -45,6 +45,8 @@ measured; every performance figure in the project is a simulation.
 | 22 | Driver and Q101 heatsinks do not fit as drawn (Q102 / Q103 13 mm apart, cases at VP and GND; Q101 star collides with C104 / TP7 / R104) | Thermal budget and a possible rail short | **BF (part choice)** / CC | `amc21-revE4-rc2a-fab-readiness.md` section 3.2 |
 | 23 | Clamp bar edge within about 0.05 mm of the eight PR02 bodies | Mechanical fit | CC (before assembly) | Trim bar or lean resistors (same section) |
 | 24 | Monte Carlo flatness: 9.7 % of draws above 0.40 dB, all with the alternative 2N5160 model | Flatness gate depends on real 2N5160s | CC | Characterise the 2N5160s; measure |
+| 25 | **Routed distribution-track capacitance was not in the RF models** (rc2b final-prep section 6): simulated OPT flatness 0.47–0.63 dB, adverse-corner screen about 1.0 with 22 Ω stoppers | Flatness gate and stability margin | Owner decision before ordering; CC | Stackup 3313 preferred; stability matrix (47 Ω option); measure |
+| 26 | Q101–Q103 sleeves (Boyd 311505B): REF drivers 104 °C calculated on the open bench (R_thJC 60); enclosure cases higher | Thermal target | CC | Measure; enclosure thermal plan before any enclosed use |
 | 17 | Freerouting is not deterministic | A rebuild routes the non-RF nets differently | — | Keep the released board file; review the copper, not the script |
 
 ## 3. PCB status

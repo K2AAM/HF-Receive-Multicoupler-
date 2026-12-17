@@ -19,41 +19,43 @@ def unit(s):
     for p, v in PRICE:
         if re.search(p, s): return v
     return 0.5
-STAGE = {"core": lambda r: not re.fullmatch(r"[A-Z]+[2-5]\d\d", r) and r not in ("J11", "J12", "J21", "J22", "J31", "J32", "J41", "J42", "LK4", "LK5", "LK6", "LK7"),
-         "pair1": lambda r: bool(re.fullmatch(r"[A-Z]+2\d\d", r)) or r in ("J11", "J12", "LK4"),
-         "pair3": lambda r: bool(re.fullmatch(r"[A-Z]+4\d\d", r)) or r in ("J31", "J32", "LK6"),
-         "pairs24": lambda r: bool(re.fullmatch(r"[A-Z]+[35]\d\d", r)) or r in ("J21", "J22", "J41", "J42", "LK5", "LK7")}
-def board_cost(fn):
-    c = collections.Counter(); lines = []
-    for p in d.D.P:
-        r = p["ref"]
-        if r.startswith(("MH", "HB", "FN")): continue
-        fit, v, mpn, _ = fn(p)
-        if r.startswith("TP"): fit, mpn = True, "Keystone"
-        if not fit: continue
-        u = unit(f"{v} {mpn}")
-        for k, f in STAGE.items():
-            if f(r): c[k] += u; break
-    return c
-opt, ref = board_cost(opt_changes), board_cost(ref_state)
-DUMMY = 3 * (1.2 + 0.1 + 0.35)                          # C/R/C at pairs 2, 3, 4 (reusable)
-MECH = dict(T1_materials=4 * 0.7 + 12.0, TO39_heatsinks=3 * 2.5, TO220_insulators=3 * 0.6, bracket_and_clamp_bar_stock=20.0, shunts_hardware=8.0, standoffs_and_base=25.0)
-mech = sum(MECH.values())
-rows = [("Bare PCB, JLCPCB, 5 pcs, 4-layer 300 x 218 mm, 1.6 mm, 1 oz, HASL-LF (ESTIMATE, get a quote)", 120.0, "range 80-180 + shipping 20-40 + any import duty"),
-        ("Bare PCB, PCBWay, 5 pcs (ESTIMATE, get a quote)", 180.0, "range 120-260 + shipping"),
-        ("Bare PCB, OSH Park 4-layer, 3 pcs: 101.4 sq in x $10/sq in (published rate; check the current price)", 1014.0, "ENIG, FR408, US-made; far more expensive at this size"),
-        ("Two-output OPT prototype: core (front end, preamp, supply, logic, relays) + pair 1 + dummy loads + mechanical", opt["core"] + opt["pair1"] + DUMMY + mech, "excludes PCB"),
-        ("Four-output OPT prototype: adds pair 3", opt["core"] + opt["pair1"] + opt["pair3"] + DUMMY + mech, "excludes PCB"),
-        ("Complete eight-output OPT prototype: adds pairs 2 and 4 (no mains transformer, no enclosure)", opt["core"] + sum(opt[k] for k in ("pair1", "pair3", "pairs24")) + mech, "excludes PCB"),
-        ("Optional REF comparison board: full REF population on a second bare board", sum(ref.values()) + mech, "PCB already in the 5-pc order"),
-        ("Transistor spares and screening stock (6 x 2N5160 + 6 x 2N3866 beyond fitted, see section 6)", 6 * 20.0 + 6 * 3.0, "recommended"),
-        ("Required bench accessories: DC blocks x2, 8 x 50 ohm terminations, 100 ohm 25 W load, K-type thermometer + probes, RG-58 stubs", 60 + 40 + 12 + 35 + 15, "estimate"),
-        ("Optional bench accessories: floating 0-60 V / 3 A supply; LF function generator; calibrated noise source", 130 + 60 + 250, "estimate; the noise source varies widely")]
-with open("COST_amc21_e4_estimate.csv", "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["Item (ESTIMATE - not a quote, nothing ordered)", "USD (estimate)", "Note"])
-    for a, b, c in rows: w.writerow([a, f"{b:.0f}", c])
-    w.writerow([]); w.writerow(["Breakdown (OPT parts by stage)", "", ""])
-    for k in ("core", "pair1", "pair3", "pairs24"): w.writerow([f"OPT {k}", f"{opt[k]:.0f}", ""])
-    w.writerow(["REF full board parts", f"{sum(ref.values()):.0f}", ""]); w.writerow(["Mechanical / T1 / heatsinks (per board)", f"{mech:.0f}", "; ".join(f"{k} {v:.0f}" for k, v in MECH.items())])
-for a, b, c in rows: print(f"{b:8.0f}  {a}")
-print({k: round(v) for k, v in opt.items()}, "REF", round(sum(ref.values())), "mech", round(mech))
+if __name__ == "__main__":
+    # rc2a staged estimate (superseded by shopping_e4.py categories in rc2b; kept for the record)
+    STAGE = {"core": lambda r: not re.fullmatch(r"[A-Z]+[2-5]\d\d", r) and r not in ("J11", "J12", "J21", "J22", "J31", "J32", "J41", "J42", "LK4", "LK5", "LK6", "LK7"),
+             "pair1": lambda r: bool(re.fullmatch(r"[A-Z]+2\d\d", r)) or r in ("J11", "J12", "LK4"),
+             "pair3": lambda r: bool(re.fullmatch(r"[A-Z]+4\d\d", r)) or r in ("J31", "J32", "LK6"),
+             "pairs24": lambda r: bool(re.fullmatch(r"[A-Z]+[35]\d\d", r)) or r in ("J21", "J22", "J41", "J42", "LK5", "LK7")}
+    def board_cost(fn):
+        c = collections.Counter(); lines = []
+        for p in d.D.P:
+            r = p["ref"]
+            if r.startswith(("MH", "HB", "FN")): continue
+            fit, v, mpn, _ = fn(p)
+            if r.startswith("TP"): fit, mpn = True, "Keystone"
+            if not fit: continue
+            u = unit(f"{v} {mpn}")
+            for k, f in STAGE.items():
+                if f(r): c[k] += u; break
+        return c
+    opt, ref = board_cost(opt_changes), board_cost(ref_state)
+    DUMMY = 3 * (1.2 + 0.1 + 0.35)                          # C/R/C at pairs 2, 3, 4 (reusable)
+    MECH = dict(T1_materials=4 * 0.7 + 12.0, TO39_heatsinks=3 * 2.5, TO220_insulators=3 * 0.6, bracket_and_clamp_bar_stock=20.0, shunts_hardware=8.0, standoffs_and_base=25.0)
+    mech = sum(MECH.values())
+    rows = [("Bare PCB, JLCPCB, 5 pcs, 4-layer 300 x 218 mm, 1.6 mm, 1 oz, HASL-LF (ESTIMATE, get a quote)", 120.0, "range 80-180 + shipping 20-40 + any import duty"),
+            ("Bare PCB, PCBWay, 5 pcs (ESTIMATE, get a quote)", 180.0, "range 120-260 + shipping"),
+            ("Bare PCB, OSH Park 4-layer, 3 pcs: 101.4 sq in x $10/sq in (published rate; check the current price)", 1014.0, "ENIG, FR408, US-made; far more expensive at this size"),
+            ("Two-output OPT prototype: core (front end, preamp, supply, logic, relays) + pair 1 + dummy loads + mechanical", opt["core"] + opt["pair1"] + DUMMY + mech, "excludes PCB"),
+            ("Four-output OPT prototype: adds pair 3", opt["core"] + opt["pair1"] + opt["pair3"] + DUMMY + mech, "excludes PCB"),
+            ("Complete eight-output OPT prototype: adds pairs 2 and 4 (no mains transformer, no enclosure)", opt["core"] + sum(opt[k] for k in ("pair1", "pair3", "pairs24")) + mech, "excludes PCB"),
+            ("Optional REF comparison board: full REF population on a second bare board", sum(ref.values()) + mech, "PCB already in the 5-pc order"),
+            ("Transistor spares and screening stock (6 x 2N5160 + 6 x 2N3866 beyond fitted, see section 6)", 6 * 20.0 + 6 * 3.0, "recommended"),
+            ("Required bench accessories: DC blocks x2, 8 x 50 ohm terminations, 100 ohm 25 W load, K-type thermometer + probes, RG-58 stubs", 60 + 40 + 12 + 35 + 15, "estimate"),
+            ("Optional bench accessories: floating 0-60 V / 3 A supply; LF function generator; calibrated noise source", 130 + 60 + 250, "estimate; the noise source varies widely")]
+    with open("COST_amc21_e4_estimate.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["Item (ESTIMATE - not a quote, nothing ordered)", "USD (estimate)", "Note"])
+        for a, b, c in rows: w.writerow([a, f"{b:.0f}", c])
+        w.writerow([]); w.writerow(["Breakdown (OPT parts by stage)", "", ""])
+        for k in ("core", "pair1", "pair3", "pairs24"): w.writerow([f"OPT {k}", f"{opt[k]:.0f}", ""])
+        w.writerow(["REF full board parts", f"{sum(ref.values()):.0f}", ""]); w.writerow(["Mechanical / T1 / heatsinks (per board)", f"{mech:.0f}", "; ".join(f"{k} {v:.0f}" for k, v in MECH.items())])
+    for a, b, c in rows: print(f"{b:8.0f}  {a}")
+    print({k: round(v) for k, v in opt.items()}, "REF", round(sum(ref.values())), "mech", round(mech))

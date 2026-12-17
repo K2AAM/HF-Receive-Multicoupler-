@@ -31,7 +31,7 @@ chk("BOM_amc21_e4_options.csv (REF, OPT)", o == {"R112": ("220", "220"), "R115":
 for a, exp in (("REF", ["220", "0R link", "0R link"]), ("OPT", ["220", "22", "22"])):
     pl = {r[0]: r[1] for r in csv.reader(open(f"amc21_e4_placement_{a}.csv"))}
     chk(f"amc21_e4_placement_{a}.csv", [pl[r] for r in ("R112", "R115", "R116")] == exp, [pl[r] for r in ("R112", "R115", "R116")])
-sh = [r for r in csv.reader(open("SHOPPING_amc21_e4_prototype.csv")) if r[0] == "A" and any(x in r[2].split() for x in ("R112", "R115", "R116"))]
+sh = [r for r in csv.reader(open("SHOPPING_amc21_e4_prototype.csv")) if r[0] == "A" and "matrix" not in r[2] and any(x in r[2].split() for x in ("R112", "R115", "R116"))]
 chk("SHOPPING (category A)", sorted((r[2], r[3]) for r in sh) == [("R112", "220"), ("R115 R116", "22")], [(r[2], r[3]) for r in sh])
 t = subprocess.run(["pdftotext", "-layout", "amc21_e4_schematic.pdf", "-"], capture_output=True, text=True).stdout.splitlines()
 def pdf_val(ref):

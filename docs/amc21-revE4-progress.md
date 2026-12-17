@@ -406,3 +406,12 @@ Sections 1–8 here stay as the history of how E.4 got there.
 - Fabrication-readiness audit (13 items), fabrication specification (`amc21-revE4-pcb-fab-spec.md`), cost estimate, transistor
   quantities, open-bench mounting. No fabrication-blocking error; one BOM part-number error corrected (WIMA 0.1 µF); heatsink and
   clamp-bar fit items recorded for the owner. Nothing ordered or authorised.
+
+## 12. rc2b final prototype preparation (2026-12-17 brief)
+
+- Sleeve heatsinks selected (Boyd 311505B00000G), thermal model updated; lead-forming / clamp-bar drawing; body-dimension audit; bench
+  grounding corrected (protective earth through instruments; floating supply).
+- Stackup review: routed-track capacitance missing from the RF models; re-simulated OPT flatness 0.47–0.63 dB and an adverse-corner
+  screen of about 1.0 with 22 Ω stoppers. Recorded for the owner; no design change. JLC04161H-3313 recommended.
+- Review package with NOT RELEASED Gerber / Excellon / IPC-D-356; JLCPCB configuration sheet; shopping list in categories A–E with
+  estimated costs (construction total about US$866). Archive `amc21-revE4-prototype-rc2b.zip`. Nothing ordered or authorised.

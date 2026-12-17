@@ -118,7 +118,7 @@ dry-fit or with a real part.
    (the smallest common finned TO-5 / TO-39 type) the gap between the heatsinks is 0.3 mm, below the 1 mm the mechanical drawing requires.
    Larger heatsinks overlap; their anodising is not insulation, so touching heatsinks would short the rail. Options, owner's choice, no
    PCB change:
-   - (a) a sleeve-type heatsink of 9.5 mm OD on each (about 3.5 mm gap);
+   - (a) a sleeve-type heatsink of 9.5 mm OD on each (about 3.5 mm gap) — **chosen by the owner 2026-12-17: Boyd 311505B00000G (rc2b)**;
    - (b) a heatsink on one transistor only;
    - (c) Kapton-wrapped 12.7 mm heatsinks, which is not recommended.
 
@@ -208,8 +208,9 @@ sellers, EC2-12NU about $2.5–3. Shipping, tax and import duty are excluded.
 
 - **Base plate:** a flat aluminium sheet, about 350 × 260 × 2–3 mm, or 12 mm plywood with a bonded aluminium sheet on top. It is the
   ground reference and the heat spreader. Mount the PCB on the six MH holes with **10 mm M3 metal standoffs** (MH plated pads = GND).
-- **Earthing:** the plate is board GND. Do **not** earth it to mains earth while the bench supply floats. The scope ground goes only to
-  board GND.
+- **Earthing (CORRECTED in rc2b, `amc21-revE4-rc2b-final-prep.md` section 5):** the plate is board GND, and it sits at protective-earth
+  potential whenever an earthed instrument is connected. That is expected. Never connect an earthed ground to a negative rail, and
+  never defeat protective earth.
 - **Regulator bracket:** a 25 × 25 × 3 mm aluminium angle at the right edge, bolted to the plate, carrying Q601, U601 and U602 on
   separate insulating pads and shoulder washers. Each tab is at a different negative potential; check each tab to the bracket with the
   ohmmeter (open circuit) before power-up.

@@ -1,0 +1,11 @@
+Item (ESTIMATE - not a quote; nothing ordered),USD (estimate),Note
+"Bare PCBs, JLCPCB, 5 pcs, 4-layer 300 x 218 mm",120,"range 80-180, plus shipping 20-40 and any import duty; obtain a quote"
+"A  Complete eight-output OPT board (fitted transistors, sleeves, matrix values, mechanical stock)",321,sum of this category's lines in SHOPPING_amc21_e4_prototype.csv
+B  Transistor characterisation stock and replacement spares,98,sum of this category's lines in SHOPPING_amc21_e4_prototype.csv
+"C  Optional REF comparison board (second board, full population)",283,sum of this category's lines in SHOPPING_amc21_e4_prototype.csv
+D  Mandatory bench accessories,327,sum of this category's lines in SHOPPING_amc21_e4_prototype.csv
+E  Deferred / optional instrumentation and circuit options,317,sum of this category's lines in SHOPPING_amc21_e4_prototype.csv
+
+TOTAL for construction: PCBs + A + B + D,866,"shipping, tax and duty excluded"
+Plus optional REF board (C),283,
+Plus deferred / optional E,317,

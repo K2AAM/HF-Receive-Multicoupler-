@@ -1,6 +1,6 @@
 # AMC-21 rev E.4 rc2a — bare-PCB fabrication specification (for quotations only)
 
-Date 2026-12-16. Board: `hardware/amc21/amc21_e4.kicad_pcb` (branch `amc21-revE4`, rc2a). **This document is for obtaining quotations.
+Date 2026-12-16 (rc2b update 2026-12-17: M5a stackup; JLCPCB settings in `amc21-revE4-jlcpcb-config.md`). Board: `hardware/amc21/amc21_e4.kicad_pcb` (branch `amc21-revE4`, rc2a). **This document is for obtaining quotations.
 It does not authorise fabrication, and no Gerber or drill files have been generated.** Every board figure below was read from the board
 file with KiCad 9.0.3 (`hardware/amc21/audit_fab_e4.py` → `audit_fab_e4.json`); fabricator figures come from their published capability
 pages as read on 2026-12-16 and must be re-checked at quotation time.
@@ -14,6 +14,7 @@ pages as read on 2026-12-16 and must be re-checked at quotation time.
 | M3 | Thickness | 1.6 mm ± 10 % | 1.6 mm |
 | M4 | Material | FR-4, Tg ≥ 130 °C | — |
 | M5 | Layer order | Top F.Cu (components, RF tracks) / In1.Cu (**continuous GND plane**) / In2.Cu (GND pour + some routing) / B.Cu (GND pour + routing) | as stated |
+| M5a | Stackup (rc2b) | **Specify and record it.** JLCPCB JLC04161H-3313 preferred; JLC04161H-7628 acceptable. The board file has no stackup block, so the Gerber job file shows KiCad's default (ignore it). Impedance control itself is not required | The stackup sets the distribution-track capacitance: `amc21-revE4-rc2b-final-prep.md` section 6 |
 | M6 | Copper | Outer layers **1 oz (35 µm) finished minimum**; inner layers **0.5 oz (17.5 µm) minimum** | highest DC current about 0.7 A on 1.5 mm tracks |
 | M7 | Minimum track / space | 0.20 / 0.20 mm (8 / 8 mil) | min track 0.20 mm on F.Cu, In2.Cu and B.Cu; DRC clearance rule 0.20 mm |
 | M8 | Vias | 0.8 mm pad / 0.4 mm drill (single size) | 2127 vias, all 0.8 / 0.4 |
