@@ -123,6 +123,7 @@ At each stage, with LK1 and LK3 fitted, repeat 5.1–5.3 for the new pairs.
 | Quantity | Method | Accuracy statement |
 | --- | --- | --- |
 | Gain and flatness, 50 kHz–50 MHz (VNA); 10–50 kHz for OPT with a generator and the scope or 34401A AC (relative level) | VNA S21 through DC blocks, through-calibrated **with the blocks in place**. Acceptance 1–30 MHz: REF 0.25 dB; OPT 0.40 dB provisional (objective 0.25 dB) — prototype package section 4 | About ±0.1 dB within the VNA's range |
+| **Preamplifier-output-path check (rc2c section 3.2)** | Repeat the OUT 1 / OUT 2 S21 sweep with LK3's header and shunt replaced by a short flat strap (power off to change it; an assembly variant, not a design change), then restore LK3. Record both | Relative: the difference between the two sweeps |
 | S11 at ANT A / ANT B, S22 at each output | One-port SOLT at the cable end | At the jack; no de-embedding |
 | Isolation: same pair, next pair, opposite half | VNA S21 between outputs | Below about −60 dB the VNA's own leakage sets the floor: measure and quote it |
 | **Noise figure, 1 / 7 / 30 MHz** | Y-factor with a **calibrated** noise source (ENR known within ±0.2 dB) into an analyser with a preamplifier, second-stage correction applied | **About ±0.5 to ±1 dB** at the expected 9–14 dB. Without a calibrated noise source (gain method with a generator) expect **±2 to ±3 dB**: then report it as an estimate. These two statements replace revision 1's conflicting ones |
