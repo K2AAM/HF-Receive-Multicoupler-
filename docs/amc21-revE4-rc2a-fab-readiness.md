@@ -132,7 +132,8 @@ dry-fit or with a real part.
 3. **Clamp bar.** The bar keep-out is y = 218 ± 6 mm. The eight 2 W emitter resistors (vertical PR02) have courtyards reaching 0.5 mm into it.
    Their bodies (3.9 mm diameter) come within about 0.05 mm of the bar edge. Before assembly either trim the bar edge on the resistor side
    by 0.5 mm (half-width 5.5 mm leaves a 0.9 mm wall at the 9.2 mm bores) or lean the resistors 1 mm outward. Fences FN1–FN3 cross the
-   band by design (they stop 1 mm short of the bar).
+   band by design (they stop 1 mm short of the bar). **Owner decision 2026-12-17: keep the original bar and form the leads outward**
+   (rc2b final-prep section 3).
 
 ### 3.3 Outer-layer clearance for nets above 30 V
 
@@ -214,8 +215,7 @@ sellers, EC2-12NU about $2.5–3. Shipping, tax and import duty are excluded.
 - **Regulator bracket:** a 25 × 25 × 3 mm aluminium angle at the right edge, bolted to the plate, carrying Q601, U601 and U602 on
   separate insulating pads and shoulder washers. Each tab is at a different negative potential; check each tab to the bracket with the
   ohmmeter (open circuit) before power-up.
-- **Clamp bar:** the split 6061 bar over the eight followers, bolted through HB1 / HB2 to the plate (bar = GND). Trim the edge as in
-  section 3.2.
+- **Clamp bar:** the split 6061 bar over the eight followers, bolted through HB1 / HB2 to the plate (bar = GND). Original bar; form the PR02 leads outward (rc2b section 3).
 - **BNC jacks:** they overhang the rear edge; support the edge with a strip of angle under the jacks so cable strain does not lift the
   pads. Use short adapters, not long heavy cables hanging from the jacks.
 - **Input:** a two-way screw terminal or banana posts on a small insulated bracket feeding J601 with 0.75 mm² wire, labelled as the

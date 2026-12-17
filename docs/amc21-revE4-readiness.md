@@ -42,8 +42,8 @@ measured; every performance figure in the project is a simulation.
 | 19 | The owner's B&K 1652 (series 48 V / 0.5 A) cannot run commissioning step 2.6 or the 8-output stage of either assembly | Those steps need ≥ 0.75 A at 34 V | CC | A floating 0–40 V / ≥ 1.5 A supply (shopping list, optional) or defer those steps |
 | 20 | Bench gaps: no calibrated noise source (NF only as a ±2–3 dB estimate), no generator below 100 kHz (OPT 10 kHz corner), no thermocouple reader listed | Limits what can be measured | CC | Package section 10 |
 | 21 | rc1 release candidate listed R112 as a 0 Ω link in the schematic, PCB value field and BOMs | Would have built Q101 without its stopper | **Closed in rc2** | All artifacts regenerated and checked (package section 2) |
-| 22 | Driver and Q101 heatsinks do not fit as drawn (Q102 / Q103 13 mm apart, cases at VP and GND; Q101 star collides with C104 / TP7 / R104) | Thermal budget and a possible rail short | **BF (part choice)** / CC | `amc21-revE4-rc2a-fab-readiness.md` section 3.2 |
-| 23 | Clamp bar edge within about 0.05 mm of the eight PR02 bodies | Mechanical fit | CC (before assembly) | Trim bar or lean resistors (same section) |
+| 22 | Driver and Q101 heatsinks do not fit as drawn (Q102 / Q103 13 mm apart, cases at VP and GND; Q101 star collides with C104 / TP7 / R104) | Thermal budget and a possible rail short | ~~BF (part choice)~~ **Part chosen in rc2b (Boyd 311505B sleeves)** / CC: seat cans ≥ 3.5 mm, bend TP7 away, fit on real cans | `amc21-revE4-rc2b-final-prep.md` section 2 |
+| 23 | Clamp bar edge within about 0.05 mm of the eight PR02 bodies | Mechanical fit | CC (before assembly) | Owner: keep the bar, form leads outward (rc2b section 3, drawing `amc21_e4_leadform_clampbar.pdf`) |
 | 24 | Monte Carlo flatness: 9.7 % of draws above 0.40 dB, all with the alternative 2N5160 model | Flatness gate depends on real 2N5160s | CC | Characterise the 2N5160s; measure |
 | 25 | **Routed distribution-track capacitance was not in the RF models** (rc2b final-prep section 6): simulated OPT flatness 0.47–0.63 dB, adverse-corner screen about 1.0 with 22 Ω stoppers | Flatness gate and stability margin | Owner decision before ordering; CC | Stackup 3313 preferred; stability matrix (47 Ω option); measure |
 | 26 | Q101–Q103 sleeves (Boyd 311505B): REF drivers 104 °C calculated on the open bench (R_thJC 60); enclosure cases higher | Thermal target | CC | Measure; enclosure thermal plan before any enclosed use |
@@ -59,7 +59,7 @@ measured; every performance figure in the project is a simulation.
 - **RF layout review** (design record section 33): two layout defects found and corrected (follower clamp diodes and preamplifier test
   points far from their nodes); everything else assessed and recorded there.
 - **Bottom-side parts:** D201 … D502 (SOD-123, OPT only). All else top side.
-- **No Gerber or drill files are in the release.** They would be generated only after fabrication is authorised.
+- **rc2b:** a review-only Gerber / Excellon / IPC-D-356 set, marked **NOT RELEASED**, is in `hardware/amc21/review_rc2b/` for inspection and quotation. Released files would be regenerated only after fabrication is authorised.
 
 ## 4. Readiness statement
 
