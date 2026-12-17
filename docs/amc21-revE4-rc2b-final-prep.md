@@ -220,11 +220,16 @@ $1,150; adding everything in E brings it to about $1,470. The total for transist
 - Sleeve fit on the real cans; dry-fits (C612, disc bodies, clamp bar).
 - The bench supply limit until the D supply is available.
 
-**Branch / commit / archive:** see section 11, completed after packaging.
+**Branch / commit / archive:** `amc21-revE4` @ `3bd984e`, `amc21-revE4-prototype-rc2b.zip` (SHA-256 in section 11).
 
 ## 11. Baseline, commit and archive
 
 - **Branch:** `amc21-revE4`. Earlier baselines (rc1, rc2, rc2a archives) are untouched. The modular branch `amc21-revE4-M` is unchanged.
 - **Archive:** `amc21-revE4-prototype-rc2b.zip`, a new name. The rc2a archive was not overwritten. rc2b differs from rc2a in content: it
   has the corrected WIMA part numbers, the rc2b documents and the review package.
-- **Source commit and SHA-256:** recorded below by the follow-up commit.
+- **Archive source commit:** `3bd984ecd91489f6c821c86b51df0621affd38c3`. The archive holds 323 files, each with its SHA-256 in
+  `MANIFEST.txt`.
+- **`amc21-revE4-prototype-rc2b.zip` SHA-256:** `8883028ffceb7b02c98c92c395409710264748a5e2ae6be5532e63ed8d78f0a7`
+- **`amc21-revE4-rc2b-gerbers-REVIEW_ONLY_NOT_RELEASED.zip` SHA-256:** `997f6f8c946d324844ab149129daaaafc6d5b01483669ef5fb276250b25ad5d3`.
+  This is the review-only Gerber, Excellon and IPC-D-356 set plus its README. It is NOT RELEASED.
+- Both archives are kept beside the earlier ones and are not stored in the repository.
