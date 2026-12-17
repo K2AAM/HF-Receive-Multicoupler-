@@ -101,7 +101,11 @@ excluded.
 
 ## 4. Baseline
 
-- **Branch:** `amc21-revE4`. The archive commit and SHA-256 are recorded below by the follow-up commit.
+- **Branch:** `amc21-revE4`. **Archive source commit:** `7430f4d` (`git rev-parse 7430f4d`). The archive holds 348 files, each with its
+  SHA-256 in `MANIFEST.txt`.
+- **`amc21-revE4-prototype-rc2d.zip` SHA-256:** `01d99c02e6e5124ea6386f3bdceac7e696c0d6aa8e11a0202c74317148e05f0e`.
 - **Archive:** `amc21-revE4-prototype-rc2d.zip` (new name). The rc1–rc2c archives are untouched.
-- **Review Gerber zip:** `amc21-revE4-rc2d-gerbers-REVIEW_ONLY_NOT_RELEASED.zip`.
+- **Review Gerber zip:** `amc21-revE4-rc2d-gerbers-REVIEW_ONLY_NOT_RELEASED.zip`, SHA-256
+  `8399eb4bc4da3f1770d37c174e0a432b8c66d114f48369e424b63fc8126dc7e2`. It holds the Gerbers, the drill files, IPC-D-356, the corrected job
+  file, `STACKUP_AND_LAYER_ORDER.txt` and the README. NOT RELEASED.
 - **After rc2d**, development stays stopped until physical characterisation.
