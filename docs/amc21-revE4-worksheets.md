@@ -25,7 +25,7 @@ Equipment (model, serial, calibration date): VNA ______ · SMG ______ / ______ �
 | 2.2 | 32 | | | | | | |
 | 2.3 | 40 | | | | | | |
 | 2.4 | 34 | | | set: | | | |
-| 2.5 | 34, 47 Ω load | | | | | | |
+| 2.5 | 34, 100 Ω load (rc2c; the 47 Ω load is withdrawn) | | | | | | |
 | 2.7 | 34 | | | | | | |
 
 ## W3 Logic and protection (step 3)

@@ -3,13 +3,14 @@ OK   amc21_e4.kicad_sch: ['220', '0R link', '0R link']
 OK   amc21_e4.net: ['220', '0R link', '0R link']
 OK   amc21_e4.kicad_pcb value fields: ['220', '0R link', '0R link']
 OK   BOM_amc21_e4_REF.csv: {'R115': '0R link', 'R116': '0R link', 'R112': '220'}
-OK   BOM_amc21_e4_OPT.csv: {'R112': '220', 'R115': '22', 'R116': '22'}
-OK   BOM_amc21_e4_options.csv (REF, OPT): {'R112': ('220', '220'), 'R115': ('0R link', '22'), 'R116': ('0R link', '22')}
+OK   BOM_amc21_e4_OPT.csv: {'R112': '220', 'R115': '47', 'R116': '47'}
+OK   BOM_amc21_e4_options.csv (REF, OPT): {'R112': ('220', '220'), 'R115': ('0R link', '47'), 'R116': ('0R link', '47')}
 OK   amc21_e4_placement_REF.csv: ['220', '0R link', '0R link']
-OK   amc21_e4_placement_OPT.csv: ['220', '22', '22']
-OK   SHOPPING (category A): [('R112', '220'), ('R115 R116', '22')]
+OK   amc21_e4_placement_OPT.csv: ['220', '47', '47']
+OK   SHOPPING (category A): [('R112', '220'), ('R115 R116', '47')]
 OK   amc21_e4_schematic.pdf (value text under each reference): ['220', '0R', '0R']
-OK   sim defaults PROTO_REF / PROTO_OPT: (220.0, 0, 220.0, 22.0)
+OK   sim defaults PROTO_REF / PROTO_OPT (OPT sims keep RSPP 22 as the characterisation basis; 47 ohm in sim/tmc/tapped_rc2c.py): (220.0, 0, 220.0, 22.0)
+OK   R602 in BOMs (REF 2.2k / OPT 2.0k): ('2.2k', '2.0k')
 OK   docs/amc21-revE4-as-built.md: no instruction to fit R112 as a link: none
 OK   docs/amc21-revE4-commissioning.md: no instruction to fit R112 as a link: none
 OK   docs/amc21-revE4-prototype-rc2.md: no instruction to fit R112 as a link: none

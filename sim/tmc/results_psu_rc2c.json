@@ -1,0 +1,111 @@
+{
+ "doc": "rc2c power-supply corrections: calculation only (no simulation, nothing measured).\n\n1. LM337 set range with R601 = 120, R602 = 2.2k (REF) / 2.0k (OPT), RV601 = 500 (3296W).\n   |VO| = VREF (1 + (R602 + RV)/R601) + IADJ (R602 + RV).\n   Published (TI SLVS047L / onsemi LM337): VREF 1.213-1.287 V at 25 C, 1.20-1.30 V over temperature; IADJ 65 typ / 100 max uA.\n   Tolerances: R601, R602 1 % (MFR-25); RV601 end-to-end +/-10 % (Bourns 3296 standard tolerance; from recall, confirm).\n   The question for each assembly: is the set point inside the range for every tolerance combination, and can the trimmer reach the\n   crowbar threshold?  Crowbar (design note on Q602 / D609): fires when |VREG| exceeds about 29.3-33.8 V.\n2. L601 33 uH: old Fastron SMCC-330J-02 (published 0.5 A, 0.92 ohm max) against Bourns 5800-330-RC (published: 33 uH +/-10 %,\n   DCR 0.075 ohm max, Isat 2.2 A, rated 1.008 A for a 35 C rise).  Load currents: OPT about 0.41-0.49 A, REF about 0.59 A\n   (RF-section currents from the simulations; rc2a Monte Carlo 412-494 mA OPT).\n3. C601 / C602 ripple: Panasonic ECA-1JHG222 (NHG, 2200 uF 63 V, 18 x 35.5 mm, 7.5 mm pitch; published ripple 1.61 A at 120 Hz,\n   105 C).  Secondary RMS 1.3-1.5 A (psu_e4.py note) with DC load 0.57 (OPT) / 0.71 A (REF): capacitor ripple = sqrt(Irms^2 - Idc^2),\n   shared by two capacitors (equal split assumed).\nUsage: python3 psu_rc2c.py -> results_psu_rc2c.json",
+ "lm337": {
+  "REF R602 2.2k": {
+   "nominal_min": 24.31,
+   "nominal_max": 29.55,
+   "min_end_highest": 25.84,
+   "min_end_lowest": 22.91,
+   "max_end_lowest": 27.39,
+   "max_end_highest": 31.91,
+   "set_point": 27.0,
+   "set_point_always_reachable": true,
+   "trimmer_can_reach_crowbar_min_29.3V": true,
+   "trimmer_end_margin_to_29.3V_nominal": -0.25
+  },
+  "OPT R602 2.2k (rc2b, as drawn)": {
+   "nominal_min": 24.31,
+   "nominal_max": 29.55,
+   "min_end_highest": 25.84,
+   "min_end_lowest": 22.91,
+   "max_end_lowest": 27.39,
+   "max_end_highest": 31.91,
+   "set_point": 24.0,
+   "set_point_always_reachable": false,
+   "trimmer_can_reach_crowbar_min_29.3V": true,
+   "trimmer_end_margin_to_29.3V_nominal": -0.25
+  },
+  "OPT R602 2.0k (rc2c)": {
+   "nominal_min": 22.21,
+   "nominal_max": 27.45,
+   "min_end_highest": 23.61,
+   "min_end_lowest": 20.93,
+   "max_end_lowest": 25.42,
+   "max_end_highest": 29.68,
+   "set_point": 24.0,
+   "set_point_always_reachable": true,
+   "trimmer_can_reach_crowbar_min_29.3V": true,
+   "trimmer_end_margin_to_29.3V_nominal": 1.85
+  }
+ },
+ "l601": {
+  "Fastron SMCC-330J-02 (rc2b) | OPT 0.453 A": {
+   "drop_V": 0.417,
+   "loss_W": 0.189,
+   "fraction_of_rated": 0.91,
+   "rise_C_est": null,
+   "over_rating": false
+  },
+  "Fastron SMCC-330J-02 (rc2b) | OPT MC max 0.494 A": {
+   "drop_V": 0.454,
+   "loss_W": 0.225,
+   "fraction_of_rated": 0.99,
+   "rise_C_est": null,
+   "over_rating": false
+  },
+  "Fastron SMCC-330J-02 (rc2b) | REF 0.59 A": {
+   "drop_V": 0.543,
+   "loss_W": 0.32,
+   "fraction_of_rated": 1.18,
+   "rise_C_est": null,
+   "over_rating": true
+  },
+  "Bourns 5800-330-RC (rc2c) | OPT 0.453 A": {
+   "drop_V": 0.034,
+   "loss_W": 0.015,
+   "fraction_of_rated": 0.45,
+   "rise_C_est": 7.1,
+   "over_rating": false
+  },
+  "Bourns 5800-330-RC (rc2c) | OPT MC max 0.494 A": {
+   "drop_V": 0.037,
+   "loss_W": 0.018,
+   "fraction_of_rated": 0.49,
+   "rise_C_est": 8.4,
+   "over_rating": false
+  },
+  "Bourns 5800-330-RC (rc2c) | REF 0.59 A": {
+   "drop_V": 0.044,
+   "loss_W": 0.026,
+   "fraction_of_rated": 0.59,
+   "rise_C_est": 12.0,
+   "over_rating": false
+  }
+ },
+ "bulk": {
+  "OPT Isec 1.3 A": {
+   "total_cap_ripple_A": 1.17,
+   "per_capacitor_A": 0.58,
+   "rating_A": 1.61,
+   "fraction": 0.36
+  },
+  "OPT Isec 1.5 A": {
+   "total_cap_ripple_A": 1.39,
+   "per_capacitor_A": 0.69,
+   "rating_A": 1.61,
+   "fraction": 0.43
+  },
+  "REF Isec 1.3 A": {
+   "total_cap_ripple_A": 1.09,
+   "per_capacitor_A": 0.54,
+   "rating_A": 1.61,
+   "fraction": 0.34
+  },
+  "REF Isec 1.5 A": {
+   "total_cap_ripple_A": 1.32,
+   "per_capacitor_A": 0.66,
+   "rating_A": 1.61,
+   "fraction": 0.41
+  }
+ }
+}

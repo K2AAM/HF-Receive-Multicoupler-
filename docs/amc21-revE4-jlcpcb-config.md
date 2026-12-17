@@ -1,7 +1,7 @@
 # AMC-21 rev E.4 rc2b — JLCPCB order configuration sheet (for a QUOTATION only)
 
 Date 2026-12-17. **Not an authorisation to order.** Use it to fill in JLCPCB's quotation form, and stop at the quote and DFM review. The
-review-only data are in `hardware/amc21/review_rc2b/gerbers_REVIEW_ONLY_NOT_RELEASED/`. Released files would be regenerated from the board
+review-only data are in `hardware/amc21/review_rc2c/gerbers_REVIEW_ONLY_NOT_RELEASED/` (rc2c, current; rc2b superseded). Released files would be regenerated from the board
 at authorisation, with the same settings. Option names follow JLCPCB's order form as understood on 2026-12-17; re-check them on the form.
 
 | JLCPCB form field | Setting | Mandatory? | Note |

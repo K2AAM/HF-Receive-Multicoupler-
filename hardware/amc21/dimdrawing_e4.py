@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dimensioned board drawing (rc2b): outline, mounting / clamp-bar holes, BNC centre lines, TO-220 row, T101, heat-sunk TO-39s, with
+"""Dimensioned board drawing (rc2c; rc2b layout plus the tall power parts): outline, mounting / clamp-bar holes, BNC centre lines, TO-220 row, T101, heat-sunk TO-39s, with
 coordinates from the lower-left board corner (X right, Y up). Positions from dump9.json (released board; KiCad Y is inverted here).
 Writes amc21_e4_dimensioned.pdf. Drafting aid for review and mechanical planning; the Gerber / drill data are authoritative."""
 import json, matplotlib; matplotlib.use("Agg")
@@ -31,6 +31,9 @@ for r in sorted(F, key=lambda k: (k[:2], k)):
         ax.add_patch(Rectangle((x - 5, y - 2.5), 10, 5, fill=False, ec="k", lw=0.6)); ax.text(x - 6, y, f"{r} ({x:.1f}, {y:.1f})", fontsize=6.5, ha="right", va="center")
     elif r == "T101":
         ax.add_patch(Rectangle((x - 7, y - 7), 14, 14, fill=False, ec="tab:green", lw=0.8)); ax.text(x, y + 8, f"T101 ({x:.1f}, {y:.1f})", fontsize=7, ha="center", color="tab:green")
+    elif r in ("F601", "L601", "C601", "C602"):      # rc2c: tall power parts (published maximum heights)
+        hgt = {"F601": "RXEF250 disc 20.8 x 3.0, h 25.4 max", "L601": "5800-330-RC vertical, Ø7.0, h about 21", "C601": "ECA-1JHG222 Ø18, h 37.5 max", "C602": "ECA-1JHG222 Ø18, h 37.5 max"}[r]
+        ax.plot([x], [y], "D", color="tab:orange", ms=3); ax.text(x - 1, y - 3.5, f"{r} ({x:.1f}, {y:.1f})\n{hgt}", fontsize=5.5, color="tab:orange", ha="right", va="top")
     elif r == "J601":
         ax.plot([x], [y], "s", color="k", ms=5); ax.text(x + 2, y, f"J601 DC / AC input ({x:.1f}, {y:.1f})", fontsize=7, va="center")
 ax.plot([0, W], [H - 178.0 - 6, H - 178.0 - 6], color="0.5", lw=0.5, ls="--"); ax.plot([0, W], [H - 178.0 + 6, H - 178.0 + 6], color="0.5", lw=0.5, ls="--")
@@ -39,5 +42,5 @@ ax.text(0, -40, "Origin: lower-left corner of the board outline. All coordinates
         "Mounting holes: 3.2 mm plated pads with stitching, all GND; M3 standoffs 10 mm under MH1–MH6; clamp bar to HB1 / HB2. Heat-sunk TO-39s: Boyd 311505B sleeves (Ø9.52, 10.16 tall).\n"
         "Drafting aid. The Gerber, Excellon and IPC-D-356 files are authoritative. REVIEW ONLY — NOT RELEASED FOR FABRICATION.", fontsize=8, va="top")
 ax.set_xlim(-25, W + 25); ax.set_ylim(-50, H + 12); ax.axis("off")
-ax.set_title("AMC-21 rev E.4 rc2b — dimensioned board drawing (outline, holes, connectors, heat-sunk parts)", fontsize=11)
+ax.set_title("AMC-21 rev E.4 rc2c — dimensioned board drawing (outline, holes, connectors, heat-sunk parts)", fontsize=11)
 fig.savefig("amc21_e4_dimensioned.pdf"); print("wrote amc21_e4_dimensioned.pdf", W, H)

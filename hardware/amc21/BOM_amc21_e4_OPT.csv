@@ -8,8 +8,8 @@ Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assem
 8,C205 C206 C305 C306 C405 C406 C505 C506,0.1u film,C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,"WIMA MKS2C031001A00 (0.1 uF 63 V PET, 2.5 x 6.5 x 7.2 mm, PCM 5; candidate, confirm stock; rc2a: corrected from MKS2C041001, which is 1.0 uF)",
 8,C207 C208 C307 C308 C407 C408 C507 C508,2.2u film,C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,"WIMA MKS2C042201K00 (2.2 uF 63 V, 7.2 x 13 x 7.2 mm; candidate)",OPT: 2.2 uF output coupling in parallel (10 kHz)
 8,C220 C221 C320 C321 C420 C421 C520 C521,0.47u film,C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,"WIMA MKS2C034701C00 (0.47 uF 63 V, 3.5 x 8.5 x 7.2 mm; candidate)",OPT: 0.47 uF in parallel with the 0.047 uF input coupling (10 kHz)
-1,C601,2200u 63V,CP_Radial_D18.0mm_P7.50mm,"Panasonic EEU-FC1J222 (2200 uF 63 V, 18 mm; candidate, confirm stock)",
-1,C602,2200u 63V,CP_Radial_D18.0mm_P7.50mm,"Panasonic EEU-FC1J222 (candidate, confirm stock)",
+1,C601,2200u 63V,CP_Radial_D18.0mm_P7.50mm,"Panasonic ECA-1JHG222 (NHG, 2200 uF 63 V, 18 x 35.5 mm, 7.5 mm pitch, 1.61 A ripple at 120 Hz / 105 C; candidate, confirm stock). rc2c: EEU-FC1J222 not found in Panasonic FC listings",
+1,C602,2200u 63V,CP_Radial_D18.0mm_P7.50mm,"Panasonic ECA-1JHG222 (NHG, 2200 uF 63 V, 18 x 35.5 mm, 7.5 mm pitch; candidate, confirm stock)",
 1,C604,10u 50V,CP_Radial_D5.0mm_P2.00mm,Panasonic ECA-1HM100 (candidate; confirm stock),
 2,C605 C606,100u 50V,CP_Radial_D8.0mm_P3.50mm,Panasonic EEU-FR1H101 (candidate; confirm stock),
 1,C608,10u 35V,CP_Radial_D5.0mm_P2.00mm,Panasonic ECA-1VM100 (candidate; confirm stock),
@@ -38,7 +38,7 @@ Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assem
 1,D609,30V 1W,D_DO-41_SOD81_P10.16mm_Horizontal,onsemi 1N4751A (30 V 5 %),
 1,D611,14V 5W,D_DO-201AD_P15.24mm_Horizontal,onsemi 1N5351BG (14 V 5 W; candidate),
 1,D721,15V zener,D_DO-35_SOD27_P7.62mm_Horizontal,onsemi 1N5245B,
-1,F601,2.5A hold,Fuse_Littelfuse_RXEF_7.4x3.0mm_P5.10mm,"Littelfuse RXEF250 (2.5 A hold, 5.0 A trip, 72 V; candidate, confirm stock and footprint pitch)",
+1,F601,2.5A hold,Fuse_Littelfuse_RXEF250_D20.8mm_W3.0mm_P10.16mm,"Littelfuse RXEF250 (2.5 A hold, 5.0 A trip, 72 V; disc 20.8 x 3.0 mm, 25.4 mm seated height max, 10.15 mm lead spacing; candidate, confirm stock)",
 1,F602,T1A,Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open,Schurter 0031.8201 holder + 5x20 mm T1.0 A slow-blow,
 2,GDT701 GDT702,90V,GDT_Bourns_2027_Axial_D8.0mm_L6.0mm_P12.70mm_Horizontal,Bourns 2027-09-BLF,
 1,J1,ANT A,BNC_Amphenol_031-5431-10RFX_Horizontal,Amphenol RF 031-5431-10RFX,
@@ -68,7 +68,7 @@ Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assem
 1,L106,0R link (1.5u),L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,Yageo ZOR-25-B-52-0R (0 ohm link),
 14,L112 L209 L214 L215 L309 L314 L315 L409 L414 L415 L509 L514 L515 R865,0R link,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo ZOR-25-B-52-0R (0 ohm link),
 8,L203 L204 L303 L304 L403 L404 L503 L504,220u,L_Axial_L9.5mm_D4.0mm_P5.08mm_Vertical_Fastron_SMCC,"Fastron SMCC-221J-02 (220 uH axial; candidate - confirm stock, >= 100 mA and SRF in its data sheet)",
-1,L601,33u,L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC,"Fastron SMCC-330J-02 (candidate; confirm stock, >= 1 A)",
+1,L601,33u 1A,L_Axial_L17.8mm_D7.0mm_P7.62mm_Vertical_Bourns_5800,"Bourns 5800-330-RC (33 uH +/-10 %, 0.075 ohm max, 1.008 A rated (35 C rise), 2.2 A Isat; 7.0 x 17.8 mm axial, mounted vertical; SRF not published; candidate, confirm stock)",
 2,L701 L703,220n,L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,Bourns 78FR22K-RC (VNA-selected),
 1,L702,270n,L_Axial_L7.0mm_D3.3mm_P10.16mm_Horizontal_Fastron_MICC,Bourns 78FR27K-RC (VNA-selected),
 1,L704,15u,L_Toroid_Vertical_L13.0mm_W6.5mm_P5.60mm,"Micrometals T50-1, 39 turns AWG 28 (trim on the VNA)",
@@ -95,7 +95,7 @@ Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assem
 2,R105 R107,2k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-2K,
 2,R108 R109,7.5,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-7R5,
 1,R112,220,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-220R,
-2,R115 R116,22,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-22R,OPT initial push-pull base stopper (stability at the adverse corner); matrix options 0 / 22 / 47 ohm
+2,R115 R116,47,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-47R,"OPT initial push-pull base stopper, conservative (rc2c tapped-line model: 22 ohm screens above 1 at the adverse corner); 22 ohm is the characterisation option; matrix options 0 / 22 / 47 ohm"
 2,R190 R191,12,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"Vishay PR01000101209JR500 (12 ohm 1 W; candidate, confirm stock)",
 5,R192 R844 R845 R846 R852,100k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-100K,
 8,R204 R205 R304 R305 R404 R405 R504 R505,100,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-100R,
@@ -104,7 +104,7 @@ Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assem
 8,R210 R211 R310 R311 R410 R411 R510 R511,270 2W,R_Axial_DIN0414_L11.9mm_D4.5mm_P5.08mm_Vertical,Vishay PR02000202700JR500 (candidate),OPT emitter resistor (45 mA)
 10,R212 R213 R312 R313 R412 R413 R512 R513 R607 R801,47,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-47R,
 1,R601,120,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-120R,
-2,R602 R842,2.2k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-2K2,
+1,R602,2.0k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-2K0,OPT regulator set range (about -22.2 to -27.5 V nominal) so that -24.0 V is reachable at every tolerance
 7,R603 R813 R819 R820 R821 R822 R837,3.3k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-3K3,
 1,R604,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-50FBF52-1K0 (0.5 W; candidate),
 1,R605,56 5W,R_Axial_Power_L20.0mm_W6.4mm_P25.40mm,Vishay AC05000005609JAC00 (56 ohm 5 W; candidate),
@@ -129,6 +129,7 @@ Qty,References,Value,Footprint,Manufacturer part (candidate unless stated),Assem
 1,R834,2.2M,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-2M2,
 5,R835 R843 R847 R861 R862,22k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-22K,
 1,R836,10M,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-10M,
+1,R842,2.2k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-2K2,
 1,R849,69.8k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-69K8,
 1,R853,220k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Yageo MFR-25FBF52-220K,
 2,RV106 RV601,500,Potentiometer_Bourns_3296W_Vertical,Bourns 3296W-1-501LF,

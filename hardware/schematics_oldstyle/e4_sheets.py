@@ -2,14 +2,15 @@
 design_e4_fe.py (branch amc21-revE4, commit 5dfbdac content as carried on amc21-revE4-M). Drafting only: no circuit change."""
 from oldstyle import Sheet as _Sheet, FS
 import circuits as _C
-ASSY = None           # set by build_rc2a.py: "REF" or "OPT"
+ASSY = None           # set by build_rc2a.py / build_rc2c.py: "REF" or "OPT"
+REV = "rc2a"          # build_rc2c.py sets "rc2c" (and rebuilds BANNER)
 BANNER = {"REF": "REF ASSEMBLY  —  TMC CONTROL, −27 V, 62 mA PER FOLLOWER.  R112 = 220 Ω;  R115 / R116 = 0 Ω LINKS.",
           "OPT": "OPT ASSEMBLY  —  INITIAL PROTOTYPE, −24 V, 45 mA PER FOLLOWER.  R112 = 220 Ω;  R115 / R116 = 22 Ω."}
 
 
 def Sheet(W, H, dwg, sheet, of, title, subtitle, source):
     if not ASSY: return _Sheet(W, H, dwg, sheet, of, title, subtitle, source)
-    s = _Sheet(W, H, f"{dwg}-{ASSY}  rc2a", sheet, of, title.replace("REV E.4 (MONOLITHIC)", f"REV E.4 rc2a — {ASSY}"), subtitle, source)
+    s = _Sheet(W, H, f"{dwg}-{ASSY}  {REV}", sheet, of, title.replace("REV E.4 (MONOLITHIC)", f"REV E.4 {REV} — {ASSY}"), subtitle, source)
     s.T((1.6, 1.25), BANNER[ASSY], size=10, ha="left")
     return s
 
@@ -181,7 +182,7 @@ def sheet2(path):
     y0 = 21.0
     s.T((1.3, y0 + 0.35), "PIN  (FROM SH 1, LK1)", size=FS - 0.8, ha="left"); s.L((1.3, y0), (3.0, y0)); s.dot((2.2, y0))
     s.L((2.2, y0), (2.2, y0 + 2.2)); s.bnc((2.2, y0 + 2.5), "J2  PRE IN (TEST)", loc="left")
-    pout, pp = C.preamp(s, 3.0, y0, stopper_note={"REF": "R115 / R116 = 0Ω LINKS (REF, AS TMC)", "OPT": "R115 / R116 = 22Ω MF (OPT, NOTE 7)"}.get(ASSY, "R115 / R116 = 0Ω LINKS (NOTE 7)"))
+    pout, pp = C.preamp(s, 3.0, y0, stopper_note={"REF": "R115 / R116 = 0Ω LINKS (REF, AS TMC)", "OPT": "R115 / R116 = 47Ω MF (OPT, NOTE 7)" if REV == "rc2c" else "R115 / R116 = 22Ω MF (OPT, NOTE 7)"}.get(ASSY, "R115 / R116 = 0Ω LINKS (NOTE 7)"))
     C.preamp_supply(s, 3.0, 31.2)
     s.T((12.0, 6.6 + 1.0), "PREAMPLIFIER  —  TMC A10735-6 (50 Ω VERSION), FAITHFUL.  TEST LINKS LK2 / LK3,  TEST PORTS J2 / J3.\n"
         "OPTION POSITIONS NOT DRAWN: R111 (2nd T101 LOAD), R113-L113-C113 (Q101 BASE ABSORBER), R114-C114 (Q101 EMITTER SNUBBER),\n"
@@ -210,10 +211,10 @@ def sheet2(path):
     k706(s, pts["P1"])
     s.T((44.0, 8.2), "DUMMY LOAD OPTION FOR AN ABSENT PAIR n (NOT FITTED):\nC(n+1)15 2.2u FILM + R(n+1)15 698 TO GND,  C(n+1)16 8.2p,\nAT BUSn.  HF BYPASS C(n+1)19 .01 AT VMOn *", size=FS - 1.1)
     if ASSY:
-        notes = NOTES[:3] + [f"4. *  = OPTION POSITION, NOT FITTED IN THIS ({ASSY}) ASSEMBLY.  VALUES SHOWN ARE THE {ASSY} VALUES (rc2a BOM).", NOTES[4],
+        notes = NOTES[:3] + [f"4. *  = OPTION POSITION, NOT FITTED IN THIS ({ASSY}) ASSEMBLY.  VALUES SHOWN ARE THE {ASSY} VALUES ({REV} BOM).", NOTES[4],
                  "6. R112 (Q101 BASE STOPPER) = 220 Ω 1 % METAL FILM IN BOTH ASSEMBLIES.  NEVER A 0 Ω LINK AT CONSTRUCTION.",
                  "7. R115 / R116: " + ("0 Ω LINKS (TMC HAS NONE).  0 / 22 / 47 Ω ARE STABILITY-MATRIX OPTIONS." if ASSY == "REF" else
-                                       "22 Ω 1 % METAL FILM (INITIAL PROTOTYPE).  0 / 22 / 47 Ω ARE STABILITY-MATRIX OPTIONS."),
+                                       ("47 Ω 1 % METAL FILM (INITIAL, CONSERVATIVE).  22 Ω IS THE CHARACTERISATION OPTION; 0 / 22 / 47 Ω MATRIX." if REV == "rc2c" else "22 Ω 1 % METAL FILM (INITIAL PROTOTYPE).  0 / 22 / 47 Ω ARE STABILITY-MATRIX OPTIONS.")),
                  "8. " + ("REF LEAVES D102-D104, D201-D502 AND THE 0.47u / 2.2u FILM POSITIONS EMPTY (MARKED *)." if ASSY == "REF" else
                           "OPT FITS D102-D104, D201-D502 (SOD-123, BOTTOM SIDE) AND THE 0.47u / 2.2u FILM CAPACITORS.")]
     else:
@@ -298,7 +299,7 @@ def sheet3(path):
     s.R(vreg, (vreg[0], adj[1]), None); s.L((vreg[0], adj[1]), adj); s.T((vreg[0] - 0.4, Y - 1.5), "R601\n120", size=FS - 1, ha="right")
     s.D((vreg[0] + 0.9, Y), (vreg[0] + 0.9, adj[1]), None); s.dot((vreg[0] + 0.9, Y)); s.L((vreg[0] + 0.9, adj[1]), (vreg[0], adj[1])); s.dot((vreg[0], adj[1]))
     s.T((vreg[0] + 1.3, Y - 1.6), "D606\n1N4148", size=FS - 1.4, ha="left")
-    s.R(adj, (adj[0], adj[1] - 2.2), "R602\n2.2K", loc="top"); s.RV((adj[0], adj[1] - 2.2), (adj[0], adj[1] - 4.4), "RV601\n500  SET RAIL", loc="top"); s.gnd((adj[0], adj[1] - 4.4))
+    s.R(adj, (adj[0], adj[1] - 2.2), "R602\n" + (_C.V("2.2K", "2.0K") if REV == "rc2c" else "2.2K"), loc="top"); s.RV((adj[0], adj[1] - 2.2), (adj[0], adj[1] - 4.4), "RV601\n500  SET RAIL", loc="top"); s.gnd((adj[0], adj[1] - 4.4))
     s.L(adj, (adj[0] - 1.5, adj[1])); s.CP((adj[0] - 1.5, adj[1] - 2.0), (adj[0] - 1.5, adj[1]), None); s.gnd((adj[0] - 1.5, adj[1] - 2.0)); s.T((adj[0] - 1.9, adj[1] - 1.0), "C604\n10µ 50V", size=FS - 1.2, ha="right")
     s.L(pre, (pre[0], Y - 1.6)); s.D((pre[0], Y - 1.6), (vreg[0] - 0.5, Y - 1.6), "D605  1N4002", loc="bottom"); s.L((vreg[0] - 0.5, Y - 1.6), (vreg[0] - 0.5, Y)); s.dot((vreg[0] - 0.5, Y))
     s.T((33.8, Y + 1.25), "INSULATED: TAB = IN", size=FS - 1.8)
@@ -312,7 +313,7 @@ def sheet3(path):
     s.R(scg, (scg[0], Y), None); s.dot((scg[0], Y)); s.T((scg[0] - 0.4, (scg[1] + Y) / 2), "R608 330\n∥ C614 0.1", size=FS - 1.4, ha="right")
     s.CP((40.4, G), (40.4, Y), None); s.dot((40.4, G)); s.dot((40.4, Y)); s.T((40.8, G - 1.3), "C605\n100µ", size=FS - 1, ha="left")
     s.T((xs - 0.2, Y - 0.9), "CROWBAR: FIRES ABOVE ≈ 29.3-33.8 V", size=FS - 1.6)
-    vm = (44.0, Y); s.Lx((40.4, Y), (42.6, Y), "L601  33µH", loc="top"); s.L((42.6, Y), (46.6, Y)); s.dot((43.4, Y)); s.dot((44.6, Y))
+    vm = (44.0, Y); s.Lx((40.4, Y), (42.6, Y), "L601  33µH" + ("  1A" if REV == "rc2c" else ""), loc="top"); s.L((42.6, Y), (46.6, Y)); s.dot((43.4, Y)); s.dot((44.6, Y))
     s.CP((43.4, G), (43.4, Y), None); s.dot((43.4, G)); s.T((43.0, G - 1.6), "C606 100µ\nC607 0.1", size=FS - 1.4, ha="right")
     s.LED((44.6, G), (44.6, G - 2.4), None); s.dot((44.6, G)); s.R((44.6, G - 2.4), (44.6, Y), None)
     s.T((45.0, G - 1.0), "D607\nPOWER", size=FS - 1.4, ha="left"); s.T((45.0, Y + 1.6), "R603\n3.3K", size=FS - 1.4, ha="left")

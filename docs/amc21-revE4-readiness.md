@@ -1,6 +1,6 @@
 # AMC-21 rev E.4 — prototype readiness assessment
 
-Date 2026-12-16 (updated the same afternoon: items 1, 4, 7 after the onsemi and KEMET data sheets; D611 changed to 14 V; **rc2 update**: R112 / R115 / R116 population, items 8, 12, 18–21 — see `amc21-revE4-prototype-rc2.md`). Scope: one controlled engineering prototype board, assembled as OPT (operating configuration) and/or REF (engineering control).
+Date 2026-12-16; **rc2c update 2026-12-17: items 6, 22, 27–29 and section 3** (updated the same afternoon: items 1, 4, 7 after the onsemi and KEMET data sheets; D611 changed to 14 V; **rc2 update**: R112 / R115 / R116 population, items 8, 12, 18–21 — see `amc21-revE4-prototype-rc2.md`). Scope: one controlled engineering prototype board, assembled as OPT (operating configuration) and/or REF (engineering control).
 **Fabrication is not authorised by this document.** It lists what is done, what remains, and whether each remaining item must be closed
 **before fabrication (BF)** or can be closed **during controlled characterization (CC)** on the prototype. Nothing has been built or
 measured; every performance figure in the project is a simulation.
@@ -27,7 +27,7 @@ measured; every performance figure in the project is a simulation.
 | 3 | **2N5160 sourcing: no franchised source found** | Two per board; counterfeits likely | **BF** (parts in hand and inspected before ordering the board) | Sourcing document, incoming inspection |
 | 4 | EC2-12NU stock (DigiKey 399-11029-5-ND, Active; 20,732 on a cached US page dated 2026-09-27) | Seven per board | Confirm at order | Owner sourcing |
 | 5 | Human review of the copper, assembly drawings and RF review plots | Software checks pass; a person has not yet looked at the copper | **BF** | `amc21_e4_rf_review.pdf`, `amc21_e4_copper.pdf`, `amc21_e4_assembly_*.pdf` |
-| 6 | SCR (2N6505) surge / I²t against the bulk-capacitor discharge; F602 I²t | Crowbar coordination in the double fault | CC (bench test with a charged capacitor bank, board unpowered) | Section 31 |
+| 6 | SCR (2N6505) surge / I²t against the bulk-capacitor discharge; F602 I²t | Crowbar coordination in the double fault | **Deferred (rc2c):** no deliberate fault test without the owner's separate approval and a qualified safety review | Section 31 |
 | 7 | ~~EC2 coil maximum voltage~~ **Closed (data sheet, section 35.2):** D611 changed to 14 V; coils at ≤ 125 % in a U602 short, allowed to 62.7 °C relay ambient (3.7 K margin sealed REF at 40 °C room, 12.7 K vented) | Residual: relay ambient is an estimate | CC | Measure relay ambient in commissioning step 9 |
 | 8 | Stability: not proven | Simulation criterion not met without damping. With R112 = 220 Ω the screen is below 1 for REF (≤ 0.961 at the low-tolerance corner) and, with R115 / R116 = 22 Ω, for OPT (≤ 0.979); OPT without the 22 Ω stoppers reaches 0.997 at the slow, low-tolerance, 60 °C corner. A screen below 1 is a model result, not proof | CC | Stability matrix with R112 and R115 / R116 options (prototype package section 11) |
 | 9 | Noise figure (9–14 dB predicted, model-dependent) | Performance only | CC | Calibrated noise source |
@@ -47,6 +47,9 @@ measured; every performance figure in the project is a simulation.
 | 24 | Monte Carlo flatness: 9.7 % of draws above 0.40 dB, all with the alternative 2N5160 model | Flatness gate depends on real 2N5160s | CC | Characterise the 2N5160s; measure |
 | 25 | **Routed distribution-track capacitance was not in the RF models** (rc2b final-prep section 6): simulated OPT flatness 0.47–0.63 dB, adverse-corner screen about 1.0 with 22 Ω stoppers | Flatness gate and stability margin | Owner decision before ordering; CC | Stackup 3313 preferred; stability matrix (47 Ω option); measure |
 | 26 | Q101–Q103 sleeves (Boyd 311505B): REF drivers 104 °C calculated on the open bench (R_thJC 60); enclosure cases higher | Thermal target | CC | Measure; enclosure thermal plan before any enclosed use |
+| 27 | **rc2c: tapped-line model** (`amc21-revE4-rc2c.md` section 3): 22 Ω push-pull stoppers screen 1.009–1.041 at the adverse corner; 47 Ω 0.959–0.963 | Stability margin | **Closed for construction by population:** OPT R115 / R116 = 47 Ω initial, 22 Ω characterisation option | Stability matrix (CC) |
+| 28 | **rc2c: preamplifier output path** (L106, LK3, O / O7 / POUT copper) with the bus capacitance: full-model OPT flatness 0.9–1.5 dB (typical / limits), REF 0.5–0.8 dB, rising toward 30 MHz (simulation, assumed lumped values) | Flatness objectives | Owner acknowledgement before ordering; CC | Measure with LK3 as fitted and as a flat strap (rc2c section 3.2); no copper change |
+| 29 | rc2c supply corrections: L601 (5800-330-RC, 1 A), OPT R602 2.0 kΩ (−24.0 V was unreachable with 2.2 kΩ), F601 footprint 10.16 mm, C601 / C602 ECA-1JHG222 | Supply | **Closed in rc2c** (design); dry-fit F601 / L601 / C601 heights; L601 SRF not published | rc2c sections 1, 2, 4 |
 | 17 | Freerouting is not deterministic | A rebuild routes the non-RF nets differently | — | Keep the released board file; review the copper, not the script |
 
 ## 3. PCB status
@@ -59,7 +62,7 @@ measured; every performance figure in the project is a simulation.
 - **RF layout review** (design record section 33): two layout defects found and corrected (follower clamp diodes and preamplifier test
   points far from their nodes); everything else assessed and recorded there.
 - **Bottom-side parts:** D201 … D502 (SOD-123, OPT only). All else top side.
-- **rc2b:** a review-only Gerber / Excellon / IPC-D-356 set, marked **NOT RELEASED**, is in `hardware/amc21/review_rc2b/` for inspection and quotation. Released files would be regenerated only after fabrication is authorised.
+- **rc2b / rc2c:** review-only Gerber / Excellon / IPC-D-356 sets, marked **NOT RELEASED**, are in `hardware/amc21/review_rc2b/` and `review_rc2c/` (current) for inspection and quotation. **rc2c changed copper** (F601 footprint and position, L601 footprint, AC1 / ACF / VM In2 tracks); KiCad 9 DRC with parity 0 / 0 / 0, ERC 0 / 0. Released files would be regenerated only after fabrication is authorised.
 
 ## 4. Readiness statement
 

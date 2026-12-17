@@ -63,8 +63,8 @@ R111,open,not fitted,not fitted,OPTION: second termination position (parallel wi
 R112,220,220,220,"Q1 base stopper, FITTED 220 ohm in REF and OPT for construction and commissioning (owner decision 2026-12-16; TMC has none). Change only inside the commissioning stability matrix"
 R113,47,not fitted,not fitted,OPTION Q1 base absorber R (with C113): not fitted. Simulated 47R + 22p + 47 ohm stopper: stable in all model cases
 R114,47,not fitted,not fitted,OPTION local compensation at Q1 emitter (R-C): not fitted
-R115,0R link,0R link,22,OPT initial push-pull base stopper (stability at the adverse corner); matrix options 0 / 22 / 47 ohm
-R116,0R link,0R link,22,OPT initial push-pull base stopper (stability at the adverse corner); matrix options 0 / 22 / 47 ohm
+R115,0R link,0R link,47,"OPT initial push-pull base stopper, conservative (rc2c tapped-line model: 22 ohm screens above 1 at the adverse corner); 22 ohm is the characterisation option; matrix options 0 / 22 / 47 ohm"
+R116,0R link,0R link,47,"OPT initial push-pull base stopper, conservative (rc2c tapped-line model: 22 ohm screens above 1 at the adverse corner); 22 ohm is the characterisation option; matrix options 0 / 22 / 47 ohm"
 R206,4.7k,4.7k,3.74k,OPT bias divider (45 mA)
 R207,3.3k,3.3k,2.74k,OPT bias divider (45 mA)
 R208,4.7k,4.7k,3.74k,OPT bias divider (45 mA)
@@ -93,5 +93,6 @@ R509,3.3k,3.3k,2.74k,OPT bias divider (45 mA)
 R510,220 2W,220 2W,270 2W,OPT emitter resistor (45 mA)
 R511,220 2W,220 2W,270 2W,OPT emitter resistor (45 mA)
 R515,698,not fitted,not fitted,"OPTION dummy load for an absent pair: one pair = about 700 ohm || 9 pF, 1-30 MHz (sim/tmc/charb_study.py busz2). Not fitted when pair 4 is built"
+R602,2.2k,2.2k,2.0k,OPT regulator set range (about -22.2 to -27.5 V nominal) so that -24.0 V is reachable at every tolerance
 R864,1.5k,not fitted,not fitted,OPTION with U803: LED current limit (+5 to +15 V PTT voltage)
 U803,PC817,not fitted,not fitted,OPTION isolated mute (fit instead of Q801 and R862/R863; fit R864): breaks ground loops to the transceiver

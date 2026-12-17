@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consolidated shopping list and cost estimate for the E.4 prototype (rc2b), generated from the schematic source (design_e4.py) and the
+"""Consolidated shopping list and cost estimate for the E.4 prototype (rc2c), generated from the schematic source (design_e4.py) and the
 population rules of make_bom_e4.py so it cannot drift from the BOMs.  NOTHING IS ORDERED BY THIS FILE.  Part numbers are candidates;
 unit prices are small-quantity USD ESTIMATES (cost_e4.PRICE; a few seen on distributor pages 2026-12-16/17), not quotes; shipping, tax,
 duty and minimum-order quantities are excluded.  Every physical item appears on exactly one line (no double counting).
@@ -42,7 +42,7 @@ lines += [("A", 3, "Q101 Q102 Q103 heatsinks", "push-on sleeve heatsink", SL, 2.
           ("A", 1, "bracket and clamp-bar stock", "6061 flat 6 x 6 mm x 250 mm (2), 25 x 25 x 3 mm angle", "owner-made (amc21_e4_mechanical.pdf)", 20.0, "Original clamp-bar dimensions retained"),
           ("A", 8, "shunts", "2.54 mm jumper shunts", "any", 0.1, "LK1-LK7, JP702, JP801 (+1 spare)"),
           ("A", 3, "R112 matrix values", "150, 100, 47 ohm MF 1 %", "Yageo MFR-25FBF52-150R / -100R / -47R", 0.1, "Stability matrix; R112 stays 220 until the matrix passes"),
-          ("A", 4, "R115 R116 matrix values", "2 x 47 ohm MF, 2 x 0 ohm link", "Yageo MFR-25FBF52-47R; ZOR-25-B-52-0R", 0.1, "Stability matrix (the fitted 22 ohm parts are above)"),
+          ("A", 4, "R115 R116 matrix values", "2 x 22 ohm MF, 2 x 0 ohm link", "Yageo MFR-25FBF52-22R; ZOR-25-B-52-0R", 0.1, "Stability matrix / characterisation option (the fitted 47 ohm parts are above, rc2c)"),
           ("B", 4, "2N5160 stock", "2N5160 (one lot)", "non-franchised; keep paperwork", 20.0, "2 characterisation (Q102 selection, reference part) + 2 replacement"),
           ("B", 6, "2N3866 stock", "2N3866 / 2N3866A", "Central / Microchip", 3.0, "3 characterisation (V_BE / h_FE grouping) + 3 replacement")]
 group("C", ref_state, prefix="REF board: ")

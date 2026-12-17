@@ -1,8 +1,12 @@
 # AMC-21 rev E.4 — commissioning and characterization procedure (controlled engineering prototype)
 
-Revision 3, 2026-12-16 (rc2; replaces revision 2). Changes: R112 / R115 / R116 population, current limits corrected (steps 2–4 did not
-allow for the logic and relay current), the owner's own bench equipment (B&K 1652 supply) and the thermal acceptance rule. Index and
-change record: `amc21-revE4-prototype-rc2.md`. **For one controlled engineering prototype, only once the owner authorises
+Revision 4, 2026-12-17 (rc2c; replaces revision 3). rc2c changes: LK1 is refitted before any antenna-to-output measurement (step 5);
+the pair-3 dummy load is removed before pair 3 is populated (step 6); the 47 Ω supply-test
+load is withdrawn (100 Ω only); every VNA step starts at 50 kHz, the SV4401A's lower limit; deliberate supply-short and crowbar fault
+tests are deferred pending separate approval and a qualified safety review (step 2.6); OPT R115 / R116 = 47 Ω and R602 = 2.0 kΩ.
+Revision 3 (rc2) changes: R112 / R115 / R116 population, current limits corrected (steps 2–4 did not allow for the logic and relay
+current), the owner's own bench equipment (B&K 1652 supply) and the thermal acceptance rule. Index and change record:
+`amc21-revE4-prototype-rc2.md`, `amc21-revE4-rc2c.md`. **For one controlled engineering prototype, only once the owner authorises
 building it. Nothing here has been carried out: every expected value is a prediction (simulation or arithmetic), not a measurement.**
 Parts, values and jumper settings come from `amc21-revE4-as-built.md`; blank record sheets are in `amc21-revE4-worksheets.md`.
 
@@ -17,16 +21,16 @@ Parts, values and jumper settings come from `amc21-revE4-as-built.md`; blank rec
 
 | Item | Coverage / rating to confirm before use | Used for | Rule |
 | --- | --- | --- | --- |
-| **Floating** current-limited bench supply. Owner has a **B&K 1652**: 2 × 0–24 V / 0.5 A; **series 0–48 V / 0.5 A** is the only mode that reaches 34 V. It covers steps 2.1–2.4, 2.7, 3, 4, 5 and the 4-output stage of 6, **not** step 2.5 at 47 Ω, step 2.6 or the 8-output stage (prototype package section 7) | Output terminals not linked to earth (remove any earth link) | Steps 2–6 | The board's ground is its **positive** rail. Earthing either supply terminal while the scope is grounded to the board shorts a bridge diode through the scope ground lead |
+| **Floating** current-limited bench supply. Owner has a **B&K 1652**: 2 × 0–24 V / 0.5 A; **series 0–48 V / 0.5 A** is the only mode that reaches 34 V. It covers steps 2.1–2.5, 2.7, 3, 4, 5 and the 4-output stage of 6, **not** the 8-output stage (prototype package section 7) | Output terminals not linked to earth (remove any earth link) | Steps 2–6 | The board's ground is its **positive** rail. Earthing either supply terminal while an earthed instrument is connected to the board shorts a bridge diode through protective earth. Bench grounding: `amc21-revE4-rc2b-final-prep.md` section 5 |
 | Variac or a 108–132 V source, isolation transformer ahead of it | – | Step 1, step 7.4 | Never earth the transformer secondary |
 | HP 34401A | DC V; **DC current ranges 10 mA, 100 mA, 1 A and 3 A; current input fused at 3 A** | Voltages; currents through LK links | Use the **1 A range** for link currents (up to about 0.25 A per pair). Shunt drop is a few tens of mV. **Insert the meter only with the power off**, power up through the bench supply's current limit, and never across a link during switch-on of the full board (capacitor inrush) |
 | Tek 2465A (350 MHz) | ×10 probes, ground springs at RF test points | Ripple, relay timing, oscillation search | Scope ground = board GND only |
-| VNA: owner's **SV4401A** (50 kHz–4.4 GHz) | Nothing below 50 kHz: the OPT 10 kHz corner is measured with a generator and the scope (prototype package section 10) | S-parameters | DC block on every port; −25 dBm port power into amplifier inputs |
+| VNA: owner's **SV4401A** (50 kHz–4.4 GHz) | **Every VNA sweep starts at 50 kHz.** Nothing below 50 kHz: the OPT 10 kHz corner is measured with a generator and the scope (prototype package section 10) | S-parameters | DC block on every port; −25 dBm port power into amplifier inputs |
 | R&S SMG (one) + HP 8601A as the second tone; Mini-Circuits ZSC-2-1 combiner; Kay 431C attenuators | SMG 0.1–1000 MHz; 8601A 0.1–110 MHz: **record each source's maximum output and harmonics before use** | Two-tone, injection | 6 dB pad on each source |
 | TinySA Ultra | Input maximum +10 dBm; its own IMD limits two-tone tests (step 8) | Spectrum checks | Always 30 dB of attenuation in front on amplifier outputs during overload tests |
 | **DC blocks** | **Inner and outer, ≥ 50 V DC, and a passband that covers the test.** Typical commercial blocks start near 100 kHz: for 10–100 kHz tests build one (two 4.7 µF 63 V film capacitors in parallel, inner conductor, in a small metal box) and measure its S21 from 10 kHz before use | All VNA / analyser connections | Check continuity and insulation with the ohmmeter before connecting |
 | Attenuators 10 / 20 / 30 dB, ≥ 2 W | Same frequency range as the test | Analyser inputs, overload tests | – |
-| **Load resistor for the supply test: 100 Ω, ≥ 25 W aluminium-housed (e.g. Arcol HS25 100R), bolted to a heatsink with compound** (with the 1652; the 47 Ω, 50 W part only with a supply of ≥ 1 A) | 7.3 W at 27 V (100 Ω) | Step 2 | Never in free air: a housed resistor's rating assumes its heatsink |
+| **Load resistor for the supply test: 100 Ω, ≥ 25 W aluminium-housed (e.g. Arcol HS25 100R), bolted to a heatsink with compound.** (The 47 Ω load of revisions 1–3 is withdrawn in rc2c.) | 7.3 W at 27 V (100 Ω) | Step 2.5 | Never in free air: a housed resistor's rating assumes its heatsink |
 | 50 Ω terminations ×8, ≥ 1 W | – | Every RF step | All outputs terminated unless the step says otherwise |
 
 ## 1. Transformer (before it is connected to the board)
@@ -50,9 +54,9 @@ connect only to J601 pins 1 and 2. Scope and meter grounds go to a board **GND**
 | 2.1 | 20 V | **100 mA** | Current < 60 mA. PRE ≈ −16 V; VREG below regulation | Current at the limit |
 | 2.2 | 32 V | **200 mA** (relays and logic ≈ 110 mA once VREG regulates) | PRE ≈ −28 V (Q601 follows raw − 2 V); VREG regulates | |
 | 2.3 | 40 V | **200 mA** | PRE stops at −30.4 to −34.4 V; record it | PRE beyond −34.4 V |
-| 2.4 | 34 V | 200 mA | Set RV601 for **−27.00 V (REF)** or **−24.00 V (OPT)** at TP VREG. **Never past −28.0 V** (crowbar) | |
-| 2.5 | 34 V | **0.5 A** (1652 series maximum) | Connect a **100 Ω, ≥ 25 W housed resistor on a heatsink** (0.27 A at 27 V; the 47 Ω load needs > 0.5 A and a larger supply) from VM to GND: VM moves less than 50 mV; ripple on VM < 2 mV p-p (scope, ×10, ground spring) | |
-| 2.6 | 34 V | **1.0 A — not possible with the 1652; deferred** until a 0–40 V / ≥ 1.5 A floating supply is available | **Brief output short** (SOA check done, design record section 35.1; do it only with the owner's go-ahead at the bench): with the 47 Ω load removed, short TP3 (VREG) to TP27 (GND) with a 1 A-rated lead for **≤ 5 s**. Expect the bench supply to show 0.3–1.0 A and VREG ≈ 0 V; remove the short and VREG returns to the set value within 1 s. Q601 and U601 cases warm, not hot. A sustained short is **not** part of commissioning | Crowbar fires (VREG stays near 0 after the short is removed, supply in limit); VREG does not recover; any part too hot to touch after 5 s |
+| 2.4 | 34 V | 200 mA | **Before step 2.1, power off:** turn RV601 to 0 Ω (ADJT to GND, ohmmeter): the lowest rail magnitude. Now set RV601 for **−27.00 V (REF, R602 2.2 kΩ)** or **−24.00 V (OPT, R602 2.0 kΩ)** at TP VREG. **Never past −28.0 V** (crowbar, about −29.3 V minimum) | The set value cannot be reached (check R602: OPT 2.0 kΩ) |
+| 2.5 | 34 V | **0.5 A** (1652 series maximum) | Connect the **100 Ω, ≥ 25 W housed resistor on a heatsink** (0.27 A at 27 V, 0.24 A at 24 V) from VM to GND: VM moves less than 50 mV; ripple on VM < 2 mV p-p (scope, ×10, ground spring) | |
+| 2.6 | — | — | **DEFERRED (rc2c): no deliberate supply short and no crowbar or fault test is part of commissioning.** The earlier brief output-short test (VREG to GND) and any SCR / F602 surge test need the owner's separate approval and a qualified safety review first (readiness items 6 and 15). Leave the 100 Ω load connected only for step 2.5 | Any crowbar firing during steps 2.1–2.7: power down and investigate |
 | 2.7 | 34 V | 200 mA | VLOG −12.0 V (±0.5 V); D611 (1N5351B, 14 V) cold | VLOG beyond −12.6 V, or D611 warm (it must not conduct in normal use) |
 
 ## 3. Logic, relays and protection (LK2–LK7 still open)
@@ -76,7 +80,7 @@ Bench supply 32 V, **current limit 250 mA** (relays and logic about 110 mA).
 ## 4. Preamplifier alone (LK1 open, LK3 open, LK2 fitted; J2 in, J3 out)
 
 - **Supply:** 34 V. **Current limit 250 mA** (≈ 60 mA preamplifier + ≈ 110 mA logic and relays).
-- **Configuration:** R112 = **220 Ω (both assemblies)**; R115 / R116 = **0 Ω links (REF) or 22 Ω (OPT)** — check with the ohmmeter before power-up; D102 / D103 / D104 per assembly (as-built section 4); T101 per the worksheet. Test points for this
+- **Configuration:** R112 = **220 Ω (both assemblies)**; R115 / R116 = **0 Ω links (REF) or 47 Ω (OPT, rc2c; 22 Ω is the characterisation option of section 10)** — check with the ohmmeter before power-up; D102 / D103 / D104 per assembly (as-built section 4); T101 per the worksheet. Test points for this
   step sit beside their nodes: TP7 (E1) by R104, TP9 (E2) and TP10 (E3) below R108 / R109, TP8 (O) below C107 / C117.
 - **Meter:** in place of LK2 (power off when connecting), 1 A range.
 
@@ -84,26 +88,28 @@ Bench supply 32 V, **current limit 250 mA** (relays and logic about 110 mA).
 2. E1 −6.5 V (REF) / −5.7 V (OPT). Set RV106 for **0.59 V between E3 and E2 (39 mA)**. Recheck after 30 minutes.
 3. **Oscillation search.** Scope on O and E1; TinySA through 30 dB on J3, 100 kHz–350 MHz. J2 terminated, then open, then shorted. A spur
    that does not move with an input signal is an oscillation: unexpected result.
-4. **J2 |S11|, from the VNA's lowest frequency (or 50 kHz) to 300 MHz,** DC blocked, −25 dBm. Interpretation: design record section 24.
-5. **S21 J2 → J3** (J3 to the VNA through a DC block): about +2 to +3 dB from 100 kHz (REF) / 10 kHz (OPT) to 30 MHz.
+4. **J2 |S11|, 50 kHz (the SV4401A's lower limit) to 300 MHz,** DC blocked, −25 dBm. Interpretation: design record section 24.
+5. **S21 J2 → J3** (J3 to the VNA through a DC block), **50 kHz–30 MHz**: about +2 to +3 dB from 100 kHz (REF) or across the whole sweep (OPT). The OPT response from 10 to 50 kHz is measured with the generator and scope, not the VNA.
 
-## 5. Distribution line and pair 1 (LK3, LK4 fitted; dummy load at pair 3)
+## 5. Distribution line and pair 1 (LK3, LK4 fitted; dummy load at pair 3; **LK1 refitted**)
 
+- **LK1 (front end → preamplifier) was removed for steps 3.5 and 4. Power off and refit LK1 before any measurement from ANT A / ANT B to an output** (5.2 onwards, section 6 and section 8); without it the antenna input does not reach the preamplifier. J2 and J3 pigtails, if fitted, are terminated or removed.
+- **Dummy loads at this stage:** pair 3 only (C415, R415, C416). Pairs 2 and 4 are left open (the line half they share with pairs 1 and 3 is loaded by those).
 - **Supply:** 34 V. **Current limit 400 mA** (expect ≈ 0.27 A OPT, ≈ 0.30 A REF).
 - **Configuration:** OPT has D201 / D202 fitted on the bottom side (SOD-123, cathode band towards the base) before the 2N3866s; REF has
   those pads empty. Check with the diode tester across each follower's base and emitter (power off): OPT ≈ 0.6 V emitter→base, REF open
   (only the transistor's own B–E junction, ≈ 0.7 V base→emitter).
 
 1. EO1 − K1 and EO2 − K2: 13.6 V (REF, 62 mA) / 12.2 V (OPT, 45 mA). Unexpected outside ±15 %.
-2. S21 ANT A → OUT 1 / OUT 2; S22 at each output; isolation OUT 1 ↔ OUT 2. Compare with design record section 17.
+2. **Check LK1 and LK3 are fitted.** S21 ANT A → OUT 1 / OUT 2, 50 kHz–50 MHz; S22 at each output; isolation OUT 1 ↔ OUT 2. Compare with design record section 17 and the rc2c tapped-line predictions (`amc21-revE4-rc2c.md` section 3).
 3. Repeat the oscillation search at the outputs.
 
 ## 6. Four and eight outputs
 
-- **Pairs 1 + 3:** fit LK6, **current limit 0.5 A** (expect ≈ 0.37 A OPT, ≈ 0.43 A REF; REF is close to the 1652's 0.5 A — an unexpected result is a current that reaches the limit).
-- **All pairs:** fit LK5 and LK7, **current limit 0.75 A (OPT) / 0.9 A (REF)**; remove every dummy load. Expect ≈ 0.56 A OPT, ≈ 0.70 A REF. **Needs a supply larger than the 1652** (prototype package section 7).
+- **Pairs 1 + 3:** power off; **remove the pair-3 dummy load (C415, R415, C416)** before pair 3's parts are fitted; fit LK6, **current limit 0.5 A** (expect ≈ 0.37 A OPT, ≈ 0.43 A REF; REF is close to the 1652's 0.5 A — an unexpected result is a current that reaches the limit).
+- **All pairs:** power off; remove every remaining dummy load; fit LK5 and LK7, **current limit 0.75 A (OPT) / 0.9 A (REF)**. Expect ≈ 0.56 A OPT, ≈ 0.70 A REF. **Needs a supply larger than the 1652** (prototype package section 7).
 
-At each stage, repeat 5.1–5.3 for the new pairs.
+At each stage, with LK1 and LK3 fitted, repeat 5.1–5.3 for the new pairs.
 
 ## 7. Transformer operation (not authorised — see step 1)
 
@@ -112,7 +118,7 @@ At each stage, repeat 5.1–5.3 for the new pairs.
 3. After 30 minutes: the case temperatures of Q601, U601 and U602.
 4. With a variac (optional), at 108 V and 132 V: PRE and VREG (U601 must stay in regulation at 108 V: VREG unchanged within 50 mV).
 
-## 8. RF characterization (each assembly, 8 outputs, all outputs terminated)
+## 8. RF characterization (each assembly, 8 outputs, all outputs terminated, LK1 and LK3 fitted)
 
 | Quantity | Method | Accuracy statement |
 | --- | --- | --- |

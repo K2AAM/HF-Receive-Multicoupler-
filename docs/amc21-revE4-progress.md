@@ -415,3 +415,14 @@ Sections 1–8 here stay as the history of how E.4 got there.
   screen of about 1.0 with 22 Ω stoppers. Recorded for the owner; no design change. JLC04161H-3313 recommended.
 - Review package with NOT RELEASED Gerber / Excellon / IPC-D-356; JLCPCB configuration sheet; shopping list in categories A–E with
   estimated costs (construction total about US$866). Archive `amc21-revE4-prototype-rc2b.zip`. Nothing ordered or authorised.
+
+## 13. rc2c review corrections (2026-12-17, owner's brief 16:06, independent review of b29a753)
+
+- Supply: L601 → Bourns 5800-330-RC (the SMCC was over its 0.5 A rating in REF); OPT R602 → 2.0 kΩ (−24.0 V was unreachable with
+  2.2 kΩ); F601 RXEF250 on a corrected 10.16 mm footprint (copper change: moved between J601 and D603, AC1 / ACF on In2); C601 / C602 →
+  ECA-1JHG222. ERC 0 / 0, DRC parity 0 / 0 / 0.
+- RF: tapped-line model from the routed copper (`sim/tmc/tapped_rc2c.py`) reconciles with the review (22 Ω screens above 1; 47 Ω
+  0.96); OPT R115 / R116 = 47 Ω initial. New simulation finding: the preamplifier output path (L106, LK3, O / O7 / POUT) adds about
+  0.5–0.8 dB of rise toward 30 MHz; reported, not redesigned.
+- Commissioning revision 4 (LK1, dummy loads, 100 Ω load only, VNA from 50 kHz, fault tests deferred). Archive
+  `amc21-revE4-prototype-rc2c.zip`. Development stops pending physical characterisation.

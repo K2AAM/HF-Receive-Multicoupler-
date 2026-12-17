@@ -1,5 +1,6 @@
 """Reusable drawn circuit blocks shared by the monolithic and modular sheets (same circuit, same designators)."""
 from oldstyle import FS
+REV = "rc2a"         # set by build_rc2c.py: "rc2c" changes the OPT R115 / R116 value to 47 ohm
 ASSY = None          # None: combined drawing (REF values with OPT noted); "REF" or "OPT": values and fitted options of that assembly (rc2a)
 
 
@@ -51,7 +52,7 @@ def preamp(s, x0, y0, stopper_note="R115 / R116  0 Ω LINKS (E.4)", r112="R112\n
     z6 = (xd, b3[1] + 2.6)
     s.RV((xd, b3[1]), z6, "RV106\n500 ADJ", loc="bottom"); s.D(z6, (xd, b2[1]), "D101\n1N456A", loc="bottom")
     bq2, bq3 = (xd + 2.2, b2[1]), (xd + 2.2, b3[1])
-    s.R((xd, b2[1]), bq2, "R115" + ("  " + V("0Ω", "22") if ASSY else ""), loc="top"); s.R((xd, b3[1]), bq3, "R116" + ("  " + V("0Ω", "22") if ASSY else ""), loc="bottom")
+    s.R((xd, b2[1]), bq2, "R115" + ("  " + V("0Ω", "47" if REV == "rc2c" else "22") if ASSY else ""), loc="top"); s.R((xd, b3[1]), bq3, "R116" + ("  " + V("0Ω", "47" if REV == "rc2c" else "22") if ASSY else ""), loc="bottom")
     s.T((xd + 1.1, b2[1] - 0.75), stopper_note, size=FS - 1.4)
     q2 = s.Q(bq2, "Q102\n2N5160", "pnp", emitter_down=True); s.rail(q2["collector"], "VP")
     q3 = s.Q(bq3, "Q103\n2N3866", "npn", emitter_down=False)

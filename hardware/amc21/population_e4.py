@@ -27,7 +27,7 @@ with PdfPages("amc21_e4_population.pdf") as pdf:
             ax.set_xlim(E[0] - 3, E[2] + 3); ax.set_ylim(E[3] + 3, E[1] - 3)
             if side: ax.invert_xaxis()
             ax.set_title(f"AMC-21 rev E.4 rc2 - population map - {name} - {'TOP' if side == 0 else 'BOTTOM (seen from below)'}\n"
-                         "black: same in REF and OPT; orange: differs between assemblies; grey: leave empty; red box: R112 220 ohm both, R115/R116 REF 0R / OPT 22 ohm. "
+                         "black: same in REF and OPT; orange: differs between assemblies; grey: leave empty; red box: R112 220 ohm both, R115/R116 REF 0R / OPT 47 ohm (rc2c). "
                          "Placement aid only - not a fabrication drawing; fabrication not authorised.", fontsize=9)
             ax.set_xlabel("mm (board coordinates)"); pdf.savefig(fig); plt.close(fig)
 print("wrote amc21_e4_population.pdf")

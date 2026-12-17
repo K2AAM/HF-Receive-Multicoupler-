@@ -9,6 +9,11 @@ construction and commissioning (rc1's schematic value, PCB value field and BOMs 
 had it right). R115 / R116 are **22 Ω metal film in OPT** and **0 Ω links in REF**. No copper changed. Package index and change record:
 `amc21-revE4-prototype-rc2.md`.
 
+**Revision rc2c, 2026-12-17 (independent-review correction package; `amc21-revE4-rc2c.md`).** OPT R115 / R116 are now **47 Ω** for
+initial commissioning (22 Ω is retained as the characterisation option); OPT **R602 = 2.0 kΩ** (REF stays 2.2 kΩ) so that −24.0 V is
+reachable; **L601 = Bourns 5800-330-RC** (1.0 A) in both; **F601 RXEF250** on a corrected 10.16 mm footprint; **C601 / C602 =
+Panasonic ECA-1JHG222**. These supersede the rc2 values below where they differ; the CSVs carry them.
+
 - **OPT** (−24 V, 45 mA per follower) is the intended operating configuration.
 - **REF** (faithful TMC, −27 V) is the engineering control: it exists to show what the TMC circuit does, so it keeps the TMC values even where OPT is better.
 
@@ -20,7 +25,8 @@ The machine-readable versions are `hardware/amc21/BOM_amc21_e4_REF.csv`, `BOM_am
 | Position | REF (control) | OPT (operating) | Why |
 | --- | --- | --- | --- |
 | Transformer (off-board) | 28 VAC, 2 A (56 VA), e.g. Hammond 186E28 | 24 VAC, ≥ 2 A | Rail voltage |
-| RV601 setting (TP VREG) | **−27.00 V** | **−24.00 V** | Never above −28.0 V: the crowbar may fire |
+| RV601 setting (TP VREG) | **−27.00 V** | **−24.00 V** | Never above −28.0 V: the crowbar may fire. Start from RV601 = 0 Ω (commissioning step 2.4) |
+| **R602 (LM337 set resistor)** | **2.2 kΩ** | **2.0 kΩ 1 % (Yageo MFR-25FBF52-2K0), rc2c** | With 2.2 kΩ the −24.0 V set point lies below the lowest reachable voltage at nominal values (`sim/tmc/psu_rc2c.py`) |
 | T101 | Candidate A (or D) — from the T1 worksheet | Candidate C or F (B fallback) — from the T1 worksheet | 100 kHz vs 10 kHz response |
 | R104 (Q101 emitter) | 330 Ω ½ W | 270 Ω | Q101 current |
 | R206/R208, R306/R308, R406/R408, R506/R508 (bias, upper) | 4.7 kΩ | 3.74 kΩ 1 % | 45 mA followers |
@@ -32,7 +38,7 @@ The machine-readable versions are `hardware/amc21/BOM_amc21_e4_REF.csv`, `BOM_am
 | D102 (Q101 reverse-VBE clamp) | not fitted | 1N4148 | Overload protection (+27 dBm class) |
 | D201/D202 … D501/D502 (follower reverse-VBE clamps) | not fitted | **1N4148W (SOD-123), bottom side**, directly across each 2N3866's base and emitter pins | Overload protection (section 4) |
 | D103/D104 (driver reverse-VBE clamps) | not fitted | **1N4148** | Overload margin of Q103 (section 4) |
-| **R115 / R116 (Q102 / Q103 push-pull base stoppers)** | **0 Ω link** (TMC has none) | **22 Ω metal film, 1 %, 0.25 W (Yageo MFR-25FBF52-22R)** | Owner decision: simulated nine-jack screen at the slow-transistor, low-tolerance, 60 °C corner improves from 0.997 to 0.964 for 0.01 dB more flatness spread and 0.05 dB more NF (prototype package section 3). 0 / 22 / 47 Ω remain stability-matrix options |
+| **R115 / R116 (Q102 / Q103 push-pull base stoppers)** | **0 Ω link** (TMC has none) | **47 Ω metal film, 1 %, 0.25 W (Yageo MFR-25FBF52-47R), rc2c**; 22 Ω (MFR-25FBF52-22R) is the characterisation option | rc2c: with the routed, tapped distribution line modelled, 22 Ω screens above 1 at the adverse corner (1.009–1.041) and 47 Ω at 0.959–0.963 (`amc21-revE4-rc2c.md` section 3). rc2 owner decision: simulated nine-jack screen at the slow-transistor, low-tolerance, 60 °C corner improves from 0.997 to 0.964 for 0.01 dB more flatness spread and 0.05 dB more NF (prototype package section 3). 0 / 22 / 47 Ω remain stability-matrix options |
 
 ## 2. Parts and settings common to both
 

@@ -1,7 +1,7 @@
 # AMC-21 rev E.4 rc2a — bare-PCB fabrication specification (for quotations only)
 
 Date 2026-12-16 (rc2b update 2026-12-17: M5a stackup; JLCPCB settings in `amc21-revE4-jlcpcb-config.md`). Board: `hardware/amc21/amc21_e4.kicad_pcb` (branch `amc21-revE4`, rc2a). **This document is for obtaining quotations.
-It does not authorise fabrication.** A review-only Gerber / Excellon / IPC-D-356 set marked NOT RELEASED exists since rc2b (`hardware/amc21/review_rc2b/`); released files would be regenerated at authorisation. Every board figure below was read from the board
+It does not authorise fabrication.** A review-only Gerber / Excellon / IPC-D-356 set marked NOT RELEASED exists since rc2b (`hardware/amc21/review_rc2b/`; **current: rc2c, `review_rc2c/`**, after the F601 / L601 footprint change); released files would be regenerated at authorisation. Every board figure below was read from the board
 file with KiCad 9.0.3 (`hardware/amc21/audit_fab_e4.py` → `audit_fab_e4.json`); fabricator figures come from their published capability
 pages as read on 2026-12-16 and must be re-checked at quotation time.
 

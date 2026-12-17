@@ -79,3 +79,18 @@ sh release_e4.sh amc21-revE4-prototype-rc2         # refuses to overwrite an exi
 
 Simulations for rc2 (`sim/tmc`): `python3 charb_study.py proto` (prototype population: performance, flatness by model, stability screen;
 about 10 minutes on 2 cores) and `python3 thermal_e4.py` (now with R_thJC 35 and 60 °C/W).
+
+## rc2c (2026-12-17): two footprints changed, short re-route, values
+
+From `hardware/amc21` (KiCad 9 in the `/opt/q` chroot; `W=/opt/q/work/e4`, rc2b board as input):
+
+```sh
+cp -r amc21.pretty pcb_rc2c.py $W/ ; chroot /opt/q bash -c "cd /work/e4 && python3 pcb_rc2c.py /work/e4/amc21_e4.kicad_pcb /work/e4/amc21.pretty"
+python3 make_sch.py design_e4 ; python3 localize_sym.py amc21_e4 e4       # then ERC, netlist, setvals.py and DRC with parity as for rc2
+python3 make_bom_e4.py ; sh drawings_e4.sh ; (placement export, placement_e4.py, population_e4.py, shopping_e4.py as for rc2)
+chroot /opt/q bash -c "cd /work/e4 && python3 dump9.py" ; python3 dimdrawing_e4.py ; python3 verify_pop_e4.py > verify_pop_e4.txt
+(cd ../schematics_oldstyle && python3 build_rc2c.py) ; sh review_export_e4.sh review_rc2c      # refuses an existing folder
+chroot /opt/q python3 /work/e4/rfgeo_e4.py /work/e4/amc21_e4.kicad_pcb /work/e4/rfgeo_e4.json   # -> sim/tmc/board_rf_geometry_e4.json
+```
+
+Simulations (`sim/tmc`): `python3 psu_rc2c.py` (calculation) and `python3 tapped_rc2c.py all` (about 15 minutes on 2 cores).

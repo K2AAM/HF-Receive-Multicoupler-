@@ -34,12 +34,12 @@ def note(tmc, txt="", opt=None): return f"TMC {tmc}. " + txt + (f" OPT (24 V ass
 D.section("SUPPLY: 28 VAC (ref) / 24 VAC (opt) or floating DC, bridge (+ = board ground), LM337 negative RF rail, L7912 logic rail", 9)
 a("J601", CONN2, "AC / DC IN", FP["PWR"], {"1": "AC1", "2": "AC2"}, "wire pads to the panel input connector",
   "Transformer secondary or floating DC supply, either polarity. Must be floating: the bridge's + output is board ground")
-a("F601", ("Device", "Polyfuse"), "2.5A hold", FP["PTC"], {"1": "AC1", "2": "ACF"}, "Littelfuse RXEF250 (2.5 A hold, 5.0 A trip, 72 V; candidate, confirm stock and footprint pitch)", "Secondary RMS is 1.3-1.5 A with the capacitor-input filter (sim/tmc/psu_e4.py): the earlier RXEF110 (1.1 A hold) would trip. TMC F1/F2 primary fuses are off-board: fuse the transformer primary too")
+a("F601", ("Device", "Polyfuse"), "2.5A hold", "amc21:Fuse_Littelfuse_RXEF250_D20.8mm_W3.0mm_P10.16mm", {"1": "AC1", "2": "ACF"}, "Littelfuse RXEF250 (2.5 A hold, 5.0 A trip, 72 V; disc 20.8 x 3.0 mm, 25.4 mm seated height max, 10.15 mm lead spacing; candidate, confirm stock)", "Secondary RMS is 1.3-1.5 A with the capacitor-input filter (sim/tmc/psu_e4.py): the earlier RXEF110 (1.1 A hold) would trip. TMC F1/F2 primary fuses are off-board: fuse the transformer primary too")
 for k, (an, ca) in enumerate((("RNEG", "ACF"), ("RNEG", "AC2"), ("ACF", "GND"), ("AC2", "GND"))):
     a(f"D60{k+1}", DIO, "1N5404", "Diode_THT:D_DO-201AD_P15.24mm_Horizontal", {"1": ca, "2": an}, "onsemi 1N5404 (3 A, 400 V)",
       "Bridge (TMC 1Z1). Positive output = GND, negative output = RNEG")
-a("C601", CPOL, "2200u 63V", "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm", {"1": "GND", "2": "RNEG"}, "Panasonic EEU-FC1J222 (2200 uF 63 V, 18 mm; candidate, confirm stock)", "TMC C5 2800 uF 50 V. 63 V here: a light-load, high-mains 28 VAC secondary can approach 49 V. POLARITY: + to GND")
-a("C602", CPOL, "2200u 63V", "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm", {"1": "GND", "2": "RNEG"}, "Panasonic EEU-FC1J222 (candidate, confirm stock)", "Second bulk capacitor. POLARITY: + to GND")
+a("C601", CPOL, "2200u 63V", "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm", {"1": "GND", "2": "RNEG"}, "Panasonic ECA-1JHG222 (NHG, 2200 uF 63 V, 18 x 35.5 mm, 7.5 mm pitch, 1.61 A ripple at 120 Hz / 105 C; candidate, confirm stock). rc2c: EEU-FC1J222 not found in Panasonic FC listings", "TMC C5 2800 uF 50 V. 63 V here: a light-load, high-mains 28 VAC secondary can approach 49 V. POLARITY: + to GND")
+a("C602", CPOL, "2200u 63V", "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm", {"1": "GND", "2": "RNEG"}, "Panasonic ECA-1JHG222 (NHG, 2200 uF 63 V, 18 x 35.5 mm, 7.5 mm pitch; candidate, confirm stock)", "Second bulk capacitor. POLARITY: + to GND")
 a("F602", ("Device", "Fuse"), "T1A", "Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open", {"1": "RNEG", "2": "RNF"}, "Schurter 0031.8201 holder + 5x20 mm T1.0 A slow-blow",
   "DC fuse after the bulk capacitors. Clears hard faults where the current is limited only by the transformer (PRE shorted, Q601 or U601 failed short with D609 conducting). It does NOT clear a regulated-rail short: U601 limits that to roughly 0.3-1.5 A, below 1.5 x In (no-blow for 60 min)")
 a("C603", CAP, "100n X7R", FP["CK"], {"1": "RNEG", "2": "GND"}, X7R100)
@@ -59,7 +59,7 @@ a("C612", CPOL, "47u 50V", FP["E8"], {"1": "GND", "2": "PRE"}, "Panasonic EEU-FR
 a("U601", ("Regulator_Linear", "LM337_TO220"), "LM337", FP["TO220"], {"1": "ADJ", "2": "PRE", "3": "VREG"}, "TI LM337KCS or ST LM337T (chassis-mounted, insulated; about 3.8 W at full load)",
   "Negative RF-rail regulator (replaces TMC A10746 + 2N3055). Tab = input (PRE): mount on the chassis with an insulating pad", gen="VSUP")
 a("R601", RES, "120", FP["R"], {"1": "VREG", "2": "ADJ"}, mfr25("120R"))
-a("R602", RES, "2.2k", FP["R"], {"1": "ADJ", "2": "ADJT"}, mfr25("2K2"), note("A10746 R7", "With RV601: -24.2 to -29.4 V. Set -27.0 V (ref) or -24.0 V (opt) at TP601"))
+a("R602", RES, "2.2k", FP["R"], {"1": "ADJ", "2": "ADJT"}, mfr25("2K2"), note("A10746 R7", "REF 2.2k: with RV601 about -24.3 to -29.5 V nominal; set -27.0 V at TP601. Before first power set RV601 to 0 ohm (ADJT to GND) and raise slowly", "2.0k: about -22.2 to -27.5 V nominal; set -24.0 V at TP601 (with 2.2k the -24.0 V set point is below the lowest reachable voltage at nominal values: sim/tmc/psu_rc2c.py)"))
 a("RV601", TRIM, "500", FP["TRIM"], {"1": "ADJT", "2": "GND", "3": "GND"}, "Bourns 3296W-1-501LF", "Rail voltage trim")
 a("C604", CPOL, "10u 50V", FP["E5"], {"1": "GND", "2": "ADJ"}, "Panasonic ECA-1HM100 (candidate; confirm stock)", "ADJ bypass. POLARITY: + to GND. 50 V part (failure-mode margin)")
 a("D605", DIO, "1N4002", FP["D41"], {"1": "VREG", "2": "PRE"}, "onsemi 1N4002", "Protects U601 if RNEG collapses first")
@@ -70,7 +70,7 @@ a("D609", ("Device", "D_Zener"), "30V 1W", FP["D41"], {"1": "GND", "2": "SCZ"}, 
 a("R607", RES, "47", FP["R"], {"1": "SCZ", "2": "SCG"}, mfr25("47R"), "Crowbar gate current limit")
 a("R608", RES, "330", FP["R"], {"1": "SCG", "2": "VREG"}, mfr25("330R"), "Crowbar gate-cathode bleed (no trigger on leakage)")
 a("C614", CAP, "100n X7R", FP["CK"], {"1": "SCG", "2": "VREG"}, X7R100, "Crowbar gate-cathode noise filter: no trigger on transients")
-a("L601", IND, "33u", FP["LCH"], {"1": "VREG", "2": "VM"}, "Fastron SMCC-330J-02 (candidate; confirm stock, >= 1 A)", note("chassis L1/C1 filter", "RF rail filter after the regulator"))
+a("L601", IND, "33u 1A", "amc21:L_Axial_L17.8mm_D7.0mm_P7.62mm_Vertical_Bourns_5800", {"1": "VREG", "2": "VM"}, "Bourns 5800-330-RC (33 uH +/-10 %, 0.075 ohm max, 1.008 A rated (35 C rise), 2.2 A Isat; 7.0 x 17.8 mm axial, mounted vertical; SRF not published; candidate, confirm stock)", note("chassis L1/C1 filter", "RF rail filter after the regulator. rc2c: replaces the 0.5 A Fastron SMCC (REF draws about 0.59 A through it)"))
 a("C606", CPOL, "100u 50V", FP["E8"], {"1": "GND", "2": "VM"}, "Panasonic EEU-FR1H101 (candidate; confirm stock)", "POLARITY: + to GND. 50 V: a failed-short U601 puts up to 34.4 V on this node")
 a("C607", CAP, "100n X7R", FP["CK"], {"1": "VM", "2": "GND"}, X7R100)
 a("R605", RES, "56 5W", "Resistor_THT:R_Axial_Power_L20.0mm_W6.4mm_P25.40mm", {"1": "VREG", "2": "VLIN"}, "Vishay AC05000005609JAC00 (56 ohm 5 W; candidate)", "Shares U602's dissipation: drops about 6 V at 110 mA")
@@ -179,7 +179,7 @@ for n in range(1, 5):
     a(f"C{h+16}", CAP, "8.2p C0G", FP["CK"], {"1": f"BUS{n}", "2": "GND"}, "KEMET C315C829D1G5TA (candidate)", f"OPTION dummy load capacitance for an absent pair {n}", dnp=True)
 design_e4_fe.add_frontend(D)
 D.section("TEST POINTS (reference -27.0 V assembly; meter COM on GND)", 9)
-TPL = [("RNEG", "-35V", "Raw rail (28 VAC in, loaded)"), ("PRE", "-32.3V", "Pre-regulator output (U601 input); follows the raw valley minus about 2.2 V at low mains"), ("VREG", "-27.0V", "Regulator output: set with RV601"), ("VM", "-26.9V", "RF rail"), ("VLOG", "-12V", "Logic rail"),
+TPL = [("RNEG", "-35V", "Raw rail (28 VAC in, loaded)"), ("PRE", "-32.3V", "Pre-regulator output (U601 input); follows the raw valley minus about 2.2 V at low mains"), ("VREG", "-27.0V", "Regulator output: set with RV601"), ("VM", "-27.0V", "RF rail"), ("VLOG", "-12V", "Logic rail"),
        ("VP", "-26.8V", "Preamplifier rail"), ("E1", "-6.5V", "Q101 emitter: 6.3 V across R104 (330) = 19 mA. OPT about -5.7 V across 270 ohm = 21 mA"), ("O", "-13V", "Push-pull output"),
        ("E2", "-13.3V", "0.59 V between E3 and E2 = 39 mA push-pull standing current (R108 + R109 = 15 ohm). OPT about -12.3 V"), ("E3", "-12.7V", "Q103 emitter. OPT about -11.7 V")]
 for n in range(1, 9): TPL += [(f"EO{n}", "-11.8V", f"OUT {n} follower emitter (OPT about -11.8 V)"), (f"K{n}", "-26.8V", f"13.6 V between EO{n} and K{n} = 62 mA in OUT {n} follower (OPT: about 12.2 V across 270 ohm = 45 mA)")]

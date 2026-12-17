@@ -102,6 +102,10 @@ corrected arrangement is drawn in `hardware/amc21/amc21_e4_bench_grounding.pdf`:
 
 ## 6. Stackup against the simulation parasitics — a significant finding
 
+> **Superseded in part by rc2c (`amc21-revE4-rc2c.md` section 3):** the far-end ladder below has been replaced by a model built from the
+> routed, tapped copper. Its stability conclusion stands and is stronger (22 Ω screens above 1 on both stackups; OPT now 47 Ω). The
+> flatness figures are superseded.
+
 **The board file carries no stackup definition.** The Gerber job file therefore shows KiCad's default (0.48 mm dielectrics), and the
 fabricator's stackup applies. The RF simulations modelled the routed distribution tracks as series inductance only: 30 nH per half line
 and 20 nH per pair feed. They included **no track capacitance**. The routed tracks are 0.6 mm wide over the In1 GND plane, about 78 mm

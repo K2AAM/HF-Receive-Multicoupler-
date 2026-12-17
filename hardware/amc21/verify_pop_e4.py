@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""rc2 population check: R112 = 220 ohm (REF and OPT), R115 / R116 = 0 ohm link (REF) / 22 ohm (OPT), in every artifact that carries a
-value. Prints one line per artifact and exits non-zero on any mismatch. Run from hardware/amc21 after the regeneration steps."""
+"""rc2c population check: R112 = 220 ohm (REF and OPT), R115 / R116 = 0 ohm link (REF) / 47 ohm (OPT; rc2c, was 22 in rc2-rc2b),
+R602 = 2.2k (REF) / 2.0k (OPT, rc2c), in every artifact that carries a value. Prints one line per artifact and exits non-zero on any mismatch. Run from hardware/amc21 after the regeneration steps."""
 import csv, re, subprocess, sys, json, os
 bad = []
 def chk(name, ok, got): print(f"{'OK  ' if ok else 'FAIL'} {name}: {got}"); (None if ok else bad.append(name))
@@ -25,14 +25,14 @@ def bom(fn):
             if r in ("R112", "R115", "R116"): out[r] = row[2]
     return out
 chk("BOM_amc21_e4_REF.csv", bom("BOM_amc21_e4_REF.csv") == {"R112": "220", "R115": "0R link", "R116": "0R link"}, bom("BOM_amc21_e4_REF.csv"))
-chk("BOM_amc21_e4_OPT.csv", bom("BOM_amc21_e4_OPT.csv") == {"R112": "220", "R115": "22", "R116": "22"}, bom("BOM_amc21_e4_OPT.csv"))
+chk("BOM_amc21_e4_OPT.csv", bom("BOM_amc21_e4_OPT.csv") == {"R112": "220", "R115": "47", "R116": "47"}, bom("BOM_amc21_e4_OPT.csv"))
 o = {r[0]: (r[2], r[3]) for r in csv.reader(open("BOM_amc21_e4_options.csv")) if r[0] in ("R112", "R115", "R116")}
-chk("BOM_amc21_e4_options.csv (REF, OPT)", o == {"R112": ("220", "220"), "R115": ("0R link", "22"), "R116": ("0R link", "22")}, o)
-for a, exp in (("REF", ["220", "0R link", "0R link"]), ("OPT", ["220", "22", "22"])):
+chk("BOM_amc21_e4_options.csv (REF, OPT)", o == {"R112": ("220", "220"), "R115": ("0R link", "47"), "R116": ("0R link", "47")}, o)
+for a, exp in (("REF", ["220", "0R link", "0R link"]), ("OPT", ["220", "47", "47"])):
     pl = {r[0]: r[1] for r in csv.reader(open(f"amc21_e4_placement_{a}.csv"))}
     chk(f"amc21_e4_placement_{a}.csv", [pl[r] for r in ("R112", "R115", "R116")] == exp, [pl[r] for r in ("R112", "R115", "R116")])
 sh = [r for r in csv.reader(open("SHOPPING_amc21_e4_prototype.csv")) if r[0] == "A" and "matrix" not in r[2] and any(x in r[2].split() for x in ("R112", "R115", "R116"))]
-chk("SHOPPING (category A)", sorted((r[2], r[3]) for r in sh) == [("R112", "220"), ("R115 R116", "22")], [(r[2], r[3]) for r in sh])
+chk("SHOPPING (category A)", sorted((r[2], r[3]) for r in sh) == [("R112", "220"), ("R115 R116", "47")], [(r[2], r[3]) for r in sh])
 t = subprocess.run(["pdftotext", "-layout", "amc21_e4_schematic.pdf", "-"], capture_output=True, text=True).stdout.splitlines()
 def pdf_val(ref):
     for i, l in enumerate(t):
@@ -45,7 +45,11 @@ pv = [pdf_val(r) for r in ("R112", "R115", "R116")]
 chk("amc21_e4_schematic.pdf (value text under each reference)", pv[0] == "220" and all(v and v.startswith("0R") for v in pv[1:]), pv)
 sys.path.insert(0, os.path.join("..", "..", "sim", "tmc"))
 import charb_study as c
-chk("sim defaults PROTO_REF / PROTO_OPT", (c.PROTO_REF["RSQ1"], c.PROTO_REF.get("RSPP", 0), c.PROTO_OPT["RSQ1"], c.PROTO_OPT["RSPP"]) == (220.0, 0, 220.0, 22.0), (c.PROTO_REF["RSQ1"], c.PROTO_REF.get("RSPP", 0), c.PROTO_OPT["RSQ1"], c.PROTO_OPT["RSPP"]))
+chk("sim defaults PROTO_REF / PROTO_OPT (OPT sims keep RSPP 22 as the characterisation basis; 47 ohm in sim/tmc/tapped_rc2c.py)", (c.PROTO_REF["RSQ1"], c.PROTO_REF.get("RSPP", 0), c.PROTO_OPT["RSQ1"], c.PROTO_OPT["RSPP"]) == (220.0, 0, 220.0, 22.0), (c.PROTO_REF["RSQ1"], c.PROTO_REF.get("RSPP", 0), c.PROTO_OPT["RSQ1"], c.PROTO_OPT["RSPP"]))
+def r602(fn):
+    for row in csv.reader(open(fn)):
+        if len(row) > 1 and "R602" in row[1].split(): return row[2]
+chk("R602 in BOMs (REF 2.2k / OPT 2.0k)", (r602("BOM_amc21_e4_REF.csv"), r602("BOM_amc21_e4_OPT.csv")) == ("2.2k", "2.0k"), (r602("BOM_amc21_e4_REF.csv"), r602("BOM_amc21_e4_OPT.csv")))
 docs = os.path.join("..", "..", "docs")
 for fn in ("amc21-revE4-as-built.md", "amc21-revE4-commissioning.md", "amc21-revE4-prototype-rc2.md"):
     x = open(os.path.join(docs, fn)).read()
