@@ -216,7 +216,12 @@ Deliberate fault tests are also not authorised.
 
 ## 8. Baseline
 
-- **Branch:** `amc21-revE4`. The archive commit and SHA-256 are recorded below by the follow-up commit.
-- **Archive:** `amc21-revE4-prototype-rc2c.zip` (new name). The rc1, rc2, rc2a and rc2b archives are untouched.
+- **Branch:** `amc21-revE4`. **Archive source commit:** `a1d345e70b1513913b77b15ed7890f07e7103e15`. The archive holds 338 files, each
+  with its SHA-256 in `MANIFEST.txt`.
+- **`amc21-revE4-prototype-rc2c.zip` SHA-256:** `1c10ab6c9f5616c0c912625d2363d9a2aa1567f1e254378957169b9522c9e397`
+- **`amc21-revE4-rc2c-gerbers-REVIEW_ONLY_NOT_RELEASED.zip` SHA-256:** `caaafb0e44c5814b11dcd57940103cdcb96d0f4a61754e450519990c4f561c91`.
+  This is the review-only Gerber / Excellon / IPC-D-356 set and its README. It is NOT RELEASED.
+- **Archive:** `amc21-revE4-prototype-rc2c.zip` (new name). The rc1, rc2, rc2a and rc2b archives are untouched, and the archives are kept
+  outside the repository.
 - After rc2c, **development stops** pending physical prototype characterisation. Any further material defect found in review will be
   reported, not redesigned.
