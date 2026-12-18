@@ -1,6 +1,6 @@
 # AMC-21 rev E.4 — commissioning and characterization procedure (controlled engineering prototype)
 
-Revision 4, 2026-12-17 (rc2c; replaces revision 3). rc2c changes: LK1 is refitted before any antenna-to-output measurement (step 5);
+Revision 4, 2026-12-17 (rc2c; replaces revision 3; rc2d-review notes 22:08: AN/URM-25D for 10–50 kHz, DC blocks reconciled, L409 with the pair-3 dummy load). rc2c changes: LK1 is refitted before any antenna-to-output measurement (step 5);
 the pair-3 dummy load is removed before pair 3 is populated (step 6); the 47 Ω supply-test
 load is withdrawn (100 Ω only); every VNA step starts at 50 kHz, the SV4401A's lower limit; deliberate supply-short and crowbar fault
 tests are deferred pending separate approval and a qualified safety review (step 2.6); OPT R115 / R116 = 47 Ω and R602 = 2.0 kΩ.
@@ -90,12 +90,12 @@ Bench supply 32 V, **current limit 250 mA** (relays and logic about 110 mA).
 3. **Oscillation search.** Scope on O and E1; TinySA through 30 dB on J3, 100 kHz–350 MHz. J2 terminated, then open, then shorted. A spur
    that does not move with an input signal is an oscillation: unexpected result.
 4. **J2 |S11|, 50 kHz (the SV4401A's lower limit) to 300 MHz,** DC blocked, −25 dBm. Interpretation: design record section 24.
-5. **S21 J2 → J3** (J3 to the VNA through a DC block), **50 kHz–30 MHz**: about +2 to +3 dB from 100 kHz (REF) or across the whole sweep (OPT). The OPT response from 10 to 50 kHz is measured with the generator and scope, not the VNA.
+5. **S21 J2 → J3** (J3 to the VNA through a DC block), **50 kHz–30 MHz**: about +2 to +3 dB from 100 kHz (REF) or across the whole sweep (OPT). The OPT response from 10 to 50 kHz is measured with the AN/URM-25D (verified first) and the scope, through the low-frequency DC block, not the VNA.
 
 ## 5. Distribution line and pair 1 (LK3, LK4 fitted; dummy load at pair 3; **LK1 refitted**)
 
 - **LK1 (front end → preamplifier) was removed for steps 3.5 and 4. Power off and refit LK1 before any measurement from ANT A / ANT B to an output** (5.2 onwards, section 6 and section 8); without it the antenna input does not reach the preamplifier. J2 and J3 pigtails, if fitted, are terminated or removed.
-- **Dummy loads at this stage:** pair 3 only (C415, R415, C416). Pairs 2 and 4 are left open (the line half they share with pairs 1 and 3 is loaded by those).
+- **Dummy loads at this stage:** pair 3 only (C415, R415, C416), **with its 0 Ω link L409 fitted** so the dummy load is connected to the distribution line. Pairs 2 and 4 are left open (the line half they share with pairs 1 and 3 is loaded by those).
 - **Supply:** 34 V. **Current limit 400 mA** (expect ≈ 0.27 A OPT, ≈ 0.30 A REF).
 - **Configuration:** OPT has D201 / D202 fitted on the bottom side (SOD-123, cathode band towards the base) before the 2N3866s; REF has
   those pads empty. Check with the diode tester across each follower's base and emitter (power off): OPT ≈ 0.6 V emitter→base, REF open
@@ -123,7 +123,7 @@ At each stage, with LK1 and LK3 fitted, repeat 5.1–5.3 for the new pairs.
 
 | Quantity | Method | Accuracy statement |
 | --- | --- | --- |
-| Gain and flatness, 50 kHz–50 MHz (VNA); 10–50 kHz for OPT with a generator and the scope or 34401A AC (relative level) | VNA S21 through DC blocks, through-calibrated **with the blocks in place**. Acceptance 1–30 MHz: REF 0.25 dB; OPT 0.40 dB provisional (objective 0.25 dB) — prototype package section 4 | About ±0.1 dB within the VNA's range |
+| Gain and flatness, 50 kHz–50 MHz (VNA); 10–50 kHz for OPT with the AN/URM-25D and the scope or 34401A AC (relative level) | VNA S21 through DC blocks, through-calibrated **with the blocks in place**. Acceptance 1–30 MHz: REF 0.25 dB; OPT 0.40 dB provisional (objective 0.25 dB) — prototype package section 4 | About ±0.1 dB within the VNA's range |
 | **Preamplifier-output-path check (rc2c section 3.2)** | Repeat the OUT 1 / OUT 2 S21 sweep with LK3's header and shunt replaced by a short flat strap (power off to change it; an assembly variant, not a design change), then restore LK3. Record both | Relative: the difference between the two sweeps |
 | S11 at ANT A / ANT B, S22 at each output | One-port SOLT at the cable end | At the jack; no de-embedding |
 | Isolation: same pair, next pair, opposite half | VNA S21 between outputs | Below about −60 dB the VNA's own leakage sets the floor: measure and quote it |
