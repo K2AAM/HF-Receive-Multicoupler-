@@ -78,7 +78,7 @@ Equipment: VNA (confirm its lowest frequency), R&S SMG, Tek 2465A, HP 34401A. Ca
 −10 dBm or lower.
 
 **Review against the owner's bench (rc2, 2026-12-16).** The SV4401A starts at 50 kHz and the R&S SMG at 100 kHz, so **the 10 kHz and
-30 kHz rows below need a separate audio / function generator** (not in the owner's equipment list; shopping list, optional). Without one:
+30 kHz rows below need a separate low-frequency source.** rc2d: the owner's **AN/URM-25D** (10 kHz–50 MHz per NAVSHIPS 92134(A)) is that source, subject to verification of its condition, output and frequency at 10 / 30 kHz; a contingency generator is in shopping category E only if it fails. Without one:
 measure Lp at 50 and 100 kHz on the SV4401A and record Lp(10 kHz) as an **extrapolation, not a measurement** (73 material's permeability
 is nearly flat below 1 MHz, so the error is expected to be small but is unverified); and mark the low-frequency saturation row "not
 performed". The 7.000 / 7.010 MHz two-tone test uses the SMG and the HP 8601A (record the 8601A's frequency drift over the reading time:
@@ -100,7 +100,7 @@ Wind 5 turns of spare wire. Measure the inductance at 100 kHz (VNA S11 reactance
 
 | Quantity | Method | A | B | C | D | F |
 | --- | --- | --- | --- | --- | --- | --- |
-| Lp at 10 kHz | Secondary open. SMG → 100 Ω series → primary; scope Vp and Vr: Lp = 100 Ω × (Vp / Vr) / (2πf) when Vp ≪ Vr | | | | | |
+| Lp at 10 kHz | Secondary open. URM-25D → 100 Ω series → primary; scope Vp and Vr: Lp = 100 Ω × (Vp / Vr) / (2πf) when Vp ≪ Vr | | | | | |
 | Lp at 100 kHz, 1 MHz | VNA S11 (secondary open), X / 2πf | | | | | |
 | Core loss R(f) at 0.1 / 1 / 10 / 30 MHz | Same S11, series R part | | | | | |
 | Leakage L (secondary shorted) at 1 and 10 MHz | VNA S11 at the primary | | | | | |
@@ -108,7 +108,7 @@ Wind 5 turns of spare wire. Measure the inductance at 100 kHz (VNA S11 reactance
 | First self-resonance (secondary open) | Sweep primary S11 to 300 MHz | | | | | |
 | Winding capacitance | From the self-resonance and Lp, or from S11 above it | | | | | |
 | Input match, 470 Ω on the secondary: worst \|S11\| 0.1–30 MHz | VNA | | | | | |
-| Same, 10 kHz–0.1 MHz (OPT candidates) | SMG / scope bridge, or VNA if it reaches | | | | | |
+| Same, 10 kHz–0.1 MHz (OPT candidates) | URM-25D / scope bridge below 50 kHz; VNA from 50 kHz | | | | | |
 | Same, 30–50 MHz | VNA | | | | | |
 | Insertion loss 50 Ω → 470 Ω, 0.1–50 MHz | S21 through a 9:1 minimum-loss pad, or two transformers back to back (halve the loss) | | | | | |
 | Large-signal linearity | Two tones 7.000 / 7.010 MHz at +10 dBm each into the primary, 470 Ω load, analyser through 20 dB: IM3 at 6.990 and 7.020 MHz. Record the result and the test system's own IM3 floor (same tones through a resistive pad in place of T1) | | | | | |

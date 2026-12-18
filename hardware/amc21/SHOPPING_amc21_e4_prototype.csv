@@ -286,13 +286,14 @@ C,3,REF TO-220 insulators,TO-220 pad + bush + hardware,as category A,0.60,1.80,
 C,1,REF bracket and bar stock,as category A,owner-made,20.00,20.00,
 C,8,REF shunts,2.54 mm jumper shunts,any,0.10,0.80,
 D,1,bench supply,"Floating 0-40 V (or 0-60 V), >= 1.5 A, adjustable current limit",candidate class: Korad KA6003P,130.00,130.00,Needed for the 8-output stage and step 2.6 (B&K 1652 series mode stops at 0.5 A)
-D,2,DC blocks,">= 50 V, 50 kHz-300 MHz, BNC (or two home-made film-capacitor blocks)",candidate: Mini-Circuits BLK-89-S+ class,30.00,60.00,Every VNA / analyser / generator connection
+D,2,"DC block, RF (100 kHz upward)","inner-conductor DC block, 50 ohm, >= 100 kHz to >= 350 MHz, DC rating >= 50 V, outer conductor continuous; SMA F-M with two SMA-BNC adapters each","Mini-Circuits BLK-89-S+ (published: 0.1-8000 MHz, 50 V max DC, SMA F-M, inner block) + 2 x SMA(m/f)-BNC(f/m) adapters",40.00,80.00,VNA / analyser / RF generator connections from 100 kHz. Its 50 V rating equals the requirement: the highest DC that can reach a test port is a supply rail (<= 34.4 V PRE in a fault). Not usable below 100 kHz
+D,1,"DC block, low-frequency (home-made)","2 x 4.7 uF 63 V film in parallel in series with the inner conductor, BNC f-f in a small metal box (outer conductor continuous)","owner-made (WIMA MKS4 / MKP class, 63 V)",15.00,15.00,"10-100 kHz tests (URM-25D, VNA 50-100 kHz, T1 10-30 kHz): Xc about 0.34 ohm at 50 kHz, 1.7 ohm at 10 kHz. Measure its S21 from 50 kHz on the VNA and use it only up to the frequency where that stays within 0.1 dB"
 D,8,terminations,"50 ohm BNC, >= 1 W",any,5.00,40.00,All outputs terminated in every RF test
 D,1,supply-test load,100 ohm >= 25 W housed resistor,Arcol HS25 100R class,12.00,12.00,Commissioning step 2.5
 D,1,thermocouple reader,"K-type, 2 channels + fine-wire bead probes + Kapton tape",any,35.00,35.00,Worksheet W7 (34401A has no thermocouple input)
 D,2,RG-58 stubs,1 m and 3 m open-ended RG-58 with BNC,any,7.50,15.00,Stability matrix reactive loads
 D,1,bench plate and standoffs,"aluminium plate about 350 x 260 x 3 mm, 6 x M3 x 10 mm standoffs, 25 mm angle strip",local stock,35.00,35.00,Open-bench mounting
-E,1,low-frequency generator,"function / audio generator 10 Hz-1 MHz, >= 5 V p-p",any,60.00,60.00,OPT 10 kHz corner and T1 10-30 kHz tests; deferrable
+E,1,low-frequency generator (contingency only),"function / audio generator 10 Hz-1 MHz, >= 5 V p-p",any,60.00,60.00,"Only if the owner's AN/URM-25D (10 kHz-50 MHz per NAVSHIPS 92134(A)) fails verification of condition, output level and frequency at 10-50 kHz. Not otherwise bought"
 E,1,calibrated noise source,noise source with ENR table,any,250.00,250.00,NF validation DEFERRED (owner 2026-12-17); not needed for construction
 E,1,Q1 absorber / snubber / C120 C121 / L106 / U803 options,47 ohm + 22 pF C0G + link; 47 ohm + 47 pF C0G; 2 x 22 pF mica; 1.5 uH; PC817 + 1.5 k,see BOM_amc21_e4_options.csv,6.00,6.00,Only if the stability matrix calls for them
 E,2,T1 alternative cores,Fair-Rite 2873000302 and 2843000202,Fair-Rite,0.70,1.40,Only if candidates C / F fail

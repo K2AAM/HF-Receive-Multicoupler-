@@ -81,10 +81,10 @@ that follow the commissioning order. Each stage is bought only after the previou
 | **S1** | **All six 2N5160s (one lot) and the T1 materials** | S0 done | about 135 | 135 |
 | S2 | Bare PCBs: JLCPCB, 5 pieces, JLC04161H-3313 | 2N5160s inspected and characterised; T1 wound and measured; owner authorises fabrication | about 120 + shipping | 255 |
 | S3 | Supply, logic, relays, front end, links, test points, mechanical; 100 Ω load, thermocouple reader, bench plate | Boards received and inspected | about 214 | 469 |
-| S4 | Preamplifier, distribution line, pair 1 (+ pair-3 dummy load), 2N3866s for Q103 and pair 1 plus stock, sleeves, matrix values; DC blocks, terminations, RG-58 | Commissioning steps 1–3 pass | about 190 | 658 |
-| S5a | Pair 3 (4 outputs, still within the B&K 1652) | Step 5 (2 outputs) passes | about 25 | 683 |
-| S5b | Pairs 2 and 4, and the floating ≥ 1.5 A supply | 4-output stage passes | about 179 | 862 |
-| DEF | REF board (category C), noise source, LF generator, options, pair-2/4 dummy loads | Owner decision after characterisation | about 604 | — |
+| S4 | Preamplifier, distribution line, pair 1, the pair-3 dummy load (C415, R415, C416) **and its link L409**, 2N3866s for Q103 and pair 1 plus stock, sleeves, matrix values; DC blocks (2 × BLK-89-S+ with adapters, 1 home-made LF block), terminations, RG-58 | Commissioning steps 1–3 pass | about 225 | 693 |
+| S5a | Pair 3 (4 outputs, still within the B&K 1652) | Step 5 (2 outputs) passes | about 25 | 718 |
+| S5b | Pairs 2 and 4, and the floating ≥ 1.5 A supply | 4-output stage passes | about 179 | 897 |
+| DEF | REF board (category C), noise source, contingency LF generator (only if the URM-25D fails verification), options, pair-2/4 dummy loads (C315 R315 C316, C515 R515 C516) | Owner decision after characterisation | about 604 | — |
 
 **How to keep the cost down.**
 - **S1 is the cheapest place to stop.** If genuine 2N5160s cannot be found or fail inspection, nothing else has been spent.
@@ -92,12 +92,37 @@ that follow the commissioning order. Each stage is bought only after the previou
   shipping charge (excluded above), and S5a is only about $25.
 - **What staging actually saves.** It defers the pairs 2 / 4 parts and the large supply (about $179), and keeps the REF board and the
   instruments (about $604) out of the plan until the measurements justify them.
-- **Leave out S5b if the 4-output result is unsatisfactory.** The total to a working 4-output OPT prototype is about US$683.
-- **Total.** The full 8-output OPT build comes to about US$862. That is the rc2c US$865 less the pair-2/4 dummy loads, which the
-  procedure leaves unused.
+- **Leave out S5b if the 4-output result is unsatisfactory.** The total to a working 4-output OPT prototype is about US$718.
+- **Total.** The full 8-output OPT build comes to about US$897. That is the shopping-list construction total of US$900 (A + B + D +
+  PCB, now with the reconciled DC blocks) less the pair-2/4 dummy loads, which the procedure leaves unused.
 
 All prices are small-quantity estimates and nothing has been ordered. Confirm stock at the time of ordering. Shipping, tax and duty are
 excluded.
+
+## 3.1 Corrections after the independent review of rc2d (owner's brief 2026-12-17 22:08)
+
+Documentation and procurement only. The rc2d electrical design, copper and fabrication data are frozen and unchanged.
+
+1. **Procurement rule.** In rc2d the dummy-load rule matched any reference ending in 15 or 16, so it also caught the Lx15 0 Ω follower
+   links. It now matches exactly C x15, R x15 and C x16 (pairs 2–4). The Lx15 links follow their own pair's stage (L215 → S4, L415 →
+   S5a, L315 / L515 → S5b).
+2. **L409 in S4.** L409, pair 3's 0 Ω link, is in S4, so the pair-3 dummy load is connected to the distribution line at the 2-output
+   stage.
+3. **Split BOM lines.** When a grouped line is split between stages, each stage row now lists only its own references.
+4. **AN/URM-25D.** The owner's AN/URM-25D covers 10 kHz–50 MHz (owner, per NAVSHIPS 92134(A)), subject to verification of its
+   condition, output level and frequency at 10–50 kHz. It covers the OPT 10 kHz corner and the T1 10 / 30 kHz tests (commissioning
+   equipment table, T1 worksheet, readiness item 20). The low-frequency generator is now a category-E contingency, bought only if the
+   URM-25D fails.
+5. **DC blocks reconciled.**
+   - Both kinds are inner-conductor blocks with the outer conductor continuous, rated for at least 50 V DC.
+   - The commissioning text "inner and outer" is withdrawn: board GND is meant to sit at instrument ground.
+   - **RF, from 100 kHz:** the published BLK-89-S+ is 0.1–8000 MHz, 50 V maximum DC, with SMA-female to SMA-male connectors, so it
+     needs SMA–BNC adapters. Its 50 V rating equals the requirement; the highest DC that can reach a test port is a supply rail,
+     ≤ 34.4 V.
+   - **Below 100 kHz:** a home-made 2 × 4.7 µF 63 V film block in BNC, measured before use.
+   - Category D rises from about $327 to about $362.
+6. **JLCPCB quotation sheet.** The obsolete sentence telling the reader to ignore the Gerber job file's default stackup is replaced.
+   Since rc2d the job file carries JLC04161H-3313 and the corrected layer order, and any mismatch is to be queried.
 
 ## 4. Baseline
 

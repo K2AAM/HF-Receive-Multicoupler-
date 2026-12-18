@@ -8,11 +8,14 @@ reference count at its unit price.  Writes PROCUREMENT_amc21_e4_staged.csv and p
   S1  risk retirement before the board: all 2N5160s (one lot, characterised on arrival) and the T1 materials (wind and measure T1)
   S2  bare PCBs (JLCPCB, 5 pcs, JLC04161H-3313)
   S3  supply, logic, relays, front end, links, test points, mechanical; bench items for steps 2-3 (commissioning steps 1-3)
-  S4  preamplifier, distribution line, pair 1 (+ pair-3 dummy load), heatsinks, matrix values; RF bench items (steps 4-5, 2 outputs)
+  S4  preamplifier, distribution line, pair 1, the pair-3 dummy load (C415 R415 C416) and its link L409, heatsinks, matrix values;
+      RF bench items (steps 4-5, 2 outputs)
   S5a pair 3 (4 outputs, still within the B&K 1652)
   S5b pairs 2 and 4 + the >= 1.5 A floating supply (8 outputs)
-  DEF deferred: REF board (category C), category E (noise source, LF generator, options), pair-2/4 dummy loads (the procedure leaves
-      those pairs open)
+  DEF deferred: REF board (category C), category E (noise source, contingency LF generator, options), pair-2/4 dummy loads
+      (C315 R315 C316, C515 R515 C516: the procedure leaves those pairs open)
+rc2d review corrections (2026-12-17 22:08): dummy-load rule limited to C x15 / R x15 / C x16; L409 in S4; split rows list only their
+own references.
 Shipping, tax and duty are excluded: every separate order adds one shipping charge, so S3 + S4 (and S5a) are best placed as one
 distributor order once S1 / S2 have succeeded; the plan's value is in deferring S5b, DEF and the REF board, not in splitting small orders.
 """
@@ -36,26 +39,29 @@ def stage_of_ref(ref):
     if 100 <= n < 200: return "S4"
     pair = n // 100 - 1          # 2xx -> pair 1, 3xx -> 2, 4xx -> 3, 5xx -> 4
     if pair in (1, 2, 3, 4):
-        if n % 100 in (15, 16):  # dummy-load positions
+        # dummy-load positions are exactly C x15, R x15 and C x16 (rc2d review: Lx15 follower links are NOT dummy-load parts)
+        if (p, n % 100) in (("C", 15), ("R", 15), ("C", 16)) and pair in (2, 3, 4):
             return "S4" if pair == 3 else "DEF"
+        # L409 (pair-3 0 ohm link) is needed at the 2-output stage: it connects the pair-3 dummy load to the distribution line
+        if (p, n) == ("L", 409): return "S4"
         return {1: "S4", 2: "S5b", 3: "S5a", 4: "S5b"}[pair]
     return "S3"
 KEY = [(r"T101 materials", "S1"), (r"2N5160 stock", "S1"), (r"2N3866 stock", "S4"), (r"heatsinks", "S4"), (r"matrix values", "S4"),
        (r"test points|insulators|bracket|shunts", "S3"), (r"bench supply", "S5b"), (r"supply-test load|thermocouple|bench plate", "S3"),
-       (r"DC blocks|terminations|RG-58", "S4")]
+       (r"DC block|terminations|RG-58", "S4")]
 rows, tot = [], {s: 0.0 for s in STAGES}
 for r in csv.DictReader(open(SH)):
     cat, refs, unit, line = r["Category"], r["References / item"].strip(), float(r["Unit USD (estimate)"] or 0), float(r["Line USD (estimate)"] or 0)
     split = {}
-    if cat in ("C", "E"): split = {"DEF": (int(r["Qty"]), line)}
+    if cat in ("C", "E"): split = {"DEF": (int(r["Qty"]), line, refs)}
     elif re.fullmatch(r"([A-Z]+\d+\s*)+", refs):
-        cnt = {}
-        for ref in refs.split(): s = stage_of_ref(ref); cnt[s] = cnt.get(s, 0) + 1
-        n = sum(cnt.values()); split = {s: (k, line * k / n) for s, k in cnt.items()}
+        by = {}
+        for ref in refs.split(): by.setdefault(stage_of_ref(ref), []).append(ref)
+        n = sum(len(v) for v in by.values()); split = {s: (len(v), line * len(v) / n, " ".join(v)) for s, v in by.items()}
     else:
-        s = next((st for pat, st in KEY if re.search(pat, refs)), "S3"); split = {s: (int(r["Qty"]), line)}
-    for s, (q, v) in split.items():
-        tot[s] += v; rows.append([s, cat, q, refs if len(refs) < 120 else refs[:117] + "...", r["Value / description"], r["Manufacturer part (candidate unless stated)"], f"{unit:.2f}", f"{v:.2f}"])
+        s = next((st for pat, st in KEY if re.search(pat, refs)), "S3"); split = {s: (int(r["Qty"]), line, refs)}
+    for s, (q, v, rr) in split.items():      # each stage row lists only the references bought in that stage
+        tot[s] += v; rows.append([s, cat, q, rr, r["Value / description"], r["Manufacturer part (candidate unless stated)"], f"{unit:.2f}", f"{v:.2f}"])
 pcb = 120.0; tot["S2"] += pcb
 rows.append(["S2", "PCB", 5, "bare board", "4 layers 300 x 218 mm, JLC04161H-3313, 1 oz / 0.5 oz, HASL-LF, flying probe", "JLCPCB (quotation first)", "24.00", f"{pcb:.2f}"])
 rows.sort(key=lambda x: (STAGES.index(x[0]), x[1], x[3]))

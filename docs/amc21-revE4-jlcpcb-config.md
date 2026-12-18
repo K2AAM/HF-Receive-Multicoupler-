@@ -53,6 +53,6 @@ DFM report and the production file show this order before approving.
 1. **Annular ring:** the 0.15 mm minimum (TO-92 pads, mounting stitching) is above JLCPCB's published 0.13 mm. Accept enlargement of
    rings only if the DFM report shows no clearance violation.
 2. **Board size:** 300 × 218 mm is within the 4-layer maximum. Large 4-layer boards may be priced as "large size".
-3. **Stackup:** the quotation must show the selected stackup name. The Gerber job file shows KiCad's default stackup; ignore it.
+3. **Stackup:** the quotation must show JLC04161H-3313. Since rc2d the Gerber job file carries the same stackup (0.10 mm 3313 / 1.265 mm core / 0.10 mm 3313) and the corrected layer order L1 .gtl, L2 .g1, L3 .g2, L4 .gbl; if the quotation, DFM report or production file shows anything else, stop and query it.
 4. **Drill files:** separate PTH and NPTH Excellon files. The NPTH holes are 1.6 mm × 2 (T101 locators) and 2.7 mm × 1 (F602 peg).
 5. **Import costs:** shipping, duty and any tariff are outside the cost estimate.
