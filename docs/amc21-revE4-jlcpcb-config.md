@@ -1,4 +1,4 @@
-# AMC-21 rev E.4 rc2b — JLCPCB order configuration sheet (for a QUOTATION only)
+# AMC-21 rev E.4 rc2d — JLCPCB order configuration sheet (for a QUOTATION only)
 
 Date 2026-12-17. **Not an authorisation to order.** Use it to fill in JLCPCB's quotation form, and stop at the quote and DFM review. The
 review-only data are in `hardware/amc21/review_rc2d/gerbers_REVIEW_ONLY_NOT_RELEASED/` (rc2d, current; rc2b / rc2c superseded; rc2d copper and drill data are identical to rc2c). Released files would be regenerated from the board
@@ -20,7 +20,7 @@ at authorisation, with the same settings. Option names follow JLCPCB's order for
 | Surface finish | LeadFree HASL, or ENIG (preferred) | Either acceptable | |
 | Outer copper weight | 1 oz | Mandatory (minimum) | |
 | Inner copper weight | 0.5 oz | Mandatory (minimum) | 1 oz optional |
-| **Impedance control / specify stackup** | **Specify stackup: JLC04161H-3313 preferred; JLC04161H-7628 acceptable.** Impedance control itself is **not** required | **Mandatory to choose and record the stackup** | rc2b final-prep document section 6: the stackup changes the track capacitance that affects flatness and stability margin |
+| **Impedance control / specify stackup** | **Specify stackup: JLC04161H-3313** (7628 only by the owner's written decision; fab spec M5a). Impedance control itself is **not** required | **Mandatory** | The stackup sets the track capacitance that affects flatness and stability margin (`amc21-revE4-rc2c.md` section 3) |
 | Via covering | Tented (default) or untented | Either | |
 | Min via hole size / diameter | 0.4 mm / 0.8 mm | Mandatory | Single via size |
 | Board outline tolerance | ±0.2 mm (regular) | — | |
